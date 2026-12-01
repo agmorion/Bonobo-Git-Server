@@ -178,6 +178,7 @@ namespace Bonobo.Git.Server.Security
                         SetPassword(user, password);
                     }
                     db.SaveChanges();
+                    DefaultPassword.Forget(id);
                 }
             }
         }
@@ -193,6 +194,7 @@ namespace Bonobo.Git.Server.Security
                     user.Roles.Clear();
                     user.Repositories.Clear();
                     user.Teams.Clear();
+                    db.UserRepositoryGroupRoles.RemoveRange(db.UserRepositoryGroupRoles.Where(r => r.UserId == id));
                     db.Users.Remove(user);
                     db.SaveChanges();
                 }

@@ -3,6 +3,10 @@
     Layout = "~/Views/Repository/_RepositoryLayout.cshtml";
     ViewBag.Title = Resources.Repository_Detail_Title;
 }
+@if (TempData["MoveSuccess"] as bool? == true)
+{
+    <div class="summary-success"><p>@Resources.Move_Success</p></div>
+}
 @if (Model != null)
 {
     <div class="pure-form pure-form-aligned detail">
@@ -23,6 +27,15 @@
                         break;
                 }
             </div>
+            @if (ViewData["ciDefault"] is Bonobo.Git.Server.Data.CiPipeline)
+            {
+                var latest = (Bonobo.Git.Server.Data.CiPipeline)ViewData["ciDefault"];
+                <div class="pure-control-group ci-latest">
+                    <label>@Resources.Ci_LatestPipeline</label>
+                    <a href="@Url.Action("Pipeline", "Ci", new { id = latest.Id })">@Html.Partial("~/Views/Ci/_Status.cshtml", latest.Status) @Resources.Ci_Pipeline #@latest.Id</a>
+                    <span class="ci-muted"><i class="fa fa-code-fork"></i> @ViewData["ciDefaultRef"] &middot; <code>@latest.Sha.Substring(0, 8)</code></span>
+                </div>
+            }
             <div class="pure-control-group">
                 <label>@Resources.Repository_Detail_Location</label>
                 <button class="pure-button copy-to-clip-button" data-clipboard-target=".git-url-text"><i class="fa fa-copy"></i>@Resources.Copy</button>
@@ -39,10 +52,21 @@
                 </div>
             }
 
-            <div class="pure-control-group">
-                @Html.LabelFor(m => m.Group)
-                @Model.Group
-            </div>
+            @if (Model.GroupId.HasValue && ViewBag.GroupTrail != null)
+            {
+                var trail = (IList<RepositoryGroupModel>)ViewBag.GroupTrail;
+                <div class="pure-control-group">
+                    @Html.LabelFor(m => m.GroupId)
+                    <a href="@Url.Action("Detail", "Group", new { id = Model.GroupId })">@string.Join(" / ", trail.Select(g => g.Name))</a>
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(Model.Group))
+            {
+                <div class="pure-control-group">
+                    @Html.LabelFor(m => m.Group)
+                    @Model.Group
+                </div>
+            }
             <div class="pure-control-group">
                 @Html.LabelFor(m => m.Description)
                 @Model.Description
@@ -126,11 +150,42 @@
                 @if (Model.IsCurrentUserAdministrator)
                 {
                     <a class="pure-button" href="@Url.Action("Edit", new { id = Model.Id })"><i class="fa fa-pencil-square-o"></i> @Resources.Repository_Detail_Edit</a>
+                    if (Model.CanMove)
+                    {
+                        <a class="pure-button" href="@Url.Action("Move", new { id = Model.Id })"><i class="fa fa-arrows"></i> @Resources.Move_Repository_Button</a>
+                    }
                     <a class="pure-button" href="@Url.Action("Delete", new { id = Model.Id })"><i class="fa fa-trash-o"></i> @Resources.Repository_Detail_Delete</a>
                 }
                 </div>
 </fieldset>
     </div>
+
+    if (Model.OldPaths != null && Model.OldPaths.Count > 0)
+    {
+        <h2>@Resources.Move_OldPaths_Title</h2>
+        <p class="hint">@Resources.Move_OldPaths_Hint</p>
+        <table class="pure-table old-paths">
+            <tbody>
+                @foreach (var oldPath in Model.OldPaths)
+                {
+                    <tr>
+                        <td><code>@(oldPath).git</code></td>
+                        @if (Model.CanMove)
+                        {
+                            <td>
+                                @using (Html.BeginForm("RemoveOldPath", "Repository", new { id = Model.Id }, FormMethod.Post, new { @class = "pure-form inline-form" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="oldPath" value="@oldPath" />
+                                    <button type="submit" class="pure-button" title="@Resources.Move_OldPaths_RemoveHint"><i class="fa fa-times"></i> @Resources.Move_OldPaths_Remove</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
 }
 
 @section scripts

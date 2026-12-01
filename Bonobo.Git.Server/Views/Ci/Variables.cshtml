@@ -1,0 +1,151 @@
+@model Bonobo.Git.Server.Controllers.CiVariablesModel
+@using Bonobo.Git.Server.Controllers
+@{
+    ViewBag.Title = string.Format(Resources.Ci_Variables_TitleOf, Model.Name);
+    var back = Model.RepositoryId.HasValue ? Url.Action("Detail", "Repository", new { id = Model.RepositoryId }) : Url.Action("Detail", "Group", new { id = Model.GroupId });
+    var form = Model.Form ?? new CiVariableRow();
+}
+<h1>@Resources.Ci_Variables_Title <span class="ci-muted"><a href="@back">@Model.Name</a></span></h1>
+<p>@(Model.RepositoryId.HasValue ? Resources.Ci_Variables_IntroRepository : Resources.Ci_Variables_IntroGroup)</p>
+<p class="ci-muted">@Resources.Ci_Variables_Trust</p>
+
+@if (TempData["CiVariableSaved"] != null)
+{
+    <div class="summary-success" role="status"><p>@string.Format(Resources.Ci_Variables_Saved, TempData["CiVariableSaved"])</p></div>
+}
+
+@if (Model.Variables.Count == 0)
+{
+    <p id="no-variables">@Resources.Ci_Variables_None</p>
+}
+else
+{
+    <table class="pure-table ci-variables" id="variables">
+        <thead>
+            <tr>
+                <th>@Resources.Ci_Variables_Key</th>
+                <th>@Resources.Ci_Variables_Value</th>
+                <th>@Resources.Ci_Variables_Options</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model.Variables)
+            {
+                <tr data-variable="@v.Key">
+                    <td><code>@v.Key</code></td>
+                    <td class="ci-variable-value">
+                        @if (v.Unreadable)
+                        {
+                            <span class="ci-result-error-text">@Resources.Ci_Variables_Unreadable</span>
+                        }
+                        else if (v.Masked)
+                        {
+                            <span class="ci-muted">@Resources.Ci_Variables_Hidden</span>
+                        }
+                        else
+                        {
+                            <code class="ci-variable-shown">@(v.Value.Length > 80 ? v.Value.Substring(0, 77) + "..." : v.Value)</code>
+                        }
+                    </td>
+                    <td>
+                        @if (v.Masked) { <span class="ci-badge ci-badge-soft">@Resources.Ci_Variables_Masked</span> }
+                        @if (v.File) { <span class="ci-badge ci-badge-soft">@Resources.Ci_Variables_File</span> }
+                    </td>
+                    <td class="ci-runner-actions">
+                        <button type="button" class="pure-button ci-edit-variable" data-id="@v.Id" data-key="@v.Key" data-masked="@(v.Masked ? "true" : "false")" data-file="@(v.File ? "true" : "false")"
+                                data-keep="@(v.Masked || v.Unreadable ? "true" : "false")" data-value="@(v.Masked || v.Unreadable ? "" : v.Value)">@Resources.Ci_Variables_Edit</button>
+                        @using (Html.BeginForm("DeleteVariable", "Ci", new { id = v.Id, repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "ci-inline", onsubmit = "return confirm(" + Newtonsoft.Json.JsonConvert.SerializeObject(string.Format(Resources.Ci_Variables_ConfirmDelete, v.Key)) + ");" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="pure-button">@Resources.Ci_Runners_Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.Inherited.Count > 0)
+{
+    <h2>@Resources.Ci_Variables_Inherited</h2>
+    <p class="ci-muted">@Resources.Ci_Variables_InheritedIntro</p>
+    <table class="pure-table ci-variables ci-inherited-variables">
+        <thead>
+            <tr>
+                <th>@Resources.Ci_Variables_Key</th>
+                <th>@Resources.Ci_Runners_Scope</th>
+                <th>@Resources.Ci_Variables_Options</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model.Inherited)
+            {
+                <tr>
+                    <td><code>@v.Key</code></td>
+                    <td>@string.Format(Resources.Ci_Runners_ScopeGroup, v.From)</td>
+                    <td>
+                        @if (v.Masked) { <span class="ci-badge ci-badge-soft">@Resources.Ci_Variables_Masked</span> }
+                        @if (v.File) { <span class="ci-badge ci-badge-soft">@Resources.Ci_Variables_File</span> }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 id="variable-form-title">@(form.Id.HasValue ? Resources.Ci_Variables_Change : Resources.Ci_Variables_Add)</h2>
+@if (Model.Error != null)
+{
+    <div class="ci-result ci-result-error" role="alert"><p id="variable-error">@Model.Error</p></div>
+}
+@using (Html.BeginForm("SaveVariable", "Ci", new { repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form", id = "variable-form" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="variable-id" value="@form.Id" />
+    <input type="hidden" name="keep" id="variable-keep" value="@(form.Keep ? "true" : "false")" />
+    <fieldset>
+        <div class="pure-control-group">
+            <label for="key">@Resources.Ci_Variables_Key</label>
+            <input type="text" id="key" name="key" maxlength="255" pattern="[A-Za-z0-9_]+" value="@form.Key" autocomplete="off" spellcheck="false" required />
+        </div>
+        <div class="pure-control-group">
+            <label for="value">@Resources.Ci_Variables_Value</label>
+            <textarea id="value" name="value" rows="3" class="ci-variable-input" autocomplete="off" spellcheck="false"></textarea>
+        </div>
+        <div class="pure-controls">
+            <p class="ci-muted" id="keep-hint" @(form.Keep ? "" : "hidden")>@Resources.Ci_Variables_KeepHint</p>
+            <label for="masked" class="pure-checkbox"><input type="checkbox" id="masked" name="masked" value="true" @(form.Masked ? "checked" : "") /> @Resources.Ci_Variables_MaskedOption</label>
+            <label for="file" class="pure-checkbox"><input type="checkbox" id="file" name="file" value="true" @(form.File ? "checked" : "") /> @Resources.Ci_Variables_FileOption</label>
+            <button type="submit" class="pure-button pure-button-primary">@Resources.Ci_Variables_Save</button>
+            <button type="button" class="pure-button" id="variable-new" @(form.Id.HasValue ? "" : "hidden")>@Resources.Ci_Variables_New</button>
+        </div>
+    </fieldset>
+}
+
+<script>
+    // Edit fills the form with the variable.  A masked or unreadable value isn't shown: leaving it empty keeps it.
+    (function () {
+        var f = document.getElementById("variable-form");
+        function set(id, key, value, masked, file, keep) {
+            document.getElementById("variable-id").value = id;
+            f.elements.key.value = key;
+            f.elements.value.value = value;
+            f.elements.masked.checked = masked;
+            f.elements.file.checked = file;
+            document.getElementById("variable-keep").value = keep ? "true" : "false";
+            document.getElementById("keep-hint").hidden = !keep;
+            document.getElementById("variable-new").hidden = !id;
+            document.getElementById("variable-form-title").textContent = id ? @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Resources.Ci_Variables_Change)) : @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Resources.Ci_Variables_Add));
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".ci-edit-variable"), function (b) {
+            b.addEventListener("click", function () {
+                set(b.getAttribute("data-id"), b.getAttribute("data-key"), b.getAttribute("data-value"), b.getAttribute("data-masked") === "true", b.getAttribute("data-file") === "true", b.getAttribute("data-keep") === "true");
+                f.scrollIntoView();
+                f.elements.value.focus();
+            });
+        });
+        document.getElementById("variable-new").addEventListener("click", function () { set("", "", "", false, false, false); f.elements.key.focus(); });
+    })();
+</script>

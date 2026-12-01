@@ -1,5 +1,6 @@
 ﻿using Bonobo.Git.Server.App_GlobalResources;
 using Bonobo.Git.Server.Configuration;
+using Bonobo.Git.Server.Data;
 using Bonobo.Git.Server.Helpers;
 using Bonobo.Git.Server.Models;
 using Bonobo.Git.Server.Security;
@@ -24,6 +25,74 @@ namespace Bonobo.Git.Server.Controllers
 
         [Dependency]
         public IAuthenticationProvider AuthenticationProvider { get; set; }
+
+        [Dependency]
+        public IUserPreferenceRepository Preferences { get; set; }
+
+        /// <summary>
+        /// The admin account still has its default password: it must be changed before the site can
+        /// be used (DefaultPasswordFilter sends every other page here).
+        /// </summary>
+        [WebAuthorize]
+        public ActionResult ChangeDefaultPassword(string returnUrl)
+        {
+            if (!DefaultPassword.IsInUse(MembershipService, User.Id(), User.Username()))
+            {
+                return RedirectToLocal(returnUrl);
+            }
+            return View(new ChangeDefaultPasswordModel { ReturnUrl = returnUrl });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [WebAuthorize]
+        public ActionResult ChangeDefaultPassword(ChangeDefaultPasswordModel model)
+        {
+            if (!DefaultPassword.IsInUse(MembershipService, User.Id(), User.Username()))
+            {
+                return RedirectToLocal(model.ReturnUrl);
+            }
+            if (ModelState.IsValid && string.Equals(model.NewPassword, DefaultPassword.Password, StringComparison.OrdinalIgnoreCase))
+            {
+                ModelState.AddModelError("NewPassword", Resources.DefaultPassword_SameAsOld);
+            }
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            MembershipService.UpdateUser(User.Id(), null, null, null, null, model.NewPassword);
+            DefaultPassword.Forget(User.Id());
+            Log.Information("Account: {User} replaced the default password", User.Username());
+            return RedirectToLocal(model.ReturnUrl);
+        }
+
+        private ActionResult RedirectToLocal(string url)
+        {
+            return !string.IsNullOrEmpty(url) && Url.IsLocalUrl(url) ? (ActionResult)Redirect(url) : RedirectToAction("Index", "Home");
+        }
+
+        /// <summary>
+        /// Saves the signed-in user's own Appearance settings (profile page): theme, text sizes, line wrapping
+        /// in the file view, tab width.  A value that isn't one of the offered steps is saved as the default.
+        /// </summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [WebAuthorize]
+        public ActionResult Appearance(Theme theme, int codeSize = AppearanceSettings.DefaultCodeSize, int pageSize = AppearanceSettings.DefaultPageSize,
+            int tabSize = AppearanceSettings.DefaultTabSize, bool wrapLines = false)
+        {
+            Preferences.SetAppearance(User.Id(), new AppearanceSettings
+            {
+                Theme = theme,
+                CodeSize = codeSize,
+                PageSize = pageSize,
+                TabSize = tabSize,
+                WrapLines = wrapLines,
+            });
+            TempData["AppearanceSaved"] = true;
+            var page = MembershipService.IsReadOnly() ? "Detail" : "Edit";
+            return Redirect(Url.Action(page, new { id = User.Id() }) + "#appearance");
+        }
 
         [WebAuthorize]
         public ActionResult Detail(Guid id)

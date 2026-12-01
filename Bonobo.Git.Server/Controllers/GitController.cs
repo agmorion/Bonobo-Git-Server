@@ -4,10 +4,11 @@ using Bonobo.Git.Server.Git;
 using Bonobo.Git.Server.Git.GitService;
 using Bonobo.Git.Server.Models;
 using Bonobo.Git.Server.Security;
-using Ionic.Zlib;
 using Serilog;
 using System;
 using System.IO;
+using System.IO.Compression;
+using System.Linq;
 using System.Web.Mvc;
 using Unity;
 using Repository = LibGit2Sharp.Repository;
@@ -22,6 +23,9 @@ namespace Bonobo.Git.Server.Controllers
         public IRepositoryPermissionService RepositoryPermissionService { get; set; }
 
         [Dependency]
+        public IRepositoryPathResolver PathResolver { get; set; }
+
+        [Dependency]
         public IRepositoryRepository RepositoryRepository { get; set; }
 
         [Dependency]
@@ -30,21 +34,49 @@ namespace Bonobo.Git.Server.Controllers
         [Dependency]
         public IGitService GitService { get; set; }
 
+        [Dependency]
+        public PushToCreateService PushToCreate { get; set; }
+
+        /// <summary>Old paths of moved and renamed repositories; null in Active Directory mode.</summary>
+        [OptionalDependency]
+        public IRepositoryRedirectRepository RedirectRepository { get; set; }
+
         public ActionResult SecureGetInfoRefs(String repositoryName, String service)
         {
             bool isPush = String.Equals("git-receive-pack", service, StringComparison.OrdinalIgnoreCase);
 
+            if (UsesDefaultPassword())
+            {
+                Log.Warning("GitC: refusing a git request made with the default admin password");
+                return GitError(service, App_GlobalResources.Resources.DefaultPassword_Git);
+            }
+
             if (!RepositoryIsValid(repositoryName))
             {
+                // An old path of a moved or renamed repository: send git to the current one.  Git
+                // follows a redirect of this first request and uses the new URL for the rest.
+                var currentPath = RedirectTarget(repositoryName);
+                if (currentPath != null)
+                {
+                    Log.Information("GitC: redirecting {OldPath} to {NewPath}", repositoryName, currentPath);
+                    return RedirectPermanent(AbsoluteGitUrl(currentPath, "/info/refs") + Request.Url.Query);
+                }
+
                 // This isn't a real repo - but we might consider allowing creation
                 if (isPush && UserConfiguration.Current.AllowPushToCreate)
                 {
-                    if (!RepositoryPermissionService.HasCreatePermission(User.Id()))
+                    // The old path of a repository this user can't see: refuse with an explanation
+                    // rather than take the path over (which would break the redirect for others).
+                    // The repository isn't named, since the user may not know it exists.
+                    // (Git requests carry a ClaimsIdentity without an authentication type, so
+                    // IsAuthenticated is always false here; a signed-in user has an id.)
+                    if (User.Id() != Guid.Empty && PushToCreate.IsOldPath(repositoryName))
                     {
-                        Log.Warning("GitC: User {UserId} is not allowed to do push-to-create", User.Id());
-                        return UnauthorizedResult();
+                        Log.Information("GitC: refusing push-to-create of {Path} by {User}: old path of a moved repository", repositoryName, User.Username());
+                        return GitError(service, string.Format(App_GlobalResources.Resources.PushToCreate_OldPath, repositoryName.TrimEnd('/')));
                     }
-                    if (!TryCreateOnPush(repositoryName))
+                    // Checks the permissions for the repository and any groups it needs.
+                    if (PushToCreate.TryCreate(User.Id(), repositoryName) == null)
                     {
                         return UnauthorizedResult();
                     }
@@ -56,7 +88,7 @@ namespace Bonobo.Git.Server.Controllers
             }
 
             var requiredLevel = isPush ? RepositoryAccessLevel.Push : RepositoryAccessLevel.Pull;
-            if (RepositoryPermissionService.HasPermission(User.Id(), repositoryName, requiredLevel))
+            if (MayAccess(repositoryName, requiredLevel))
             {
                 return GetInfoRefs(repositoryName, service);
             }
@@ -73,12 +105,16 @@ namespace Bonobo.Git.Server.Controllers
         [HttpPost]
         public ActionResult SecureUploadPack(String repositoryName)
         {
+            if (UsesDefaultPassword())
+            {
+                return new HttpStatusCodeResult(System.Net.HttpStatusCode.Forbidden);
+            }
             if (!RepositoryIsValid(repositoryName))
             {
                 return new HttpNotFoundResult();
             }
 
-            if (RepositoryPermissionService.HasPermission(User.Id(), repositoryName, RepositoryAccessLevel.Pull))
+            if (MayAccess(repositoryName, RepositoryAccessLevel.Pull))
             {
                 return ExecuteUploadPack(repositoryName);
             }
@@ -91,6 +127,10 @@ namespace Bonobo.Git.Server.Controllers
         [HttpPost]
         public ActionResult SecureReceivePack(String repositoryName)
         {
+            if (UsesDefaultPassword())
+            {
+                return new HttpStatusCodeResult(System.Net.HttpStatusCode.Forbidden);
+            }
             if (!RepositoryIsValid(repositoryName))
             {
                 return new HttpNotFoundResult();
@@ -106,39 +146,29 @@ namespace Bonobo.Git.Server.Controllers
             }
         }
 
-        private bool TryCreateOnPush(string repositoryName)
-        {
-            DirectoryInfo directory = GetDirectoryInfo(repositoryName);
-            if (directory.Exists)
-            {
-                // We can't create a new repo - there's already a directory with that name
-                Log.Warning("GitC: Can't create {RepositoryName} - directory already exists", repositoryName);
-                return false;
-            }
-            RepositoryModel repository = new RepositoryModel();
-            repository.Name = repositoryName;
-            if (!repository.NameIsValid)
-            {
-                // We don't like this name
-                Log.Warning("GitC: Can't create '{RepositoryName}' - name is invalid", repositoryName);
-                return false;
-            }
-            var user = MembershipService.GetUserModel(User.Id());
-            repository.Description = "Auto-created by push for " + user.DisplayName;
-            repository.AnonymousAccess = false;
-            repository.Administrators = new[] { user };
-            if (!RepositoryRepository.Create(repository))
-            {
-                // We can't add this to the repo store
-                Log.Warning("GitC: Can't create '{RepositoryName}' - RepoRepo.Create failed", repositoryName);
-                return false;
-            }
 
-            Repository.Init(Path.Combine(UserConfiguration.Current.Repositories, repository.Name), true);
-            Log.Information("GitC: '{RepositoryName}' created", repositoryName);
-            return true;
+        /// <summary>
+        /// A CI job token (see GitAuthorizeAttribute) may only pull its job's repository; everyone else
+        /// gets their permissions.
+        /// </summary>
+        private bool MayAccess(string repositoryName, RepositoryAccessLevel level)
+        {
+            var principal = User as System.Security.Claims.ClaimsPrincipal;
+            var jobRepository = principal == null ? null : principal.FindFirst(GitAuthorizeAttribute.CiJobRepositoryClaim);
+            if (jobRepository != null)
+            {
+                if (level != RepositoryAccessLevel.Pull) return false;
+                var repository = RepositoryRepository.GetRepository(repositoryName);
+                return repository != null && repository.Id.ToString() == jobRepository.Value;
+            }
+            return RepositoryPermissionService.HasPermission(User.Id(), repositoryName, level);
         }
 
+        /// <summary>The request was made as the admin account, which still has its default password.</summary>
+        private bool UsesDefaultPassword()
+        {
+            return DefaultPassword.IsInUse(MembershipService, User.Id(), User.Username());
+        }
 
         /// <summary>
         /// This is the action invoked if you browse to a .git URL
@@ -146,7 +176,41 @@ namespace Bonobo.Git.Server.Controllers
         /// </summary>
         public ActionResult GitUrl(string repositoryName)
         {
-            return RedirectPermanent(Url.Action("Detail", "Repository", new { id = repositoryName }));
+            var repository = RepositoryRepository.GetRepository(repositoryName);
+            if (repository == null)
+            {
+                var currentPath = RedirectTarget(repositoryName);
+                repository = currentPath == null ? null : RepositoryRepository.GetRepository(currentPath);
+            }
+            if (repository == null)
+            {
+                return new HttpNotFoundResult();
+            }
+            return RedirectPermanent(Url.Action("Detail", "Repository", new { id = repository.Id }));
+        }
+
+        /// <summary>
+        /// The current full path of the repository an old path redirects to, or null.  Only users who
+        /// may pull the repository learn where it went; to everyone else the old path doesn't exist.
+        /// </summary>
+        private string RedirectTarget(string oldPath)
+        {
+            if (RedirectRepository == null || string.IsNullOrEmpty(oldPath))
+            {
+                return null;
+            }
+            var id = RedirectRepository.Find(oldPath);
+            if (!id.HasValue || !RepositoryPermissionService.HasPermission(User.Id(), id.Value, RepositoryAccessLevel.Pull))
+            {
+                return null;
+            }
+            var repository = RepositoryRepository.GetAllRepositories().FirstOrDefault(r => r.Id == id.Value);
+            return repository == null ? null : PathResolver.GetFullPath(repository);
+        }
+
+        private string AbsoluteGitUrl(string fullPath, string endpoint)
+        {
+            return new Uri(Request.Url, Url.Content("~/" + fullPath + ".git" + endpoint)).AbsoluteUri;
         }
 
         private ActionResult ExecuteReceivePack(string repositoryName)
@@ -201,6 +265,22 @@ namespace Bonobo.Git.Server.Controllers
                 advertiseRefsContent);
         }
 
+        /// <summary>
+        /// Answers git's first request with an error message, which git prints as
+        /// "fatal: remote error: ..." (an ERR line in the reference advertisement).
+        /// </summary>
+        private ActionResult GitError(string service, string message)
+        {
+            var body = PacketLine("# service=" + service + "\n") + "0000" + PacketLine("ERR " + message.Replace('\n', ' '));
+            Response.AddHeader("Cache-Control", "no-cache");
+            return Content(body, "application/x-" + service + "-advertisement", new System.Text.UTF8Encoding(false));
+        }
+
+        private static string PacketLine(string text)
+        {
+            return (System.Text.Encoding.UTF8.GetByteCount(text) + 4).ToString("x4") + text;
+        }
+
         private ActionResult UnauthorizedResult()
         {
             Response.Clear();
@@ -219,14 +299,23 @@ namespace Bonobo.Git.Server.Controllers
             return "0000";
         }
 
-        private static DirectoryInfo GetDirectoryInfo(String repositoryName)
+        private DirectoryInfo GetDirectoryInfo(String repositoryName)
         {
-            return new DirectoryInfo(Path.Combine(UserConfiguration.Current.Repositories, repositoryName));
+            return new DirectoryInfo(PathResolver.GetDirectoryForFullPath(repositoryName));
         }
 
-        private static bool RepositoryIsValid(string repositoryName)
+        private bool RepositoryIsValid(string repositoryName)
         {
-            var directory = GetDirectoryInfo(repositoryName);
+            DirectoryInfo directory;
+            try
+            {
+                directory = GetDirectoryInfo(repositoryName);
+            }
+            catch (ArgumentException)
+            {
+                Log.Warning("GitC: Invalid repo path {RepositoryName}", repositoryName);
+                return false;
+            }
             var isValid = Repository.IsValid(directory.FullName);
             if (!isValid)
             {

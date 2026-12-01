@@ -4,6 +4,33 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.0.0
+
+**30 November 2026**
+
+A continuation of Bonobo 6.5 by Jesse Beach, developed with the help of Claude (Anthropic).  The readme lists what it adds; [deploy/INSTALL.md](deploy/INSTALL.md) describes installing and upgrading.
+
+### Compatibility issues
+
+* Requires .NET Framework 4.8.1.
+* Installed and upgraded with the Web Deploy package and `Install-Bonobo.ps1` instead of copying files.  An upgrade replaces `web.config`: settings changed in the old one must be applied again (the upgrade's backup has the old file).
+* Repositories with the old free-text "Group" label are moved into top-level groups named after the label, so their git URLs change; the old URLs keep working through redirects.
+* Everyone signs in once more: the sign-in cookie is now named per IIS application.
+* While the admin account still has the password "admin", Bonobo asks for a new one before anything else.
+
+### New features
+
+* Groups and subgroups with inherited roles, GitLab-style nested git URLs, moves and renames with redirects, drag and drop.
+* CI/CD with GitLab Runner: pipelines, runners, live logs, CI variables, artifacts.
+* GitHub-style markdown for README files in every folder.
+* Wide-screen layout, light and dark themes, per-user text sizes, tab width and wrapping, line numbers in the file view.
+
+### Bugfixes and other improvements
+
+* Push auditing works again; DotNetZip removed; NuGet packages upgraded past known vulnerabilities; a current bundled git (MinGit).
+* File and folder views no longer fail on folders and missing files; raw images are served with their type.
+* End-to-end tests in headless Microsoft Edge replace the Selenium tests.
+
 ## Version 6.5.0
 
 **17 April 2019**

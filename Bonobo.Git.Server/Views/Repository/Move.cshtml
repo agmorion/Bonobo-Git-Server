@@ -1,0 +1,36 @@
+@model RepositoryMoveModel
+@{
+    ViewBag.Title = Resources.Move_Repository_Title;
+}
+
+@Html.GroupBreadcrumbs(ViewBag.GroupTrail as IEnumerable<RepositoryGroupModel>, Model.Name, true)
+<h1>@Resources.Move_Repository_Title <span class="group-path">@Model.FullPath</span></h1>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="summary-error"><p>@Model.Error</p></div>
+}
+
+@if (Model.Destinations.Count == 0)
+{
+    <p class="empty-groups">@Resources.Move_NoDestinations</p>
+    <a class="pure-button" href="@Url.Action("Detail", new { id = Model.Id })"><i class="fa fa-long-arrow-left"></i> @Resources.Group_Form_Back</a>
+}
+else
+{
+    <p class="hint">@Resources.Move_RedirectHint</p>
+    using (Html.BeginForm("Move", "Repository", new { id = Model.Id }, FormMethod.Post, new { @class = "pure-form pure-form-aligned" }))
+    {
+        @Html.AntiForgeryToken()
+        <fieldset>
+            <div class="pure-control-group">
+                <label for="destinationGroupId">@Resources.Move_Destination</label>
+                @Html.DropDownList("destinationGroupId", Model.Destinations, new { @class = "medium" })
+            </div>
+            <div class="pure-controls">
+                <a class="pure-button" href="@Url.Action("Detail", new { id = Model.Id })"><i class="fa fa-long-arrow-left"></i> @Resources.Group_Form_Back</a>
+                <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-arrows"></i> @Resources.Move_Submit</button>
+            </div>
+        </fieldset>
+    }
+}

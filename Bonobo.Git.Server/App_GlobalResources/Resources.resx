@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -850,7 +850,7 @@
     <value>Username</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>Group</value>
+    <value>Label</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
     <value>Sort Group</value>
@@ -860,7 +860,7 @@
     <comment>Example: http://admin@localhost/Bonobo.Git.Server/test.git</comment>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>Logo (36x36)</value>
+    <value>Logo</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>Remove logo</value>
@@ -956,5 +956,1124 @@ The regular C# string formatting rules apply: To get {} in your link you need to
   </data>
   <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
     <value>URL to a CSS file to use for the site.  Site-relative (~) paths are supported.</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>There are no groups you can see yet.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>New subgroup</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>The group was created.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Edit group</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>The group was saved.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>The group was deleted.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Only an empty group can be deleted. Move or delete its subgroups and repositories first.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Subgroups and repositories</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>This group has no subgroups or repositories you can see.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>New repository</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>New subgroup</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Members of the parent groups also have their roles here.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Create group</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>The group could not be saved.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Remove icon</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Part of the git URLs and folder names of everything in the group. Letters, digits, '_', '-' and '.'; it must end in a letter, digit or '_', and not in '.git'.</value>
+  </data>
+  <data name="Group_Path_ChangeLater" xml:space="preserve">
+    <value>Changing the path changes git URLs; it will come with moving and renaming groups.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Use only letters, digits, '_', '-' and '.'. The path must end in a letter, digit or '_', and not in '.git'.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>A group or repository with that path already exists here.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Groups can be nested at most 20 levels deep.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>The group no longer exists.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Reporters can pull, Developers can also push, Maintainers can also administer and create repositories, and Owners can also manage the group, its members and its subgroups. Roles apply to all subgroups and repositories below this group.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>No users have a role on this group itself.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>No teams have a role on this group itself.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Add to group</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Add to group</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>The members were saved.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>That user or team no longer exists.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>A top-level group needs at least one Owner. Make someone else an Owner first.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>From parent groups</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Inherited from</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Reporter</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Developer</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Maintainer</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(no group)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>The repository's git URL starts with the group's path. You can choose groups where you are a Maintainer or Owner.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>Show or hide contents</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Subgroups and repositories you can see</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF or ICO, up to 1 MiB. Larger images are scaled down to fit 192x192 pixels.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>The image is larger than 1 MiB.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>The file isn't a supported image. Use PNG, JPG, GIF, BMP, TIFF or ICO.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Allow users to create top-level groups</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Users who create a top-level group become its Owner. System administrators can always create groups.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Move repository</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Move to</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>The repository was moved. Its old git URL redirects to the new one.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Moving changes the repository's git URL. Existing clones keep working: git is redirected from the old URL and prints a warning, and the remote can be updated with 'git remote set-url' when convenient.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>There is nowhere you can move this to. You need the Maintainer role (Owner for groups) at the destination.</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>The name has invalid characters.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>A repository or group with that name already exists there.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>A group can't be moved into itself or one of its subgroups.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>A folder with that name already exists in the repositories folder. Remove or rename it first.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>The folder couldn't be moved.  A file in it may be in use (try again later), or Bonobo may not be allowed to change it (its app pool needs Modify permission on the repositories folder).  Nothing was changed.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>The repository or group no longer exists.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Old paths</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>Git URLs this repository used to have. They redirect here, so existing clones keep working.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Clones that still use this URL will stop working.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Move group</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(top level)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Moving a group changes the git URLs of everything in it. Existing clones keep working: git is redirected from the old URLs. You need the Owner role on the new parent group.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>The group was moved. Old git URLs redirect to the new ones.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>Changing the path changes the git URLs of everything in this group. Existing clones keep working: git is redirected from the old URLs.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>The resulting folder path would be too long for Windows. Use a shorter name or path, or fewer nested groups.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Members of this group</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>No users or teams have a role on this group itself.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Add members</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Choose an existing user or team and the role it should have on this group.  New teams are created on the Teams page.</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>No other users to add.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>No other teams to add.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>These roles come from parent groups and also apply here.  Change them on the group they come from.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>as</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Nothing is selected.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>The destination group doesn't exist, or you can't see it.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>You aren't allowed to move this.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>You aren't allowed to put repositories there (that needs Maintainer on the group, or for the top level the right to create repositories).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>You aren't allowed to put groups there (that needs Owner on the group, or for the top level the right to create top-level groups).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Another selected item has the same name, and both would end up in the same place.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Everything selected is already there.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Move selected...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>To move repositories and groups, select them with the checkboxes (or Ctrl+click and Shift+click), then drag them onto a group or use Move selected.</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Move selected items</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Move to</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>There is nowhere you are allowed to move these items.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>Move to {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>The git URLs change as shown.  The old URLs keep working: git is redirected to the new ones.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Old URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>New URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>with {0} repositories inside</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>These selected items are inside a selected group and move with it:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>These selected items are already there and stay as they are:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Nothing can be moved, because of these problems:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Moving...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>Moved {0} of {1} items.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>These items couldn't be moved:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Drop here to move to the top level</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Something went wrong.  Reload the page to see what was moved.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>with 1 repository inside</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>Moved {0} items.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>Moved 1 item.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Nothing was moved</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>These items were moved:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} can't be created: it is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. To use this address for a new repository, ask someone who may move that repository (an Owner of its group, or a Bonobo administrator) to remove {0} from the repository's old paths, on the repository's page. Or push to a different address.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Show or hide the menu</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Your profile and appearance</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Color theme</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>Same as my operating system</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>"Same as my operating system" follows the light or dark mode of the computer or phone you are using, and changes when it does.  Your choice is saved with your account, so it applies wherever you sign in.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Save appearance</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Your appearance setting was saved.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. Choose another name or group, or ask someone who may move that repository (an Owner of its group, or a Bonobo administrator) to remove {0} from its old paths first.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} is the old address of {1}, and git requests for it are sent there. Creating a repository here removes that redirect: clones that still use the old address will reach the new repository instead. To go ahead, tick the box below and create again.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Take over this old address (removes its redirect)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Change the default password</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>This account still has the password it was installed with (admin), which anyone can guess. Choose a new password before using the site.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Choose a password other than the default one.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>The admin account still has its default password. Sign in to the Bonobo web site and change it, then try again.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>Validate CI file</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Validate a CI file</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Check a .bonobo-ci.yml or .gitlab-ci.yml file and see the pipeline it would create for a branch or tag, without pushing anything. Bonobo never runs anything in the file; only runners do.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(none: check the pasted text only)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Branch or tag</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>It is a tag</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>CI file</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>Leave this empty to check the file committed on that branch or tag. A pasted file is checked as if it were committed there, so include: local reads the other files from that branch or tag.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Validate</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>The file is valid.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>The file has errors</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>A pipeline would be created, but it would fail at once</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>No pipeline would be created: {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>Pipeline for {0} {1}</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>branch</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>tag</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Rules that look at changed files (changes:) are treated as matching, as GitLab does for a new branch.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>Checked {0} from {1} at commit {2}.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Checked the pasted file as {0}.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Files read</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} has no .bonobo-ci.yml or .gitlab-ci.yml on {1}.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} has no branch or tag named {1}.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Repository not found.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>The repository is empty.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Choose a repository or paste a CI file.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>may fail</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>starts at once (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Script</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Before script</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>After script</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Runner tags</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>none (any runner that takes untagged jobs)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Needs</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Artifacts from</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Artifacts</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Timeout</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Retries</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Defined in</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, line {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{0} jobs in {1} stages.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>The file is larger than 1 MB.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runners</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>No pipelines yet. Pushing a branch or tag whose commit has a .bonobo-ci.yml or .gitlab-ci.yml file starts one.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Started by</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Cancel pipeline</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Attempts</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>Cancelling...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Stage</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>removed since</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>for a runner whose scope and tags match this job</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Exit code</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Failure reason</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>plain text</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>No log yet.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>created</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>pending</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>running</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>passed</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>failed</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>canceled</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>skipped</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>manual</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runners</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>These instance runners take jobs of every repository. A runner is the gitlab-runner program on another machine, registered with a token created here; Bonobo itself never runs anything from a CI file.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Anyone who can push to a repository can change its CI file, and so run any command on the runners that take its jobs. Use runner machines and accounts that you would trust everyone with push access with.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner #{0} created</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Its token is shown only now, so register the runner with it:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>On Windows (PowerShell 7), in the runner's folder:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>On Linux, as the account the runner runs as:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>If the runner's machine doesn't trust this server's certificate, add --tls-ca-file with the certificate of the authority that issued it.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>No runners yet.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Last contact</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Version and machine</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>paused</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(and jobs without tags)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>never</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Delete this runner? Its token stops working at once; the jobs it ran keep their logs.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>New runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>Maximum job time (minutes)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Also run jobs without tags</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Create runner</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>Canceling. The runner stops the job when it next reports to Bonobo. While a job prints nothing, the runner reports only every 30 seconds, so stopping can take that long.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>The log is long, so only its last part is shown here. The plain-text log has all of it.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>Latest pipeline</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>Runners of {0}</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Instance runners take jobs of every repository. Group and repository runners are listed here too, with what they belong to.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>These runners take jobs of the repositories in this group and in its subgroups.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>These runners take jobs of this repository only.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>A runner is the gitlab-runner program on another machine, registered with a token created here; Bonobo itself never runs anything from a CI file.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Belongs to</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Instance</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Group {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Repository {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Also taking jobs here</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Instance runners, and the runners of the groups this belongs to, take its jobs as well. They are managed on their own pages.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Run pipelines</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>When this is off, pushes start no pipelines, runners get no jobs, and the repository pages don't show pipelines. Pipelines and runners are kept, and system administrators still see the CI/CD pages.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD is switched off in web.config (CiEnabled), which overrides this setting.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>Longest job (minutes)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>A job may run at most this long, and this is the timeout of jobs whose CI file doesn't set one. A runner's own limit can make it shorter. Applies to pipelines started after the change.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>Between 1 and 10080 minutes (a week).</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>A variable name may contain only letters, digits and _ (at most 255 characters).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>That variable no longer exists.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>There is already a variable named {0} here.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Enter a value.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>The stored value can't be read with this server's CI key, so it can't be kept. Enter a new value.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>A masked value must be at least 8 characters long, so that the runner can find it in the log.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>A masked value must be a single line.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>The CI variable {0} can't be read: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>CI variables</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>CI variables of {0}</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Jobs of this repository get these variables, after those of its groups (a name set here wins).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Jobs of the repositories in this group and in its subgroups get these variables. A variable of the same name on a subgroup or a repository wins.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Values are stored encrypted. Anyone who can push can still read them by changing the CI file, even masked ones: masking only hides values in job logs.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>The variable {0} was saved.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>No variables here yet.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Can't be read with this server's CI key</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Masked</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>Delete the variable {0}?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>From the groups above</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Jobs here get these variables too, unless a variable of the same name is set here. They are changed on their groups' pages.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Add a variable</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Change the variable</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Leave the value empty to keep the stored one.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Masked: the runner hides the value in job logs (at least 8 characters, one line)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>File: the runner writes the value to a file, and the variable holds the file's path</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>New variable instead</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>CI variable key</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>CI variable values are encrypted with a key kept on this server (App_Data\CI\ci-variables.key, protected by Windows for this computer). To move Bonobo to another server, export the key here, move the data, and import the key there. Without it, the variables can't be read.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>There is no key yet: it is created when the first CI variable is saved.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>The key reads all {0} stored variables.</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>{0} of the {1} stored variables can't be read with this key. Import the key of the server they came from, or set them again.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>That isn't your password.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>That file isn't an exported CI variable key.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>This key can't read {0} of the stored variables, so it wasn't imported.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>The key was imported.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Export the key</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Downloads the key as a small file. Keep it secret: with it, anyone holding a copy of the database can read every CI variable. Exports are logged.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Import a key</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Installs a key exported from another server. It is refused if it can't read the variables already stored here.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Key file</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Your password</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Artifacts</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Kept until deleted (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Kept: these are the artifacts of the newest successful pipeline of {0}.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>Deleted after {0}, unless this is still the newest successful pipeline of its branch then.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>and {0} more (download the archive to see them).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>Largest artifacts (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>The largest artifacts archive a job may upload; larger ones are refused and the runner says so in the job log.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>Between 1 and 2047 MB.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Keep artifacts (days)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>How long artifacts are kept when the job doesn't say (artifacts: expire_in). The newest successful pipeline of each branch keeps its artifacts longer, until a newer one replaces it.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>Between 1 and 3650 days.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>The CI file</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>What a CI file may contain</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>This server's CI variable key can't be opened, so values can't be saved. A system administrator can import the key on Settings &gt; CI variable key.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>The key can't be exported: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Page text size</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Menus, lists and pages: everything except code.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Code text size</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>File contents, changes, blame, CI job logs and the CI file editor.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Tab width</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>{0} spaces</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>How wide a tab is shown, in files indented with tabs.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Wrap long lines in the file view (instead of scrolling sideways)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>Smallest</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Larger</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>Largest</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Line numbers stay with the lines of the file; click one to link to it.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>this line starts with a tab</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>a long line, to try wrapping:</value>
   </data>
 </root>

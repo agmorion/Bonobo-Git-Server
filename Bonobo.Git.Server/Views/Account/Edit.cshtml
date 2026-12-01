@@ -86,5 +86,9 @@ else
             </div>
         </fieldset>
     }
+    @if (Model.Id == User.Id())
+    {
+        @Html.Partial("_Appearance", Html.CurrentAppearance())
+    }
     </text>
 }

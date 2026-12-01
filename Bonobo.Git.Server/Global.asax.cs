@@ -80,8 +80,10 @@ namespace Bonobo.Git.Server
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             UserConfiguration.Initialize();
+            Ci.CiSettings.Load(UserConfiguration.Current);
             RegisterDependencyResolver();
             GlobalFilters.Filters.Add((AllViewsFilter)DependencyResolver.Current.GetService<AllViewsFilter>());
+            GlobalFilters.Filters.Add((DefaultPasswordFilter)DependencyResolver.Current.GetService<DefaultPasswordFilter>());
 
             var connectionstring = WebConfigurationManager.ConnectionStrings["BonoboGitServerContext"];
             if (connectionstring.ProviderName.ToLowerInvariant() == "system.data.sqlite")
@@ -98,6 +100,8 @@ namespace Bonobo.Git.Server
                 AntiForgeryConfig.UniqueClaimTypeIdentifier = ClaimTypes.NameIdentifier;
 
                 new AutomaticUpdater().Run();
+                // Once per labelled repository: old free-text labels become real groups.
+                GroupLabelConverter.RunAtStartup();
                 new RepositorySynchronizer().Run();
             }
             catch (Exception ex)
@@ -153,6 +157,8 @@ namespace Bonobo.Git.Server
                     container.RegisterType<IRoleProvider, EFRoleProvider>();
                     container.RegisterType<ITeamRepository, EFTeamRepository>();
                     container.RegisterType<IRepositoryRepository, EFRepositoryRepository>();
+                    container.RegisterType<IRepositoryGroupRepository, EFRepositoryGroupRepository>();
+                    container.RegisterType<IRepositoryRedirectRepository, EFRepositoryRedirectRepository>();
                     container.RegisterType<IRepositoryPermissionService, RepositoryPermissionService>();
                     break;
                 default:
@@ -174,6 +180,9 @@ namespace Bonobo.Git.Server
                     throw new ArgumentException("Missing declaration in web.config", "AuthenticationProvider");
             }
 
+            container.RegisterType<IRepositoryPathResolver, RepositoryPathResolver>();
+            // In both membership modes: preferences are keyed by user id, not stored with the users.
+            container.RegisterType<IUserPreferenceRepository, EFUserPreferenceRepository>();
             container.RegisterFactory<IGitRepositoryLocator>((ctr, type, name) => new ConfigurationBasedRepositoryLocator(UserConfiguration.Current.Repositories));
 
             container.RegisterInstance(
@@ -186,12 +195,9 @@ namespace Bonobo.Git.Server
 
             container.RegisterType<IDatabaseResetManager, DatabaseResetManager>();
 
-            if (AppSettings.IsPushAuditEnabled)
-            {
-                EnablePushAuditAnalysis(container);
-            }
-
             container.RegisterType<IGitService, GitServiceExecutor>();
+
+            EnableReceivePackHooks(container);
 
             DependencyResolver.SetResolver(new UnityDependencyResolver(container));
 
@@ -202,51 +208,56 @@ namespace Bonobo.Git.Server
             FilterProviders.Providers.Add(provider);
         }
 
-        private static void EnablePushAuditAnalysis(IUnityContainer container)
+        /// <summary>
+        /// The receive-pack hooks run around git for every push: CI pipelines, and push auditing when
+        /// IsPushAuditEnabled is set.  With RecoveryDataPath set, the "after" hooks of pushes that were
+        /// interrupted run later.  Each wrapper is built here explicitly: Unity registrations of the same
+        /// interface replace each other, they don't wrap each other.
+        /// </summary>
+        private static void EnableReceivePackHooks(IUnityContainer container)
         {
-            var isReceivePackRecoveryProcessEnabled = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["RecoveryDataPath"]);
-
-            if (isReceivePackRecoveryProcessEnabled)
+            var recoveryPath = ConfigurationManager.AppSettings["RecoveryDataPath"];
+            IRecoveryFilePathBuilder recoveryFiles = null;
+            if (!string.IsNullOrEmpty(recoveryPath))
             {
-                // git service execution durability registrations to enable receive-pack hook execution after failures
-                container.RegisterType<IGitService, DurableGitServiceResult>();
-                container.RegisterType<IHookReceivePack, ReceivePackRecovery>();
-                container.RegisterType<IRecoveryFilePathBuilder, AutoCreateMissingRecoveryDirectories>();
-                container.RegisterType<IRecoveryFilePathBuilder, OneFolderRecoveryFilePathBuilder>();
-                container.RegisterInstance(new NamedArguments.FailedPackWaitTimeBeforeExecution(TimeSpan.FromSeconds(5 * 60)));
-
-                container.RegisterInstance(new NamedArguments.ReceivePackRecoveryDirectory(
-                    Path.IsPathRooted(ConfigurationManager.AppSettings["RecoveryDataPath"]) ?
-                        ConfigurationManager.AppSettings["RecoveryDataPath"] :
-                        HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["RecoveryDataPath"])));
+                recoveryFiles = new AutoCreateMissingRecoveryDirectories(new OneFolderRecoveryFilePathBuilder(
+                    new NamedArguments.ReceivePackRecoveryDirectory(Path.IsPathRooted(recoveryPath) ? recoveryPath : HostingEnvironment.MapPath(recoveryPath))));
             }
 
-            // base git service executor
-            container.RegisterType<IGitService, ReceivePackParser>();
-            container.RegisterType<GitServiceResultParser, GitServiceResultParser>();
-
-            // receive pack hooks
-            container.RegisterType<IHookReceivePack, AuditPusherToGitNotes>();
-            container.RegisterType<IHookReceivePack, NullReceivePackHook>();
-
-            // run receive-pack recovery if possible
-            if (isReceivePackRecoveryProcessEnabled)
+            Func<IUnityContainer, TimeSpan, IHookReceivePack> hooks = (c, wait) =>
             {
-                var recoveryProcess = container.Resolve<ReceivePackRecovery>(
-                    new ParameterOverride(
-                        "failedPackWaitTimeBeforeExecution",
-                        new NamedArguments.FailedPackWaitTimeBeforeExecution(TimeSpan.FromSeconds(0)))); // on start up set time to wait = 0 so that recovery for all waiting packs is attempted
+                IHookReceivePack hook = new NullReceivePackHook();
+                if (AppSettings.IsPushAuditEnabled)
+                {
+                    hook = new AuditPusherToGitNotes(hook, c.Resolve<IGitRepositoryLocator>(), c.Resolve<IRepositoryRepository>(), c.Resolve<IMembershipService>());
+                }
+                hook = new Ci.CiPushHook(hook, c.Resolve<IRepositoryRepository>(), c.Resolve<IRepositoryPathResolver>(), c.Resolve<IMembershipService>(), c.Resolve<Ci.CiService>(),
+                    c.IsRegistered<IRepositoryGroupRepository>() ? c.Resolve<IRepositoryGroupRepository>() : null);
+                return recoveryFiles == null ? hook :
+                    new ReceivePackRecovery(hook, new NamedArguments.FailedPackWaitTimeBeforeExecution(wait), recoveryFiles, new GitServiceResultParser());
+            };
 
+            container.RegisterFactory<IGitService>(c =>
+            {
+                IGitService git = c.Resolve<GitServiceExecutor>();
+                if (recoveryFiles != null)
+                {
+                    git = new DurableGitServiceResult(git, recoveryFiles);
+                }
+                return new ReceivePackParser(git, hooks(c, TimeSpan.FromMinutes(5)), new GitServiceResultParser());
+            });
+
+            if (recoveryFiles != null)
+            {
                 try
                 {
-                    recoveryProcess.RecoverAll();
+                    // At startup every waiting push is retried, however recent.
+                    ((ReceivePackRecovery)hooks(container, TimeSpan.Zero)).RecoverAll();
                 }
-                catch
+                catch (Exception e)
                 {
                     // don't let a failed recovery attempt stop start-up process
-                }
-                finally
-                {
+                    Log.Error(e, "Receive-pack recovery at startup failed");
                 }
             }
         }

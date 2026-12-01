@@ -1,15 +1,16 @@
 ﻿using Bonobo.Git.Server.App_GlobalResources;
 using Bonobo.Git.Server.Configuration;
 using Bonobo.Git.Server.Data;
+using Bonobo.Git.Server.Git;
 using Bonobo.Git.Server.Data.Update;
 using Bonobo.Git.Server.Helpers;
 using Bonobo.Git.Server.Models;
 using Bonobo.Git.Server.Security;
-using Ionic.Zip;
 using MimeTypes;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Security.Principal;
 using System.Text;
@@ -27,6 +28,10 @@ namespace Bonobo.Git.Server.Controllers
         [Dependency]
         public IRepositoryRepository RepositoryRepository { get; set; }
 
+        /// <summary>For pipeline status icons; may be missing in tests.</summary>
+        [Dependency]
+        public Ci.CiService Ci { get; set; }
+
         [Dependency]
         public IMembershipService MembershipService { get; set; }
 
@@ -36,14 +41,94 @@ namespace Bonobo.Git.Server.Controllers
         [Dependency]
         public IAuthenticationProvider AuthenticationProvider { get; set; }
 
+        [Dependency]
+        public IRepositoryPathResolver PathResolver { get; set; }
+
+        /// <summary>Null in Active Directory mode, where repositories have no groups.</summary>
+        [OptionalDependency]
+        public IRepositoryGroupRepository GroupRepository { get; set; }
+
+        [OptionalDependency]
+        public IRepositoryRedirectRepository RedirectRepository { get; set; }
+
+        [Dependency]
+        public RepositoryMoveService Mover { get; set; }
+
+        /// <summary>
+        /// Repository pages show a breadcrumb trail of the repository's groups (see _RepositoryLayout).
+        /// </summary>
+        protected override void OnActionExecuted(ActionExecutedContext filterContext)
+        {
+            base.OnActionExecuted(filterContext);
+            if (GroupRepository == null || !(filterContext.Result is ViewResultBase))
+            {
+                return;
+            }
+            Guid id;
+            var raw = RouteData.Values["id"] as string ?? Request.QueryString["id"];
+            if (!Guid.TryParse(raw, out id))
+            {
+                return;
+            }
+            var repository = RepositoryRepository.GetAllRepositories().FirstOrDefault(r => r.Id == id);
+            if (repository != null)
+            {
+                // File pages use Model.Name for the file, so the trail gets the repository name here.
+                ViewBag.RepositoryName = repository.Name;
+                if (repository.GroupId.HasValue)
+                {
+                    ViewBag.GroupTrail = GroupRepository.GetAncestry(repository.GroupId.Value);
+                }
+            }
+        }
+
+        // ---- Where the current user may create repositories ----
+
+        private bool CanCreateIn(Guid? groupId)
+        {
+            if (!groupId.HasValue)
+            {
+                return RepositoryPermissionService.HasCreatePermission(User.Id());
+            }
+            return GroupRepository != null && GroupRepository.GetGroup(groupId.Value) != null &&
+                RepositoryPermissionService.HasGroupPermission(User.Id(), groupId.Value, GroupRole.Maintainer);
+        }
+
+        private bool CanCreateAnywhere()
+        {
+            return RepositoryPermissionService.HasCreatePermission(User.Id()) ||
+                RepositoryPermissionService.GetGroupRoles(User.Id()).Values.Any(r => r >= GroupRole.Maintainer);
+        }
+
+        /// <summary>The top level (if allowed) and every group where the user is Maintainer or higher, by full path.</summary>
+        private List<SelectListItem> CreatableGroups(Guid? selected)
+        {
+            var items = new List<SelectListItem>();
+            if (RepositoryPermissionService.HasCreatePermission(User.Id()))
+            {
+                items.Add(new SelectListItem { Value = "", Text = Resources.Group_Repository_TopLevel, Selected = !selected.HasValue });
+            }
+            if (GroupRepository != null)
+            {
+                var roles = RepositoryPermissionService.GetGroupRoles(User.Id());
+                items.AddRange(GroupRepository.GetAllGroups()
+                    .Where(g => roles.ContainsKey(g.Id) && roles[g.Id] >= GroupRole.Maintainer)
+                    .Select(g => new SelectListItem { Value = g.Id.ToString(), Text = GroupRepository.GetFullPath(g.Id), Selected = g.Id == selected })
+                    .OrderBy(i => i.Text, StringComparer.CurrentCultureIgnoreCase));
+            }
+            return items;
+        }
+
         [WebAuthorize]
         public ActionResult Index(string sortGroup = null, string searchString = null)
         {
             var firstList = this.GetIndexModel();
+            ViewBag.CanCreate = CanCreateAnywhere();
             if (!string.IsNullOrEmpty(searchString))
             {
                 var search = searchString.ToLower();
                 firstList = firstList.Where(a => a.Name.ToLower().Contains(search) ||
+                                            (a.FullPath != null && a.FullPath.ToLower().Contains(search)) ||
                                             (!string.IsNullOrEmpty(a.Group) && a.Group.ToLower().Contains(search)) ||
                                             (!string.IsNullOrEmpty(a.Description) && a.Description.ToLower().Contains(search)))
                                             .AsEnumerable();
@@ -54,7 +139,8 @@ namespace Bonobo.Git.Server.Controllers
                 SetGitUrls(item);
             }
             var list = firstList
-                    .GroupBy(x => x.Group)
+                    // With groups, labels are converted at startup and the list is a single one.
+                    .GroupBy(x => GroupRepository != null ? "" : x.Group)
                     .OrderBy(x => x.Key, string.IsNullOrEmpty(sortGroup) || sortGroup.Equals("ASC"))
                     .ToDictionary(x => x.Key ?? string.Empty, x => x.ToArray());
 
@@ -76,21 +162,44 @@ namespace Bonobo.Git.Server.Controllers
         {
             if (ModelState.IsValid)
             {
+                var existingRepo = RepositoryRepository.GetRepository(model.Id);
                 var currentUserIsInAdminList = model.PostedSelectedAdministrators != null && model.PostedSelectedAdministrators.Contains(User.Id());
-                if (currentUserIsInAdminList || User.IsInRole(Definitions.Roles.Administrator))
+                // Group Maintainers and Owners administer the repository through their group role,
+                // so they don't have to be in its own administrator list.
+                var administersThroughGroup = existingRepo.GroupId.HasValue &&
+                    RepositoryPermissionService.HasGroupPermission(User.Id(), existingRepo.GroupId.Value, GroupRole.Maintainer);
+                if (currentUserIsInAdminList || administersThroughGroup || User.IsInRole(Definitions.Roles.Administrator))
                 {
-                    var existingRepo = RepositoryRepository.GetRepository(model.Id);
                     var repoModel = ConvertRepositoryDetailModel(model);
-                    MoveRepo(existingRepo, repoModel);
-                    try
+                    if (GroupRepository != null)
                     {
-                        RepositoryRepository.Update(repoModel);
+                        // Labels can no longer be set; keep whatever is stored.
+                        repoModel.Group = existingRepo.Group;
                     }
-                    catch (System.Data.Entity.Infrastructure.DbUpdateException)
+                    // A rename moves the folder and leaves a redirect from the old git URL.
+                    var renamed = existingRepo.Name == repoModel.Name ? MoveResult.Success : Mover.MoveRepository(existingRepo.Id, existingRepo.GroupId, repoModel.Name);
+                    if (renamed == MoveResult.Success)
                     {
-                        MoveRepo(repoModel, existingRepo);
+                        try
+                        {
+                            RepositoryRepository.Update(repoModel);
+                            ViewBag.UpdateSuccess = true;
+                        }
+                        catch (System.Data.Entity.Infrastructure.DbUpdateException ex)
+                        {
+                            Serilog.Log.Error(ex, "Updating repository {Id} failed", existingRepo.Id);
+                            if (existingRepo.Name != repoModel.Name)
+                            {
+                                // Undo the rename, so the name and folder match the other settings again.
+                                Mover.MoveRepository(existingRepo.Id, existingRepo.GroupId, existingRepo.Name);
+                            }
+                            ModelState.AddModelError("", Resources.Repository_Edit_Fail);
+                        }
                     }
-                    ViewBag.UpdateSuccess = true;
+                    else
+                    {
+                        ModelState.AddModelError("Name", MoveMessage(renamed));
+                    }
                 }
                 else
                 {
@@ -101,34 +210,144 @@ namespace Bonobo.Git.Server.Controllers
             return View(model);
         }
 
-        private void MoveRepo(RepositoryModel oldRepo, RepositoryModel newRepo)
+        public static string MoveMessage(MoveResult result)
         {
-            if (oldRepo.Name != newRepo.Name)
+            return BatchMoveService.MoveMessage(result);
+        }
+
+        // ---- Moving and old paths ----
+
+        /// <summary>
+        /// A new repository at another repository's old path would take over its redirect, and clones
+        /// that still use the old URL would reach the new repository.  Only system administrators may
+        /// do that, after confirming; everyone else is refused.  Returns false with a model error.
+        /// </summary>
+        private bool OldPathAllowed(RepositoryDetailModel model)
+        {
+            if (RedirectRepository == null)
             {
-                string old_path = Path.Combine(UserConfiguration.Current.Repositories, oldRepo.Name);
-                string new_path = Path.Combine(UserConfiguration.Current.Repositories, newRepo.Name);
-                try
-                {
-                    Directory.Move(old_path, new_path);
-                }
-                catch (IOException exc)
-                {
-                    ModelState.AddModelError("Name", exc.Message);
-                }
+                return true;
             }
+            var fullPath = PathResolver.GetFullPath(new RepositoryModel { Name = model.Name, GroupId = model.GroupId });
+            var movedId = RedirectRepository.Find(fullPath);
+            if (!movedId.HasValue)
+            {
+                return true;
+            }
+            if (!User.IsInRole(Definitions.Roles.Administrator))
+            {
+                ModelState.AddModelError("", string.Format(Resources.Repository_Create_OldPathRefused, fullPath));
+                return false;
+            }
+            if (string.Equals(model.TakeOverOldPath, fullPath, StringComparison.OrdinalIgnoreCase))
+            {
+                Serilog.Log.Information("Repository: {User} took over the old path {OldPath} of repository {Id}", User.Username(), fullPath, movedId.Value);
+                return true;
+            }
+            var moved = RepositoryRepository.GetRepository(movedId.Value);
+            ModelState.AddModelError("", string.Format(Resources.Repository_Create_OldPathWarning, fullPath, moved == null ? "?" : PathResolver.GetFullPath(moved)));
+            ViewBag.OfferTakeOver = fullPath;
+            return false;
+        }
+
+        /// <summary>
+        /// Moving a repository out of its place needs Owner on its group, as in GitLab, or for a
+        /// top-level repository the right to administer it.
+        /// </summary>
+        private bool CanMoveFrom(RepositoryModel repository)
+        {
+            return repository.GroupId.HasValue
+                ? RepositoryPermissionService.HasGroupPermission(User.Id(), repository.GroupId.Value, GroupRole.Owner)
+                : RepositoryPermissionService.HasPermission(User.Id(), repository.Id, RepositoryAccessLevel.Administer);
+        }
+
+        [WebAuthorizeRepository(RequiresRepositoryAdministrator = true)]
+        public ActionResult Move(Guid id)
+        {
+            var repository = RepositoryRepository.GetRepository(id);
+            if (!CanMoveFrom(repository))
+            {
+                return RedirectToAction("Unauthorized", "Home");
+            }
+            return View(MoveModel(repository, null, null));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [WebAuthorizeRepository(RequiresRepositoryAdministrator = true)]
+        public ActionResult Move(Guid id, Guid? destinationGroupId)
+        {
+            var repository = RepositoryRepository.GetRepository(id);
+            if (!CanMoveFrom(repository) || !CanCreateIn(destinationGroupId))
+            {
+                return RedirectToAction("Unauthorized", "Home");
+            }
+            var result = Mover.MoveRepository(id, destinationGroupId);
+            if (result == MoveResult.Success)
+            {
+                TempData["MoveSuccess"] = true;
+                return RedirectToAction("Detail", new { id });
+            }
+            return View(MoveModel(repository, destinationGroupId, MoveMessage(result)));
+        }
+
+        private RepositoryMoveModel MoveModel(RepositoryModel repository, Guid? selected, string error)
+        {
+            var destinations = CreatableGroups(selected ?? repository.GroupId)
+                .Where(g => g.Value != (repository.GroupId.HasValue ? repository.GroupId.Value.ToString() : ""))
+                .ToList();
+            if (!destinations.Any(d => d.Selected) && destinations.Count > 0)
+            {
+                destinations[0].Selected = true;
+            }
+            return new RepositoryMoveModel
+            {
+                Id = repository.Id,
+                Name = repository.Name,
+                FullPath = PathResolver.GetFullPath(repository),
+                Destinations = destinations,
+                Error = error,
+            };
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [WebAuthorizeRepository(RequiresRepositoryAdministrator = true)]
+        public ActionResult RemoveOldPath(Guid id, string oldPath)
+        {
+            // The same people who may move the repository: Owner on its group, or an administrator of a top-level repository.
+            if (!CanMoveFrom(RepositoryRepository.GetRepository(id)))
+            {
+                return RedirectToAction("Unauthorized", "Home");
+            }
+            if (RedirectRepository != null && !string.IsNullOrEmpty(oldPath) && RedirectRepository.Find(oldPath) == id)
+            {
+                RedirectRepository.Remove(oldPath);
+                Serilog.Log.Information("Repository {Id}: {User} removed the redirect from {OldPath}", id, User.Username(), oldPath);
+            }
+            return RedirectToAction("Detail", new { id });
         }
 
         [WebAuthorize]
-        public ActionResult Create()
+        public ActionResult Create(Guid? groupId)
         {
-            if (!RepositoryPermissionService.HasCreatePermission(User.Id()))
+            if (groupId.HasValue ? !CanCreateIn(groupId) : !CanCreateAnywhere())
             {
                 return RedirectToAction("Unauthorized", "Home");
             }
 
+            // Without the top-level permission, default to the first group the user may use.
+            var groups = CreatableGroups(groupId);
+            if (!groupId.HasValue && groups.Count > 0 && groups[0].Value != "")
+            {
+                groupId = Guid.Parse(groups[0].Value);
+                groups[0].Selected = true;
+            }
             var model = new RepositoryDetailModel
             {
                 Administrators = new UserModel[] { MembershipService.GetUserModel(User.Id()) },
+                GroupId = groupId,
+                AvailableGroups = groups,
             };
             PopulateCheckboxListData(ref model);
             return View(model);
@@ -139,10 +358,11 @@ namespace Bonobo.Git.Server.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(RepositoryDetailModel model)
         {
-            if (!RepositoryPermissionService.HasCreatePermission(User.Id()))
+            if (model == null || !CanCreateIn(model.GroupId))
             {
                 return RedirectToAction("Unauthorized", "Home");
             }
+            model.AvailableGroups = CreatableGroups(model.GroupId);
 
             if (model != null && !String.IsNullOrEmpty(model.Name))
             {
@@ -153,13 +373,18 @@ namespace Bonobo.Git.Server.Controllers
             {
                 ModelState.AddModelError("Name", Resources.Repository_Create_NameFailure);
             }
-            else if (ModelState.IsValid)
+            else if (!PathResolver.IsUsable(PathResolver.GetFullPath(new RepositoryModel { Name = model.Name, GroupId = model.GroupId })))
+            {
+                // The folder would be longer than Windows allows.
+                ModelState.AddModelError("Name", Resources.Path_TooLong);
+            }
+            else if (OldPathAllowed(model) && ModelState.IsValid)
             {
 
                 var repo_model = ConvertRepositoryDetailModel(model);
                 if (RepositoryRepository.Create(repo_model))
                 {
-                    string path = Path.Combine(UserConfiguration.Current.Repositories, model.Name);
+                    string path = PathResolver.GetDirectory(repo_model);
                     if (!Directory.Exists(path))
                     {
                         LibGit2Sharp.Repository.Init(path, true);
@@ -170,7 +395,7 @@ namespace Bonobo.Git.Server.Controllers
                     }
                     else
                     {
-                        RepositoryRepository.Delete(model.Id);
+                        RepositoryRepository.Delete(repo_model.Id);
                         ModelState.AddModelError("", Resources.Repository_Create_DirectoryExists);
                     }
                 }
@@ -197,7 +422,7 @@ namespace Bonobo.Git.Server.Controllers
             if (model != null)
             {
                 var repo = RepositoryRepository.GetRepository(model.Id);
-                string path = Path.Combine(UserConfiguration.Current.Repositories, repo.Name);
+                string path = PathResolver.GetDirectory(repo);
                 if (Directory.Exists(path))
                 {
                     DeleteFileSystemInfo(new DirectoryInfo(path));
@@ -213,17 +438,27 @@ namespace Bonobo.Git.Server.Controllers
         {
             ViewBag.ID = id;
 
-            var model = ConvertRepositoryModel(RepositoryRepository.GetRepository(id), User);
+            var repo = RepositoryRepository.GetRepository(id);
+            var model = ConvertRepositoryModel(repo, User);
             if (model != null)
             {
                 model.IsCurrentUserAdministrator = RepositoryPermissionService.HasPermission(User.Id(), model.Id, RepositoryAccessLevel.Administer);
+                model.CanMove = model.IsCurrentUserAdministrator && CanMoveFrom(repo);
+                model.OldPaths = RedirectRepository == null ? new List<string>() : RedirectRepository.GetForRepository(id).Select(r => r.OldPath).ToList();
                 SetGitUrls(model);
             }
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, model.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 string defaultReferenceName;
                 browser.BrowseTree(null, null, out defaultReferenceName);
                 RouteData.Values.Add("encodedName", defaultReferenceName);
+                var refs = PopulateRefPipelines(id);
+                Data.CiPipeline latest = null;
+                if (refs != null && defaultReferenceName != null && refs.TryGetValue(Bonobo.Git.Server.Ci.CiService.RefKey(defaultReferenceName, false), out latest))
+                {
+                    ViewData["ciDefault"] = latest;
+                    ViewData["ciDefaultRef"] = defaultReferenceName;
+                }
             }
 
             return View(model);
@@ -243,11 +478,12 @@ namespace Bonobo.Git.Server.Controllers
                                        Request.ApplicationPath == "/" ? "" : Request.ApplicationPath
                                        );
 
-            model.GitUrl = String.Concat(serverAddress, model.Name, ".git");
+            var fullPath = model.FullPath ?? model.Name;
+            model.GitUrl = String.Concat(serverAddress, fullPath, ".git");
             if (User.Identity.IsAuthenticated)
             {
                 model.PersonalGitUrl =
-                    String.Concat(serverAddress.Replace("://", "://" + Uri.EscapeDataString(User.Username()) + "@"), model.Name, ".git");
+                    String.Concat(serverAddress.Replace("://", "://" + Uri.EscapeDataString(User.Username()) + "@"), fullPath, ".git");
             }
         }
 
@@ -262,18 +498,22 @@ namespace Bonobo.Git.Server.Controllers
 
             var repo = RepositoryRepository.GetRepository(id);
 
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 string referenceName;
                 var files = browser.BrowseTree(name, path, out referenceName, includeDetails).ToList();
 
-                var readme = files.FirstOrDefault(x => x.Name.Equals("readme.md", StringComparison.OrdinalIgnoreCase));
+                var readmeName = MarkdownRenderer.FindReadme(files.Where(x => !x.IsTree && !x.IsLink).Select(x => x.Name));
+                var readme = readmeName == null ? null : files.First(x => !x.IsTree && !x.IsLink && x.Name == readmeName);
                 string readmeTxt = string.Empty;
-                if (readme != null)
+                if (readme != null && !includeDetails)
                 {
-                    string refereceName;
-                    var blob = browser.BrowseBlob(name, readme.Path, out refereceName);
-                    readmeTxt = blob.Text;
+                    string readmeReferenceName;
+                    var blob = browser.BrowseBlob(name, readme.Path, out readmeReferenceName);
+                    if (blob != null && blob.IsText)
+                    {
+                        readmeTxt = blob.Text;
+                    }
                 }
                 var model = new RepositoryTreeModel
                 {
@@ -281,6 +521,9 @@ namespace Bonobo.Git.Server.Controllers
                     Branch = name ?? referenceName,
                     Path = path,
                     Readme = readmeTxt,
+                    ReadmeName = readme != null ? readme.Name : null,
+                    ReadmePath = readme != null ? readme.Path : null,
+                    ReadmeIsMarkdown = readme != null && MarkdownRenderer.IsMarkdownFile(readme.Name),
                     Logo = new RepositoryLogoDetailModel(repo.Logo),
                     Files = files.OrderByDescending(i => i.IsTree).ThenBy(i => i.Name)
                 };
@@ -303,12 +546,20 @@ namespace Bonobo.Git.Server.Controllers
         {
             ViewBag.ID = id;
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var name = PathEncoder.Decode(encodedName);
                 var path = PathEncoder.Decode(encodedPath);
                 string referenceName;
                 var model = browser.BrowseBlob(name, path, out referenceName);
+                if (model == null)
+                {
+                    if (browser.IsDirectory(name, path))
+                    {
+                        return RedirectToAction("Tree", new { id, encodedName, encodedPath });
+                    }
+                    return HttpNotFound();
+                }
                 model.Logo = new RepositoryLogoDetailModel(repo.Logo);
                 PopulateBranchesData(browser, referenceName);
                 PopulateAddressBarData(path);
@@ -323,25 +574,30 @@ namespace Bonobo.Git.Server.Controllers
             ViewBag.ID = id;
 
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var name = PathEncoder.Decode(encodedName);
                 var path = PathEncoder.Decode(encodedPath);
                 string referenceName;
                 var model = browser.BrowseBlob(name, path, out referenceName);
+                if (model == null)
+                {
+                    return HttpNotFound();
+                }
                 model.Logo = new RepositoryLogoDetailModel(repo.Logo);
 
                 if (!display)
                 {
                     return File(model.Data, "application/octet-stream", model.Name);
                 }
-                if (model.IsText)
-                {
-                    return Content(model.Text, "text/plain", model.Encoding);
-                }
+                // Check for images first: the text detection accepts some binary files (e.g. small PNGs).
                 if (model.IsImage)
                 {
                     return File(model.Data, MimeTypeMap.GetMimeType(Path.GetExtension(model.Name.ToLower())), model.Name);
+                }
+                if (model.IsText)
+                {
+                    return Content(model.Text, "text/plain", model.Encoding);
                 }
             }
 
@@ -354,7 +610,7 @@ namespace Bonobo.Git.Server.Controllers
             ViewBag.ID = id;
             ViewBag.ShowShortMessageOnly = true;
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var name = PathEncoder.Decode(encodedName);
                 var path = PathEncoder.Decode(encodedPath);
@@ -382,24 +638,60 @@ namespace Bonobo.Git.Server.Controllers
             string headerValue = ContentDispositionUtil.GetHeaderValue((name ?? repo.Name) + ".zip");
             Response.AddHeader("Content-Disposition", headerValue);
 
-            using (var outputZip = new ZipFile())
+            // Written as it is made: the response isn't buffered and the zip format allows that
+            // (sizes follow each file).  Names are UTF-8, flagged as such, where they aren't plain ASCII.
+            using (var outputZip = new ZipArchive(new PositionCountingStream(Response.OutputStream), ZipArchiveMode.Create, leaveOpen: true))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
-                outputZip.UseZip64WhenSaving = Zip64Option.Always;
-                outputZip.AlternateEncodingUsage = ZipOption.AsNecessary;
-                outputZip.AlternateEncoding = Encoding.Unicode;
-
-                using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
-                {
-                    AddTreeToZip(browser, name, path, outputZip);
-                }
-
-                outputZip.Save(Response.OutputStream);
-
-                return new EmptyResult();
+                AddTreeToZip(browser, name, path, outputZip);
             }
+
+            return new EmptyResult();
         }
 
-        private static void AddTreeToZip(RepositoryBrowser browser, string name, string path, ZipFile outputZip)
+        /// <summary>
+        /// The response stream can't seek and won't tell its position, but .NET Framework's ZipArchive asks
+        /// for the position even then; this answers with the number of bytes written.
+        /// </summary>
+        private sealed class PositionCountingStream : Stream
+        {
+            private readonly Stream output;
+            private long written;
+
+            public PositionCountingStream(Stream output)
+            {
+                this.output = output;
+            }
+
+            public override void Write(byte[] buffer, int offset, int count)
+            {
+                output.Write(buffer, offset, count);
+                written += count;
+            }
+
+            public override long Position
+            {
+                get { return written; }
+                set { throw new NotSupportedException(); }
+            }
+
+            public override bool CanRead { get { return false; } }
+            public override bool CanSeek { get { return false; } }
+            public override bool CanWrite { get { return true; } }
+            public override long Length { get { throw new NotSupportedException(); } }
+            public override void Flush() { output.Flush(); }
+            public override int Read(byte[] buffer, int offset, int count) { throw new NotSupportedException(); }
+            public override long Seek(long offset, SeekOrigin origin) { throw new NotSupportedException(); }
+            public override void SetLength(long value) { throw new NotSupportedException(); }
+        }
+
+        /// <summary>Entries are named branch/folder/file, as before; a submodule is an empty folder.</summary>
+        private static string ZipEntryName(string treeName, string path)
+        {
+            return (treeName + "/" + path).Replace('\\', '/');
+        }
+
+        private static void AddTreeToZip(RepositoryBrowser browser, string name, string path, ZipArchive outputZip)
         {
             string referenceName;
             var treeNode = browser.BrowseTree(name, path, out referenceName);
@@ -408,13 +700,16 @@ namespace Bonobo.Git.Server.Controllers
             {
                 if (item.IsLink)
                 {
-                    outputZip.AddDirectoryByName(Path.Combine(item.TreeName, item.Path));
+                    outputZip.CreateEntry(ZipEntryName(item.TreeName, item.Path).TrimEnd('/') + "/");
                 }
                 else if (!item.IsTree)
                 {
                     string blobReferenceName;
                     var model = browser.BrowseBlob(item.TreeName, item.Path, out blobReferenceName);
-                    outputZip.AddEntry(Path.Combine(item.TreeName, item.Path), model.Data);
+                    using (var entry = outputZip.CreateEntry(ZipEntryName(item.TreeName, item.Path)).Open())
+                    {
+                        entry.Write(model.Data, 0, model.Data.Length);
+                    }
                 }
                 else
                 {
@@ -432,7 +727,7 @@ namespace Bonobo.Git.Server.Controllers
             ViewBag.ID = id;
             ViewBag.ShowShortMessageOnly = true;
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var name = PathEncoder.Decode(encodedName);
                 string referenceName;
@@ -457,7 +752,7 @@ namespace Bonobo.Git.Server.Controllers
             ViewBag.ID = id;
             ViewBag.ShowShortMessageOnly = true;
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var name = PathEncoder.Decode(encodedName);
                 string referenceName;
@@ -502,6 +797,7 @@ namespace Bonobo.Git.Server.Controllers
                     }
                     commit.Links = links;
                 }
+                PopulateCommitPipelines(id, commits.Select(c => c.ID));
                 return View(new RepositoryCommitsModel
                 {
                     Commits = commits,
@@ -517,9 +813,10 @@ namespace Bonobo.Git.Server.Controllers
             ViewBag.ID = id;
             ViewBag.ShowShortMessageOnly = false;
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var model = browser.GetCommitDetail(commit);
+                PopulateCommitPipelines(id, new[] { model.ID });
                 model.Name = repo.Name;
                 model.Logo = new RepositoryLogoDetailModel(repo.Logo);
                 return View(model);
@@ -529,13 +826,17 @@ namespace Bonobo.Git.Server.Controllers
         [WebAuthorize]
         public ActionResult Clone(Guid id)
         {
-            if (!RepositoryPermissionService.HasCreatePermission(User.Id()))
+            if (!CanCreateAnywhere())
             {
                 return RedirectToAction("Unauthorized", "Home");
             }
 
             var model = ConvertRepositoryModel(RepositoryRepository.GetRepository(id), User);
             model.Name = "";
+            // Offer the source's group if the user may create repositories there.
+            model.AvailableGroups = CreatableGroups(CanCreateIn(model.GroupId) ? model.GroupId : null);
+            var selected = model.AvailableGroups.FirstOrDefault(g => g.Selected) ?? model.AvailableGroups.FirstOrDefault();
+            model.GroupId = selected == null || selected.Value == "" ? (Guid?)null : Guid.Parse(selected.Value);
             PopulateCheckboxListData(ref model);
             ViewBag.ID = id;
             return View(model);
@@ -547,9 +848,24 @@ namespace Bonobo.Git.Server.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Clone(Guid id, RepositoryDetailModel model)
         {
-            if (!RepositoryPermissionService.HasCreatePermission(User.Id()))
+            if (model == null || !CanCreateIn(model.GroupId))
             {
                 return RedirectToAction("Unauthorized", "Home");
+            }
+            model.AvailableGroups = CreatableGroups(model.GroupId);
+            // The route id is the source repository, so the model's own name check looked in the
+            // source's group.  Replace it with a check in the chosen group.
+            if (ModelState.ContainsKey("Name"))
+            {
+                var nameErrors = ModelState["Name"].Errors;
+                foreach (var duplicate in nameErrors.Where(e => e.ErrorMessage == Resources.Validation_Duplicate_Name).ToList())
+                {
+                    nameErrors.Remove(duplicate);
+                }
+            }
+            if (!String.IsNullOrEmpty(model.Name) && !RepositoryRepository.NameIsUnique(Regex.Replace(model.Name, @"\s", ""), Guid.Empty, model.GroupId))
+            {
+                ModelState.AddModelError("Name", Resources.Validation_Duplicate_Name);
             }
 
             if (model != null && !String.IsNullOrEmpty(model.Name))
@@ -561,16 +877,21 @@ namespace Bonobo.Git.Server.Controllers
             {
                 ModelState.AddModelError("Name", Resources.Repository_Create_NameFailure);
             }
-            else if (ModelState.IsValid)
+            else if (!PathResolver.IsUsable(PathResolver.GetFullPath(new RepositoryModel { Name = model.Name, GroupId = model.GroupId })))
+            {
+                // The folder would be longer than Windows allows.
+                ModelState.AddModelError("Name", Resources.Path_TooLong);
+            }
+            else if (OldPathAllowed(model) && ModelState.IsValid)
             {
                 var repo_model = ConvertRepositoryDetailModel(model);
                 if (RepositoryRepository.Create(repo_model))
                 {
-                    string targetRepositoryPath = Path.Combine(UserConfiguration.Current.Repositories, model.Name);
+                    string targetRepositoryPath = PathResolver.GetDirectory(repo_model);
                     if (!Directory.Exists(targetRepositoryPath))
                     {
                         var source_repo = RepositoryRepository.GetRepository(id);
-                        string sourceRepositoryPath = Path.Combine(UserConfiguration.Current.Repositories, source_repo.Name);
+                        string sourceRepositoryPath = PathResolver.GetDirectory(source_repo);
 
                         LibGit2Sharp.CloneOptions options = new LibGit2Sharp.CloneOptions()
                         {
@@ -593,7 +914,7 @@ namespace Bonobo.Git.Server.Controllers
                     }
                     else
                     {
-                        RepositoryRepository.Delete(model.Id);
+                        RepositoryRepository.Delete(repo_model.Id);
                         ModelState.AddModelError("", Resources.Repository_Create_DirectoryExists);
                     }
                 }
@@ -614,7 +935,7 @@ namespace Bonobo.Git.Server.Controllers
             ViewBag.ID = id;
             ViewBag.ShowShortMessageOnly = true;
             var repo = RepositoryRepository.GetRepository(id);
-            using (var browser = new RepositoryBrowser(Path.Combine(UserConfiguration.Current.Repositories, repo.Name)))
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var path = PathEncoder.Decode(encodedPath);
                 var name = PathEncoder.Decode(encodedName);
@@ -672,19 +993,40 @@ namespace Bonobo.Git.Server.Controllers
             ViewData["referenceName"] = referenceName;
             ViewData["branches"] = browser.GetBranches();
             ViewData["tags"] = browser.GetTags();
+            if (ViewBag.ID is Guid) PopulateRefPipelines((Guid)ViewBag.ID);
+        }
+
+        /// <summary>Pipeline status icons for branches and tags (the branch switcher, the front page): ViewData["ciRefs"].</summary>
+        private IDictionary<string, Data.CiPipeline> PopulateRefPipelines(Guid id)
+        {
+            if (!Bonobo.Git.Server.Ci.CiSettings.Enabled || Ci == null) return null;
+            var refs = Ci.LatestPipelinesForRefs(id);
+            ViewData["ciRefs"] = refs;
+            return refs;
+        }
+
+        /// <summary>Pipeline status icons for commits (the commit list and the commit page): ViewData["ciCommits"].</summary>
+        private void PopulateCommitPipelines(Guid id, IEnumerable<string> shas)
+        {
+            if (!Bonobo.Git.Server.Ci.CiSettings.Enabled || Ci == null) return;
+            ViewData["ciCommits"] = Ci.LatestPipelinesForCommits(id, shas.ToList());
         }
 
         private IEnumerable<RepositoryDetailModel> GetIndexModel()
         {
-            return RepositoryPermissionService.GetAllPermittedRepositories(User.Id(), RepositoryAccessLevel.Pull).Select(x => ConvertRepositoryModel(x, User)).ToList();
+            var groupPaths = PathResolver.GetGroupPaths();
+            return RepositoryPermissionService.GetAllPermittedRepositories(User.Id(), RepositoryAccessLevel.Pull).Select(x => ConvertRepositoryModel(x, User, groupPaths)).ToList();
         }
 
-        public static RepositoryDetailModel ConvertRepositoryModel(RepositoryModel model, IPrincipal User)
+        public RepositoryDetailModel ConvertRepositoryModel(RepositoryModel model, IPrincipal User, IDictionary<Guid, string> groupPaths = null)
         {
+            var fullPath = model == null ? null : PathResolver.GetFullPath(model, groupPaths);
             return model == null ? null : new RepositoryDetailModel
             {
                 Id = model.Id,
                 Name = model.Name,
+                FullPath = fullPath,
+                GroupId = model.GroupId,
                 Group = model.Group,
                 Description = model.Description,
                 Users = model.Users,
@@ -693,7 +1035,7 @@ namespace Bonobo.Git.Server.Controllers
                 IsCurrentUserAdministrator = model.Administrators.Select(x => x.Id).Contains(User.Id()),
                 AllowAnonymous = model.AnonymousAccess,
                 AllowAnonymousPush = model.AllowAnonymousPush,
-                Status = GetRepositoryStatus(model),
+                Status = GetRepositoryStatus(fullPath),
                 AuditPushUser = model.AuditPushUser,
                 Logo = new RepositoryLogoDetailModel(model.Logo),
                 LinksUseGlobal = model.LinksUseGlobal,
@@ -702,9 +1044,18 @@ namespace Bonobo.Git.Server.Controllers
             };
         }
 
-        private static RepositoryDetailStatus GetRepositoryStatus(RepositoryModel model)
+        private RepositoryDetailStatus GetRepositoryStatus(string fullPath)
         {
-            string path = Path.Combine(UserConfiguration.Current.Repositories, model.Name);
+            string path;
+            try
+            {
+                path = PathResolver.GetDirectoryForFullPath(fullPath);
+            }
+            catch (ArgumentException)
+            {
+                // An unusable path, e.g. a folder found on disk that is too long.
+                return RepositoryDetailStatus.Unknown;
+            }
             if (!Directory.Exists(path))
             {
                 return RepositoryDetailStatus.Missing;
@@ -721,7 +1072,9 @@ namespace Bonobo.Git.Server.Controllers
             {
                 Id = model.Id,
                 Name = model.Name,
-                Group = model.Group,
+                GroupId = model.GroupId,
+                // With groups, the old free-text label can't be set from a form any more.
+                Group = GroupRepository != null ? null : model.Group,
                 Description = model.Description,
                 Users = model.PostedSelectedUsers != null ? model.PostedSelectedUsers.Select(x => MembershipService.GetUserModel(x)).ToArray() : new UserModel[0],
                 Administrators = model.PostedSelectedAdministrators != null ? model.PostedSelectedAdministrators.Select(x => MembershipService.GetUserModel(x)).ToArray() : new UserModel[0],

@@ -1,0 +1,7 @@
+@model Bonobo.Git.Server.Data.CiPipeline
+@* A pipeline's status as a small icon linking to it (commit list, branch switcher, front page).  Nothing when there is no pipeline. *@
+@if (Model != null)
+{
+    var label = Resources.ResourceManager.GetString("Ci_Status_" + Model.Status) ?? Model.Status;
+    <a class="ci-badge-link" href="@Url.Action("Pipeline", "Ci", new { id = Model.Id })" title="@Resources.Ci_Pipeline #@Model.Id: @label">@Html.Partial("~/Views/Ci/_Status.cshtml", Model.Status)</a>
+}

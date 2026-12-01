@@ -17,7 +17,7 @@ namespace Bonobo.Git.Server.Git
 
         public DirectoryInfo GetRepositoryDirectoryPath(string repository)
         {
-            return new DirectoryInfo(Path.Combine(repositoryBasePath, repository));
+            return new DirectoryInfo(RepositoryPathResolver.Combine(repositoryBasePath, repository));
         }
     }
 }

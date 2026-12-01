@@ -207,3 +207,12 @@ $RECYCLE.BIN/
 */[Bb]in/*
 !*/[Bb]in/[Ww]eb.config
 .vs/
+
+# Local settings for the deploy scripts (see deploy/local.env.example)
+deploy/local.env
+
+# Release folders made by deploy/build-package.sh
+dist/
+
+# Bundled git, unpacked by the build (Bonobo.Build.targets)
+Bonobo.Git.Server/App_Data/Git/

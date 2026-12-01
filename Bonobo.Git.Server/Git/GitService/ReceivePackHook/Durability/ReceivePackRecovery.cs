@@ -1,6 +1,7 @@
 ﻿using Bonobo.Git.Server.Data;
 using Bonobo.Git.Server.Git.GitService.ReceivePackHook;
 using Newtonsoft.Json;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -54,39 +55,73 @@ namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook.Durability
             }
         }
 
+        /// <summary>
+        /// Runs the "after" hooks of pushes that have waited long enough.  Each is tried once: its file is
+        /// removed first, so a hook that fails, or even ends the process, can't make every later push
+        /// (or every start of the application) fail the same way.
+        /// </summary>
         public void RecoverAll()
         {
-            var waitingReceivePacks = new List<ParsedReceivePack>();
+            var waitingReceivePacks = new List<KeyValuePair<string, ParsedReceivePack>>();
 
             foreach (var packDir in recoveryFilePathBuilder.GetPathToPackDirectory())
             {
-                foreach (var packFilePath in Directory.GetFiles(packDir))
+                foreach (var packFilePath in Directory.GetFiles(packDir, "*.pack"))
                 {
-                    using (var fileReader = new StreamReader(packFilePath))
+                    try
                     {
-                        var packFileData = fileReader.ReadToEnd();
-                        waitingReceivePacks.Add(JsonConvert.DeserializeObject<ParsedReceivePack>(packFileData));
+                        waitingReceivePacks.Add(new KeyValuePair<string, ParsedReceivePack>(packFilePath,
+                            JsonConvert.DeserializeObject<ParsedReceivePack>(File.ReadAllText(packFilePath))));
+                    }
+                    catch (Exception e) when (e is IOException || e is JsonException)
+                    {
+                        Log.Warning(e, "Receive-pack recovery: can't read {PackFile}; renamed to *.unreadable", packFilePath);
+                        try
+                        {
+                            File.Move(packFilePath, packFilePath + ".unreadable");
+                        }
+                        catch (IOException)
+                        {
+                            // in use: tried again next time
+                        }
                     }
                 }
             }
 
-            foreach (var pack in waitingReceivePacks.OrderBy(p => p.Timestamp))
+            foreach (var waiting in waitingReceivePacks.OrderBy(p => p.Value.Timestamp))
             {
-                // execute if the pack has been waiting for X amount of time
-                if ((DateTime.Now - pack.Timestamp) >= failedPackWaitTimeBeforeExecution)
+                var pack = waiting.Value;
+                if ((DateTime.Now - pack.Timestamp) < failedPackWaitTimeBeforeExecution)
                 {
-                    // re-parse result file and execute "post" hooks
-                    // if result file is no longer there then move on
+                    continue;
+                }
+                try
+                {
+                    if (!File.Exists(waiting.Key))
+                    {
+                        continue;   // done meanwhile, by the push itself or another request
+                    }
+                    File.Delete(waiting.Key);
+
+                    // The result file is there while git runs, and stays if the request failed.  If it is
+                    // gone, git finished but the "after" hooks didn't run; they check the repository
+                    // themselves (the audit only counts references that point where the push said).
                     var failedPackResultFilePath = recoveryFilePathBuilder.GetPathToResultFile(pack.PackId, pack.RepositoryName, "receive-pack");
+                    var failedPackResult = new GitExecutionResult(false);
                     if (File.Exists(failedPackResultFilePath))
                     {
                         using (var resultFileStream = File.OpenRead(failedPackResultFilePath))
                         {
-                            var failedPackResult = resultFileParser.ParseResult(resultFileStream);
-                            ProcessOnePack(pack, failedPackResult);
+                            failedPackResult = resultFileParser.ParseResult(resultFileStream);
                         }
                         File.Delete(failedPackResultFilePath);
                     }
+                    Log.Information("Receive-pack recovery: running the hooks of the push {PackId} to {RepositoryName}", pack.PackId, pack.RepositoryName);
+                    next.PostPackReceive(pack, failedPackResult);
+                }
+                catch (Exception e)
+                {
+                    Log.Error(e, "Receive-pack recovery: the push {PackId} to {RepositoryName} failed again; not retried", pack.PackId, pack.RepositoryName);
                 }
             }
         }

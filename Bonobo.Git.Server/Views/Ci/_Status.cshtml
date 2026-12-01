@@ -1,0 +1,18 @@
+@model string
+@{
+    var status = Model ?? "created";
+    string icon;
+    switch (status)
+    {
+        case "success": icon = "fa-check-circle"; break;
+        case "failed": icon = "fa-times-circle"; break;
+        case "running": icon = "fa-circle-o-notch"; break;
+        case "pending": icon = "fa-clock-o"; break;
+        case "canceled": icon = "fa-ban"; break;
+        case "skipped": icon = "fa-angle-double-right"; break;
+        case "manual": icon = "fa-gear"; break;
+        default: icon = "fa-circle-o"; break;
+    }
+    var label = Resources.ResourceManager.GetString("Ci_Status_" + status) ?? status;
+}
+<span class="ci-status ci-status-@status" title="@label"><i class="fa @icon"></i> <span class="ci-status-label">@label</span></span>

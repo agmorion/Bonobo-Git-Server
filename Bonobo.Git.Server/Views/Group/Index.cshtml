@@ -1,0 +1,43 @@
+@model GroupIndexModel
+@{
+    ViewBag.Title = Resources.Group_Index_Title;
+}
+
+<div class="pure-g">
+    <div class="pure-u-2-5">
+        <h1>@Resources.Group_Index_Title</h1>
+    </div>
+    <div class="pure-u-3-5 add">
+        @if (Model.Groups.Count > 0)
+        {
+            <button type="button" class="pure-button tree-expand-all"><i class="fa fa-plus-square-o"></i> @Resources.Group_Tree_ExpandAll</button>
+            <button type="button" class="pure-button tree-collapse-all"><i class="fa fa-minus-square-o"></i> @Resources.Group_Tree_CollapseAll</button>
+        }
+        @if (Model.CanCreateTopLevelGroup)
+        {
+            <a class="pure-button pure-button-primary" href="@Url.Action("Create")"><i class="fa fa-plus-circle"></i> @Resources.Group_Index_CreateNew</a>
+        }
+    </div>
+</div>
+
+@if (TempData["GroupMessage"] != null)
+{
+    <div class="summary-success"><p>@TempData["GroupMessage"]</p></div>
+}
+
+@if (Model.Groups.Count == 0)
+{
+    <p class="empty-groups">@Resources.Group_Index_None</p>
+}
+else
+{
+    @Html.Partial("~/Views/Group/_MoveTools.cshtml", Model.Move)
+    <div class="group-tree-root">
+        @Html.Partial("~/Views/Group/_GroupTree.cshtml", new GroupTreeListModel { Subgroups = Model.Groups, Repositories = new List<GroupTreeRepository>(), MoveEnabled = Model.Move.Enabled })
+    </div>
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/GroupTree.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
+    <script src="@Url.Content("~/Scripts/GroupMove.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
+}

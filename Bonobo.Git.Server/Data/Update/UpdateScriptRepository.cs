@@ -23,6 +23,12 @@ namespace Bonobo.Git.Server.Data.Update
                         new Sqlite.AddGuidColumn(),
                         new Sqlite.AddRepoPushColumn(),
                         new Sqlite.AddRepoLinksColumn(),
+                        new Sqlite.AddRepositoryGroups(),
+                        new Sqlite.AddRepositoryGroupLogo(),
+                        new Sqlite.AddUserPreference(),
+                        new Sqlite.AddCi(),
+                        new Sqlite.AddCiVariableType(),
+                        new Sqlite.AddAppearanceSettings(),
                         new Sqlite.InsertDefaultData()
                     };
                 case "SqlConnection":
@@ -36,6 +42,12 @@ namespace Bonobo.Git.Server.Data.Update
                         new SqlServer.AddGuidColumn(),
                         new SqlServer.AddRepoPushColumn(),
                         new SqlServer.AddRepoLinksColumn(),
+                        new SqlServer.AddRepositoryGroups(),
+                        new SqlServer.AddRepositoryGroupLogo(),
+                        new SqlServer.AddUserPreference(),
+                        new SqlServer.AddCi(),
+                        new SqlServer.AddCiVariableType(),
+                        new SqlServer.AddAppearanceSettings(),
                         new SqlServer.InsertDefaultData()
                     };
                 default:

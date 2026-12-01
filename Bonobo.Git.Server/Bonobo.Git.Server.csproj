@@ -17,7 +17,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Bonobo.Git.Server</RootNamespace>
     <AssemblyName>Bonobo.Git.Server</AssemblyName>
-    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
     <TargetFrameworkProfile />
     <UseIISExpress>true</UseIISExpress>
@@ -59,19 +59,43 @@
     <PublishDatabases>false</PublishDatabases>
     <PackageAsSingleFile>true</PackageAsSingleFile>
     <ExcludeApp_Data>false</ExcludeApp_Data>
+    <!-- Default IIS application for the Web Deploy package; Install-Bonobo.ps1 always sets it. -->
+    <DeployIisAppPath>Default Web Site/Bonobo</DeployIisAppPath>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Text.Encoding.CodePages, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encoding.CodePages.8.0.0\lib\net462\System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=10.0.0.14, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.10.0.14\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="Markdig, Version=1.6.0.0, Culture=neutral, PublicKeyToken=null, processorArchitecture=MSIL">
+      <HintPath>..\packages\Markdig.1.6.0\lib\net462\Markdig.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlSanitizer, Version=11.0.0.0, Culture=neutral, PublicKeyToken=61c49a1a9e79cc28, processorArchitecture=MSIL">
+      <HintPath>..\packages\HtmlSanitizer.11.0.26\lib\net47\HtmlSanitizer.dll</HintPath>
+    </Reference>
+    <Reference Include="AngleSharp.Css, Version=1.4.0.0, Culture=neutral, PublicKeyToken=e83494dcdc6d31ea, processorArchitecture=MSIL">
+      <HintPath>..\packages\AngleSharp.Css.1.4.0\lib\net472\AngleSharp.Css.dll</HintPath>
+    </Reference>
+    <Reference Include="AngleSharp, Version=1.10.0.0, Culture=neutral, PublicKeyToken=e83494dcdc6d31ea, processorArchitecture=MSIL">
+      <HintPath>..\packages\AngleSharp.1.10.0\lib\net472\AngleSharp.dll</HintPath>
+    </Reference>
     <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="CommonMark, Version=0.1.0.0, Culture=neutral, PublicKeyToken=001ef8810438905d, processorArchitecture=MSIL">
-      <HintPath>..\packages\CommonMark.NET.0.15.1\lib\net45\CommonMark.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="DotNetZip, Version=1.10.1.0, Culture=neutral, PublicKeyToken=6583c7c814667745, processorArchitecture=MSIL">
-      <HintPath>..\packages\DotNetZip.1.10.1\lib\net20\DotNetZip.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -90,38 +114,6 @@
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.5\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.IdentityModel.Logging, Version=1.1.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.IdentityModel.Logging.1.1.3\lib\net451\Microsoft.IdentityModel.Logging.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.IdentityModel.Protocol.Extensions, Version=1.0.40306.1554, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.IdentityModel.Protocol.Extensions.1.0.4.403061554\lib\net45\Microsoft.IdentityModel.Protocol.Extensions.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.IdentityModel.Tokens, Version=5.1.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.5.1.3\lib\net451\Microsoft.IdentityModel.Tokens.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.Owin, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.Owin.Security, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.Owin.Security.WsFederation, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Owin.Security.WsFederation.3.0.1\lib\net45\Microsoft.Owin.Security.WsFederation.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
       <Private>True</Private>
@@ -139,8 +131,64 @@
       <HintPath>..\packages\MvcCheckBoxList.1.4.5\lib\net45\MvcCheckBoxList.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="YamlDotNet, Version=18.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
+      <HintPath>..\packages\YamlDotNet.18.1.0\lib\net47\YamlDotNet.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.5.7.0\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.5.7.0\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.5.7.0\lib\net461\Microsoft.IdentityModel.Protocols.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Protocols.WsFederation, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Protocols.WsFederation.5.7.0\lib\net461\Microsoft.IdentityModel.Protocols.WsFederation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.5.7.0\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens.Saml, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.Saml.5.7.0\lib\net461\Microsoft.IdentityModel.Tokens.Saml.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Xml, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Xml.5.7.0\lib\net461\Microsoft.IdentityModel.Xml.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.5.7.0\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.3\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.3\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.3\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.WsFederation, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.WsFederation.4.2.3\lib\net45\Microsoft.Owin.Security.WsFederation.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
@@ -184,18 +232,11 @@
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
     <Reference Include="System.IdentityModel" />
-    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=4.0.40306.1554, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.4.0.4.403061554\lib\net45\System.IdentityModel.Tokens.Jwt.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.WebRequest" />
     <Reference Include="System.Runtime.Caching" />
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
-    </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.ServiceModel" />
@@ -264,6 +305,32 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Attributes\DefaultPasswordFilter.cs" />
+    <Compile Include="Security\DefaultPassword.cs" />
+    <Compile Include="Data\CiData.cs" />
+    <Compile Include="Data\Update\SqlServer\AddCi.cs" />
+    <Compile Include="Data\Update\SqlServer\AddCiVariableType.cs" />
+    <Compile Include="Data\Update\Sqlite\AddCi.cs" />
+    <Compile Include="Data\Update\Sqlite\AddCiVariableType.cs" />
+    <Compile Include="Data\Update\SqlServer\AddUserPreference.cs" />
+    <Compile Include="Data\Update\SqlServer\AddAppearanceSettings.cs" />
+    <Compile Include="Data\Update\Sqlite\AddUserPreference.cs" />
+    <Compile Include="Data\Update\Sqlite\AddAppearanceSettings.cs" />
+    <Compile Include="Data\UserPreference.cs" />
+    <Compile Include="Git\BatchMoveService.cs" />
+    <Compile Include="Data\Update\GroupLabelConverter.cs" />
+    <Compile Include="Git\RepositoryMoveService.cs" />
+    <Compile Include="Controllers\CiController.cs" />
+    <Compile Include="Controllers\CiController.Pipelines.cs" />
+    <Compile Include="Controllers\CiController.Variables.cs" />
+    <Compile Include="Controllers\GroupController.cs" />
+    <Compile Include="Security\GroupTreeBuilder.cs" />
+    <Compile Include="Models\GroupPageModels.cs" />
+    <Compile Include="Configuration\GroupFeature.cs" />
+    <Compile Include="Helpers\GroupHtml.cs" />
+    <Compile Include="Helpers\LogoImage.cs" />
+    <Compile Include="Data\Update\SqlServer\AddRepositoryGroupLogo.cs" />
+    <Compile Include="Data\Update\Sqlite\AddRepositoryGroupLogo.cs" />
     <Compile Include="AnonymousComparer.cs" />
     <Compile Include="App_Start\UnityConfig.cs" />
     <Compile Include="App_Start\UnityMvcActivator.cs" />
@@ -287,6 +354,13 @@
     <Compile Include="Data\ADTeamRepository.cs" />
     <Compile Include="Data\DatabaseResetManager.cs" />
     <Compile Include="Data\INameProperty.cs" />
+    <Compile Include="Data\RepositoryGroup.cs" />
+    <Compile Include="Data\IRepositoryGroupRepository.cs" />
+    <Compile Include="Data\EFRepositoryGroupRepository.cs" />
+    <Compile Include="Data\Mapping\RepositoryGroupMap.cs" />
+    <Compile Include="Data\Update\Sqlite\AddRepositoryGroups.cs" />
+    <Compile Include="Data\Update\SqlServer\AddRepositoryGroups.cs" />
+    <Compile Include="Models\RepositoryGroupModels.cs" />
     <Compile Include="Data\Update\ADBackend\ADBackendPre6.0.0Models.cs" />
     <Compile Include="Data\Update\ADBackend\UpdateADBackend.cs" />
     <Compile Include="Data\Update\Sqlite\AddGroup.cs" />
@@ -310,11 +384,8 @@
     <Compile Include="Git\GitService\ReceivePackHook\Durability\IRecoveryFilePathBuilder.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\Durability\NamedArguments.cs" />
     <Compile Include="Git\GitService\GitExecutionResult.cs" />
-    <Compile Include="Git\GitService\ReceivePackHook\GIT_OBJ_TYPE.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\Durability\ReceivePackRecovery.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\Hooks\AuditPusherToGitNotes.cs" />
-    <Compile Include="Git\GitService\ReceivePackHook\ReceivePackCommit.cs" />
-    <Compile Include="Git\GitService\ReceivePackHook\ReceivePackCommitSignature.cs" />
     <Compile Include="Git\GitService\ReplicatingStream.cs" />
     <Compile Include="Helpers\ADHelper.cs" />
     <Compile Include="Helpers\ConfigurationHelper.cs" />
@@ -341,11 +412,14 @@
     <Compile Include="Security\WindowsAuthenticationProvider.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Git\ConfigurationBasedRepositoryLocator.cs" />
+    <Compile Include="Git\RepositoryPathResolver.cs" />
+    <Compile Include="Git\PushToCreateService.cs" />
     <Compile Include="Git\GitService\IGitService.cs" />
     <Compile Include="Git\GitService\ExecutionOptions.cs" />
     <Compile Include="Git\GitService\GitServiceExecutor.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\GitRoute.cs" />
     <Compile Include="Data\Update\Sqlite\AddAuditPushUser.cs" />
     <Compile Include="Data\Update\AutomaticUpdater.cs" />
     <Compile Include="Data\Update\RepositorySynchronizer.cs" />
@@ -390,10 +464,12 @@
     <Compile Include="Git\GitService\ReceivePackHook\ParsedReceivePack.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\ReceivePackPktLine.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\ReceivePackParser.cs" />
+    <Compile Include="Git\GitService\ReceivePackHook\PushedCommits.cs" />
     <Compile Include="Git\IGitRepositoryLocator.cs" />
     <Compile Include="Helpers\ContentDispositionUtil.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Helpers\CustomHtmlHelpers.cs" />
+    <Compile Include="Helpers\MarkdownRenderer.cs" />
     <Compile Include="Helpers\PathEncoder.cs" />
     <Compile Include="Models\HomeModels.cs" />
     <Compile Include="Models\RepositoryModels.cs" />
@@ -405,6 +481,21 @@
     <Compile Include="Security\EFMembershipService.cs" />
     <Compile Include="Security\RepositoryPermissionService.cs" />
     <Compile Include="Controllers\GitController.cs" />
+    <Compile Include="Controllers\RunnerApiController.cs" />
+    <Compile Include="Ci\CiLog.cs" />
+    <Compile Include="Ci\CiSecrets.cs" />
+    <Compile Include="Ci\CiService.Artifacts.cs" />
+    <Compile Include="Ci\CiMultipart.cs" />
+    <Compile Include="Ci\CiJobPayload.cs" />
+    <Compile Include="Ci\CiService.cs" />
+    <Compile Include="Ci\CiSupport.cs" />
+    <Compile Include="Ci\CiPushHook.cs" />
+    <Compile Include="Ci\Config\CiConfig.cs" />
+    <Compile Include="Ci\Config\CiConfigReader.cs" />
+    <Compile Include="Ci\Config\CiExpression.cs" />
+    <Compile Include="Ci\Config\CiPatterns.cs" />
+    <Compile Include="Ci\Config\CiPlanner.cs" />
+    <Compile Include="Ci\Config\CiYaml.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -419,129 +510,38 @@
     <Compile Include="FilterProviders\UnityFilterAttributeFilterProvider.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_Data\Git\antiword.exe" />
-    <Content Include="App_Data\Git\basename.exe" />
-    <Content Include="App_Data\Git\bash.exe" />
-    <Content Include="App_Data\Git\bison.exe" />
-    <Content Include="App_Data\Git\bzip2.exe" />
-    <Content Include="App_Data\Git\cat.exe" />
-    <Content Include="App_Data\Git\chmod.exe" />
-    <Content Include="App_Data\Git\cmp.exe" />
-    <Content Include="App_Data\Git\connect.exe" />
-    <Content Include="App_Data\Git\cp.exe" />
-    <Content Include="App_Data\Git\curl.exe" />
-    <Content Include="App_Data\Git\cut.exe" />
-    <Content Include="App_Data\Git\date.exe" />
-    <Content Include="App_Data\Git\diff.exe" />
-    <Content Include="App_Data\Git\dirname.exe" />
-    <Content Include="App_Data\Git\dos2unix.exe" />
-    <Content Include="App_Data\Git\du.exe" />
-    <Content Include="App_Data\Git\env.exe" />
-    <Content Include="App_Data\Git\expr.exe" />
-    <Content Include="App_Data\Git\false.exe" />
-    <Content Include="App_Data\Git\find.exe" />
-    <Content Include="App_Data\Git\flex.exe" />
-    <Content Include="App_Data\Git\gawk.exe" />
-    <Content Include="App_Data\Git\getcp.exe" />
-    <Content Include="App_Data\Git\git-receive-pack.exe" />
-    <Content Include="App_Data\Git\git-upload-archive.exe" />
-    <Content Include="App_Data\Git\git-upload-pack.exe" />
-    <Content Include="App_Data\Git\git.exe" />
-    <Content Include="App_Data\Git\gpg.exe" />
-    <Content Include="App_Data\Git\gpgkeys_curl.exe" />
-    <Content Include="App_Data\Git\gpgkeys_finger.exe" />
-    <Content Include="App_Data\Git\gpgkeys_hkp.exe" />
-    <Content Include="App_Data\Git\gpgkeys_ldap.exe" />
-    <Content Include="App_Data\Git\gpgsplit.exe" />
-    <Content Include="App_Data\Git\gpgv.exe" />
-    <Content Include="App_Data\Git\grep.exe" />
-    <Content Include="App_Data\Git\gunzip.exe" />
-    <Content Include="App_Data\Git\gzip.exe" />
-    <Content Include="App_Data\Git\head.exe" />
-    <Content Include="App_Data\Git\id.exe" />
-    <Content Include="App_Data\Git\kill.exe" />
-    <Content Include="App_Data\Git\less.exe" />
-    <Content Include="App_Data\Git\libapr-0-0.dll" />
-    <Content Include="App_Data\Git\libaprutil-0-0.dll" />
-    <Content Include="App_Data\Git\libcrypto.dll" />
-    <Content Include="App_Data\Git\libcurl.dll" />
-    <Content Include="App_Data\Git\libexpat-0.dll" />
-    <Content Include="App_Data\Git\libgsasl-7.def" />
-    <Content Include="App_Data\Git\libgsasl-7.dll" />
-    <Content Include="App_Data\Git\libiconv-2.dll" />
-    <Content Include="App_Data\Git\libneon-25.dll" />
-    <Content Include="App_Data\Git\libpoppler-7.dll" />
-    <Content Include="App_Data\Git\libssl.dll" />
-    <Content Include="App_Data\Git\libsvn_client-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_delta-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_diff-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_fs-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_fs_fs-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_ra-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_ra_dav-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_ra_local-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_ra_svn-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_repos-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_subr-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_swig_perl-1-0.dll" />
-    <Content Include="App_Data\Git\libsvn_wc-1-0.dll" />
-    <Content Include="App_Data\Git\libW11.dll" />
-    <Content Include="App_Data\Git\libz.dll" />
-    <Content Include="App_Data\Git\ln.exe" />
-    <Content Include="App_Data\Git\ls.exe" />
-    <Content Include="App_Data\Git\m4.exe" />
-    <Content Include="App_Data\Git\md5sum.exe" />
-    <Content Include="App_Data\Git\mkdir.exe" />
-    <Content Include="App_Data\Git\msmtp.exe" />
-    <Content Include="App_Data\Git\msys-1.0.dll" />
-    <Content Include="App_Data\Git\msys-crypto-1.0.0.dll" />
-    <Content Include="App_Data\Git\msys-minires.dll" />
-    <Content Include="App_Data\Git\msys-perl5_8.dll" />
-    <Content Include="App_Data\Git\msys-regex-1.dll" />
-    <Content Include="App_Data\Git\msys-ssl-1.0.0.dll" />
-    <Content Include="App_Data\Git\msys-z.dll" />
-    <Content Include="App_Data\Git\msysltdl-3.dll" />
-    <Content Include="App_Data\Git\mv.exe" />
-    <Content Include="App_Data\Git\openssl.exe" />
-    <Content Include="App_Data\Git\patch.exe" />
-    <Content Include="App_Data\Git\pdfinfo.exe" />
-    <Content Include="App_Data\Git\pdftotext.exe" />
-    <Content Include="App_Data\Git\perl.exe" />
-    <Content Include="App_Data\Git\ps.exe" />
-    <Content Include="App_Data\Git\pthreadGC2.dll" />
-    <Content Include="App_Data\Git\rebase.exe" />
-    <Content Include="App_Data\Git\rm.exe" />
-    <Content Include="App_Data\Git\rmdir.exe" />
-    <Content Include="App_Data\Git\rxvt.exe" />
-    <Content Include="App_Data\Git\scp.exe" />
-    <Content Include="App_Data\Git\sed.exe" />
-    <Content Include="App_Data\Git\sh.exe" />
-    <Content Include="App_Data\Git\sleep.exe" />
-    <Content Include="App_Data\Git\sort.exe" />
-    <Content Include="App_Data\Git\split.exe" />
-    <Content Include="App_Data\Git\ssh-add.exe" />
-    <Content Include="App_Data\Git\ssh-agent.exe" />
-    <Content Include="App_Data\Git\ssh-keygen.exe" />
-    <Content Include="App_Data\Git\ssh-keyscan.exe" />
-    <Content Include="App_Data\Git\ssh.exe" />
-    <Content Include="App_Data\Git\tail.exe" />
-    <Content Include="App_Data\Git\tar.exe" />
-    <Content Include="App_Data\Git\tcl85.dll" />
-    <Content Include="App_Data\Git\tclpip85.dll" />
-    <Content Include="App_Data\Git\tclsh.exe" />
-    <Content Include="App_Data\Git\tclsh85.exe" />
-    <Content Include="App_Data\Git\tee.exe" />
-    <Content Include="App_Data\Git\tk85.dll" />
-    <Content Include="App_Data\Git\touch.exe" />
-    <Content Include="App_Data\Git\tr.exe" />
-    <Content Include="App_Data\Git\true.exe" />
-    <Content Include="App_Data\Git\uname.exe" />
-    <Content Include="App_Data\Git\uniq.exe" />
-    <Content Include="App_Data\Git\unzip.exe" />
-    <Content Include="App_Data\Git\wc.exe" />
-    <Content Include="App_Data\Git\wish.exe" />
-    <Content Include="App_Data\Git\wish85.exe" />
-    <Content Include="App_Data\Git\xargs.exe" />
+    <Content Include="Views\Account\ChangeDefaultPassword.cshtml" />
+    <Content Include="Content\layout.css" />
+    <Content Include="Content\Help\ci-file.md" />
+    <Content Include="Content\theme.css" />
+    <Content Include="Views\Account\_Appearance.cshtml" />
+    <Content Include="Scripts\Layout.js" />
+    <Content Include="Scripts\CodeLines.js" />
+    <Content Include="Views\Group\_MoveTools.cshtml" />
+    <Content Include="Views\Ci\Validate.cshtml" />
+    <Content Include="Views\Ci\_Status.cshtml" />
+    <Content Include="Views\Ci\_Badge.cshtml" />
+    <Content Include="Views\Ci\_RunnerTable.cshtml" />
+    <Content Include="Views\Ci\Variables.cshtml" />
+    <Content Include="Views\Ci\Key.cshtml" />
+    <Content Include="Views\Ci\Help.cshtml" />
+    <Content Include="Views\Ci\Pipelines.cshtml" />
+    <Content Include="Views\Ci\Pipeline.cshtml" />
+    <Content Include="Views\Ci\Job.cshtml" />
+    <Content Include="Views\Ci\Runners.cshtml" />
+    <Content Include="Scripts\GroupMove.js" />
+    <Content Include="Views\Group\Move.cshtml" />
+    <Content Include="Views\Repository\Move.cshtml" />
+    <Content Include="Scripts\GroupTree.js" />
+    <Content Include="Views\Repository\_GroupPicker.cshtml" />
+    <Content Include="Views\Group\Delete.cshtml" />
+    <Content Include="Views\Group\Members.cshtml" />
+    <Content Include="Views\Group\Edit.cshtml" />
+    <Content Include="Views\Group\Create.cshtml" />
+    <Content Include="Views\Group\Detail.cshtml" />
+    <Content Include="Views\Group\Index.cshtml" />
+    <Content Include="Views\Group\_GroupForm.cshtml" />
+    <Content Include="Views\Group\_GroupTree.cshtml" />
     <Content Include="App_Data\Repositories\note.txt" />
     <EmbeddedResource Include="App_GlobalResources\Resources.af-ZA.resx">
       <LastGenOutput>Resources.af-ZA.designer.cs</LastGenOutput>
@@ -604,26 +604,6 @@
       <Link>readme.md</Link>
     </Content>
     <Content Include="App_Data\Web.config" />
-    <Content Include="App_Data\Git\astextplain" />
-    <Content Include="App_Data\Git\awk" />
-    <Content Include="App_Data\Git\bunzip2" />
-    <Content Include="App_Data\Git\clear" />
-    <Content Include="App_Data\Git\curl-ca-bundle.crt" />
-    <Content Include="App_Data\Git\c_rehash" />
-    <Content Include="App_Data\Git\docx2txt" />
-    <Content Include="App_Data\Git\echo" />
-    <Content Include="App_Data\Git\egrep" />
-    <Content Include="App_Data\Git\gitk" />
-    <Content Include="App_Data\Git\gpg-zip" />
-    <Content Include="App_Data\Git\patch.exe.manifest" />
-    <Content Include="App_Data\Git\printf" />
-    <Content Include="App_Data\Git\pwd" />
-    <Content Include="App_Data\Git\recodetree" />
-    <Content Include="App_Data\Git\start" />
-    <Content Include="App_Data\Git\vi" />
-    <Content Include="App_Data\Git\vim" />
-    <Content Include="App_Data\Git\which" />
-    <Content Include="App_Data\Git\yacc" />
     <Content Include=".bowerrc" />
     <Content Include="bower.json" />
     <Content Include="Content\fonts\opensans-bold.eot" />
@@ -731,6 +711,7 @@
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="Bonobo.Build.targets" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
@@ -772,4 +753,20 @@ xcopy/s /y /d "$(SolutionDir)packages\LibGit2Sharp.0.21.0.176\lib\net40\NativeBi
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.5\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.5\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
   </Target>
   <Import Project="..\packages\System.Data.SQLite.Core.1.0.104.0\build\net46\System.Data.SQLite.Core.targets" Condition="Exists('..\packages\System.Data.SQLite.Core.1.0.104.0\build\net46\System.Data.SQLite.Core.targets')" />
+  <!--
+    System.Data.SQLite.Core 1.0.104 only hooks CollectSQLiteInteropFiles into the web publish
+    pipeline for VisualStudioVersion <= 14.0, so with VS 2017+ the native x86/x64
+    SQLite.Interop.dll files are left out of published output. Hook it for newer versions too.
+  -->
+  <PropertyGroup Condition="'$(VisualStudioVersion)' != '' And $([System.Version]::Parse('$(VisualStudioVersion)').Major) &gt;= 15">
+    <PipelineCollectFilesPhaseDependsOn>
+      CollectSQLiteInteropFiles;
+      $(PipelineCollectFilesPhaseDependsOn);
+    </PipelineCollectFilesPhaseDependsOn>
+  </PropertyGroup>
+  <!-- Keep the literal connection string in the packaged Web.config: installs keep the default SQLite
+       database in App_Data, and Install-Bonobo.ps1 doesn't ask for one. -->
+  <PropertyGroup>
+    <AutoParameterizationWebConfigConnectionStrings>false</AutoParameterizationWebConfigConnectionStrings>
+  </PropertyGroup>
 </Project>

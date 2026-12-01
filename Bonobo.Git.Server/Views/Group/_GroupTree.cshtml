@@ -1,0 +1,96 @@
+@using Bonobo.Git.Server.Data
+@model GroupTreeListModel
+@* One level of a group tree: subgroups first, then repositories.  Subgroups expand in place.
+   With moving enabled, each row has a selection cell: a checkbox if the user may move the item
+   (Owner on the group, or for a repository Owner on the group it is in), empty otherwise.
+   Groups say what they accept when something is dropped on them (GroupMove.js). *@
+@{
+    var container = Model.ContainerId.HasValue ? Model.ContainerId.Value.ToString() : "";
+    var canMoveRepositories = Model.ContainerRole >= GroupRole.Owner;
+}
+@if ((Model.Subgroups != null && Model.Subgroups.Count > 0) || (Model.Repositories != null && Model.Repositories.Count > 0))
+{
+<ul class="group-tree">
+    @foreach (var node in Model.Subgroups ?? new List<GroupTreeNode>())
+    {
+        var movable = Model.MoveEnabled && node.Role >= GroupRole.Owner;
+        <li class="group-node">
+            <div class="group-row@(movable ? " movable" : "")"
+                 data-kind="group" data-id="@node.Group.Id" data-name="@node.Group.Name" data-path="@node.FullPath" data-parent="@container"
+                 data-takes-repositories="@((node.Role >= GroupRole.Maintainer).ToString().ToLowerInvariant())"
+                 data-takes-groups="@((node.Role >= GroupRole.Owner).ToString().ToLowerInvariant())"
+                 @(movable ? Html.Raw("draggable=\"true\"") : null)>
+                @if (Model.MoveEnabled)
+                {
+                    <span class="move-cell">
+                        @if (movable)
+                        {
+                            <input type="checkbox" class="move-select" aria-label="@string.Format(Resources.BatchMove_SelectItem, node.FullPath)" />
+                        }
+                    </span>
+                }
+                @if (!node.IsEmpty)
+                {
+                    <button type="button" class="tree-toggle" aria-expanded="false" title="@Resources.Group_Tree_Toggle"><i class="fa fa-caret-right"></i></button>
+                }
+                else
+                {
+                    <span class="tree-spacer"></span>
+                }
+                @Html.GroupAvatar(node.Group.Name, node.Group.Logo)
+                <span class="group-text">
+                    <a href="@Url.Action("Detail", "Group", new { id = node.Group.Id })" class="group-name" draggable="false">@node.Group.Name</a>
+                    <span class="group-path">@node.FullPath</span>
+                    @if (!string.IsNullOrEmpty(node.Group.Description))
+                    {
+                        <span class="group-description">@node.Group.Description</span>
+                    }
+                </span>
+                @if (node.Role.HasValue)
+                {
+                    <span class="role-badge">@Html.RoleName(node.Role)</span>
+                }
+                <span class="group-counts" title="@Resources.Group_Tree_Counts">
+                    <i class="fa fa-folder-o"></i> @node.Subgroups.Count
+                    <i class="fa fa-hdd-o"></i> @node.Repositories.Count
+                </span>
+            </div>
+            @if (!node.IsEmpty)
+            {
+                <div class="group-children" hidden>
+                    @Html.Partial("~/Views/Group/_GroupTree.cshtml", new GroupTreeListModel { Subgroups = node.Subgroups, Repositories = node.Repositories, ContainerId = node.Group.Id, ContainerRole = node.Role, MoveEnabled = Model.MoveEnabled })
+                </div>
+            }
+        </li>
+    }
+    @foreach (var repo in Model.Repositories ?? new List<GroupTreeRepository>())
+    {
+        var movable = Model.MoveEnabled && canMoveRepositories;
+        <li class="repository-node">
+            <div class="group-row@(movable ? " movable" : "")"
+                 data-kind="repository" data-id="@repo.Id" data-name="@repo.Name" data-parent="@container"
+                 @(movable ? Html.Raw("draggable=\"true\"") : null)>
+                @if (Model.MoveEnabled)
+                {
+                    <span class="move-cell">
+                        @if (movable)
+                        {
+                            <input type="checkbox" class="move-select" aria-label="@string.Format(Resources.BatchMove_SelectItem, repo.Name)" />
+                        }
+                    </span>
+                }
+                <span class="tree-spacer"></span>
+                @Html.RepositoryAvatar(repo.Name, repo.Logo)
+                <span class="group-text">
+                    <a href="@Url.Action("Detail", "Repository", new { id = repo.Id })" class="group-name" draggable="false">@repo.Name</a>
+                    @if (!string.IsNullOrEmpty(repo.Description))
+                    {
+                        <span class="group-description">@repo.Description</span>
+                    }
+                </span>
+                <span class="group-counts"><i class="fa fa-hdd-o" title="@Resources.Group_Tree_Repository"></i></span>
+            </div>
+        </li>
+    }
+</ul>
+}

@@ -17,6 +17,7 @@ namespace Bonobo.Git.Server.Security
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = CookieAuthenticationDefaults.AuthenticationType,
+                CookieName = AuthCookieName,
                 LoginPath = new PathString("/Home/WindowsLogin"),
                 Provider = new Microsoft.Owin.Security.Cookies.CookieAuthenticationProvider()
                 {

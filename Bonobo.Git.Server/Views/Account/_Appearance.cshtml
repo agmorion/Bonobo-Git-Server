@@ -1,0 +1,84 @@
+@using Bonobo.Git.Server.Data
+@model AppearanceSettings
+@* The signed-in user's own Appearance settings (shown only on their own profile).  Choosing an option
+   previews it at once (Layout.js); Save keeps it. *@
+@{
+    var sizeNames = new[] {
+        Resources.Account_Appearance_Size_Smallest, Resources.Account_Appearance_Size_Small, Resources.Account_Appearance_Size_Normal,
+        Resources.Account_Appearance_Size_Large, Resources.Account_Appearance_Size_Larger, Resources.Account_Appearance_Size_Largest };
+    var sample = "// " + Resources.Account_Appearance_SampleComment + "\n"
+        + "public static int Count(string text)\n"
+        + "{\n"
+        + "\tvar lines = text.Split('\\n');   // " + Resources.Account_Appearance_SampleTab + "\n"
+        + "\treturn lines.Length; // " + Resources.Account_Appearance_SampleLong + " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n"
+        + "}\n";
+}
+<section class="appearance" id="appearance">
+    <h2>@Resources.Account_Appearance_Title</h2>
+    @if (TempData["AppearanceSaved"] != null)
+    {
+        <div class="summary-success"><p>@Resources.Account_Appearance_Saved</p></div>
+    }
+    @using (Html.BeginForm("Appearance", "Account", FormMethod.Post, new { @class = "pure-form" }))
+    {
+        @Html.AntiForgeryToken()
+        <fieldset>
+            <legend>@Resources.Account_Appearance_Theme</legend>
+            @foreach (var option in new[] {
+                new { Value = Theme.Auto, Text = Resources.Account_Appearance_Auto, Icon = "fa-desktop" },
+                new { Value = Theme.Light, Text = Resources.Account_Appearance_Light, Icon = "fa-sun-o" },
+                new { Value = Theme.Dark, Text = Resources.Account_Appearance_Dark, Icon = "fa-moon-o" } })
+            {
+                <label class="theme-option">
+                    <input type="radio" name="theme" value="@option.Value" data-theme-preview="@option.Value.ToString().ToLowerInvariant()" @(Model.Theme == option.Value ? "checked" : "") />
+                    <i class="fa @option.Icon"></i> @option.Text
+                </label>
+            }
+            <p class="hint">@Resources.Account_Appearance_Hint</p>
+        </fieldset>
+        <fieldset class="appearance-sizes">
+            <legend>@Resources.Account_Appearance_Text</legend>
+            <label for="appearance-page-size">@Resources.Account_Appearance_PageSize</label>
+            <select id="appearance-page-size" name="pageSize" data-appearance-var="--page-size" data-appearance-unit="px">
+                @for (var i = 0; i < AppearanceSettings.PageSizes.Length; i++)
+                {
+                    var px = AppearanceSettings.PageSizes[i];
+                    <option value="@px" @(Model.PageSize == px ? "selected" : "")>@string.Format(Resources.Account_Appearance_SizeOption, sizeNames[i], px)</option>
+                }
+            </select>
+            <span class="hint">@Resources.Account_Appearance_PageSizeHint</span>
+
+            <label for="appearance-code-size">@Resources.Account_Appearance_CodeSize</label>
+            <select id="appearance-code-size" name="codeSize" data-appearance-var="--code-size" data-appearance-unit="px">
+                @for (var i = 0; i < AppearanceSettings.CodeSizes.Length; i++)
+                {
+                    var px = AppearanceSettings.CodeSizes[i];
+                    <option value="@px" @(Model.CodeSize == px ? "selected" : "")>@string.Format(Resources.Account_Appearance_SizeOption, sizeNames[i], px)</option>
+                }
+            </select>
+            <span class="hint">@Resources.Account_Appearance_CodeSizeHint</span>
+
+            <label for="appearance-tab-size">@Resources.Account_Appearance_TabSize</label>
+            <select id="appearance-tab-size" name="tabSize" data-appearance-var="--tab-size" data-appearance-unit="">
+                @foreach (var size in AppearanceSettings.TabSizes)
+                {
+                    <option value="@size" @(Model.TabSize == size ? "selected" : "")>@string.Format(Resources.Account_Appearance_TabOption, size)</option>
+                }
+            </select>
+            <span class="hint">@Resources.Account_Appearance_TabSizeHint</span>
+
+            <label for="appearance-wrap" class="pure-checkbox">
+                <input type="checkbox" id="appearance-wrap" name="wrapLines" value="true" data-appearance-class="wrap-lines" @(Model.WrapLines ? "checked" : "") />
+                @Resources.Account_Appearance_WrapLines
+            </label>
+        </fieldset>
+        <div class="blob appearance-preview">
+            <div class="controls"><span>@Resources.Account_Appearance_Preview</span></div>
+            <pre><code class="cs">@sample</code></pre>
+        </div>
+        <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-save"></i> @Resources.Account_Appearance_Save</button>
+    }
+</section>
+<script>
+    document.addEventListener('DOMContentLoaded', function () { CodeLines.highlightAndNumber('.appearance-preview pre'); });
+</script>

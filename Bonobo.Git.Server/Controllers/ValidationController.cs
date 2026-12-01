@@ -21,9 +21,10 @@ namespace Bonobo.Git.Server.Controllers
         [Dependency]
         public ITeamRepository TeamRepo { get; set; }
 
-        public ActionResult UniqueNameRepo(string name, Guid? id)
+        public ActionResult UniqueNameRepo(string name, Guid? id, Guid? groupId)
         {
-            bool isUnique = RepoRepo.NameIsUnique(name, id ?? Guid.Empty);
+            var repoId = id ?? Guid.Empty;
+            bool isUnique = RepoRepo.NameIsUnique(name, repoId, UniqueRepoNameAttribute.GroupOf(RepoRepo, repoId, groupId));
             return Json(isUnique, JsonRequestBehavior.AllowGet);
         }
 

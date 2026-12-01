@@ -83,6 +83,7 @@ namespace Bonobo.Git.Server.Data
                 {
                     team.Repositories.Clear();
                     team.Users.Clear();
+                    db.TeamRepositoryGroupRoles.RemoveRange(db.TeamRepositoryGroupRoles.Where(r => r.TeamId == teamId));
                     db.Teams.Remove(team);
                     db.SaveChanges();
                 }

@@ -55,4 +55,9 @@ else
             }
         </div>
     </div>
+    if (Model.IsReadOnly && Model.Id == User.Id())
+    {
+        @* Active Directory: users can't edit their profile, but can still choose their theme. *@
+        @Html.Partial("_Appearance", Html.CurrentAppearance())
+    }
 }

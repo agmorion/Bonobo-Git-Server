@@ -1,0 +1,198 @@
+@model Bonobo.Git.Server.Controllers.CiJobModel
+@using Bonobo.Git.Server.Controllers
+@using Bonobo.Git.Server.Data
+@{
+    var job = Model.Job;
+    ViewBag.Title = job.Name + " \u00B7 " + Resources.Ci_Pipeline + " #" + job.PipelineId;
+    var active = !CiStatus.IsFinished(job.Status) && job.Status != CiStatus.Manual;
+}
+<h1>@job.Name @Html.Partial("_Status", job.Status)</h1>
+<p class="ci-pipeline-summary">
+    <a href="@Url.Action("Pipeline", "Ci", new { id = job.PipelineId })">@Resources.Ci_Pipeline #@job.PipelineId</a>
+    &middot; <a href="@Url.Action("Pipelines", "Ci", new { repository = Model.RepositoryPath })">@Model.RepositoryPath</a>
+    &middot; <i class="fa @(Model.Pipeline.IsTag ? "fa-tag" : "fa-code-fork")"></i> @Model.Pipeline.Ref
+    &middot; <code>@Model.Pipeline.Sha.Substring(0, 8)</code>
+</p>
+
+<dl class="ci-job-facts">
+    <dt>@Resources.Ci_Stage</dt><dd>@job.Stage</dd>
+    @if (Model.Runner != null)
+    {
+        <dt>@Resources.Ci_Runner</dt><dd>#@Model.Runner.Id @Model.Runner.Description</dd>
+    }
+    else if (job.RunnerId.HasValue)
+    {
+        <dt>@Resources.Ci_Runner</dt><dd>#@job.RunnerId (@Resources.Ci_RunnerRemoved)</dd>
+    }
+    @if (job.Started.HasValue)
+    {
+        <dt>@Resources.Ci_Started</dt><dd>@CiFormat.Time(job.Started)</dd>
+        <dt>@Resources.Ci_Duration</dt><dd>@CiFormat.Duration(job.Started, job.Finished)</dd>
+    }
+    else if (job.Queued.HasValue && job.Status == CiStatus.Pending)
+    {
+        <dt>@Resources.Ci_Waiting</dt><dd>@CiFormat.Duration(job.Queued, null) @Resources.Ci_WaitingForRunner</dd>
+    }
+    @if (job.ExitCode.HasValue)
+    {
+        <dt>@Resources.Ci_ExitCode</dt><dd>@job.ExitCode</dd>
+    }
+    @if (job.FailureReason != null)
+    {
+        <dt>@Resources.Ci_FailureReason</dt><dd>@job.FailureReason</dd>
+    }
+    @if (job.UserName != null)
+    {
+        <dt>@Resources.Ci_StartedBy</dt><dd>@job.UserName</dd>
+    }
+    @if (Model.Attempts.Count > 1)
+    {
+        <dt>@Resources.Ci_Attempts</dt>
+        <dd>
+            @for (var i = 0; i < Model.Attempts.Count; i++)
+            {
+                var a = Model.Attempts[i];
+                if (a.Id == job.Id) {<strong>@(i + 1)</strong>} else {<a href="@Url.Action("Job", "Ci", new { id = a.Id })">@(i + 1)</a>}
+                <text> </text>
+            }
+        </dd>
+    }
+</dl>
+
+@if (Model.MayAct)
+{
+    <div class="ci-actions">
+        @if (job.Status == CiStatus.Manual)
+        {
+            using (Html.BeginForm("PlayJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-play"></i> @Resources.Ci_Play</button>
+            }
+        }
+        @if (CiStatus.IsFinished(job.Status) && job.Status != CiStatus.Skipped && !job.Retried)
+        {
+            using (Html.BeginForm("RetryJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="pure-button"><i class="fa fa-refresh"></i> @Resources.Ci_Retry</button>
+            }
+        }
+        @if (job.Status == CiStatus.Running || job.Status == CiStatus.Pending)
+        {
+            using (Html.BeginForm("CancelJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="pure-button"><i class="fa fa-ban"></i> @(job.CancelRequested ? Resources.Ci_Canceling : Resources.Ci_Cancel)</button>
+            }
+        }
+    </div>
+}
+@if (job.CancelRequested && job.Status == CiStatus.Running)
+{
+    <p class="ci-canceling-note" id="canceling-note"><i class="fa fa-info-circle"></i> @Resources.Ci_CancelingNote</p>
+}
+
+@if (Model.Artifacts != null)
+{
+    var a = Model.Artifacts;
+    <h2>@Resources.Ci_Artifacts</h2>
+    <div class="ci-artifacts" id="artifacts">
+        <p>
+            <a class="pure-button pure-button-primary" id="artifacts-download" href="@Url.Action("Artifacts", "Ci", new { id = job.Id })"><i class="fa fa-download"></i> @Resources.Ci_Artifacts_Download</a>
+            <span class="ci-muted">@a.Artifact.FileName &middot; @CiFormat.Size(a.Artifact.Size) &middot; @string.Format(Resources.Ci_Artifacts_FileCount, a.FileCount)</span>
+        </p>
+        <p class="ci-muted" id="artifacts-expiry">
+            @if (!a.Artifact.ExpiresAt.HasValue)
+            {
+                @Resources.Ci_Artifacts_Never
+            }
+            else if (a.Kept)
+            {
+                <text>@string.Format(Resources.Ci_Artifacts_Kept, Model.Pipeline.Ref)</text>
+            }
+            else
+            {
+                <text>@string.Format(Resources.Ci_Artifacts_Expires, CiFormat.Time(a.Artifact.ExpiresAt))</text>
+            }
+        </p>
+        @if (a.Files.Count > 0)
+        {
+            <details class="ci-artifact-files">
+                <summary>@Resources.Ci_Artifacts_Files</summary>
+                <ul>
+                    @foreach (var f in a.Files)
+                    {
+                        <li><a href="@Url.Action("Artifacts", "Ci", new { id = job.Id, path = f.Path })">@f.Path</a> <span class="ci-muted">@CiFormat.Size(f.Size)</span></li>
+                    }
+                </ul>
+                @if (a.FileCount > a.Files.Count)
+                {
+                    <p class="ci-muted">@string.Format(Resources.Ci_Artifacts_More, a.FileCount - a.Files.Count)</p>
+                }
+            </details>
+        }
+    </div>
+}
+
+<h2 class="ci-log-heading">@Resources.Ci_Log <a class="ci-muted" href="@Url.Action("Job", "Ci", new { id = job.Id, raw = true })">@Resources.Ci_RawLog</a></h2>
+<p class="ci-log-note" id="log-shortened" @(Model.LogShortened ? "" : "hidden")>@Resources.Ci_LogShortened</p>
+<p class="ci-muted" id="no-log" @(Model.LogLength == 0 ? "" : "hidden")>@Resources.Ci_NoLog</p>
+<div class="ci-log" id="log" @(Model.LogLength == 0 ? "hidden" : "")
+     data-url="@Url.Action("JobLog", "Ci", new { id = job.Id })" data-length="@Model.LogLength" data-status="@job.Status" data-active="@(active ? "true" : "false")">@Html.Raw(Model.LogHtml)</div>
+
+@if (active)
+{
+    <script>
+        // Live log: ask for the log every few seconds while the job runs.  The log is replaced only when it
+        // grew; sections the reader opened or closed stay that way, and the view follows the end of the log
+        // if it was there.  When the status changes, the page reloads (facts and buttons change too).
+        (function () {
+            var log = document.getElementById("log");
+            var known = parseInt(log.getAttribute("data-length"), 10);
+            var status = log.getAttribute("data-status");
+            var chosen = {};
+            var bottomKey = "ci-log-bottom-@job.Id";
+            function atBottom() { return window.innerHeight + window.scrollY >= document.body.scrollHeight - 40; }
+            if (sessionStorage.getItem(bottomKey) === "1") { window.scrollTo(0, document.body.scrollHeight); }
+            log.addEventListener("toggle", function (e) {
+                var key = e.target.getAttribute && e.target.getAttribute("data-section");
+                if (key) { chosen[key] = e.target.open; }
+            }, true);
+            function apply() {
+                var sections = log.querySelectorAll("details[data-section]");
+                for (var i = 0; i < sections.length; i++) {
+                    var key = sections[i].getAttribute("data-section");
+                    if (chosen.hasOwnProperty(key)) { sections[i].open = chosen[key]; }
+                }
+            }
+            function poll() {
+                var request = new XMLHttpRequest();
+                request.open("GET", log.getAttribute("data-url") + "?length=" + known + "&status=" + encodeURIComponent(status) + "&_=" + Date.now());
+                request.onload = function () {
+                    if (request.status !== 200) { setTimeout(poll, 10000); return; }
+                    var state = JSON.parse(request.responseText);
+                    if (state.status !== status || (state.canceling && !document.getElementById("canceling-note"))) {
+                        sessionStorage.setItem(bottomKey, atBottom() ? "1" : "0");
+                        location.reload();
+                        return;
+                    }
+                    if (state.html !== null) {
+                        var follow = atBottom();
+                        log.innerHTML = state.html;
+                        apply();
+                        known = state.length;
+                        log.hidden = known === 0;
+                        document.getElementById("no-log").hidden = known !== 0;
+                        document.getElementById("log-shortened").hidden = !state.shortened;
+                        if (follow) { window.scrollTo(0, document.body.scrollHeight); }
+                    }
+                    setTimeout(poll, 3000);
+                };
+                request.onerror = function () { setTimeout(poll, 10000); };
+                request.send();
+            }
+            setTimeout(poll, 3000);
+        })();
+    </script>
+}

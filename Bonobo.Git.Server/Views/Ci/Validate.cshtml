@@ -1,0 +1,202 @@
+@model Bonobo.Git.Server.Controllers.CiValidateModel
+@using Bonobo.Git.Server.Ci.Config
+@{
+    ViewBag.Title = Resources.Ci_Validate_Title;
+}
+@helper Where(string file, int line)
+{<span class="ci-where">@(line > 0 ? string.Format(Resources.Ci_Validate_Line, file, line) : file)</span>}
+@helper Messages(IEnumerable<CiMessage> messages)
+{
+    <ul class="ci-messages">
+        @foreach (var m in messages)
+        {
+            <li>@if (m.File != null || m.Line > 0) {<text>@Where(m.File, m.Line): </text>}@m.Text</li>
+        }
+    </ul>
+}
+@helper Duration(long? seconds)
+{
+    if (seconds.HasValue)
+    {
+        var t = TimeSpan.FromSeconds(seconds.Value);
+        var parts = new List<string>();
+        if (t.Days > 0) { parts.Add(t.Days + "d"); }
+        if (t.Hours > 0) { parts.Add(t.Hours + "h"); }
+        if (t.Minutes > 0) { parts.Add(t.Minutes + "m"); }
+        if (t.Seconds > 0 || parts.Count == 0) { parts.Add(t.Seconds + "s"); }
+        <text>@string.Join(" ", parts)</text>
+    }
+}
+@helper Lines(string title, IList<string> lines)
+{
+    if (lines != null && lines.Count > 0)
+    {
+        <dt>@title</dt>
+        <dd><pre class="ci-script">@string.Join("\n", lines)</pre></dd>
+    }
+}
+
+<h1>@Resources.Ci_Validate_Title</h1>
+<p>@Resources.Ci_Validate_Intro <a href="@Url.Action("Help", "Ci")" id="ci-help-link">@Resources.Ci_Help_Link</a></p>
+
+<form action="@Url.Action("Validate", "Ci")#results" method="post" class="pure-form pure-form-stacked ci-validate-form">
+    @Html.AntiForgeryToken()
+    <fieldset>
+        <div class="ci-validate-where">
+            <div>
+                <label for="Repository">@Resources.Ci_Validate_Repository</label>
+                <select id="Repository" name="Repository">
+                    <option value="">@Resources.Ci_Validate_NoRepository</option>
+                    @foreach (var path in Model.Repositories)
+                    {
+                        <option value="@path" selected="@(string.Equals(path, Model.Repository, StringComparison.OrdinalIgnoreCase) ? "selected" : null)">@path</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label for="Ref">@Resources.Ci_Validate_Ref</label>
+                <input type="text" id="Ref" name="Ref" value="@Model.Ref" placeholder="master" />
+            </div>
+            <div>
+                <label for="IsTag" class="pure-checkbox ci-istag">
+                    <input type="checkbox" id="IsTag" name="IsTag" value="true" @(Model.IsTag ? "checked" : "") /> @Resources.Ci_Validate_IsTag
+                </label>
+            </div>
+        </div>
+        <label for="Content">@Resources.Ci_Validate_Content</label>
+        <textarea id="Content" name="Content" rows="16" spellcheck="false" class="ci-editor">@Model.Content</textarea>
+        <span class="pure-form-message">@Resources.Ci_Validate_ContentHint</span>
+        <button type="submit" class="pure-button pure-button-primary">@Resources.Ci_Validate_Submit</button>
+    </fieldset>
+</form>
+
+@if (Model.Problem != null)
+{
+    <div class="ci-result ci-result-problem" id="results" role="status">@Model.Problem</div>
+}
+else if (Model.Result != null)
+{
+    <section class="ci-results" id="results" aria-live="polite">
+        <p class="ci-source">
+            @if (Model.PastedAs != null)
+            {
+                <text>@string.Format(Resources.Ci_Validate_PastedUsed, Model.PastedAs)</text>
+            }
+            else
+            {
+                <text>@string.Format(Resources.Ci_Validate_FileUsed, Model.FileName, Model.Ref, Model.Sha.Substring(0, 8))</text>
+            }
+        </p>
+
+        @if (!Model.Result.IsValid)
+        {
+            <div class="ci-result ci-result-error" role="alert">
+                <h2>@Resources.Ci_Validate_Errors</h2>
+                @Messages(Model.Result.Errors)
+            </div>
+        }
+        else if (Model.Plan.Errors.Count > 0)
+        {
+            <div class="ci-result ci-result-error" role="alert">
+                <h2>@Resources.Ci_Validate_PlanErrors</h2>
+                @Messages(Model.Plan.Errors)
+            </div>
+        }
+        else if (!Model.Plan.Created)
+        {
+            <div class="ci-result ci-result-ok" role="status">
+                <p>@Resources.Ci_Validate_Valid</p>
+                <p>@string.Format(Resources.Ci_Validate_NoPipeline, Model.Plan.Reason)</p>
+            </div>
+        }
+        else
+        {
+            <div class="ci-result ci-result-ok" role="status">@Resources.Ci_Validate_Valid</div>
+        }
+
+        @if (Model.Result.Warnings.Count > 0)
+        {
+            <div class="ci-result ci-result-warning">
+                <h2>@Resources.Ci_Validate_Warnings</h2>
+                @Messages(Model.Result.Warnings)
+            </div>
+        }
+
+        @if (Model.Result.IsValid && Model.Result.Config.Files.Count > 1)
+        {
+            <p class="ci-files">@Resources.Ci_Validate_FilesRead: @string.Join(", ", Model.Result.Config.Files)</p>
+        }
+
+        @if (Model.Plan != null && Model.Plan.Created)
+        {
+            <h2>@string.Format(Resources.Ci_Validate_PipelineFor, Model.IsTag ? Resources.Ci_Validate_Tag : Resources.Ci_Validate_Branch, Model.Ref)</h2>
+            <p class="ci-summary">@string.Format(Resources.Ci_Validate_Jobs, Model.Plan.Jobs.Count, Model.Plan.Stages.Count) @Resources.Ci_Validate_ChangesNote</p>
+            <div class="ci-stages">
+                @foreach (var stage in Model.Plan.Stages)
+                {
+                    <div class="ci-stage">
+                        <h3>@stage</h3>
+                        @foreach (var planned in Model.Plan.Jobs.Where(j => j.Job.Stage == stage))
+                        {
+                            var job = planned.Job;
+                            <details class="ci-job">
+                                <summary>
+                                    <span class="ci-job-name">@job.Name</span>
+                                    @if (planned.When != "on_success") { <span class="ci-badge">@planned.When</span> }
+                                    @if (planned.AllowFailure) { <span class="ci-badge ci-badge-soft">@Resources.Ci_Validate_MayFail</span> }
+                                    @if (planned.Needs != null)
+                                    {
+                                        <span class="ci-needs">@(planned.Needs.Count == 0 ? Resources.Ci_Validate_StartsAtOnce : Resources.Ci_Validate_Needs + ": " + string.Join(", ", planned.Needs.Select(n => n.Job)))</span>
+                                    }
+                                </summary>
+                                <dl>
+                                    <dt>@Resources.Ci_Validate_DefinedIn</dt>
+                                    <dd>@Where(job.File, job.Line)</dd>
+                                    @Lines(Resources.Ci_Validate_BeforeScript, job.BeforeScript)
+                                    @Lines(Resources.Ci_Validate_Script, job.Script)
+                                    @Lines(Resources.Ci_Validate_AfterScript, job.AfterScript)
+                                    <dt>@Resources.Ci_Validate_Tags</dt>
+                                    <dd>@(job.Tags.Count == 0 ? Resources.Ci_Validate_Untagged : string.Join(", ", job.Tags))</dd>
+                                    @if (planned.Variables.Count > 0)
+                                    {
+                                        <dt>@Resources.Ci_Validate_Variables</dt>
+                                        <dd><pre class="ci-script">@string.Join("\n", planned.Variables.Select(v => v.Key + "=" + v.Value))</pre></dd>
+                                    }
+                                    @if (planned.Dependencies != null)
+                                    {
+                                        <dt>@Resources.Ci_Validate_Dependencies</dt>
+                                        <dd>@(planned.Dependencies.Count == 0 ? "-" : string.Join(", ", planned.Dependencies))</dd>
+                                    }
+                                    @if (job.Artifacts != null)
+                                    {
+                                        <dt>@Resources.Ci_Validate_Artifacts</dt>
+                                        <dd>
+                                            @string.Join(", ", job.Artifacts.Paths)
+                                            @if (job.Artifacts.When != "on_success") { <span class="ci-badge">@job.Artifacts.When</span> }
+                                            @if (job.Artifacts.ExpireIn != null) { <span class="ci-muted">expire_in: @job.Artifacts.ExpireIn</span> }
+                                        </dd>
+                                    }
+                                    @if (job.TimeoutSeconds.HasValue)
+                                    {
+                                        <dt>@Resources.Ci_Validate_Timeout</dt>
+                                        <dd>@Duration(job.TimeoutSeconds)</dd>
+                                    }
+                                    @if (job.Retry != null && job.Retry.Max > 0)
+                                    {
+                                        <dt>@Resources.Ci_Validate_Retry</dt>
+                                        <dd>@job.Retry.Max @(job.Retry.When.Count > 0 ? "(" + string.Join(", ", job.Retry.When) + ")" : "")</dd>
+                                    }
+                                    @if (job.Image != null)
+                                    {
+                                        <dt>@Resources.Ci_Validate_Image</dt>
+                                        <dd>@((string)job.Image["name"])</dd>
+                                    }
+                                </dl>
+                            </details>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </section>
+}

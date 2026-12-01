@@ -45,7 +45,20 @@
 
         @if (!string.IsNullOrEmpty(Model.Readme))
         {
-            <div class="markdown">@Html.MarkdownToHtml(Model.Readme)</div>
+            <div class="readme">
+                <div class="readme-header">
+                    <i class="fa fa-book"></i>
+                    <a href="@Url.Action("Blob", new { id = ViewBag.ID, encodedName = PathEncoder.Encode(Model.Branch), encodedPath = PathEncoder.Encode(Model.ReadmePath, allowSlash: true) })">@Model.ReadmeName</a>
+                </div>
+                @if (Model.ReadmeIsMarkdown)
+                {
+                    <div class="markdown">@Html.MarkdownToHtml(Model.Readme, (Guid)ViewBag.ID, Model.Branch, Model.Path)</div>
+                }
+                else
+                {
+                    <pre class="readme-text">@Model.Readme</pre>
+                }
+            </div>
         }
 
         <div class="pure-menu pure-menu-open pure-menu-horizontal repository-menu">
@@ -74,6 +87,6 @@
     </script>
 
     @if (!string.IsNullOrEmpty(Model.Readme)) {
-        <script>hljs.configure({ tabReplace: '    ' }); hljs.initHighlightingOnLoad();</script>
+        <script>hljs.initHighlightingOnLoad();</script>
     }
 }

@@ -79,7 +79,9 @@
         <Message Text="Setting up git $(GitVersion)" Importance="high" />
         <DownloadGit OutputFilename="$(GitPackagePath)" GitVersion="$(GitVersion)" GitArch="$(GitArchitecture)" Proxy="$(Proxy)" Condition=" !Exists('$(GitVersionDir)\bin\git.exe')" />
         <Exec Command="$(UnpackGit)" LogStandardErrorAsError="true" Condition=" !Exists('$(GitVersionDir)\bin\git.exe')" />
-        <Exec Command="$(GitVersionDir)\post-install.bat" LogStandardErrorAsError="true" IgnoreExitCode="true" Condition=" Exists('$(GitVersionDir)\post-install.bat')" /><!-- We must ignore the exit code because it always fails due to some bash problems. -->
+        <!-- post-install.bat always reports bash problems and deletes itself ("The batch file cannot be found"), so neither its
+             exit code nor its error output may fail the build (seen on a clean checkout: Bonobo building itself, 2026-11-28). -->
+        <Exec Command="&quot;$(GitVersionDir)\post-install.bat&quot;" LogStandardErrorAsError="false" IgnoreExitCode="true" Condition=" Exists('$(GitVersionDir)\post-install.bat')" />
     </Target>
   
     <Target Name="Build" DependsOnTargets="GetGit" />

@@ -1,0 +1,9 @@
+@model GroupEditModel
+@{
+    ViewBag.Title = Resources.Group_Edit_Title;
+}
+
+@Html.GroupBreadcrumbs(Model.Breadcrumbs, Resources.Group_Edit_Title, false)
+<h1>@Resources.Group_Edit_Title</h1>
+
+@Html.Partial("~/Views/Group/_GroupForm.cshtml", Model)

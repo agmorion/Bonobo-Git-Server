@@ -31,7 +31,7 @@ namespace Bonobo.Git.Server.Security
             }
 
             app.SetDefaultSignInAsAuthenticationType(CookieAuthenticationDefaults.AuthenticationType);
-            app.UseCookieAuthentication(new CookieAuthenticationOptions());
+            app.UseCookieAuthentication(new CookieAuthenticationOptions { CookieName = AuthCookieName });
             app.UseWsFederationAuthentication(new WsFederationAuthenticationOptions
             {
                 MetadataAddress = FederationSettings.MetadataAddress,

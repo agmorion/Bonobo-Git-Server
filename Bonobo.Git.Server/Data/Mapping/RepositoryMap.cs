@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.ModelConfiguration;
 
 namespace Bonobo.Git.Server.Data.Mapping
@@ -15,6 +15,11 @@ namespace Bonobo.Git.Server.Data.Mapping
 
         private void SetRelationships()
         {
+            HasOptional(t => t.RepositoryGroup)
+                .WithMany(t => t.Repositories)
+                .HasForeignKey(t => t.GroupId)
+                .WillCascadeOnDelete(false);
+
             HasMany(t => t.Teams)
                 .WithMany(t => t.Repositories)
                 .Map(m =>
@@ -49,6 +54,7 @@ namespace Bonobo.Git.Server.Data.Mapping
             Property(t => t.Id).HasColumnName("Id");
             Property(t => t.Name).HasColumnName("Name");
             Property(t => t.Group).HasColumnName("Group");
+            Property(t => t.GroupId).HasColumnName("Group_Id");
             Property(t => t.Description).HasColumnName("Description");
             Property(t => t.Anonymous).HasColumnName("Anonymous");
             Property(t => t.AuditPushUser).HasColumnName("AuditPushUser");

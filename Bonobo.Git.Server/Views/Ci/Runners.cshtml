@@ -1,0 +1,80 @@
+@model Bonobo.Git.Server.Controllers.CiRunnersModel
+@using Bonobo.Git.Server.Controllers
+@using Bonobo.Git.Server.Ci
+@using Bonobo.Git.Server.Data
+@{
+    var title = Model.Scope == CiRunnerScope.Instance ? Resources.Ci_Runners_Title : string.Format(Resources.Ci_Runners_TitleOf, Model.Name);
+    ViewBag.Title = title;
+    var intro = Model.Scope == CiRunnerScope.Repository ? Resources.Ci_Runners_IntroRepository
+        : Model.Scope == CiRunnerScope.Group ? Resources.Ci_Runners_IntroGroup
+        : Resources.Ci_Runners_IntroInstance;
+    var back = Model.Scope == CiRunnerScope.Repository ? Url.Action("Detail", "Repository", new { id = Model.RepositoryId })
+        : Model.Scope == CiRunnerScope.Group ? Url.Action("Detail", "Group", new { id = Model.GroupId })
+        : null;
+}
+<h1>@Resources.Ci_Runners_Title@if (Model.Name != null) {<text> <span class="ci-muted"><a href="@back">@Model.Name</a></span></text>}</h1>
+<p>@intro @Resources.Ci_Runners_What</p>
+<p class="ci-muted">@Resources.Ci_Runners_Trust</p>
+
+@if (Model.Created != null)
+{
+    var r = Model.Created;
+    var description = r.Runner.Description ?? ("runner-" + r.Runner.Id);
+    <div class="ci-result ci-result-ok ci-created" role="status">
+        <h2>@string.Format(Resources.Ci_Runners_Created, r.Runner.Id)</h2>
+        <p>@Resources.Ci_Runners_TokenOnce</p>
+        <pre class="ci-script" id="runner-token">@r.Token</pre>
+        <p>@Resources.Ci_Runners_RegisterWindows</p>
+        <pre class="ci-script">.\gitlab-runner.exe register --non-interactive --url "@Model.ServerUrl" --token "@r.Token" --executor shell --shell pwsh --description "@description"</pre>
+        <p>@Resources.Ci_Runners_RegisterLinux</p>
+        <pre class="ci-script">gitlab-runner register --non-interactive --url "@Model.ServerUrl" --token "@r.Token" --executor shell --description "@description"</pre>
+        <p class="ci-muted">@Resources.Ci_Runners_Certificate</p>
+    </div>
+}
+
+@if (Model.Runners.Count == 0)
+{
+    <p id="no-runners">@Resources.Ci_Runners_None</p>
+}
+else
+{
+    @Html.Partial("_RunnerTable", new CiRunnerTableModel { Page = Model, Runners = Model.Runners, ShowScope = Model.Scope == CiRunnerScope.Instance, Actions = true })
+}
+
+@if (Model.Scope != CiRunnerScope.Instance)
+{
+    <h2>@Resources.Ci_Runners_Inherited</h2>
+    <p class="ci-muted">@Resources.Ci_Runners_InheritedIntro</p>
+    if (Model.Inherited.Count == 0)
+    {
+        <p id="no-inherited">@Resources.Ci_Runners_None</p>
+    }
+    else
+    {
+        <div class="ci-inherited">@Html.Partial("_RunnerTable", new CiRunnerTableModel { Page = Model, Runners = Model.Inherited, ShowScope = true, Actions = false })</div>
+    }
+}
+
+<h2>@Resources.Ci_Runners_New</h2>
+@using (Html.BeginForm("CreateRunner", "Ci", new { repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form" }))
+{
+    @Html.AntiForgeryToken()
+    <fieldset>
+        <div class="pure-control-group">
+            <label for="description">@Resources.Ci_Runners_Description</label>
+            <input type="text" id="description" name="description" maxlength="255" />
+        </div>
+        <div class="pure-control-group">
+            <label for="tags">@Resources.Ci_Validate_Tags</label>
+            <input type="text" id="tags" name="tags" placeholder="windows, pwsh" />
+        </div>
+        <div class="pure-control-group">
+            <label for="maximumTimeoutMinutes">@Resources.Ci_Runners_MaxTimeout</label>
+            <input type="number" id="maximumTimeoutMinutes" name="maximumTimeoutMinutes" min="1" />
+        </div>
+        <div class="pure-controls">
+            <label for="runUntagged" class="pure-checkbox"><input type="checkbox" id="runUntagged" name="runUntagged" value="true" checked /> @Resources.Ci_Runners_RunUntagged</label>
+            <button type="submit" class="pure-button pure-button-primary">@Resources.Ci_Runners_Create</button>
+        </div>
+    </fieldset>
+}

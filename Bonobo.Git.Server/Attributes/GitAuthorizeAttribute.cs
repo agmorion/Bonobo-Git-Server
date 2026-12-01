@@ -1,4 +1,5 @@
-﻿using Bonobo.Git.Server.Data;
+﻿using Bonobo.Git.Server.App_Start;
+using Bonobo.Git.Server.Data;
 using Bonobo.Git.Server.Helpers;
 using Bonobo.Git.Server.Security;
 using Serilog;
@@ -14,6 +15,9 @@ namespace Bonobo.Git.Server
 {
     public class GitAuthorizeAttribute : AuthorizeAttribute
     {
+        /// <summary>Set for a CI job token: the id of the only repository it may pull.</summary>
+        public const string CiJobRepositoryClaim = "bonobo:ci-job-repository";
+
         [Dependency]
         public IMembershipService MembershipService { get; set; }
 
@@ -26,10 +30,44 @@ namespace Bonobo.Git.Server
         [Dependency]
         public IRepositoryRepository RepositoryRepository { get; set; }
 
+        [OptionalDependency]
+        public IRepositoryRedirectRepository RedirectRepository { get; set; }
+
+        [Dependency]
+        public Ci.CiService Ci { get; set; }
+
+        /// <summary>
+        /// Anonymous pull is allowed for the repository at the path, or for the repository an old
+        /// path redirects to (so anonymous clones of a moved public repository follow it).
+        /// </summary>
+        private bool AnonymousMayPull(string repoName)
+        {
+            if (RepositoryPermissionService.HasPermission(Guid.Empty, repoName, RepositoryAccessLevel.Pull))
+            {
+                return true;
+            }
+            if (RedirectRepository == null || string.IsNullOrEmpty(repoName) || RepositoryRepository.GetRepository(repoName) != null)
+            {
+                return false;
+            }
+            var id = RedirectRepository.Find(repoName);
+            return id.HasValue && RepositoryPermissionService.HasPermission(Guid.Empty, id.Value, RepositoryAccessLevel.Pull);
+        }
+
+        /// <summary>
+        /// The repository's full path from a git request path, e.g. "/app/tools/repo.git/info/refs"
+        /// gives "tools/repo".  Returns null if the path isn't a git URL.
+        /// </summary>
         public static string GetRepoPath(string path, string applicationPath)
         {
-            var repo = path.Replace(applicationPath, "").Replace("/", "");
-            return repo.Substring(0, repo.IndexOf(".git"));
+            var relative = path ?? "";
+            var app = (applicationPath ?? "").TrimEnd('/');
+            if (app.Length > 0 && relative.StartsWith(app + "/", StringComparison.OrdinalIgnoreCase))
+            {
+                relative = relative.Substring(app.Length);
+            }
+            string repositoryPath, endpoint;
+            return GitRoute.TryParse(relative, out repositoryPath, out endpoint) ? repositoryPath : null;
         }
 
         public override void OnAuthorization(System.Web.Mvc.AuthorizationContext filterContext)
@@ -41,7 +79,7 @@ namespace Bonobo.Git.Server
 
             HttpContextBase httpContext = filterContext.HttpContext;
 
-            string incomingRepoName = GetRepoPath(httpContext.Request.Path, httpContext.Request.ApplicationPath);
+            string incomingRepoName = GetRepoPath(httpContext.Request.Path, httpContext.Request.ApplicationPath) ?? "";
             string repoName = Repository.NormalizeRepositoryName(incomingRepoName, RepositoryRepository);
 
             // Add header to prevent redirection to login page even if we fail auth later (see IAuthenticationProvider.Configure)
@@ -60,7 +98,7 @@ namespace Bonobo.Git.Server
             if (String.IsNullOrEmpty(authHeader))
             {
                 // We don't have an auth header, but if we're doing an anonymous operation, that's OK
-                if (RepositoryPermissionService.HasPermission(Guid.Empty, repoName, RepositoryAccessLevel.Pull))
+                if (AnonymousMayPull(repoName))
                 {
                     // Allow this through.  If it turns out they're actually trying to do an anon push and that's not allowed for this repo
                     // then the GitController will reject them in there
@@ -101,6 +139,23 @@ namespace Bonobo.Git.Server
             string password = value.Substring(colonPosition + 1);
 
             Log.Verbose("GitAuth: Trying to auth user {username}", username);
+
+            if (username == Bonobo.Git.Server.Ci.CiTokens.JobTokenUser)
+            {
+                // A runner fetching the repository of the job it runs: pull on that repository only, while the job runs.
+                var job = Ci.RunningJobByToken(password);
+                if (job == null)
+                {
+                    Log.Warning("GitAuth: unknown or finished CI job token");
+                    return false;
+                }
+                httpContext.User = new ClaimsPrincipal(new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.Name, username),
+                    new Claim(CiJobRepositoryClaim, job.Pipeline.RepositoryId.ToString())
+                }));
+                return true;
+            }
 
             if (!String.IsNullOrEmpty(username) && !String.IsNullOrEmpty(password))
             {

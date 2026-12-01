@@ -8,25 +8,25 @@ namespace Bonobo.Git.Server.App_Start
     {
         public static void RegisterRoutes(RouteCollection routes)
         {
-            routes.MapRoute("SecureInfoRefs",
-                            "{repositoryName}.git/info/refs",
-                            new { controller = "Git", action = "SecureGetInfoRefs" },
-                            new { method = new HttpMethodConstraint("GET") });
+            // Git URLs come first, so "group/repo.git" is never taken for a controller and action.
+            // The repository path may include groups: "tools/build/scripts.git/info/refs".
+            routes.Add("SecureInfoRefs", new GitRoute(GitRoute.InfoRefs, "SecureGetInfoRefs", "GET"));
+            routes.Add("SecureUploadPack", new GitRoute(GitRoute.UploadPack, "SecureUploadPack", "POST"));
+            routes.Add("SecureReceivePack", new GitRoute(GitRoute.ReceivePack, "SecureReceivePack", "POST"));
+            routes.Add("GitBaseUrl", new GitRoute(GitRoute.BaseUrl, "GitUrl", "GET"));
 
-            routes.MapRoute("SecureUploadPack",
-                            "{repositoryName}.git/git-upload-pack",
-                            new { controller = "Git", action = "SecureUploadPack" },
-                            new { method = new HttpMethodConstraint("POST") });
-
-            routes.MapRoute("SecureReceivePack",
-                            "{repositoryName}.git/git-receive-pack",
-                            new { controller = "Git", action = "SecureReceivePack" },
-                            new { method = new HttpMethodConstraint("POST") });
-
-            routes.MapRoute("GitBaseUrl",
-                            "{repositoryName}.git",
-                            new { controller = "Git", action = "GitUrl" },
-                            new { method = new HttpMethodConstraint("GET") });
+            // The interface gitlab-runner calls (docs/design/runners.md).
+            routes.MapRoute("RunnerVerify", "api/v4/runners/verify", new { controller = "RunnerApi", action = "Verify" });
+            // gitlab-runner unregister: DELETE runners/managers for tokens created on a page, DELETE runners for older ones.
+            routes.MapRoute("RunnerUnregisterManager", "api/v4/runners/managers", new { controller = "RunnerApi", action = "UnregisterManager" });
+            routes.MapRoute("RunnerUnregister", "api/v4/runners", new { controller = "RunnerApi", action = "Unregister" });
+            routes.MapRoute("RunnerRequestJob", "api/v4/jobs/request", new { controller = "RunnerApi", action = "RequestJob" });
+            routes.MapRoute("RunnerTrace", "api/v4/jobs/{id}/trace", new { controller = "RunnerApi", action = "PatchTrace" }, new { id = @"\d+" });
+            routes.MapRoute("RunnerUploadArtifacts", "api/v4/jobs/{id}/artifacts", new { controller = "RunnerApi", action = "UploadArtifacts" },
+                new { id = @"\d+", method = new System.Web.Routing.HttpMethodConstraint("POST") });
+            routes.MapRoute("RunnerDownloadArtifacts", "api/v4/jobs/{id}/artifacts", new { controller = "RunnerApi", action = "DownloadArtifacts" },
+                new { id = @"\d+", method = new System.Web.Routing.HttpMethodConstraint("GET", "HEAD") });
+            routes.MapRoute("RunnerUpdateJob", "api/v4/jobs/{id}", new { controller = "RunnerApi", action = "UpdateJob" }, new { id = @"\d+" });
 
             routes.MapRoute("IndexRoute",
                             "{controller}/Index/",
@@ -43,7 +43,7 @@ namespace Bonobo.Git.Server.App_Start
             routes.MapRoute("RepositoryBlob",
                             "Repository/{id}/{encodedName}/Blob/{*encodedPath}",
                             new { controller = "Repository", action = "Blob" },
-                            new { id = @"\d+" });
+                            new { id = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" });
 
             routes.MapRoute("RepositoryRaw",
                             "Repository/{id}/{encodedName}/Raw/{*encodedPath}",
@@ -68,7 +68,7 @@ namespace Bonobo.Git.Server.App_Start
             routes.MapRoute("RepositoryHistory",
                 "Repository/{id}/{encodedName}/History/{*encodedPath}",
                 new { controller = "Repository", action = "History" },
-                            new { id = @"\d+" });
+                new { id = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" });
 
             routes.MapRoute("Repository",
                             "Repository/{id}/{action}/{reponame}",

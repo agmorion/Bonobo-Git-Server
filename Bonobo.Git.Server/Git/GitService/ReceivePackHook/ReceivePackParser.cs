@@ -1,19 +1,29 @@
-﻿using Ionic.Zlib;
-using LibGit2Sharp;
+﻿using Bonobo.Git.Server.Security;
+using Serilog;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web;
 
 namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook
 {
+    /// <summary>
+    /// Reads which references a push updates and runs the receive-pack hooks before and after git.
+    /// </summary>
+    /// <remarks>
+    /// The push arrives as a stream that can't be rewound, so only the commands at its start are read
+    /// (and kept, to pass on to git with the rest).  Which commits the push added is worked out
+    /// afterwards, from the repository (see <see cref="PushedCommits"/>), not from the pack data.
+    /// </remarks>
     public class ReceivePackParser : IGitService
     {
-        private readonly IGitService gitService;        
+        // "<old id> <new id> <reference>", ids of SHA-1 or SHA-256 repositories
+        private static readonly Regex Command = new Regex("^(?<old>[0-9a-f]{40}|[0-9a-f]{64}) (?<new>[0-9a-f]{40}|[0-9a-f]{64}) (?<ref>\\S+)$");
+
+        private readonly IGitService gitService;
         private readonly IHookReceivePack receivePackHandler;
         private readonly GitServiceResultParser resultParser;
 
@@ -24,305 +34,145 @@ namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook
             this.resultParser = resultParser;
         }
 
-        public void ExecuteServiceByName(string correlationId, string repositoryName, string serviceName, ExecutionOptions options, System.IO.Stream inStream, System.IO.Stream outStream)
+        public void ExecuteServiceByName(string correlationId, string repositoryName, string serviceName, ExecutionOptions options, Stream inStream, Stream outStream)
         {
-            ParsedReceivePack receivedPack = null;
-
-            if (serviceName == "receive-pack" && inStream.Length > 0)
+            if (serviceName != "receive-pack")
             {
-                // PARSING RECEIVE-PACK THAT IS OF THE FOLLOWING FORMAT: 
-                // (NEW LINES added for ease of reading)
-                // (LLLL is length of the line (expressed in HEX) until next LLLL value)
-                //
-                // LLLL------ REF LINE -----------\0------- OHTER DATA -----------
-                // LLLL------ REF LINE ----------------
-                // ...
-                // ...
-                // 0000PACK------- REST OF PACKAGE --------
-                //
-
-                var pktLines = new List<ReceivePackPktLine>();
-
-                var buff1 = new byte[1];
-                var buff4 = new byte[4];
-                var buff20 = new byte[20];
-                var buff16K = new byte[1024 * 16]; 
-
-                while (true)
-                {
-                    ReadStream(inStream, buff4);
-                    var len = Convert.ToInt32(Encoding.UTF8.GetString(buff4), 16);
-                    if (len == 0)
-                    {
-                        break;
-                    }
-                    len = len - buff4.Length;
-
-                    var accum = new LinkedList<byte>();
-
-                    while (len > 0)
-                    {
-                        len -= 1;
-                        ReadStream(inStream, buff1);
-                        if (buff1[0] == 0)
-                        {
-                            break;
-                        }
-                        accum.AddLast(buff1[0]);
-                    }
-                    if (len > 0)
-                    {
-                        inStream.Seek(len, SeekOrigin.Current);
-                    }
-                    var pktLine = Encoding.UTF8.GetString(accum.ToArray());
-                    var pktLineItems = pktLine.Split(' ');
-
-                    var fromCommit = pktLineItems[0];
-                    var toCommit = pktLineItems[1];
-                    var refName = pktLineItems[2];
-
-                    pktLines.Add(new ReceivePackPktLine(fromCommit, toCommit, refName));
-                }
-
-                // parse PACK contents
-                var packCommits = new List<ReceivePackCommit>();
-
-                // PACK format
-                // https://www.kernel.org/pub/software/scm/git/docs/technical/pack-format.html
-                // http://schacon.github.io/gitbook/7_the_packfile.html
-
-                if (inStream.Position < inStream.Length)
-                {
-                    ReadStream(inStream, buff4);
-                    if (Encoding.UTF8.GetString(buff4) != "PACK")
-                    {
-                        throw new Exception("Unexpected receive-pack 'PACK' content.");
-                    }
-                    ReadStream(inStream, buff4);
-                    Array.Reverse(buff4);
-                    var versionNum = BitConverter.ToInt32(buff4, 0);
-
-                    ReadStream(inStream, buff4);
-                    Array.Reverse(buff4);
-                    var numObjects = BitConverter.ToInt32(buff4, 0);
-
-                    while (numObjects > 0)
-                    {
-                        numObjects -= 1;
-
-                        ReadStream(inStream, buff1);
-                        var type = (GIT_OBJ_TYPE)((buff1[0] >> 4) & 7);
-                        long len = buff1[0] & 15;
-
-                        var shiftAmount = 4;
-                        while ((buff1[0] >> 7) == 1)
-                        {
-                            ReadStream(inStream, buff1);
-                            len = len | ((long)(buff1[0] & 127) << shiftAmount);
-
-                            shiftAmount += 7;
-                        }
-
-                        if (type == GIT_OBJ_TYPE.OBJ_REF_DELTA)
-                        {
-                            // read ref name
-                            ReadStream(inStream, buff20);
-                        }
-                        if (type == GIT_OBJ_TYPE.OBJ_OFS_DELTA)
-                        {
-                            // read negative offset
-                            ReadStream(inStream, buff1);
-                            while ((buff1[0] >> 7) == 1)
-                            {
-                                ReadStream(inStream, buff1);
-                            }
-                        }
-
-                        var origPosition = inStream.Position;
-                        long offsetVal = 0;
-
-                        using (var zlibStream = new ZlibStream(inStream, CompressionMode.Decompress, true))
-                        {
-                            // read compressed data max 16KB at a time
-                            var readRemaining = len;
-                            do
-                            {
-                                var bytesUncompressed = zlibStream.Read(buff16K, 0, buff16K.Length);
-                                readRemaining -= bytesUncompressed;
-                            } while (readRemaining > 0);
-
-                            if (type == GIT_OBJ_TYPE.OBJ_COMMIT)
-                            {
-                                var parsedCommit = ParseCommitDetails(buff16K, len);
-                                packCommits.Add(parsedCommit);
-                            }
-                            offsetVal = zlibStream.TotalIn;
-                        }
-                        // move back position a bit because ZLibStream reads more than needed for inflating
-                        inStream.Seek(origPosition + offsetVal, SeekOrigin.Begin);
-                    }
-                }
-                // -------------------
-
-                var user = HttpContext.Current.User.Username();
-                receivedPack = new ParsedReceivePack(correlationId, repositoryName, pktLines, user, DateTime.Now, packCommits);
-
-                inStream.Seek(0, SeekOrigin.Begin);
-
-                receivePackHandler.PrePackReceive(receivedPack);
+                gitService.ExecuteServiceByName(correlationId, repositoryName, serviceName, options, inStream, outStream);
+                return;
             }
 
-            GitExecutionResult execResult = null;
+            var updates = new List<ReceivePackPktLine>();
+            var request = ReadCommands(inStream, updates);
+
+            ParsedReceivePack receivedPack = null;
+            if (updates.Count > 0)
+            {
+                var user = HttpContext.Current == null ? null : HttpContext.Current.User.Username();
+                receivedPack = new ParsedReceivePack(correlationId, repositoryName, updates, user, DateTime.Now);
+                RunHook("before", repositoryName, () => receivePackHandler.PrePackReceive(receivedPack));
+            }
+
+            GitExecutionResult execResult;
             using (var capturedOutputStream = new MemoryStream())
             {
-                gitService.ExecuteServiceByName(correlationId, repositoryName, serviceName, options, inStream, new ReplicatingStream(outStream, capturedOutputStream));
+                gitService.ExecuteServiceByName(correlationId, repositoryName, serviceName, options, request, new ReplicatingStream(outStream, capturedOutputStream));
 
-                // parse captured output
                 capturedOutputStream.Seek(0, SeekOrigin.Begin);
                 execResult = resultParser.ParseResult(capturedOutputStream);
             }
 
-            if(receivedPack != null)
+            if (receivedPack != null)
             {
-                receivePackHandler.PostPackReceive(receivedPack, execResult);
+                RunHook("after", repositoryName, () => receivePackHandler.PostPackReceive(receivedPack, execResult));
             }
         }
 
-        [MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-        public ReceivePackCommit ParseCommitDetails(byte[] buff, long commitMsgLengthLong)
+        /// <summary>A hook that fails (e.g. the audit notes) is logged; it doesn't fail the push.</summary>
+        private static void RunHook(string when, string repositoryName, Action hook)
         {
-            if (commitMsgLengthLong > buff.Length)
+            try
             {
-                // buff at the moment is 16KB, should be enough for commit messages
-                // but break just in case this ever does happen so it could be addressed then
-                throw new Exception("Encountered unexpectedly large commit message");
+                hook();
             }
-            int commitMsgLength = (int)commitMsgLengthLong; // guaranteed no truncation because of above guard clause
-
-            var commitMsg = Encoding.UTF8.GetString(buff, 0, commitMsgLength);
-            string treeHash = null;
-            var parentHashes = new List<string>();
-            ReceivePackCommitSignature author = null;
-            ReceivePackCommitSignature committer = null;
-
-            var commitLines = commitMsg.Split('\n');
-
-            var commitHeadersEndIndex = 0;
-            foreach (var commitLine in commitLines)
+            catch (Exception e)
             {
-                commitHeadersEndIndex += 1;
-                
-                // Make sure we have safe default values in case the string is empty.
-                var commitHeaderType = "";
-                var commitHeaderData = "";
+                Log.Error(e, "Receive-pack hook {When} the push to {RepositoryName} failed", when, repositoryName);
+            }
+        }
 
-                // Find the index of the first space.
-                var firstSpace = commitLine.IndexOf(' ');
-                if (firstSpace < 0)
+        /// <summary>
+        /// Reads the commands (pkt-lines up to the first flush) at the start of a receive-pack request
+        /// and adds the reference updates among them to <paramref name="updates"/>.  Other lines
+        /// (capabilities, shallow lines, a push certificate's text) are skipped.
+        /// </summary>
+        /// <returns>A stream with the whole request again: the bytes read, then the rest.</returns>
+        public static Stream ReadCommands(Stream input, IList<ReceivePackPktLine> updates)
+        {
+            var read = new MemoryStream();
+            var lengthBytes = new byte[4];
+            while (ReadFully(input, lengthBytes, read))
+            {
+                int length;
+                if (!int.TryParse(Encoding.ASCII.GetString(lengthBytes), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out length) || length < 4)
                 {
-                    // Ensure that we always have a valid length for the type.
-                    firstSpace = commitLine.Length;
+                    break;   // the flush (0000) after the commands, or not a pkt-line: git will judge it
                 }
-
-                // Take everything up to the first space as the type.
-                commitHeaderType = commitLine.Substring(0, firstSpace);
-
-                // Data starts immediately following the space (if there is any).
-                var dataStart = firstSpace + 1;
-                if (dataStart < commitLine.Length)
+                var payload = new byte[length - 4];
+                if (!ReadFully(input, payload, read))
                 {
-                    commitHeaderData = commitLine.Substring(dataStart);
-                }
-
-                if (commitHeaderType == "tree")
-                {
-                    treeHash = commitHeaderData;
-                }
-                else if (commitHeaderType == "parent")
-                {
-                    parentHashes.Add(commitHeaderData);
-                }
-                else if (commitHeaderType == "author")
-                {
-                    author = ParseSignature(commitHeaderData);
-                }
-                else if (commitHeaderType == "committer")
-                {
-                    committer = ParseSignature(commitHeaderData);
-                }
-                else if (commitHeaderType == "")
-                {
-                    // The first empty type indicates the end of the headers.
                     break;
                 }
-                else
+                var line = Encoding.UTF8.GetString(payload);
+                var end = line.IndexOf('\0');   // the first line carries the capabilities after a NUL
+                line = (end >= 0 ? line.Substring(0, end) : line).TrimEnd('\n');
+                var match = Command.Match(line);
+                if (match.Success)
                 {
-                    // unrecognized header encountered, skip over it
+                    updates.Add(new ReceivePackPktLine(match.Groups["old"].Value, match.Groups["new"].Value, match.Groups["ref"].Value));
                 }
             }
+            read.Position = 0;
+            return new ConcatenatedStream(read, input);
+        }
 
-            var commitComment = string.Join("\n", commitLines.Skip(commitHeadersEndIndex).ToArray()).TrimEnd('\n');
-
-
-            // Compute commit hash
-            using (var sha1 = new SHA1CryptoServiceProvider())
+        /// <summary>Fills the buffer unless the input ends first; everything read is also copied to <paramref name="copy"/>.</summary>
+        private static bool ReadFully(Stream input, byte[] buffer, Stream copy)
+        {
+            var total = 0;
+            while (total < buffer.Length)
             {
-                var commitHashHeader = Encoding.UTF8.GetBytes(string.Format("commit {0}\0", commitMsgLength));
-
-                sha1.TransformBlock(commitHashHeader, 0, commitHashHeader.Length, commitHashHeader, 0);
-                sha1.TransformFinalBlock(buff, 0, commitMsgLength);
-
-                var commitHashBytes = sha1.Hash;
-
-                var sb = new StringBuilder();
-                foreach (byte b in commitHashBytes)
+                var count = input.Read(buffer, total, buffer.Length - total);
+                if (count == 0)
                 {
-                    var hex = b.ToString("x2");
-                    sb.Append(hex);
+                    break;
                 }
-                var commitHash = sb.ToString();
-
-                return new ReceivePackCommit(commitHash, treeHash, parentHashes,
-                    author, committer, commitComment);
+                copy.Write(buffer, total, count);
+                total += count;
             }
+            return total == buffer.Length;
         }
 
-        [MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-        public ReceivePackCommitSignature ParseSignature(string commitHeaderData)
+        /// <summary>A read-only stream that reads one stream to its end and then the other.</summary>
+        private sealed class ConcatenatedStream : Stream
         {
-            // Find the start and end markers of the email address.
-            var emailStart = commitHeaderData.IndexOf('<');
-            var emailEnd = commitHeaderData.IndexOf('>');
-            
-            // Leave out the trailing space.
-            var nameLength = emailStart - 1;
+            private readonly Stream first;
+            private readonly Stream second;
+            private bool firstDone;
 
-            // Leave out the starting bracket.
-            var emailLength = emailEnd - emailStart - 1;
-            
-            // Parse the name and email values.
-            var name = commitHeaderData.Substring(0, nameLength);
-            var email = commitHeaderData.Substring(emailStart + 1, emailLength);
-
-            // The rest of the string is the timestamp, it may include a timezone.
-            var timestampString = commitHeaderData.Substring(emailEnd + 2);
-            var timestampComponents = timestampString.Split(' ');
-
-            // Start with epoch in UTC, add the timestamp seconds.
-            var timestamp = new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero);
-            timestamp = timestamp.AddSeconds(long.Parse(timestampComponents[0]));
-
-            return new ReceivePackCommitSignature(name, email, timestamp);
-        }
-
-        [MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-        public void ReadStream(Stream s, byte[] buff)
-        {
-            var readBytes = s.Read(buff, 0, buff.Length);
-            if (readBytes != buff.Length)
+            public ConcatenatedStream(Stream first, Stream second)
             {
-                throw new Exception(string.Format("Expected to read {0} bytes, got {1}", buff.Length, readBytes));
+                this.first = first;
+                this.second = second;
             }
+
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                if (!firstDone)
+                {
+                    var n = first.Read(buffer, offset, count);
+                    if (n > 0 || count == 0)
+                    {
+                        return n;
+                    }
+                    firstDone = true;
+                }
+                return second.Read(buffer, offset, count);
+            }
+
+            public override bool CanRead { get { return true; } }
+            public override bool CanSeek { get { return false; } }
+            public override bool CanWrite { get { return false; } }
+            public override long Length { get { throw new NotSupportedException(); } }
+            public override long Position
+            {
+                get { throw new NotSupportedException(); }
+                set { throw new NotSupportedException(); }
+            }
+            public override void Flush() { }
+            public override long Seek(long offset, SeekOrigin origin) { throw new NotSupportedException(); }
+            public override void SetLength(long value) { throw new NotSupportedException(); }
+            public override void Write(byte[] buffer, int offset, int count) { throw new NotSupportedException(); }
         }
     }
 }

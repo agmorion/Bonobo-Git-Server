@@ -23,6 +23,7 @@ namespace Bonobo.Git.Server.Data
                     Id = repo.Id,
                     Name = repo.Name,
                     Group = repo.Group,
+                    GroupId = repo.GroupId,
                     Description = repo.Description,
                     AnonymousAccess = repo.Anonymous,
                     Users = repo.Users,
@@ -38,6 +39,7 @@ namespace Bonobo.Git.Server.Data
                     Id = repo.Id,
                     Name = repo.Name,
                     Group = repo.Group,
+                    GroupId = repo.GroupId,
                     Description = repo.Description,
                     AnonymousAccess = repo.AnonymousAccess,
                     Users = repo.Users.Select(user => user.ToModel()).ToArray(),
@@ -50,23 +52,39 @@ namespace Bonobo.Git.Server.Data
             }
         }
 
+        /// <summary>
+        /// Finds a repository by its full path: its name for a top-level repository, or its group
+        /// path and name ("tools/build/scripts") for one in a group.  Case-insensitive.
+        /// </summary>
         public RepositoryModel GetRepository(string name)
         {
             if (name == null) throw new ArgumentNullException("name");
+
+            Guid? groupId = null;
+            var repositoryName = name;
+            var slash = name.LastIndexOf('/');
+            if (slash >= 0)
+            {
+                var groupPath = name.Substring(0, slash);
+                repositoryName = name.Substring(slash + 1);
+                if (groupPath.Length == 0 || groupPath.StartsWith("/") || groupPath.EndsWith("/") || groupPath.Contains("//"))
+                {
+                    return null;
+                }
+                var group = new EFRepositoryGroupRepository { CreateContext = CreateContext }.GetGroupByPath(groupPath);
+                if (group == null)
+                {
+                    return null;
+                }
+                groupId = group.Id;
+            }
 
             /* The straight-forward solution of using FindFirstOrDefault with
              * string.Equal does not work. Even name.Equals with OrdinalIgnoreCase does not
              * as it seems to get translated into some specific SQL syntax and EF does not
              * provide case insensitive matching :( */
-            var repos = GetAllRepositories();
-            foreach (var repo in repos)
-            {
-                if (repo.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-                {
-                    return repo;
-                }
-            }
-            return null;
+            return GetAllRepositories().FirstOrDefault(repo =>
+                repo.GroupId == groupId && repo.Name.Equals(repositoryName, StringComparison.OrdinalIgnoreCase));
         }
 
         public RepositoryModel GetRepository(Guid id)
@@ -87,6 +105,9 @@ namespace Bonobo.Git.Server.Data
                     repo.Administrators.Clear();
                     repo.Users.Clear();
                     repo.Teams.Clear();
+                    // Remove redirects explicitly: SQLite doesn't enforce the ON DELETE CASCADE.
+                    db.RepositoryRedirects.RemoveRange(db.RepositoryRedirects.Where(r => r.RepositoryId == id));
+                    CiCleanup.DeleteForRepository(db, id);
                     db.Repositories.Remove(repo);
                     db.SaveChanges();
                 }
@@ -95,8 +116,22 @@ namespace Bonobo.Git.Server.Data
 
         public bool NameIsUnique(string newName, Guid ignoreRepoId)
         {
-            var repo = GetRepository(newName);
-            return repo == null || repo.Id == ignoreRepoId;
+            return NameIsUnique(newName, ignoreRepoId, null);
+        }
+
+        public bool NameIsUnique(string newName, Guid ignoreRepoId, Guid? groupId)
+        {
+            if (newName == null) return false;
+            // A group with the same path at that level would share the folder, so it counts as taken too.
+            if (GetAllRepositories().Any(r => r.GroupId == groupId && r.Id != ignoreRepoId && r.Name.Equals(newName, StringComparison.OrdinalIgnoreCase)))
+            {
+                return false;
+            }
+            using (var db = CreateContext())
+            {
+                var lower = newName.ToLower();
+                return !db.RepositoryGroups.Any(g => g.ParentId == groupId && g.Path.ToLower() == lower);
+            }
         }
 
         public bool Create(RepositoryModel model)
@@ -114,6 +149,7 @@ namespace Bonobo.Git.Server.Data
                     Name = model.Name,
                     Logo = model.Logo,
                     Group = model.Group,
+                    GroupId = model.GroupId,
                     Description = model.Description,
                     Anonymous = model.AnonymousAccess,
                     AllowAnonymousPush = model.AllowAnonymousPush,
@@ -137,7 +173,50 @@ namespace Bonobo.Git.Server.Data
                 {
                     return false;
                 }
+
+                // A new repository at an old path takes it over: old clones that used the path
+                // now reach this repository instead of being redirected.
+                var fullPath = model.GroupId.HasValue
+                    ? new EFRepositoryGroupRepository { CreateContext = CreateContext }.GetFullPath(model.GroupId.Value) + "/" + model.Name
+                    : model.Name;
+                var key = EFRepositoryRedirectRepository.Normalize(fullPath);
+                var stale = database.RepositoryRedirects.Where(r => r.OldPath == key).ToList();
+                if (stale.Count > 0)
+                {
+                    Log.Information("Repository {Path} created at an old path; its redirect is removed", fullPath);
+                    database.RepositoryRedirects.RemoveRange(stale);
+                    database.SaveChanges();
+                }
                 return true;
+            }
+        }
+
+        public bool SetLocation(Guid id, Guid? groupId, string name)
+        {
+            if (name == null) throw new ArgumentNullException(nameof(name));
+            using (var db = CreateContext())
+            {
+                var repo = db.Repositories.FirstOrDefault(r => r.Id == id);
+                if (repo == null)
+                {
+                    return false;
+                }
+                repo.GroupId = groupId;
+                repo.Name = name;
+                try
+                {
+                    db.SaveChanges();
+                    return true;
+                }
+                catch (DbUpdateException ex)
+                {
+                    Log.Warning(ex, "Failed to move repository {Id} to {Name} in group {Group}", id, name, groupId);
+                    return false;
+                }
+                catch (UpdateException)
+                {
+                    return false;
+                }
             }
         }
 
@@ -203,6 +282,7 @@ namespace Bonobo.Git.Server.Data
                 Id = item.Id,
                 Name = item.Name,
                 Group = item.Group,
+                GroupId = item.GroupId,
                 Description = item.Description,
                 AnonymousAccess = item.Anonymous,
                 Users = item.Users.Select(user => user.ToModel()).ToArray(),

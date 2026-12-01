@@ -31,5 +31,14 @@ namespace Bonobo.Git.Server.Security
 
         // Used by git clients as they don't have the GUID of the project
         bool HasPermission(Guid userId, string repositoryName, RepositoryAccessLevel requiredLevel);
+
+        // Repository groups.  Roles are inherited from parent groups; system administrators are Owner everywhere.
+        /// <summary>The user's effective role on a group, or null if they have none.</summary>
+        Data.GroupRole? GetGroupRole(Guid userId, Guid groupId);
+        /// <summary>The user's effective role on every group where they have one.</summary>
+        System.Collections.Generic.IDictionary<Guid, Data.GroupRole> GetGroupRoles(Guid userId);
+        bool HasGroupPermission(Guid userId, Guid groupId, Data.GroupRole requiredRole);
+        /// <summary>System administrators always; other named users when AllowUserGroupCreation is set.</summary>
+        bool HasCreateTopLevelGroupPermission(Guid userId);
     }
 }

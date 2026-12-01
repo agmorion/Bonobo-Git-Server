@@ -37,10 +37,18 @@ else
                 @Html.TextBoxFor(m => m.Name)
                 @Html.ValidationMessageFor(m => m.Name)
             </div>
-            <div class="pure-control-group">
-                @Html.LabelFor(m => m.Group)
-                @Html.TextBoxFor(m => m.Group, new { @class = "medium" })
-            </div>
+            @if (GroupFeature.IsEnabled)
+            {
+                @* Labels are converted into groups at startup; keep any that remain. *@
+                @Html.HiddenFor(m => m.Group)
+            }
+            else
+            {
+                <div class="pure-control-group">
+                    @Html.LabelFor(m => m.Group)
+                    @Html.TextBoxFor(m => m.Group, new { @class = "medium" })
+                </div>
+            }
             <div class="pure-control-group">
                 @Html.LabelFor(m => m.Description)
                     @Html.TextAreaFor(m => m.Description, new { @class = "medium" })
@@ -48,8 +56,8 @@ else
 
             <div class="pure-control-group">
                 @Html.LabelFor(m => m.Logo.PostedFile)
-                <input type="file" name="Logo.PostedFile" id="Logo_PostedFile" />
-                <sup>.png, .jpg, .jpeg, .gif</sup>
+                <input type="file" name="Logo.PostedFile" id="Logo_PostedFile" accept="@LogoImage.AcceptedFileTypes" />
+                <sup>@Resources.Logo_Hint</sup>
             </div>
 
             <div class="pure-control-group">

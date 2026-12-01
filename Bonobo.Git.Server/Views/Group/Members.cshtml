@@ -1,0 +1,135 @@
+@using Bonobo.Git.Server.Data
+@model GroupMembersModel
+@{
+    ViewBag.Title = Resources.Group_Members_Title;
+    var current = Model.Users.Select(m => new { Member = m, Kind = "user", Icon = "fa-user", Controller = "Account", Type = Resources.Group_Members_User })
+        .Concat(Model.Teams.Select(m => new { Member = m, Kind = "team", Icon = "fa-group", Controller = "Team", Type = Resources.Group_Members_Team }))
+        .ToList();
+}
+
+@Html.GroupBreadcrumbs(Model.Breadcrumbs, Resources.Group_Members_Title, false)
+<h1>@Resources.Group_Members_Title <span class="group-path">@Model.FullPath</span></h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="@(Model.IsError ? "summary-error" : "summary-success")"><p>@Model.Message</p></div>
+}
+
+<p class="hint">@Resources.Group_Members_Hint</p>
+
+@helper AddRow(IEnumerable<SelectListItem> candidates, string kind, string label, string addText, string noneText)
+{
+    <div class="group-member-add-row">
+        <span class="group-member-add-label">@label:</span>
+        @if (candidates.Any())
+        {
+            using (Html.BeginForm("Members", "Group", FormMethod.Post, new { @class = "pure-form inline-form" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="Id" value="@Model.Group.Id" />
+                <input type="hidden" name="Kind" value="@kind" />
+                @Html.DropDownList("MemberId", candidates, new { aria_label = label })
+                <span class="group-member-as">@Resources.Group_Members_As</span>
+                @Html.DropDownList("Role", GroupRoleNames.Options(GroupRole.Developer), new { aria_label = Resources.Group_Members_Role })
+                <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-plus-circle"></i> @addText</button>
+            }
+        }
+        else
+        {
+            <span class="empty-groups">@noneText</span>
+        }
+    </div>
+}
+
+<section class="group-member-section">
+    <h2>@Resources.Group_Members_Current</h2>
+    @if (current.Count == 0)
+    {
+        <p class="empty-groups">@Resources.Group_Members_NoMembers</p>
+    }
+    else
+    {
+        <table class="pure-table pure-table-horizontal group-member-table">
+            <thead>
+                <tr>
+                    <th>@Resources.Group_Members_Name</th>
+                    <th>@Resources.Group_Members_Role</th>
+                    <th><span class="sr-only">@Resources.Group_Members_Remove</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in current)
+                {
+                    <tr>
+                        <td>
+                            <i class="fa @row.Icon" title="@row.Type"></i>
+                            @Html.ActionLink(row.Member.Name, "Detail", row.Controller, new { id = row.Member.MemberId }, null)
+                            <span class="group-member-type">@row.Type</span>
+                        </td>
+                        <td>
+                            @using (Html.BeginForm("Members", "Group", FormMethod.Post, new { @class = "pure-form inline-form" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="Id" value="@Model.Group.Id" />
+                                <input type="hidden" name="Kind" value="@row.Kind" />
+                                <input type="hidden" name="MemberId" value="@row.Member.MemberId" />
+                                @Html.DropDownList("Role", GroupRoleNames.Options(row.Member.Role), new { aria_label = Resources.Group_Members_Role })
+                                <button type="submit" class="pure-button"><i class="fa fa-save"></i> @Resources.Group_Members_Change</button>
+                            }
+                        </td>
+                        <td class="group-member-remove">
+                            @using (Html.BeginForm("Members", "Group", FormMethod.Post, new { @class = "pure-form inline-form" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="Id" value="@Model.Group.Id" />
+                                <input type="hidden" name="Kind" value="@row.Kind" />
+                                <input type="hidden" name="MemberId" value="@row.Member.MemberId" />
+                                <input type="hidden" name="Role" value="" />
+                                <button type="submit" class="pure-button"><i class="fa fa-times"></i> @Resources.Group_Members_Remove</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+@if (Model.Inherited.Count > 0)
+{
+    <section class="group-member-section">
+        <h2>@Resources.Group_Members_Inherited</h2>
+        <p class="hint">@Resources.Group_Members_InheritedHint</p>
+        <table class="pure-table pure-table-horizontal group-member-table">
+            <thead>
+                <tr>
+                    <th>@Resources.Group_Members_Name</th>
+                    <th>@Resources.Group_Members_Role</th>
+                    <th>@Resources.Group_Members_From</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var member in Model.Inherited)
+                {
+                    var type = member.IsTeam ? Resources.Group_Members_Team : Resources.Group_Members_User;
+                    <tr>
+                        <td><i class="fa @(member.IsTeam ? "fa-group" : "fa-user")" title="@type"></i> @member.Name <span class="group-member-type">@type</span></td>
+                        <td><span class="role-badge">@Html.RoleName(member.Role)</span></td>
+                        <td>@Html.ActionLink(member.From.Name, "Detail", new { id = member.From.Id })</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+}
+
+<section class="group-member-add-panel">
+    <h2>@Resources.Group_Members_AddTitle</h2>
+    <p class="hint">@Resources.Group_Members_AddHint</p>
+    @AddRow(Model.OtherUsers, "user", Resources.Group_Members_User, Resources.Group_Members_AddUser, Resources.Group_Members_AllUsersAreMembers)
+    @AddRow(Model.OtherTeams, "team", Resources.Group_Members_Team, Resources.Group_Members_AddTeam, Resources.Group_Members_AllTeamsAreMembers)
+</section>
+
+<div class="pure-controls group-actions">
+    <a class="pure-button" href="@Url.Action("Detail", new { id = Model.Group.Id })"><i class="fa fa-long-arrow-left"></i> @Resources.Group_Form_Back</a>
+</div>

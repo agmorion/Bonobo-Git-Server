@@ -1,0 +1,63 @@
+@model GroupEditModel
+@{
+    bool isNew = Model.Id == Guid.Empty;
+}
+@using (Html.BeginForm(isNew ? "Create" : "Edit", "Group", FormMethod.Post, new { @class = "pure-form pure-form-aligned group-form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, Resources.Group_Form_Failure)
+    @Html.HiddenFor(m => m.Id)
+    @Html.HiddenFor(m => m.ParentId)
+
+    <fieldset>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.Name)
+            @Html.TextBoxFor(m => m.Name, new { @class = "medium", autofocus = "", maxlength = "255" })<em>*</em>
+            @Html.ValidationMessageFor(m => m.Name)
+        </div>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.Path)
+            <span class="path-prefix">@(string.IsNullOrEmpty(Model.ParentPath) ? "" : Model.ParentPath + "/")</span>
+            @if (isNew)
+            {
+                @Html.TextBoxFor(m => m.Path, new { @class = "medium", maxlength = "255", pattern = @"[\w.\-]*\w", data_autopath = "Name" })<em>*</em>
+            }
+            else
+            {
+                @Html.TextBoxFor(m => m.Path, new { @class = "medium", maxlength = "255", pattern = @"[\w.\-]*\w" })<em>*</em>
+            }
+            <i class="fa fa-info-circle" title="@Resources.Group_Path_Hint"></i>
+            @Html.ValidationMessageFor(m => m.Path)
+        </div>
+        @if (!isNew)
+        {
+            <p class="hint path-change-hint">@Resources.Group_Path_ChangeWarning</p>
+        }
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.Description)
+            @Html.TextAreaFor(m => m.Description, new { @class = "medium", maxlength = "255" })
+            @Html.ValidationMessageFor(m => m.Description)
+        </div>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.Icon)
+            @if (Model.ExistingIcon != null)
+            {
+                @Html.GroupAvatar(Model.Name, Model.ExistingIcon, "medium")
+            }
+            <input type="file" name="Icon" id="Icon" accept="@LogoImage.AcceptedFileTypes" />
+            <i class="fa fa-info-circle" title="@Resources.Logo_Hint"></i>
+            @Html.ValidationMessageFor(m => m.Icon)
+        </div>
+        @if (Model.ExistingIcon != null)
+        {
+            <div class="pure-control-group">
+                @Html.LabelFor(m => m.RemoveIcon)
+                @Html.CheckBoxFor(m => m.RemoveIcon)
+            </div>
+        }
+        <div class="pure-controls">
+            <a class="pure-button" href="@(isNew ? (Model.ParentId.HasValue ? Url.Action("Detail", new { id = Model.ParentId }) : Url.Action("Index")) : Url.Action("Detail", new { id = Model.Id }))"><i class="fa fa-long-arrow-left"></i> @Resources.Group_Form_Back</a>
+            <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-save"></i> @(isNew ? Resources.Group_Form_Create : Resources.Group_Form_Save)</button>
+        </div>
+    </fieldset>
+}

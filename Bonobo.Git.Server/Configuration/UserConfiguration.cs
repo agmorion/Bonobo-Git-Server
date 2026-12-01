@@ -13,6 +13,8 @@ namespace Bonobo.Git.Server.Configuration
         [XmlElement(ElementName = "Repositories")]
         public string RepositoryPath { get; set; }
         public bool AllowUserRepositoryCreation { get; set; }
+        /// <summary>Lets users who aren't system administrators create top-level repository groups.</summary>
+        public bool AllowUserGroupCreation { get; set; }
         public bool AllowPushToCreate { get; set; }
         public bool AllowAnonymousRegistration { get; set; }
         public string DefaultLanguage { get; set; }
@@ -23,6 +25,14 @@ namespace Bonobo.Git.Server.Configuration
         public bool IsCommitAuthorAvatarVisible { get; set; }
         public string LinksRegex { get; set; }
         public string LinksUrl { get; set; }
+        /// <summary>CI/CD switched off on the settings page (pushes start no pipelines, runners get no jobs).  Off by default, so CI is on.</summary>
+        public bool CiDisabled { get; set; }
+        /// <summary>The longest a CI job may run, and the timeout of jobs that don't set one; 0 means the default (60).</summary>
+        public int CiMaximumJobTimeoutMinutes { get; set; }
+        /// <summary>The largest artifacts archive a CI job may upload (MB); 0 means the default (100).</summary>
+        public int CiMaximumArtifactMegabytes { get; set; }
+        /// <summary>Days artifacts are kept when the job doesn't say; 0 means the default (30).</summary>
+        public int CiArtifactExpiryDays { get; set; }
 
         public string Repositories => PathResolver.Resolve(RepositoryPath);
 

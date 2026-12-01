@@ -60,6 +60,10 @@
         <div class="pure-controls">
             <label for="AllowAnonymousRegistration" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowAnonymousRegistration) @Model.GetType().GetDisplayValue("AllowAnonymousRegistration") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowAnonymousRegistration_Hint"></i></label>  
             <label for="AllowUserRepositoryCreation" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowUserRepositoryCreation) @Model.GetType().GetDisplayValue("AllowUserRepositoryCreation") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowUserRepositoryCreation_Hint"></i></label>            
+            @if (GroupFeature.IsEnabled)
+            {
+            <label for="AllowUserGroupCreation" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowUserGroupCreation) @Model.GetType().GetDisplayValue("AllowUserGroupCreation") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowUserGroupCreation_Hint"></i></label>
+            }
             <label for="AllowPushToCreate" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowPushToCreate) @Model.GetType().GetDisplayValue("AllowPushToCreate") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowPushToCreate_Hint"></i></label>
             <label for="AllowAnonymousPush" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowAnonymousPush) @Model.GetType().GetDisplayValue("AllowAnonymousPush")</label>
             <label for="IsCommitAuthorAvatarVisible" class="pure-checkbox">@Html.CheckBoxFor(m => m.IsCommitAuthorAvatarVisible) @Model.GetType().GetDisplayValue("IsCommitAuthorAvatarVisible")</label>
@@ -73,6 +77,35 @@
             @Html.LabelFor(m => m.LinksUrl)
             @Html.TextBoxFor(m => m.LinksUrl, new { @class = "medium", autofocus = "" })
             <i class="fa fa-info-circle" title="@Resources.Settings_Global_LinksUrl_Hint"></i>
+        </div>
+        <h2 class="settings-section">@Resources.Layout_Ci</h2>
+        <div class="pure-controls">
+            <label for="CiEnabled" class="pure-checkbox">@Html.CheckBoxFor(m => m.CiEnabled) @Model.GetType().GetDisplayValue("CiEnabled") <i class="fa fa-info-circle" title="@Resources.Settings_Global_CiEnabled_Hint"></i></label>
+            @if (!Bonobo.Git.Server.Ci.CiSettings.AllowedByWebConfig)
+            {
+                <p class="ci-muted">@Resources.Settings_Global_CiWebConfig</p>
+            }
+        </div>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.CiMaximumJobTimeoutMinutes)
+            @Html.TextBoxFor(m => m.CiMaximumJobTimeoutMinutes, new { type = "number", min = "1", max = "10080", @class = "short" })
+            <i class="fa fa-info-circle" title="@Resources.Settings_Global_CiMaximumJobTimeout_Hint"></i>
+            @Html.ValidationMessageFor(m => m.CiMaximumJobTimeoutMinutes)
+        </div>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.CiMaximumArtifactMegabytes)
+            @Html.TextBoxFor(m => m.CiMaximumArtifactMegabytes, new { type = "number", min = "1", max = "2047", @class = "short" })
+            <i class="fa fa-info-circle" title="@Resources.Settings_Global_CiMaximumArtifactSize_Hint"></i>
+            @Html.ValidationMessageFor(m => m.CiMaximumArtifactMegabytes)
+        </div>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.CiArtifactExpiryDays)
+            @Html.TextBoxFor(m => m.CiArtifactExpiryDays, new { type = "number", min = "1", max = "3650", @class = "short" })
+            <i class="fa fa-info-circle" title="@Resources.Settings_Global_CiArtifactExpiry_Hint"></i>
+            @Html.ValidationMessageFor(m => m.CiArtifactExpiryDays)
+        </div>
+        <div class="pure-controls">
+            <a href="@Url.Action("Key", "Ci")" id="ci-key-link"><i class="fa fa-key"></i> @Resources.Ci_Key_Title</a>
         </div>
         <div class="pure-controls">
             <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-save"></i> @Resources.Settings_Index_Save</button>

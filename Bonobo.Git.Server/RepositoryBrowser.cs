@@ -137,7 +137,7 @@ namespace Bonobo.Git.Server
             }
 
             var entry = commit[path];
-            if (entry == null)
+            if (entry == null || entry.TargetType != TreeEntryTargetType.Blob)
             {
                 return null;
             }
@@ -166,7 +166,7 @@ namespace Bonobo.Git.Server
                 model.Text = FileDisplayHandler.GetText(model.Data, encoding);
                 model.Encoding = encoding;
                 model.IsText = model.Text != null;
-                model.IsMarkdown = model.IsText && Path.GetExtension(path).Equals(".md", StringComparison.OrdinalIgnoreCase);
+                model.IsMarkdown = model.IsText && MarkdownRenderer.IsMarkdownFile(path);
             }
             model.TextBrush = FileDisplayHandler.GetBrush(path);
 
@@ -182,6 +182,21 @@ namespace Bonobo.Git.Server
             model.IsImage = FileDisplayHandler.IsImage(path);
 
             return model;
+        }
+
+        /// <summary>
+        /// True if <paramref name="path"/> is a folder at the given branch/tag/commit.
+        /// </summary>
+        public bool IsDirectory(string name, string path)
+        {
+            if (string.IsNullOrEmpty(path))
+            {
+                return true;
+            }
+            string referenceName;
+            var commit = GetCommitByName(name, out referenceName);
+            var entry = commit == null ? null : commit[path];
+            return entry != null && entry.TargetType == TreeEntryTargetType.Tree;
         }
 
         public RepositoryBlameModel GetBlame(string name, string path, out string referenceName)

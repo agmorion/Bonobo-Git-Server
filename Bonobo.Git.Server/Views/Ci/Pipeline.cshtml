@@ -1,0 +1,107 @@
+@model Bonobo.Git.Server.Controllers.CiPipelineModel
+@using Bonobo.Git.Server.Controllers
+@using Bonobo.Git.Server.Data
+@using Bonobo.Git.Server.Ci
+@{
+    var p = Model.Pipeline;
+    ViewBag.Title = Resources.Ci_Pipeline + " #" + p.Id;
+    var current = Model.Jobs.Where(j => !j.Retried).ToList();
+    var stages = current.GroupBy(j => j.StageIndex).OrderBy(g => g.Key).ToList();
+    var active = !CiStatus.IsFinished(p.Status) && p.Status != CiStatus.Manual;
+}
+<h1>@Resources.Ci_Pipeline #@p.Id @Html.Partial("_Status", p.Status)</h1>
+<p class="ci-pipeline-summary">
+    <a href="@Url.Action("Pipelines", "Ci", new { repository = Model.RepositoryPath })">@Model.RepositoryPath</a>
+    &middot; <i class="fa @(p.IsTag ? "fa-tag" : "fa-code-fork")"></i> @p.Ref
+    &middot; <code>@p.Sha.Substring(0, 8)</code> @CiFormat.Title(p.CommitMessage)
+    @if (p.UserName != null) {<text> &middot; @Resources.Ci_StartedBy: @p.UserName</text>}
+    &middot; @CiFormat.Time(p.Created)
+    @if (p.Started.HasValue) {<text> &middot; @Resources.Ci_Duration: @CiFormat.Duration(p.Started, p.Finished)</text>}
+    @if (p.CiFile != null) {<text> &middot; @p.CiFile</text>}
+</p>
+
+@if (Model.MayAct && active)
+{
+    using (Html.BeginForm("CancelPipeline", "Ci", new { id = p.Id }, FormMethod.Post, new { @class = "ci-actions" }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="pure-button"><i class="fa fa-ban"></i> @Resources.Ci_CancelPipeline</button>
+    }
+}
+
+@if (p.Error != null)
+{
+    <div class="ci-result ci-result-error" role="alert">
+        <h2>@Resources.Ci_Validate_Errors</h2>
+        <ul class="ci-messages">@foreach (var line in p.Error.Split('\n')) {<li>@line</li>}</ul>
+    </div>
+}
+@if (p.Warnings != null)
+{
+    <div class="ci-result ci-result-warning">
+        <h2>@Resources.Ci_Validate_Warnings</h2>
+        <ul class="ci-messages">@foreach (var line in p.Warnings.Split('\n')) {<li>@line</li>}</ul>
+    </div>
+}
+
+@if (stages.Count > 0)
+{
+    <div class="ci-stages">
+        @foreach (var stage in stages)
+        {
+            <div class="ci-stage">
+                <h3>@stage.First().Stage</h3>
+                @foreach (var job in stage)
+                {
+                    var attempts = Model.Jobs.Count(j => j.Name == job.Name);
+                    <div class="ci-job ci-job-row">
+                        <a href="@Url.Action("Job", "Ci", new { id = job.Id })" class="ci-job-link">
+                            @Html.Partial("_Status", job.Status)
+                            <span class="ci-job-name">@job.Name</span>
+                        </a>
+                        @if (job.AllowFailure && job.Status == CiStatus.Failed) { <span class="ci-badge ci-badge-soft">@Resources.Ci_Validate_MayFail</span> }
+                        @if (job.CancelRequested && job.Status == CiStatus.Running) { <span class="ci-badge ci-badge-soft" title="@Resources.Ci_CancelingNote">@Resources.Ci_Canceling</span> }
+                        @if (attempts > 1) { <span class="ci-muted" title="@Resources.Ci_Attempts">&times;@attempts</span> }
+                        @if (Model.MayAct)
+                        {
+                            if (job.Status == CiStatus.Manual)
+                            {
+                                using (Html.BeginForm("PlayJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="ci-icon-button" title="@Resources.Ci_Play"><i class="fa fa-play"></i></button>
+                                }
+                            }
+                            else if (CiStatus.IsFinished(job.Status) && job.Status != CiStatus.Skipped)
+                            {
+                                using (Html.BeginForm("RetryJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="ci-icon-button" title="@Resources.Ci_Retry"><i class="fa fa-refresh"></i></button>
+                                }
+                            }
+                            else if (job.Status == CiStatus.Running || job.Status == CiStatus.Pending)
+                            {
+                                using (Html.BeginForm("CancelJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="ci-icon-button" title="@Resources.Ci_Cancel"><i class="fa fa-ban"></i></button>
+                                }
+                            }
+                        }
+                        <div class="ci-needs">
+                            @{ var needs = CiService.NeededJobs(job); }
+                            @if (needs != null) { @(needs.Count == 0 ? Resources.Ci_Validate_StartsAtOnce : Resources.Ci_Validate_Needs + ": " + string.Join(", ", needs)) }
+                            @if (job.Started.HasValue) { <span>@CiFormat.Duration(job.Started, job.Finished)</span> }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}
+
+@if (active)
+{
+    <script>setTimeout(function () { location.reload(); }, 5000);</script>
+}

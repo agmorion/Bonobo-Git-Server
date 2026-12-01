@@ -1,0 +1,65 @@
+@model Bonobo.Git.Server.Controllers.CiKeyModel
+@{
+    ViewBag.Title = Resources.Ci_Key_Title;
+}
+<h1>@Resources.Ci_Key_Title</h1>
+<p>@Resources.Ci_Key_Intro</p>
+<p id="key-state">
+    @if (!Model.HasKey)
+    {
+        @Resources.Ci_Key_None
+    }
+    else if (Model.Unreadable > 0)
+    {
+        <span class="ci-result-error-text">@string.Format(Resources.Ci_Key_SomeUnreadable, Model.Unreadable, Model.Variables)</span>
+    }
+    else
+    {
+        <text>@string.Format(Resources.Ci_Key_Fine, Model.Variables)</text>
+    }
+</p>
+
+@if (Model.Error != null)
+{
+    <div class="ci-result ci-result-error" role="alert"><p id="key-error">@Model.Error</p></div>
+}
+@if (Model.Imported)
+{
+    <div class="summary-success" role="status"><p id="key-imported">@Resources.Ci_Key_Imported</p></div>
+}
+
+<h2>@Resources.Ci_Key_Export</h2>
+<p>@Resources.Ci_Key_ExportIntro</p>
+@using (Html.BeginForm("ExportKey", "Ci", FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form", id = "export-form" }))
+{
+    @Html.AntiForgeryToken()
+    <fieldset>
+        <div class="pure-control-group">
+            <label for="export-password">@Resources.Ci_Key_Password</label>
+            <input type="password" id="export-password" name="password" autocomplete="current-password" required />
+        </div>
+        <div class="pure-controls">
+            <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-download"></i> @Resources.Ci_Key_ExportButton</button>
+        </div>
+    </fieldset>
+}
+
+<h2>@Resources.Ci_Key_Import</h2>
+<p>@Resources.Ci_Key_ImportIntro</p>
+@using (Html.BeginForm("ImportKey", "Ci", FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form", id = "import-form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <fieldset>
+        <div class="pure-control-group">
+            <label for="keyFile">@Resources.Ci_Key_File</label>
+            <input type="file" id="keyFile" name="keyFile" required />
+        </div>
+        <div class="pure-control-group">
+            <label for="import-password">@Resources.Ci_Key_Password</label>
+            <input type="password" id="import-password" name="password" autocomplete="current-password" required />
+        </div>
+        <div class="pure-controls">
+            <button type="submit" class="pure-button"><i class="fa fa-upload"></i> @Resources.Ci_Key_ImportButton</button>
+        </div>
+    </fieldset>
+}

@@ -1,0 +1,11 @@
+@model Bonobo.Git.Server.Models.RepositoryDetailModel
+@* The group a new repository goes into: the top level (if allowed) or a group where the user is Maintainer or higher. *@
+@if (GroupFeature.IsEnabled && Model.AvailableGroups != null && Model.AvailableGroups.Any())
+{
+    <div class="pure-control-group">
+        @Html.LabelFor(m => m.GroupId)
+        @Html.DropDownListFor(m => m.GroupId, Model.AvailableGroups, new { @class = "medium" })
+        <i class="fa fa-info-circle" title="@Resources.Group_Repository_GroupHint"></i>
+        @Html.ValidationMessageFor(m => m.GroupId)
+    </div>
+}

@@ -2559,5 +2559,3353 @@ namespace Bonobo.Git.Server.App_GlobalResources {
                 return ResourceManager.GetString("Yes", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Groups.
+        /// </summary>
+        public static string Group_Index_Title {
+            get {
+                return ResourceManager.GetString("Group_Index_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New group.
+        /// </summary>
+        public static string Group_Index_CreateNew {
+            get {
+                return ResourceManager.GetString("Group_Index_CreateNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no groups you can see yet..
+        /// </summary>
+        public static string Group_Index_None {
+            get {
+                return ResourceManager.GetString("Group_Index_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New group.
+        /// </summary>
+        public static string Group_Create_Title {
+            get {
+                return ResourceManager.GetString("Group_Create_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New subgroup.
+        /// </summary>
+        public static string Group_Create_SubgroupTitle {
+            get {
+                return ResourceManager.GetString("Group_Create_SubgroupTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group was created..
+        /// </summary>
+        public static string Group_Create_Success {
+            get {
+                return ResourceManager.GetString("Group_Create_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit group.
+        /// </summary>
+        public static string Group_Edit_Title {
+            get {
+                return ResourceManager.GetString("Group_Edit_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group was saved..
+        /// </summary>
+        public static string Group_Edit_Success {
+            get {
+                return ResourceManager.GetString("Group_Edit_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group was deleted..
+        /// </summary>
+        public static string Group_Delete_Success {
+            get {
+                return ResourceManager.GetString("Group_Delete_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only an empty group can be deleted. Move or delete its subgroups and repositorie.
+        /// </summary>
+        public static string Group_Delete_NotEmpty {
+            get {
+                return ResourceManager.GetString("Group_Delete_NotEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Subgroups and repositories.
+        /// </summary>
+        public static string Group_Detail_Contents {
+            get {
+                return ResourceManager.GetString("Group_Detail_Contents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This group has no subgroups or repositories you can see..
+        /// </summary>
+        public static string Group_Detail_Empty {
+            get {
+                return ResourceManager.GetString("Group_Detail_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New repository.
+        /// </summary>
+        public static string Group_Detail_NewRepository {
+            get {
+                return ResourceManager.GetString("Group_Detail_NewRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New subgroup.
+        /// </summary>
+        public static string Group_Detail_NewSubgroup {
+            get {
+                return ResourceManager.GetString("Group_Detail_NewSubgroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Members.
+        /// </summary>
+        public static string Group_Detail_Members {
+            get {
+                return ResourceManager.GetString("Group_Detail_Members", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit.
+        /// </summary>
+        public static string Group_Detail_Edit {
+            get {
+                return ResourceManager.GetString("Group_Detail_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string Group_Detail_Delete {
+            get {
+                return ResourceManager.GetString("Group_Detail_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Members of the parent groups also have their roles here..
+        /// </summary>
+        public static string Group_Detail_InheritedHint {
+            get {
+                return ResourceManager.GetString("Group_Detail_InheritedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        public static string Group_Form_Back {
+            get {
+                return ResourceManager.GetString("Group_Form_Back", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create group.
+        /// </summary>
+        public static string Group_Form_Create {
+            get {
+                return ResourceManager.GetString("Group_Form_Create", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string Group_Form_Save {
+            get {
+                return ResourceManager.GetString("Group_Form_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group could not be saved..
+        /// </summary>
+        public static string Group_Form_Failure {
+            get {
+                return ResourceManager.GetString("Group_Form_Failure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Group_Name {
+            get {
+                return ResourceManager.GetString("Group_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Path.
+        /// </summary>
+        public static string Group_Path {
+            get {
+                return ResourceManager.GetString("Group_Path", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description.
+        /// </summary>
+        public static string Group_Description {
+            get {
+                return ResourceManager.GetString("Group_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon.
+        /// </summary>
+        public static string Group_Icon {
+            get {
+                return ResourceManager.GetString("Group_Icon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove icon.
+        /// </summary>
+        public static string Group_RemoveIcon {
+            get {
+                return ResourceManager.GetString("Group_RemoveIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Part of the git URLs and folder names of everything in the group. Letters, digit.
+        /// </summary>
+        public static string Group_Path_Hint {
+            get {
+                return ResourceManager.GetString("Group_Path_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changing the path changes git URLs; it will come with moving and renaming groups.
+        /// </summary>
+        public static string Group_Path_ChangeLater {
+            get {
+                return ResourceManager.GetString("Group_Path_ChangeLater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use only letters, digits, '_', '-' and '.'. The path must end in a letter, digit.
+        /// </summary>
+        public static string Group_Path_Invalid {
+            get {
+                return ResourceManager.GetString("Group_Path_Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A group or repository with that path already exists here..
+        /// </summary>
+        public static string Group_Path_InUse {
+            get {
+                return ResourceManager.GetString("Group_Path_InUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Groups can be nested at most 20 levels deep..
+        /// </summary>
+        public static string Group_TooDeep {
+            get {
+                return ResourceManager.GetString("Group_TooDeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group no longer exists..
+        /// </summary>
+        public static string Group_NotFound {
+            get {
+                return ResourceManager.GetString("Group_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Members.
+        /// </summary>
+        public static string Group_Members_Title {
+            get {
+                return ResourceManager.GetString("Group_Members_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reporters can pull, Developers can also push, Maintainers can also administer an.
+        /// </summary>
+        public static string Group_Members_Hint {
+            get {
+                return ResourceManager.GetString("Group_Members_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Users.
+        /// </summary>
+        public static string Group_Members_Users {
+            get {
+                return ResourceManager.GetString("Group_Members_Users", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teams.
+        /// </summary>
+        public static string Group_Members_Teams {
+            get {
+                return ResourceManager.GetString("Group_Members_Teams", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No users have a role on this group itself..
+        /// </summary>
+        public static string Group_Members_NoUsers {
+            get {
+                return ResourceManager.GetString("Group_Members_NoUsers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No teams have a role on this group itself..
+        /// </summary>
+        public static string Group_Members_NoTeams {
+            get {
+                return ResourceManager.GetString("Group_Members_NoTeams", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add user.
+        /// </summary>
+        public static string Group_Members_AddUser {
+            get {
+                return ResourceManager.GetString("Group_Members_AddUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add team.
+        /// </summary>
+        public static string Group_Members_AddTeam {
+            get {
+                return ResourceManager.GetString("Group_Members_AddTeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Role.
+        /// </summary>
+        public static string Group_Members_Role {
+            get {
+                return ResourceManager.GetString("Group_Members_Role", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change.
+        /// </summary>
+        public static string Group_Members_Change {
+            get {
+                return ResourceManager.GetString("Group_Members_Change", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string Group_Members_Remove {
+            get {
+                return ResourceManager.GetString("Group_Members_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The members were saved..
+        /// </summary>
+        public static string Group_Members_Saved {
+            get {
+                return ResourceManager.GetString("Group_Members_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That user or team no longer exists..
+        /// </summary>
+        public static string Group_Members_NotFound {
+            get {
+                return ResourceManager.GetString("Group_Members_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A top-level group needs at least one Owner. Make someone else an Owner first..
+        /// </summary>
+        public static string Group_Members_LastOwner {
+            get {
+                return ResourceManager.GetString("Group_Members_LastOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From parent groups.
+        /// </summary>
+        public static string Group_Members_Inherited {
+            get {
+                return ResourceManager.GetString("Group_Members_Inherited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from.
+        /// </summary>
+        public static string Group_Members_From {
+            get {
+                return ResourceManager.GetString("Group_Members_From", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reporter.
+        /// </summary>
+        public static string Group_Role_Reporter {
+            get {
+                return ResourceManager.GetString("Group_Role_Reporter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Developer.
+        /// </summary>
+        public static string Group_Role_Developer {
+            get {
+                return ResourceManager.GetString("Group_Role_Developer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maintainer.
+        /// </summary>
+        public static string Group_Role_Maintainer {
+            get {
+                return ResourceManager.GetString("Group_Role_Maintainer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Owner.
+        /// </summary>
+        public static string Group_Role_Owner {
+            get {
+                return ResourceManager.GetString("Group_Role_Owner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group.
+        /// </summary>
+        public static string Group_Repository_Group {
+            get {
+                return ResourceManager.GetString("Group_Repository_Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (no group).
+        /// </summary>
+        public static string Group_Repository_TopLevel {
+            get {
+                return ResourceManager.GetString("Group_Repository_TopLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The repository's git URL starts with the group's path. You can choose groups whe.
+        /// </summary>
+        public static string Group_Repository_GroupHint {
+            get {
+                return ResourceManager.GetString("Group_Repository_GroupHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide contents.
+        /// </summary>
+        public static string Group_Tree_Toggle {
+            get {
+                return ResourceManager.GetString("Group_Tree_Toggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expand all.
+        /// </summary>
+        public static string Group_Tree_ExpandAll {
+            get {
+                return ResourceManager.GetString("Group_Tree_ExpandAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Collapse all.
+        /// </summary>
+        public static string Group_Tree_CollapseAll {
+            get {
+                return ResourceManager.GetString("Group_Tree_CollapseAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Subgroups and repositories you can see.
+        /// </summary>
+        public static string Group_Tree_Counts {
+            get {
+                return ResourceManager.GetString("Group_Tree_Counts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repository.
+        /// </summary>
+        public static string Group_Tree_Repository {
+            get {
+                return ResourceManager.GetString("Group_Tree_Repository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG, JPG, GIF, BMP, TIFF or ICO, up to 1 MiB. Larger images are scaled down to f.
+        /// </summary>
+        public static string Logo_Hint {
+            get {
+                return ResourceManager.GetString("Logo_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The image is larger than 1 MiB..
+        /// </summary>
+        public static string Logo_TooLarge {
+            get {
+                return ResourceManager.GetString("Logo_TooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file isn't a supported image. Use PNG, JPG, GIF, BMP, TIFF or ICO..
+        /// </summary>
+        public static string Logo_NotASupportedImage {
+            get {
+                return ResourceManager.GetString("Logo_NotASupportedImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow users to create top-level groups.
+        /// </summary>
+        public static string Settings_Global_AllowUserGroupCreation {
+            get {
+                return ResourceManager.GetString("Settings_Global_AllowUserGroupCreation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Users who create a top-level group become its Owner. System administrators can a.
+        /// </summary>
+        public static string Settings_Global_AllowUserGroupCreation_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_AllowUserGroupCreation_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move repository.
+        /// </summary>
+        public static string Move_Repository_Title {
+            get {
+                return ResourceManager.GetString("Move_Repository_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move.
+        /// </summary>
+        public static string Move_Repository_Button {
+            get {
+                return ResourceManager.GetString("Move_Repository_Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move to.
+        /// </summary>
+        public static string Move_Destination {
+            get {
+                return ResourceManager.GetString("Move_Destination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move.
+        /// </summary>
+        public static string Move_Submit {
+            get {
+                return ResourceManager.GetString("Move_Submit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The repository was moved. Its old git URL redirects to the new one..
+        /// </summary>
+        public static string Move_Success {
+            get {
+                return ResourceManager.GetString("Move_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moving changes the repository's git URL. Existing clones keep working: git is re.
+        /// </summary>
+        public static string Move_RedirectHint {
+            get {
+                return ResourceManager.GetString("Move_RedirectHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is nowhere you can move this to. You need the Maintainer role (Owner for g.
+        /// </summary>
+        public static string Move_NoDestinations {
+            get {
+                return ResourceManager.GetString("Move_NoDestinations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The name has invalid characters..
+        /// </summary>
+        public static string Move_InvalidName {
+            get {
+                return ResourceManager.GetString("Move_InvalidName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A repository or group with that name already exists there..
+        /// </summary>
+        public static string Move_NameInUse {
+            get {
+                return ResourceManager.GetString("Move_NameInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A group can't be moved into itself or one of its subgroups..
+        /// </summary>
+        public static string Move_WouldCreateCycle {
+            get {
+                return ResourceManager.GetString("Move_WouldCreateCycle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A folder with that name already exists in the repositories folder. Remove or ren.
+        /// </summary>
+        public static string Move_FolderInUse {
+            get {
+                return ResourceManager.GetString("Move_FolderInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The folder couldn't be moved, perhaps because a file in it is in use. Nothing wa.
+        /// </summary>
+        public static string Move_FolderError {
+            get {
+                return ResourceManager.GetString("Move_FolderError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The repository or group no longer exists..
+        /// </summary>
+        public static string Move_NotFound {
+            get {
+                return ResourceManager.GetString("Move_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Old paths.
+        /// </summary>
+        public static string Move_OldPaths_Title {
+            get {
+                return ResourceManager.GetString("Move_OldPaths_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Git URLs this repository used to have. They redirect here, so existing clones ke.
+        /// </summary>
+        public static string Move_OldPaths_Hint {
+            get {
+                return ResourceManager.GetString("Move_OldPaths_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string Move_OldPaths_Remove {
+            get {
+                return ResourceManager.GetString("Move_OldPaths_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clones that still use this URL will stop working..
+        /// </summary>
+        public static string Move_OldPaths_RemoveHint {
+            get {
+                return ResourceManager.GetString("Move_OldPaths_RemoveHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move.
+        /// </summary>
+        public static string Group_Detail_Move {
+            get {
+                return ResourceManager.GetString("Group_Detail_Move", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move group.
+        /// </summary>
+        public static string Group_Move_Title {
+            get {
+                return ResourceManager.GetString("Group_Move_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (top level).
+        /// </summary>
+        public static string Group_Move_TopLevel {
+            get {
+                return ResourceManager.GetString("Group_Move_TopLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moving a group changes the git URLs of everything in it. Existing clones keep wo.
+        /// </summary>
+        public static string Group_Move_Hint {
+            get {
+                return ResourceManager.GetString("Group_Move_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group was moved. Old git URLs redirect to the new ones..
+        /// </summary>
+        public static string Group_Move_Success {
+            get {
+                return ResourceManager.GetString("Group_Move_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changing the path changes the git URLs of everything in this group. Existing clo.
+        /// </summary>
+        public static string Group_Path_ChangeWarning {
+            get {
+                return ResourceManager.GetString("Group_Path_ChangeWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The resulting folder path would be too long for Windows. Use a shorter name or p.
+        /// </summary>
+        public static string Path_TooLong {
+            get {
+                return ResourceManager.GetString("Path_TooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Members of this group.
+        /// </summary>
+        public static string Group_Members_Current {
+            get {
+                return ResourceManager.GetString("Group_Members_Current", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No users or teams have a role on this group itself..
+        /// </summary>
+        public static string Group_Members_NoMembers {
+            get {
+                return ResourceManager.GetString("Group_Members_NoMembers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Group_Members_Name {
+            get {
+                return ResourceManager.GetString("Group_Members_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add members.
+        /// </summary>
+        public static string Group_Members_AddTitle {
+            get {
+                return ResourceManager.GetString("Group_Members_AddTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give a user or a team a role on this group..
+        /// </summary>
+        public static string Group_Members_AddHint {
+            get {
+                return ResourceManager.GetString("Group_Members_AddHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User.
+        /// </summary>
+        public static string Group_Members_User {
+            get {
+                return ResourceManager.GetString("Group_Members_User", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Team.
+        /// </summary>
+        public static string Group_Members_Team {
+            get {
+                return ResourceManager.GetString("Group_Members_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every user already has a role on this group..
+        /// </summary>
+        public static string Group_Members_AllUsersAreMembers {
+            get {
+                return ResourceManager.GetString("Group_Members_AllUsersAreMembers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every team already has a role on this group..
+        /// </summary>
+        public static string Group_Members_AllTeamsAreMembers {
+            get {
+                return ResourceManager.GetString("Group_Members_AllTeamsAreMembers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These roles come from parent groups and also apply here.  Change them on the gro.
+        /// </summary>
+        public static string Group_Members_InheritedHint {
+            get {
+                return ResourceManager.GetString("Group_Members_InheritedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to as.
+        /// </summary>
+        public static string Group_Members_As {
+            get {
+                return ResourceManager.GetString("Group_Members_As", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing is selected..
+        /// </summary>
+        public static string BatchMove_NothingSelected {
+            get {
+                return ResourceManager.GetString("BatchMove_NothingSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The destination group doesn't exist, or you can't see it..
+        /// </summary>
+        public static string BatchMove_DestinationNotFound {
+            get {
+                return ResourceManager.GetString("BatchMove_DestinationNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You aren't allowed to move this..
+        /// </summary>
+        public static string BatchMove_NotAllowed {
+            get {
+                return ResourceManager.GetString("BatchMove_NotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You aren't allowed to put repositories there (that needs Maintainer on the group.
+        /// </summary>
+        public static string BatchMove_DestinationNotAllowedForRepositories {
+            get {
+                return ResourceManager.GetString("BatchMove_DestinationNotAllowedForRepositories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You aren't allowed to put groups there (that needs Owner on the group, or for th.
+        /// </summary>
+        public static string BatchMove_DestinationNotAllowedForGroups {
+            get {
+                return ResourceManager.GetString("BatchMove_DestinationNotAllowedForGroups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another selected item has the same name, and both would end up in the same place.
+        /// </summary>
+        public static string BatchMove_SameNameInSelection {
+            get {
+                return ResourceManager.GetString("BatchMove_SameNameInSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Everything selected is already there..
+        /// </summary>
+        public static string BatchMove_NothingToMove {
+            get {
+                return ResourceManager.GetString("BatchMove_NothingToMove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select {0}.
+        /// </summary>
+        public static string BatchMove_SelectItem {
+            get {
+                return ResourceManager.GetString("BatchMove_SelectItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} selected.
+        /// </summary>
+        public static string BatchMove_SelectedCount {
+            get {
+                return ResourceManager.GetString("BatchMove_SelectedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move selected....
+        /// </summary>
+        public static string BatchMove_MoveSelected {
+            get {
+                return ResourceManager.GetString("BatchMove_MoveSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear selection.
+        /// </summary>
+        public static string BatchMove_ClearSelection {
+            get {
+                return ResourceManager.GetString("BatchMove_ClearSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To move repositories and groups, select them with the checkboxes (or Ctrl+click .
+        /// </summary>
+        public static string BatchMove_Help {
+            get {
+                return ResourceManager.GetString("BatchMove_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move selected items.
+        /// </summary>
+        public static string BatchMove_PickTitle {
+            get {
+                return ResourceManager.GetString("BatchMove_PickTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move to.
+        /// </summary>
+        public static string BatchMove_Destination {
+            get {
+                return ResourceManager.GetString("BatchMove_Destination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is nowhere you are allowed to move these items..
+        /// </summary>
+        public static string BatchMove_NoDestinations {
+            get {
+                return ResourceManager.GetString("BatchMove_NoDestinations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Continue.
+        /// </summary>
+        public static string BatchMove_Continue {
+            get {
+                return ResourceManager.GetString("BatchMove_Continue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string BatchMove_Cancel {
+            get {
+                return ResourceManager.GetString("BatchMove_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move to {0}.
+        /// </summary>
+        public static string BatchMove_ConfirmTitle {
+            get {
+                return ResourceManager.GetString("BatchMove_ConfirmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The git URLs change as shown.  The old URLs keep working: git is redirected to t.
+        /// </summary>
+        public static string BatchMove_ConfirmHint {
+            get {
+                return ResourceManager.GetString("BatchMove_ConfirmHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item.
+        /// </summary>
+        public static string BatchMove_Item {
+            get {
+                return ResourceManager.GetString("BatchMove_Item", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Old URL.
+        /// </summary>
+        public static string BatchMove_OldUrl {
+            get {
+                return ResourceManager.GetString("BatchMove_OldUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New URL.
+        /// </summary>
+        public static string BatchMove_NewUrl {
+            get {
+                return ResourceManager.GetString("BatchMove_NewUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to with {0} repositories inside.
+        /// </summary>
+        public static string BatchMove_RepositoriesInside {
+            get {
+                return ResourceManager.GetString("BatchMove_RepositoriesInside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These selected items are inside a selected group and move with it:.
+        /// </summary>
+        public static string BatchMove_MovingWithGroup {
+            get {
+                return ResourceManager.GetString("BatchMove_MovingWithGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These selected items are already there and stay as they are:.
+        /// </summary>
+        public static string BatchMove_AlreadyThere {
+            get {
+                return ResourceManager.GetString("BatchMove_AlreadyThere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing has been moved, because of these problems:.
+        /// </summary>
+        public static string BatchMove_Problems {
+            get {
+                return ResourceManager.GetString("BatchMove_Problems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move.
+        /// </summary>
+        public static string BatchMove_Confirm {
+            get {
+                return ResourceManager.GetString("BatchMove_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moving....
+        /// </summary>
+        public static string BatchMove_Moving {
+            get {
+                return ResourceManager.GetString("BatchMove_Moving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moved {0} of {1} items..
+        /// </summary>
+        public static string BatchMove_Done {
+            get {
+                return ResourceManager.GetString("BatchMove_Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These items were not moved (the ones listed before them were):.
+        /// </summary>
+        public static string BatchMove_NotMoved {
+            get {
+                return ResourceManager.GetString("BatchMove_NotMoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        public static string BatchMove_Close {
+            get {
+                return ResourceManager.GetString("BatchMove_Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drop here to move to the top level.
+        /// </summary>
+        public static string BatchMove_DropTopLevel {
+            get {
+                return ResourceManager.GetString("BatchMove_DropTopLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something went wrong.  Reload the page to see what was moved..
+        /// </summary>
+        public static string BatchMove_Failed {
+            get {
+                return ResourceManager.GetString("BatchMove_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group.
+        /// </summary>
+        public static string BatchMove_Group {
+            get {
+                return ResourceManager.GetString("BatchMove_Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to with 1 repository inside.
+        /// </summary>
+        public static string BatchMove_RepositoryInside {
+            get {
+                return ResourceManager.GetString("BatchMove_RepositoryInside", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moved {0} items..
+        /// </summary>
+        public static string BatchMove_DoneAll {
+            get {
+                return ResourceManager.GetString("BatchMove_DoneAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moved 1 item..
+        /// </summary>
+        public static string BatchMove_DoneOne {
+            get {
+                return ResourceManager.GetString("BatchMove_DoneOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing was moved.
+        /// </summary>
+        public static string BatchMove_NothingMoved {
+            get {
+                return ResourceManager.GetString("BatchMove_NothingMoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These items were moved:.
+        /// </summary>
+        public static string BatchMove_MovedList {
+            get {
+                return ResourceManager.GetString("BatchMove_MovedList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} can't be created: it is the old address of a repository that has been moved .
+        /// </summary>
+        public static string PushToCreate_OldPath {
+            get {
+                return ResourceManager.GetString("PushToCreate_OldPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide the menu.
+        /// </summary>
+        public static string Layout_ToggleMenu {
+            get {
+                return ResourceManager.GetString("Layout_ToggleMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Account.
+        /// </summary>
+        public static string Layout_Account {
+            get {
+                return ResourceManager.GetString("Layout_Account", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your profile and appearance.
+        /// </summary>
+        public static string Layout_Profile {
+            get {
+                return ResourceManager.GetString("Layout_Profile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Main menu.
+        /// </summary>
+        public static string Layout_MainMenu {
+            get {
+                return ResourceManager.GetString("Layout_MainMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string Account_Appearance_Text {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page text size.
+        /// </summary>
+        public static string Account_Appearance_PageSize {
+            get {
+                return ResourceManager.GetString("Account_Appearance_PageSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Menus, lists and pages: everything except code..
+        /// </summary>
+        public static string Account_Appearance_PageSizeHint {
+            get {
+                return ResourceManager.GetString("Account_Appearance_PageSizeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Code text size.
+        /// </summary>
+        public static string Account_Appearance_CodeSize {
+            get {
+                return ResourceManager.GetString("Account_Appearance_CodeSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File contents, changes, blame, CI job logs and the CI file editor..
+        /// </summary>
+        public static string Account_Appearance_CodeSizeHint {
+            get {
+                return ResourceManager.GetString("Account_Appearance_CodeSizeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tab width.
+        /// </summary>
+        public static string Account_Appearance_TabSize {
+            get {
+                return ResourceManager.GetString("Account_Appearance_TabSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} spaces.
+        /// </summary>
+        public static string Account_Appearance_TabOption {
+            get {
+                return ResourceManager.GetString("Account_Appearance_TabOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How wide a tab is shown, in files indented with tabs..
+        /// </summary>
+        public static string Account_Appearance_TabSizeHint {
+            get {
+                return ResourceManager.GetString("Account_Appearance_TabSizeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrap long lines in the file view (instead of scrolling sideways).
+        /// </summary>
+        public static string Account_Appearance_WrapLines {
+            get {
+                return ResourceManager.GetString("Account_Appearance_WrapLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string Account_Appearance_Preview {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1} px).
+        /// </summary>
+        public static string Account_Appearance_SizeOption {
+            get {
+                return ResourceManager.GetString("Account_Appearance_SizeOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smallest.
+        /// </summary>
+        public static string Account_Appearance_Size_Smallest {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Size_Smallest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Small.
+        /// </summary>
+        public static string Account_Appearance_Size_Small {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Size_Small", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Normal.
+        /// </summary>
+        public static string Account_Appearance_Size_Normal {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Size_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Large.
+        /// </summary>
+        public static string Account_Appearance_Size_Large {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Size_Large", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Larger.
+        /// </summary>
+        public static string Account_Appearance_Size_Larger {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Size_Larger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Largest.
+        /// </summary>
+        public static string Account_Appearance_Size_Largest {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Size_Largest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line numbers stay with the lines of the file; click one to link to it..
+        /// </summary>
+        public static string Account_Appearance_SampleComment {
+            get {
+                return ResourceManager.GetString("Account_Appearance_SampleComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to this line starts with a tab.
+        /// </summary>
+        public static string Account_Appearance_SampleTab {
+            get {
+                return ResourceManager.GetString("Account_Appearance_SampleTab", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to a long line, to try wrapping:.
+        /// </summary>
+        public static string Account_Appearance_SampleLong {
+            get {
+                return ResourceManager.GetString("Account_Appearance_SampleLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance.
+        /// </summary>
+        public static string Account_Appearance_Title {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Color theme.
+        /// </summary>
+        public static string Account_Appearance_Theme {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Theme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same as my operating system.
+        /// </summary>
+        public static string Account_Appearance_Auto {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Auto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string Account_Appearance_Light {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Light", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dark.
+        /// </summary>
+        public static string Account_Appearance_Dark {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Dark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to "Same as my operating system" follows the light or dark mode of the computer or .
+        /// </summary>
+        public static string Account_Appearance_Hint {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save appearance.
+        /// </summary>
+        public static string Account_Appearance_Save {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your appearance setting was saved..
+        /// </summary>
+        public static string Account_Appearance_Saved {
+            get {
+                return ResourceManager.GetString("Account_Appearance_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is the old address of a repository that has been moved or renamed, and git r.
+        /// </summary>
+        public static string Repository_Create_OldPathRefused {
+            get {
+                return ResourceManager.GetString("Repository_Create_OldPathRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is the old address of {1}, and git requests for it are sent there. Creating .
+        /// </summary>
+        public static string Repository_Create_OldPathWarning {
+            get {
+                return ResourceManager.GetString("Repository_Create_OldPathWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take over this old address (removes its redirect).
+        /// </summary>
+        public static string Repository_Create_TakeOver {
+            get {
+                return ResourceManager.GetString("Repository_Create_TakeOver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the default password.
+        /// </summary>
+        public static string DefaultPassword_Title {
+            get {
+                return ResourceManager.GetString("DefaultPassword_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This account still has the password it was installed with (admin), which anyone .
+        /// </summary>
+        public static string DefaultPassword_Explanation {
+            get {
+                return ResourceManager.GetString("DefaultPassword_Explanation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change password.
+        /// </summary>
+        public static string DefaultPassword_Save {
+            get {
+                return ResourceManager.GetString("DefaultPassword_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a password other than the default one..
+        /// </summary>
+        public static string DefaultPassword_SameAsOld {
+            get {
+                return ResourceManager.GetString("DefaultPassword_SameAsOld", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The admin account still has its default password. Sign in to the Bonobo web site.
+        /// </summary>
+        public static string DefaultPassword_Git {
+            get {
+                return ResourceManager.GetString("DefaultPassword_Git", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to CI/CD.
+        /// </summary>
+        public static string Layout_Ci {
+            get {
+                return ResourceManager.GetString("Layout_Ci", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validate CI file.
+        /// </summary>
+        public static string Layout_CiValidate {
+            get {
+                return ResourceManager.GetString("Layout_CiValidate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validate a CI file.
+        /// </summary>
+        public static string Ci_Validate_Title {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check a .bonobo-ci.yml or .gitlab-ci.yml file and see the pipeline it would crea.
+        /// </summary>
+        public static string Ci_Validate_Intro {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repository.
+        /// </summary>
+        public static string Ci_Validate_Repository {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Repository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (none: check the pasted text only).
+        /// </summary>
+        public static string Ci_Validate_NoRepository {
+            get {
+                return ResourceManager.GetString("Ci_Validate_NoRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Branch or tag.
+        /// </summary>
+        public static string Ci_Validate_Ref {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Ref", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to It is a tag.
+        /// </summary>
+        public static string Ci_Validate_IsTag {
+            get {
+                return ResourceManager.GetString("Ci_Validate_IsTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CI file.
+        /// </summary>
+        public static string Ci_Validate_Content {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Content", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave this empty to check the file committed on that branch or tag. A pasted fil.
+        /// </summary>
+        public static string Ci_Validate_ContentHint {
+            get {
+                return ResourceManager.GetString("Ci_Validate_ContentHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Validate.
+        /// </summary>
+        public static string Ci_Validate_Submit {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Submit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file is valid..
+        /// </summary>
+        public static string Ci_Validate_Valid {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Valid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file has errors.
+        /// </summary>
+        public static string Ci_Validate_Errors {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Errors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A pipeline would be created, but it would fail at once.
+        /// </summary>
+        public static string Ci_Validate_PlanErrors {
+            get {
+                return ResourceManager.GetString("Ci_Validate_PlanErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warnings.
+        /// </summary>
+        public static string Ci_Validate_Warnings {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Warnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No pipeline would be created: {0}..
+        /// </summary>
+        public static string Ci_Validate_NoPipeline {
+            get {
+                return ResourceManager.GetString("Ci_Validate_NoPipeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pipeline for {0} {1}.
+        /// </summary>
+        public static string Ci_Validate_PipelineFor {
+            get {
+                return ResourceManager.GetString("Ci_Validate_PipelineFor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to branch.
+        /// </summary>
+        public static string Ci_Validate_Branch {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Branch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to tag.
+        /// </summary>
+        public static string Ci_Validate_Tag {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Tag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rules that look at changed files (changes:) are treated as matching, as GitLab d.
+        /// </summary>
+        public static string Ci_Validate_ChangesNote {
+            get {
+                return ResourceManager.GetString("Ci_Validate_ChangesNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checked {0} from {1} at commit {2}..
+        /// </summary>
+        public static string Ci_Validate_FileUsed {
+            get {
+                return ResourceManager.GetString("Ci_Validate_FileUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checked the pasted file as {0}..
+        /// </summary>
+        public static string Ci_Validate_PastedUsed {
+            get {
+                return ResourceManager.GetString("Ci_Validate_PastedUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files read.
+        /// </summary>
+        public static string Ci_Validate_FilesRead {
+            get {
+                return ResourceManager.GetString("Ci_Validate_FilesRead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has no .bonobo-ci.yml or .gitlab-ci.yml on {1}..
+        /// </summary>
+        public static string Ci_Validate_NoCiFile {
+            get {
+                return ResourceManager.GetString("Ci_Validate_NoCiFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has no branch or tag named {1}..
+        /// </summary>
+        public static string Ci_Validate_RefNotFound {
+            get {
+                return ResourceManager.GetString("Ci_Validate_RefNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repository not found..
+        /// </summary>
+        public static string Ci_Validate_RepositoryNotFound {
+            get {
+                return ResourceManager.GetString("Ci_Validate_RepositoryNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The repository is empty..
+        /// </summary>
+        public static string Ci_Validate_EmptyRepository {
+            get {
+                return ResourceManager.GetString("Ci_Validate_EmptyRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a repository or paste a CI file..
+        /// </summary>
+        public static string Ci_Validate_NothingToCheck {
+            get {
+                return ResourceManager.GetString("Ci_Validate_NothingToCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to may fail.
+        /// </summary>
+        public static string Ci_Validate_MayFail {
+            get {
+                return ResourceManager.GetString("Ci_Validate_MayFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to starts at once (needs: []).
+        /// </summary>
+        public static string Ci_Validate_StartsAtOnce {
+            get {
+                return ResourceManager.GetString("Ci_Validate_StartsAtOnce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Script.
+        /// </summary>
+        public static string Ci_Validate_Script {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Script", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Before script.
+        /// </summary>
+        public static string Ci_Validate_BeforeScript {
+            get {
+                return ResourceManager.GetString("Ci_Validate_BeforeScript", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to After script.
+        /// </summary>
+        public static string Ci_Validate_AfterScript {
+            get {
+                return ResourceManager.GetString("Ci_Validate_AfterScript", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Variables.
+        /// </summary>
+        public static string Ci_Validate_Variables {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Variables", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runner tags.
+        /// </summary>
+        public static string Ci_Validate_Tags {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Tags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to none (any runner that takes untagged jobs).
+        /// </summary>
+        public static string Ci_Validate_Untagged {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Untagged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Needs.
+        /// </summary>
+        public static string Ci_Validate_Needs {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Needs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artifacts from.
+        /// </summary>
+        public static string Ci_Validate_Dependencies {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Dependencies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artifacts.
+        /// </summary>
+        public static string Ci_Validate_Artifacts {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Artifacts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timeout.
+        /// </summary>
+        public static string Ci_Validate_Timeout {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Timeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retries.
+        /// </summary>
+        public static string Ci_Validate_Retry {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Retry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image.
+        /// </summary>
+        public static string Ci_Validate_Image {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Image", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Defined in.
+        /// </summary>
+        public static string Ci_Validate_DefinedIn {
+            get {
+                return ResourceManager.GetString("Ci_Validate_DefinedIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, line {1}.
+        /// </summary>
+        public static string Ci_Validate_Line {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Line", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} jobs in {1} stages..
+        /// </summary>
+        public static string Ci_Validate_Jobs {
+            get {
+                return ResourceManager.GetString("Ci_Validate_Jobs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The file is larger than 1 MB.
+        /// </summary>
+        public static string Ci_Validate_TooLarge {
+            get {
+                return ResourceManager.GetString("Ci_Validate_TooLarge", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Pipelines.
+        /// </summary>
+        public static string Layout_CiPipelines {
+            get {
+                return ResourceManager.GetString("Layout_CiPipelines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runners.
+        /// </summary>
+        public static string Layout_CiRunners {
+            get {
+                return ResourceManager.GetString("Layout_CiRunners", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pipelines.
+        /// </summary>
+        public static string Ci_Pipelines_Title {
+            get {
+                return ResourceManager.GetString("Ci_Pipelines_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No pipelines yet. Pushing a branch or tag whose commit has a .bonobo-ci.yml or ..
+        /// </summary>
+        public static string Ci_Pipelines_None {
+            get {
+                return ResourceManager.GetString("Ci_Pipelines_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string Ci_Status {
+            get {
+                return ResourceManager.GetString("Ci_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pipeline.
+        /// </summary>
+        public static string Ci_Pipeline {
+            get {
+                return ResourceManager.GetString("Ci_Pipeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Commit.
+        /// </summary>
+        public static string Ci_Commit {
+            get {
+                return ResourceManager.GetString("Ci_Commit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Started by.
+        /// </summary>
+        public static string Ci_StartedBy {
+            get {
+                return ResourceManager.GetString("Ci_StartedBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Created.
+        /// </summary>
+        public static string Ci_Created {
+            get {
+                return ResourceManager.GetString("Ci_Created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration.
+        /// </summary>
+        public static string Ci_Duration {
+            get {
+                return ResourceManager.GetString("Ci_Duration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel pipeline.
+        /// </summary>
+        public static string Ci_CancelPipeline {
+            get {
+                return ResourceManager.GetString("Ci_CancelPipeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attempts.
+        /// </summary>
+        public static string Ci_Attempts {
+            get {
+                return ResourceManager.GetString("Ci_Attempts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string Ci_Play {
+            get {
+                return ResourceManager.GetString("Ci_Play", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retry.
+        /// </summary>
+        public static string Ci_Retry {
+            get {
+                return ResourceManager.GetString("Ci_Retry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string Ci_Cancel {
+            get {
+                return ResourceManager.GetString("Ci_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelling....
+        /// </summary>
+        public static string Ci_Canceling {
+            get {
+                return ResourceManager.GetString("Ci_Canceling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stage.
+        /// </summary>
+        public static string Ci_Stage {
+            get {
+                return ResourceManager.GetString("Ci_Stage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runner.
+        /// </summary>
+        public static string Ci_Runner {
+            get {
+                return ResourceManager.GetString("Ci_Runner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to removed since.
+        /// </summary>
+        public static string Ci_RunnerRemoved {
+            get {
+                return ResourceManager.GetString("Ci_RunnerRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Started.
+        /// </summary>
+        public static string Ci_Started {
+            get {
+                return ResourceManager.GetString("Ci_Started", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting.
+        /// </summary>
+        public static string Ci_Waiting {
+            get {
+                return ResourceManager.GetString("Ci_Waiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to for a runner whose scope and tags match this job.
+        /// </summary>
+        public static string Ci_WaitingForRunner {
+            get {
+                return ResourceManager.GetString("Ci_WaitingForRunner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exit code.
+        /// </summary>
+        public static string Ci_ExitCode {
+            get {
+                return ResourceManager.GetString("Ci_ExitCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failure reason.
+        /// </summary>
+        public static string Ci_FailureReason {
+            get {
+                return ResourceManager.GetString("Ci_FailureReason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log.
+        /// </summary>
+        public static string Ci_Log {
+            get {
+                return ResourceManager.GetString("Ci_Log", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to plain text.
+        /// </summary>
+        public static string Ci_RawLog {
+            get {
+                return ResourceManager.GetString("Ci_RawLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No log yet..
+        /// </summary>
+        public static string Ci_NoLog {
+            get {
+                return ResourceManager.GetString("Ci_NoLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to created.
+        /// </summary>
+        public static string Ci_Status_created {
+            get {
+                return ResourceManager.GetString("Ci_Status_created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to pending.
+        /// </summary>
+        public static string Ci_Status_pending {
+            get {
+                return ResourceManager.GetString("Ci_Status_pending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to running.
+        /// </summary>
+        public static string Ci_Status_running {
+            get {
+                return ResourceManager.GetString("Ci_Status_running", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to passed.
+        /// </summary>
+        public static string Ci_Status_success {
+            get {
+                return ResourceManager.GetString("Ci_Status_success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to failed.
+        /// </summary>
+        public static string Ci_Status_failed {
+            get {
+                return ResourceManager.GetString("Ci_Status_failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to canceled.
+        /// </summary>
+        public static string Ci_Status_canceled {
+            get {
+                return ResourceManager.GetString("Ci_Status_canceled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to skipped.
+        /// </summary>
+        public static string Ci_Status_skipped {
+            get {
+                return ResourceManager.GetString("Ci_Status_skipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to manual.
+        /// </summary>
+        public static string Ci_Status_manual {
+            get {
+                return ResourceManager.GetString("Ci_Status_manual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runners.
+        /// </summary>
+        public static string Ci_Runners_Title {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These instance runners take jobs of every repository. A runner is the gitlab-run.
+        /// </summary>
+        public static string Ci_Runners_Intro {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anyone who can push to a repository can change its CI file, and so run any comma.
+        /// </summary>
+        public static string Ci_Runners_Trust {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Trust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runner #{0} created.
+        /// </summary>
+        public static string Ci_Runners_Created {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Its token is shown only now, so register the runner with it:.
+        /// </summary>
+        public static string Ci_Runners_TokenOnce {
+            get {
+                return ResourceManager.GetString("Ci_Runners_TokenOnce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On Windows (PowerShell 7), in the runner's folder:.
+        /// </summary>
+        public static string Ci_Runners_RegisterWindows {
+            get {
+                return ResourceManager.GetString("Ci_Runners_RegisterWindows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On Linux, as the account the runner runs as:.
+        /// </summary>
+        public static string Ci_Runners_RegisterLinux {
+            get {
+                return ResourceManager.GetString("Ci_Runners_RegisterLinux", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If the runner's machine doesn't trust this server's certificate, add --tls-ca-fi.
+        /// </summary>
+        public static string Ci_Runners_Certificate {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Certificate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No runners yet..
+        /// </summary>
+        public static string Ci_Runners_None {
+            get {
+                return ResourceManager.GetString("Ci_Runners_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description.
+        /// </summary>
+        public static string Ci_Runners_Description {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last contact.
+        /// </summary>
+        public static string Ci_Runners_Contact {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Contact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version and machine.
+        /// </summary>
+        public static string Ci_Runners_Machine {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Machine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to paused.
+        /// </summary>
+        public static string Ci_Runners_Paused {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Paused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (and jobs without tags).
+        /// </summary>
+        public static string Ci_Runners_Untagged {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Untagged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to never.
+        /// </summary>
+        public static string Ci_Runners_Never {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Never", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause.
+        /// </summary>
+        public static string Ci_Runners_Pause {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Pause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume.
+        /// </summary>
+        public static string Ci_Runners_Resume {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Resume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string Ci_Runners_Delete {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this runner? Its token stops working at once; the jobs it ran keep their .
+        /// </summary>
+        public static string Ci_Runners_ConfirmDelete {
+            get {
+                return ResourceManager.GetString("Ci_Runners_ConfirmDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New runner.
+        /// </summary>
+        public static string Ci_Runners_New {
+            get {
+                return ResourceManager.GetString("Ci_Runners_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum job time (minutes).
+        /// </summary>
+        public static string Ci_Runners_MaxTimeout {
+            get {
+                return ResourceManager.GetString("Ci_Runners_MaxTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Also run jobs without tags.
+        /// </summary>
+        public static string Ci_Runners_RunUntagged {
+            get {
+                return ResourceManager.GetString("Ci_Runners_RunUntagged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create runner.
+        /// </summary>
+        public static string Ci_Runners_Create {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Create", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Canceling. The runner stops the job when it next reports to Bonobo. While a job .
+        /// </summary>
+        public static string Ci_CancelingNote {
+            get {
+                return ResourceManager.GetString("Ci_CancelingNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The log is long, so only its last part is shown here. The plain-text log has all.
+        /// </summary>
+        public static string Ci_LogShortened {
+            get {
+                return ResourceManager.GetString("Ci_LogShortened", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Latest pipeline.
+        /// </summary>
+        public static string Ci_LatestPipeline {
+            get {
+                return ResourceManager.GetString("Ci_LatestPipeline", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Runners of {0}.
+        /// </summary>
+        public static string Ci_Runners_TitleOf {
+            get {
+                return ResourceManager.GetString("Ci_Runners_TitleOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Instance runners take jobs of every repository. Group and repository runners are.
+        /// </summary>
+        public static string Ci_Runners_IntroInstance {
+            get {
+                return ResourceManager.GetString("Ci_Runners_IntroInstance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These runners take jobs of the repositories in this group and in its subgroups..
+        /// </summary>
+        public static string Ci_Runners_IntroGroup {
+            get {
+                return ResourceManager.GetString("Ci_Runners_IntroGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These runners take jobs of this repository only..
+        /// </summary>
+        public static string Ci_Runners_IntroRepository {
+            get {
+                return ResourceManager.GetString("Ci_Runners_IntroRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A runner is the gitlab-runner program on another machine, registered with a toke.
+        /// </summary>
+        public static string Ci_Runners_What {
+            get {
+                return ResourceManager.GetString("Ci_Runners_What", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Belongs to.
+        /// </summary>
+        public static string Ci_Runners_Scope {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Scope", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Instance.
+        /// </summary>
+        public static string Ci_Runners_ScopeInstance {
+            get {
+                return ResourceManager.GetString("Ci_Runners_ScopeInstance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group {0}.
+        /// </summary>
+        public static string Ci_Runners_ScopeGroup {
+            get {
+                return ResourceManager.GetString("Ci_Runners_ScopeGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repository {0}.
+        /// </summary>
+        public static string Ci_Runners_ScopeRepository {
+            get {
+                return ResourceManager.GetString("Ci_Runners_ScopeRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Also taking jobs here.
+        /// </summary>
+        public static string Ci_Runners_Inherited {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Inherited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Instance runners, and the runners of the groups this belongs to, take its jobs a.
+        /// </summary>
+        public static string Ci_Runners_InheritedIntro {
+            get {
+                return ResourceManager.GetString("Ci_Runners_InheritedIntro", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Run pipelines.
+        /// </summary>
+        public static string Settings_Global_CiEnabled {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When this is off, pushes start no pipelines, runners get no jobs, and the reposi.
+        /// </summary>
+        public static string Settings_Global_CiEnabled_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiEnabled_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CI/CD is switched off in web.config (CiEnabled), which overrides this setting..
+        /// </summary>
+        public static string Settings_Global_CiWebConfig {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiWebConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Longest job (minutes).
+        /// </summary>
+        public static string Settings_Global_CiMaximumJobTimeout {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumJobTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A job may run at most this long, and this is the timeout of jobs whose CI file d.
+        /// </summary>
+        public static string Settings_Global_CiMaximumJobTimeout_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumJobTimeout_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Between 1 and 10080 minutes (a week)..
+        /// </summary>
+        public static string Settings_Global_CiMaximumJobTimeout_Range {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumJobTimeout_Range", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to A variable name may contain only letters, digits and _ (at most 255 characters)..
+        /// </summary>
+        public static string Ci_Variables_BadKey {
+            get {
+                return ResourceManager.GetString("Ci_Variables_BadKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That variable no longer exists..
+        /// </summary>
+        public static string Ci_Variables_Gone {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Gone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is already a variable named {0} here..
+        /// </summary>
+        public static string Ci_Variables_Duplicate {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a value..
+        /// </summary>
+        public static string Ci_Variables_NoValue {
+            get {
+                return ResourceManager.GetString("Ci_Variables_NoValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stored value can't be read with this server's CI key, so it can't be kept. E.
+        /// </summary>
+        public static string Ci_Variables_UnreadableKeep {
+            get {
+                return ResourceManager.GetString("Ci_Variables_UnreadableKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A masked value must be at least 8 characters long, so that the runner can find i.
+        /// </summary>
+        public static string Ci_Variables_MaskShort {
+            get {
+                return ResourceManager.GetString("Ci_Variables_MaskShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A masked value must be a single line..
+        /// </summary>
+        public static string Ci_Variables_MaskLines {
+            get {
+                return ResourceManager.GetString("Ci_Variables_MaskLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The CI variable {0} can't be read: {1}.
+        /// </summary>
+        public static string Ci_Variables_UnreadableForJob {
+            get {
+                return ResourceManager.GetString("Ci_Variables_UnreadableForJob", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to CI variables.
+        /// </summary>
+        public static string Ci_Variables_Title {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CI variables of {0}.
+        /// </summary>
+        public static string Ci_Variables_TitleOf {
+            get {
+                return ResourceManager.GetString("Ci_Variables_TitleOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jobs of this repository get these variables, after those of its groups (a name s.
+        /// </summary>
+        public static string Ci_Variables_IntroRepository {
+            get {
+                return ResourceManager.GetString("Ci_Variables_IntroRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jobs of the repositories in this group and in its subgroups get these variables..
+        /// </summary>
+        public static string Ci_Variables_IntroGroup {
+            get {
+                return ResourceManager.GetString("Ci_Variables_IntroGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Values are stored encrypted. Anyone who can push can still read them by changing.
+        /// </summary>
+        public static string Ci_Variables_Trust {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Trust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The variable {0} was saved..
+        /// </summary>
+        public static string Ci_Variables_Saved {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No variables here yet..
+        /// </summary>
+        public static string Ci_Variables_None {
+            get {
+                return ResourceManager.GetString("Ci_Variables_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Ci_Variables_Key {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Key", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        public static string Ci_Variables_Value {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Options.
+        /// </summary>
+        public static string Ci_Variables_Options {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Options", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can't be read with this server's CI key.
+        /// </summary>
+        public static string Ci_Variables_Unreadable {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Unreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hidden.
+        /// </summary>
+        public static string Ci_Variables_Hidden {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Hidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Masked.
+        /// </summary>
+        public static string Ci_Variables_Masked {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Masked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File.
+        /// </summary>
+        public static string Ci_Variables_File {
+            get {
+                return ResourceManager.GetString("Ci_Variables_File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change.
+        /// </summary>
+        public static string Ci_Variables_Edit {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the variable {0}?.
+        /// </summary>
+        public static string Ci_Variables_ConfirmDelete {
+            get {
+                return ResourceManager.GetString("Ci_Variables_ConfirmDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From the groups above.
+        /// </summary>
+        public static string Ci_Variables_Inherited {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Inherited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jobs here get these variables too, unless a variable of the same name is set her.
+        /// </summary>
+        public static string Ci_Variables_InheritedIntro {
+            get {
+                return ResourceManager.GetString("Ci_Variables_InheritedIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a variable.
+        /// </summary>
+        public static string Ci_Variables_Add {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the variable.
+        /// </summary>
+        public static string Ci_Variables_Change {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Change", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave the value empty to keep the stored one..
+        /// </summary>
+        public static string Ci_Variables_KeepHint {
+            get {
+                return ResourceManager.GetString("Ci_Variables_KeepHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Masked: the runner hides the value in job logs (at least 8 characters, one line).
+        /// </summary>
+        public static string Ci_Variables_MaskedOption {
+            get {
+                return ResourceManager.GetString("Ci_Variables_MaskedOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File: the runner writes the value to a file, and the variable holds the file's p.
+        /// </summary>
+        public static string Ci_Variables_FileOption {
+            get {
+                return ResourceManager.GetString("Ci_Variables_FileOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string Ci_Variables_Save {
+            get {
+                return ResourceManager.GetString("Ci_Variables_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New variable instead.
+        /// </summary>
+        public static string Ci_Variables_New {
+            get {
+                return ResourceManager.GetString("Ci_Variables_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CI variable key.
+        /// </summary>
+        public static string Ci_Key_Title {
+            get {
+                return ResourceManager.GetString("Ci_Key_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CI variable values are encrypted with a key kept on this server (App_Data\CI\ci-.
+        /// </summary>
+        public static string Ci_Key_Intro {
+            get {
+                return ResourceManager.GetString("Ci_Key_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no key yet: it is created when the first CI variable is saved..
+        /// </summary>
+        public static string Ci_Key_None {
+            get {
+                return ResourceManager.GetString("Ci_Key_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key reads all {0} stored variables..
+        /// </summary>
+        public static string Ci_Key_Fine {
+            get {
+                return ResourceManager.GetString("Ci_Key_Fine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of the {1} stored variables can't be read with this key. Import the key of t.
+        /// </summary>
+        public static string Ci_Key_SomeUnreadable {
+            get {
+                return ResourceManager.GetString("Ci_Key_SomeUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This server's CI variable key can't be opened, so values can't be saved. A syste.
+        /// </summary>
+        public static string Ci_Variables_KeyUnreadable {
+            get {
+                return ResourceManager.GetString("Ci_Variables_KeyUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key can't be exported: {0}.
+        /// </summary>
+        public static string Ci_Key_ExportUnreadable {
+            get {
+                return ResourceManager.GetString("Ci_Key_ExportUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That isn't your password..
+        /// </summary>
+        public static string Ci_Key_WrongPassword {
+            get {
+                return ResourceManager.GetString("Ci_Key_WrongPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That file isn't an exported CI variable key..
+        /// </summary>
+        public static string Ci_Key_NotAKey {
+            get {
+                return ResourceManager.GetString("Ci_Key_NotAKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This key can't read {0} of the stored variables, so it wasn't imported..
+        /// </summary>
+        public static string Ci_Key_Mismatch {
+            get {
+                return ResourceManager.GetString("Ci_Key_Mismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key was imported..
+        /// </summary>
+        public static string Ci_Key_Imported {
+            get {
+                return ResourceManager.GetString("Ci_Key_Imported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export the key.
+        /// </summary>
+        public static string Ci_Key_Export {
+            get {
+                return ResourceManager.GetString("Ci_Key_Export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloads the key as a small file. Keep it secret: with it, anyone holding a cop.
+        /// </summary>
+        public static string Ci_Key_ExportIntro {
+            get {
+                return ResourceManager.GetString("Ci_Key_ExportIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export.
+        /// </summary>
+        public static string Ci_Key_ExportButton {
+            get {
+                return ResourceManager.GetString("Ci_Key_ExportButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import a key.
+        /// </summary>
+        public static string Ci_Key_Import {
+            get {
+                return ResourceManager.GetString("Ci_Key_Import", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installs a key exported from another server. It is refused if it can't read the .
+        /// </summary>
+        public static string Ci_Key_ImportIntro {
+            get {
+                return ResourceManager.GetString("Ci_Key_ImportIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import.
+        /// </summary>
+        public static string Ci_Key_ImportButton {
+            get {
+                return ResourceManager.GetString("Ci_Key_ImportButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key file.
+        /// </summary>
+        public static string Ci_Key_File {
+            get {
+                return ResourceManager.GetString("Ci_Key_File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your password.
+        /// </summary>
+        public static string Ci_Key_Password {
+            get {
+                return ResourceManager.GetString("Ci_Key_Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artifacts.
+        /// </summary>
+        public static string Ci_Artifacts {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string Ci_Artifacts_Download {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_Download", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files.
+        /// </summary>
+        public static string Ci_Artifacts_FileCount {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_FileCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kept until deleted (expire_in: never)..
+        /// </summary>
+        public static string Ci_Artifacts_Never {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_Never", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kept: these are the artifacts of the newest successful pipeline of {0}..
+        /// </summary>
+        public static string Ci_Artifacts_Kept {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_Kept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleted after {0}, unless this is still the newest successful pipeline of its br.
+        /// </summary>
+        public static string Ci_Artifacts_Expires {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_Expires", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files.
+        /// </summary>
+        public static string Ci_Artifacts_Files {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_Files", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to and {0} more (download the archive to see them)..
+        /// </summary>
+        public static string Ci_Artifacts_More {
+            get {
+                return ResourceManager.GetString("Ci_Artifacts_More", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Largest artifacts (MB).
+        /// </summary>
+        public static string Settings_Global_CiMaximumArtifactSize {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumArtifactSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The largest artifacts archive a job may upload; larger ones are refused and the .
+        /// </summary>
+        public static string Settings_Global_CiMaximumArtifactSize_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumArtifactSize_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Between 1 and 2047 MB..
+        /// </summary>
+        public static string Settings_Global_CiMaximumArtifactSize_Range {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumArtifactSize_Range", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep artifacts (days).
+        /// </summary>
+        public static string Settings_Global_CiArtifactExpiry {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiArtifactExpiry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long artifacts are kept when the job doesn't say (artifacts: expire_in). The.
+        /// </summary>
+        public static string Settings_Global_CiArtifactExpiry_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiArtifactExpiry_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Between 1 and 3650 days..
+        /// </summary>
+        public static string Settings_Global_CiArtifactExpiry_Range {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiArtifactExpiry_Range", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to The CI file.
+        /// </summary>
+        public static string Ci_Help_Title {
+            get {
+                return ResourceManager.GetString("Ci_Help_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What a CI file may contain.
+        /// </summary>
+        public static string Ci_Help_Link {
+            get {
+                return ResourceManager.GetString("Ci_Help_Link", resourceCulture);
+            }
+        }
     }
 }

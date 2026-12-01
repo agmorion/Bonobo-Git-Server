@@ -74,6 +74,24 @@ namespace Bonobo.Git.Server.Models
         }
     }
 
+    /// <summary>The page that replaces the admin account's default password.</summary>
+    public class ChangeDefaultPasswordModel
+    {
+        public string ReturnUrl { get; set; }
+
+        [Required(ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Required")]
+        [DataType(DataType.Password)]
+        [Display(ResourceType = typeof(Resources), Name = "Account_Edit_NewPassword")]
+        [StringLength(50, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_StringLength")]
+        public string NewPassword { get; set; }
+
+        [Required(ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Required")]
+        [DataType(DataType.Password)]
+        [System.ComponentModel.DataAnnotations.Compare("NewPassword", ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Compare")]
+        [Display(ResourceType = typeof(Resources), Name = "Account_Edit_ConfirmPassword")]
+        public string ConfirmPassword { get; set; }
+    }
+
     public class UserEditModel
     {
         public Guid Id { get; set; }

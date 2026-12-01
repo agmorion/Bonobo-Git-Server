@@ -24,6 +24,7 @@ namespace Bonobo.Git.Server.Controllers
                 RepositoryPath = UserConfiguration.Current.RepositoryPath,
                 AllowAnonymousRegistration = UserConfiguration.Current.AllowAnonymousRegistration,
                 AllowUserRepositoryCreation = UserConfiguration.Current.AllowUserRepositoryCreation,
+                AllowUserGroupCreation = UserConfiguration.Current.AllowUserGroupCreation,
                 AllowPushToCreate = UserConfiguration.Current.AllowPushToCreate,
                 DefaultLanguage = UserConfiguration.Current.DefaultLanguage,
                 SiteTitle = UserConfiguration.Current.SiteTitle,
@@ -33,6 +34,13 @@ namespace Bonobo.Git.Server.Controllers
                 IsCommitAuthorAvatarVisible = UserConfiguration.Current.IsCommitAuthorAvatarVisible,
                 LinksRegex = UserConfiguration.Current.LinksRegex,
                 LinksUrl = UserConfiguration.Current.LinksUrl,
+                CiEnabled = !UserConfiguration.Current.CiDisabled,
+                CiMaximumJobTimeoutMinutes = UserConfiguration.Current.CiMaximumJobTimeoutMinutes > 0
+                    ? UserConfiguration.Current.CiMaximumJobTimeoutMinutes : Ci.CiSettings.DefaultMaximumJobTimeoutMinutes,
+                CiMaximumArtifactMegabytes = UserConfiguration.Current.CiMaximumArtifactMegabytes > 0
+                    ? UserConfiguration.Current.CiMaximumArtifactMegabytes : Ci.CiSettings.DefaultMaximumArtifactMegabytes,
+                CiArtifactExpiryDays = UserConfiguration.Current.CiArtifactExpiryDays > 0
+                    ? UserConfiguration.Current.CiArtifactExpiryDays : Ci.CiSettings.DefaultArtifactExpiryDays,
             });
         }
 
@@ -58,6 +66,7 @@ namespace Bonobo.Git.Server.Controllers
                         UserConfiguration.Current.RepositoryPath = model.RepositoryPath;
                         UserConfiguration.Current.AllowAnonymousRegistration = model.AllowAnonymousRegistration;
                         UserConfiguration.Current.AllowUserRepositoryCreation = model.AllowUserRepositoryCreation;
+                        UserConfiguration.Current.AllowUserGroupCreation = model.AllowUserGroupCreation;
                         UserConfiguration.Current.AllowPushToCreate = model.AllowPushToCreate;
                         UserConfiguration.Current.DefaultLanguage = model.DefaultLanguage;
                         UserConfiguration.Current.SiteTitle = model.SiteTitle;
@@ -67,7 +76,12 @@ namespace Bonobo.Git.Server.Controllers
                         UserConfiguration.Current.IsCommitAuthorAvatarVisible = model.IsCommitAuthorAvatarVisible;
                         UserConfiguration.Current.LinksRegex = model.LinksRegex;
                         UserConfiguration.Current.LinksUrl = model.LinksUrl;
+                        UserConfiguration.Current.CiDisabled = !model.CiEnabled;
+                        UserConfiguration.Current.CiMaximumJobTimeoutMinutes = model.CiMaximumJobTimeoutMinutes;
+                        UserConfiguration.Current.CiMaximumArtifactMegabytes = model.CiMaximumArtifactMegabytes;
+                        UserConfiguration.Current.CiArtifactExpiryDays = model.CiArtifactExpiryDays;
                         UserConfiguration.Current.Save();
+                        Ci.CiSettings.Load(UserConfiguration.Current);
 
                         this.Session["Culture"] = new CultureInfo(model.DefaultLanguage);
 

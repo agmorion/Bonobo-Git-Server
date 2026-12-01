@@ -16,10 +16,25 @@
             @Html.TextBoxFor(m => m.Name, new { autofocus = "" })<em>*</em>
             @Html.ValidationMessageFor(m => m.Name)
         </div>
-        <div class="pure-control-group">
-            @Html.LabelFor(m => m.Group)
-            @Html.TextBoxFor(m => m.Group, new { @class = "medium" })
-        </div>
+        @Html.Partial("~/Views/Repository/_GroupPicker.cshtml", Model)
+        @if (ViewBag.OfferTakeOver != null)
+        {
+            <div class="pure-controls take-over">
+                <label class="pure-checkbox"><input type="checkbox" name="TakeOverOldPath" value="@ViewBag.OfferTakeOver" /> @Resources.Repository_Create_TakeOver</label>
+            </div>
+        }
+        @if (GroupFeature.IsEnabled)
+        {
+            @* Labels are converted into groups at startup; keep any that remain. *@
+            @Html.HiddenFor(m => m.Group)
+        }
+        else
+        {
+            <div class="pure-control-group">
+                @Html.LabelFor(m => m.Group)
+                @Html.TextBoxFor(m => m.Group, new { @class = "medium" })
+            </div>
+        }
         <div class="pure-control-group">
             @Html.LabelFor(m => m.Description)
             @Html.TextAreaFor(m => m.Description, new { @class = "medium" })

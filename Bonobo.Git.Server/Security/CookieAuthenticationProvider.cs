@@ -16,6 +16,7 @@ namespace Bonobo.Git.Server.Security
             app.UseCookieAuthentication(new CookieAuthenticationOptions
             {
                 AuthenticationType = CookieAuthenticationDefaults.AuthenticationType,
+                CookieName = AuthCookieName,
                 LoginPath = new PathString("/Home/LogOn"),
                 ExpireTimeSpan = TimeSpan.FromDays(3),
                 SlidingExpiration = true,

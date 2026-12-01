@@ -23,6 +23,11 @@ namespace Bonobo.Git.Server.Models
         public Guid Id { get; set; }
         public string Name { get; set; }
         public string Group { get; set; }
+        /// <summary>
+        /// The repository group, or null for a top-level repository.  Set on create; Update leaves it
+        /// unchanged, because moving a repository also moves its folder and records a redirect.
+        /// </summary>
+        public Guid? GroupId { get; set; }
         public string Description { get; set; }
         public bool AnonymousAccess { get; set; }
         public RepositoryPushMode AllowAnonymousPush { get; set; }
@@ -85,6 +90,9 @@ namespace Bonobo.Git.Server.Models
 
     public class RepositoryDetailModel
     {
+        /// <summary>The old path a system administrator confirmed taking over (it must match the new repository's path).</summary>
+        public string TakeOverOldPath { get; set; }
+
         public RepositoryDetailModel()
         {
             AllowAnonymousPush = RepositoryPushMode.Global;
@@ -93,7 +101,7 @@ namespace Bonobo.Git.Server.Models
 
         public Guid Id { get; set; }
 
-        [Remote("UniqueNameRepo", "Validation", AdditionalFields="Id", ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Duplicate_Name")]
+        [Remote("UniqueNameRepo", "Validation", AdditionalFields="Id,GroupId", ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Duplicate_Name")]
         [UniqueRepoName]
         [RegularExpression(RepositoryModel.NameValidityRegex, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_FileName_Regex")]
         [FileName(ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_FileName")]
@@ -144,6 +152,21 @@ namespace Bonobo.Git.Server.Models
         public bool AuditPushUser { get; set; }
 
         public RepositoryLogoDetailModel Logo { get; set; }
+        /// <summary>Group path and name, e.g. "tools/build/scripts"; just the name for a top-level repository.</summary>
+        public string FullPath { get; set; }
+
+        /// <summary>The repository's group, or null at the top level.</summary>
+        [Display(ResourceType = typeof(Resources), Name = "Group_Repository_Group")]
+        public Guid? GroupId { get; set; }
+
+        /// <summary>Old full paths that redirect here (Detail page only).</summary>
+        public IList<string> OldPaths { get; set; }
+
+        /// <summary>The current user may move the repository (Detail page only).</summary>
+        public bool CanMove { get; set; }
+
+        /// <summary>The groups a new repository can be created in (Create page only).</summary>
+        public IEnumerable<SelectListItem> AvailableGroups { get; set; }
         public string GitUrl { get; set; }
         public string PersonalGitUrl { get; set; }
 
@@ -198,6 +221,9 @@ namespace Bonobo.Git.Server.Models
         public string Branch { get; set; }
         public string Path { get; set; }
         public string Readme { get; set; }
+        public string ReadmeName { get; set; }
+        public string ReadmePath { get; set; }
+        public bool ReadmeIsMarkdown { get; set; }
         public RepositoryLogoDetailModel Logo { get; set; }
         public IEnumerable<RepositoryTreeDetailModel> Files { get; set; }
     }
@@ -327,7 +353,7 @@ namespace Bonobo.Git.Server.Models
             this._data = data;
         }
 
-        [FileUploadExtensions(Extensions = "PNG,JPG,JPEG,GIF")]
+        [Bonobo.Git.Server.Helpers.ValidLogo]
         [Display(ResourceType = typeof(Resources), Name = "Repository_Detail_Logo_PostedFile")]
         public HttpPostedFileWrapper PostedFile { get; set; }
 
@@ -346,19 +372,13 @@ namespace Bonobo.Git.Server.Models
         {
             get
             {
-                if (_data == null && PostedFile != null)
+                if (_data == null && PostedFile != null && PostedFile.ContentLength > 0)
                 {
-                    using (MemoryStream ms = new MemoryStream())
+                    // Same rules as group icons; ValidLogo has already rejected anything unusable.
+                    byte[] png;
+                    if (Bonobo.Git.Server.Helpers.LogoImage.Convert(PostedFile.InputStream, out png) == Bonobo.Git.Server.Helpers.LogoImage.Check.Ok)
                     {
-                        Image originalImage = Image.FromStream(PostedFile.InputStream, true, true);
-
-                        int logoWidth = originalImage.Width >= 72 ? 72 : 36;
-
-                        Image resizedImage = originalImage.GetThumbnailImage(logoWidth, (logoWidth * originalImage.Height) / originalImage.Width, null, IntPtr.Zero);
-
-                        resizedImage.Save(ms, ImageFormat.Png);
-
-                        _data = ms.GetBuffer();
+                        _data = png;
                     }
                 }
 

@@ -1,0 +1,89 @@
+@model GroupDetailModel
+@{
+    var group = Model.Node.Group;
+    ViewBag.Title = group.Name;
+}
+
+@Html.GroupBreadcrumbs(Model.Breadcrumbs.Take(Model.Breadcrumbs.Count - 1), group.Name, false)
+
+<div class="group-header">
+    @Html.GroupAvatar(group.Name, group.Logo, "large")
+    <div class="group-title">
+        <h1>@group.Name</h1>
+        <div class="group-path">@Model.Node.FullPath</div>
+        @if (Model.Node.Role.HasValue)
+        {
+            <span class="role-badge">@Html.RoleName(Model.Node.Role)</span>
+        }
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(group.Description))
+{
+    <p class="group-description-full">@group.Description</p>
+}
+
+@if (TempData["GroupMessage"] != null)
+{
+    <div class="summary-success"><p>@TempData["GroupMessage"]</p></div>
+}
+
+<div class="group-actions">
+    @if (Model.CanCreateRepository)
+    {
+        <a class="pure-button pure-button-primary" href="@Url.Action("Create", "Repository", new { groupId = group.Id })"><i class="fa fa-plus-circle"></i> @Resources.Group_Detail_NewRepository</a>
+    }
+    @if (Model.CanManage)
+    {
+        <a class="pure-button pure-button-primary" href="@Url.Action("Create", new { parentId = group.Id })"><i class="fa fa-folder-o"></i> @Resources.Group_Detail_NewSubgroup</a>
+        <a class="pure-button" href="@Url.Action("Members", new { id = group.Id })"><i class="fa fa-group"></i> @Resources.Group_Detail_Members</a>
+        if (Bonobo.Git.Server.Ci.CiSettings.Enabled)
+        {
+            <a class="pure-button" href="@Url.Action("Runners", "Ci", new { groupId = group.Id })"><i class="fa fa-server"></i> @Resources.Layout_CiRunners</a>
+            <a class="pure-button" href="@Url.Action("Variables", "Ci", new { groupId = group.Id })"><i class="fa fa-key"></i> @Resources.Ci_Variables_Title</a>
+        }
+        <a class="pure-button" href="@Url.Action("Edit", new { id = group.Id })"><i class="fa fa-pencil-square-o"></i> @Resources.Group_Detail_Edit</a>
+        <a class="pure-button" href="@Url.Action("Move", new { id = group.Id })"><i class="fa fa-arrows"></i> @Resources.Group_Detail_Move</a>
+        if (Model.IsEmpty)
+        {
+            <a class="pure-button" href="@Url.Action("Delete", new { id = group.Id })"><i class="fa fa-trash-o"></i> @Resources.Group_Detail_Delete</a>
+        }
+    }
+</div>
+
+<h2>@Resources.Group_Detail_Contents</h2>
+@if (Model.Node.IsEmpty)
+{
+    <p class="empty-groups">@Resources.Group_Detail_Empty</p>
+}
+else
+{
+    @Html.Partial("~/Views/Group/_MoveTools.cshtml", Model.Move)
+    <div class="group-tree-root">
+        @Html.Partial("~/Views/Group/_GroupTree.cshtml", new GroupTreeListModel { Subgroups = Model.Node.Subgroups, Repositories = Model.Node.Repositories, ContainerId = group.Id, ContainerRole = Model.Node.Role, MoveEnabled = Model.Move != null && Model.Move.Enabled })
+    </div>
+}
+
+@if (Model.Users.Count > 0 || Model.Teams.Count > 0)
+{
+    <h2>@Resources.Group_Detail_Members</h2>
+    <ul class="group-members">
+        @foreach (var member in Model.Users)
+        {
+            <li><i class="fa fa-user"></i> @Html.ActionLink(member.Name, "Detail", "Account", new { id = member.MemberId }, null) <span class="role-badge">@Html.RoleName(member.Role)</span></li>
+        }
+        @foreach (var member in Model.Teams)
+        {
+            <li><i class="fa fa-group"></i> @Html.ActionLink(member.Name, "Detail", "Team", new { id = member.MemberId }, null) <span class="role-badge">@Html.RoleName(member.Role)</span></li>
+        }
+    </ul>
+    if (Model.Breadcrumbs.Count > 1)
+    {
+        <p class="hint">@Resources.Group_Detail_InheritedHint</p>
+    }
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/GroupTree.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
+    <script src="@Url.Content("~/Scripts/GroupMove.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
+}

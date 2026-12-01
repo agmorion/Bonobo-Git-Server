@@ -30,6 +30,25 @@ namespace Bonobo.Git.Server.Data
             return existingRepo == null || existingRepo.Id == ignoreRepoId;
         }
 
+        /// <summary>Active Directory mode has no groups, so a repository can only be renamed.</summary>
+        public bool SetLocation(Guid id, Guid? groupId, string name)
+        {
+            var repository = GetRepository(id);
+            if (groupId.HasValue || repository == null || !NameIsUnique(name, id))
+            {
+                return false;
+            }
+            repository.Name = name;
+            Update(repository);
+            return true;
+        }
+
+        /// <summary>Active Directory mode has no groups.</summary>
+        public bool NameIsUnique(string newName, Guid ignoreRepoId, Guid? groupId)
+        {
+            return !groupId.HasValue && NameIsUnique(newName, ignoreRepoId);
+        }
+
         public IList<RepositoryModel> GetAllRepositories()
         {
             return ADBackend.Instance.Repositories.ToList();

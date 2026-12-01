@@ -1,0 +1,41 @@
+# Bonobo builds itself: the solution and its unit tests on a Windows runner (shell executor, pwsh)
+# with Visual Studio 2019 Build Tools, as in readme.md ("Building from source").  Named .bonobo-ci.yml so
+# that GitLab servers this repository is also pushed to don't run it.
+#
+# The runner needs the tags windows and vs2019, and LocalDB (the SQL Server tests use it).  The Edge
+# tests (TestCategory IntegrationTest) need a test site and are left to deploy/test-edge.sh.
+
+stages: [build, test]
+
+variables:
+  MSBUILD: C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+  VSTEST: C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\Common7\IDE\Extensions\TestPlatform\vstest.console.exe
+
+build:
+  stage: build
+  tags: [windows, vs2019]
+  # The build downloads MinGit into Gits/ (checked against its SHA-256); keep it between builds.
+  cache:
+    key: mingit
+    paths: [Gits/]
+  script:
+    # The NuGet packages aren't in the repository (packages/ is ignored); MSBuild restores packages.config projects itself.
+    - '& $env:MSBUILD Bonobo.Git.Server.sln -t:restore -p:RestorePackagesConfig=true -nologo -v:m'
+    - if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    - '& $env:MSBUILD Bonobo.Git.Server.sln -p:Configuration=Release -nologo -v:m -m -nodeReuse:false'
+    - if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  artifacts:
+    paths:
+      - Bonobo.Git.Server.Test/bin/Release/
+    expire_in: 1 week
+
+unit-tests:
+  stage: test
+  tags: [windows, vs2019]
+  script:
+    - '& $env:VSTEST Bonobo.Git.Server.Test/bin/Release/Bonobo.Git.Server.Test.dll "/TestCaseFilter:TestCategory!=IntegrationTest" /Platform:x86 /Logger:trx'
+    - if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  artifacts:
+    when: always
+    paths: [TestResults/]
+    expire_in: 1 week

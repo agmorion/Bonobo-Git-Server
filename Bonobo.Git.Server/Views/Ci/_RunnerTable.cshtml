@@ -1,0 +1,72 @@
+@model Bonobo.Git.Server.Controllers.CiRunnerTableModel
+@using Bonobo.Git.Server.Controllers
+@using Bonobo.Git.Server.Ci
+@{
+    var page = Model.Page;
+}
+<table class="pure-table ci-runners">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>@Resources.Ci_Runners_Description</th>
+            @if (Model.ShowScope)
+            {
+                <th>@Resources.Ci_Runners_Scope</th>
+            }
+            <th>@Resources.Ci_Validate_Tags</th>
+            <th>@Resources.Ci_Runners_Contact</th>
+            <th>@Resources.Ci_Runners_Machine</th>
+            @if (Model.Actions)
+            {
+                <th></th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var runner in Model.Runners)
+        {
+            var machine = string.Join(" ", new[] { runner.Version, runner.Platform, runner.Architecture, runner.Executor, runner.Shell }.Where(x => !string.IsNullOrEmpty(x)));
+            <tr class="@(runner.Paused ? "ci-paused" : "")" data-runner="@runner.Id">
+                <td>@runner.Id</td>
+                <td>
+                    @runner.Description
+                    @if (runner.Paused)
+                    {
+                        <span class="ci-badge ci-badge-soft">@Resources.Ci_Runners_Paused</span>
+                    }
+                </td>
+                @if (Model.ShowScope)
+                {
+                    <td class="ci-runner-scope">@page.BelongsTo[runner.Id]</td>
+                }
+                <td>
+                    @string.Join(", ", CiService.SplitTags(runner.Tags))
+                    @if (runner.RunUntagged)
+                    {
+                        <span class="ci-muted">@Resources.Ci_Runners_Untagged</span>
+                    }
+                </td>
+                <td>@(runner.ContactedAt.HasValue ? CiFormat.Time(runner.ContactedAt) : Resources.Ci_Runners_Never)</td>
+                <td>@machine</td>
+                @if (Model.Actions)
+                {
+                    <td class="ci-runner-actions">
+                        @if (page.MayManage[runner.Id])
+                        {
+                            using (Html.BeginForm("PauseRunner", "Ci", new { id = runner.Id, paused = !runner.Paused, repositoryId = page.RepositoryId, groupId = page.GroupId }, FormMethod.Post, new { @class = "ci-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="pure-button">@(runner.Paused ? Resources.Ci_Runners_Resume : Resources.Ci_Runners_Pause)</button>
+                            }
+                            using (Html.BeginForm("DeleteRunner", "Ci", new { id = runner.Id, repositoryId = page.RepositoryId, groupId = page.GroupId }, FormMethod.Post, new { @class = "ci-inline", onsubmit = "return confirm(" + Newtonsoft.Json.JsonConvert.SerializeObject(Resources.Ci_Runners_ConfirmDelete) + ");" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="pure-button">@Resources.Ci_Runners_Delete</button>
+                            }
+                        }
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

@@ -50,7 +50,9 @@ namespace Bonobo.Git.Server.Git.GitService
                 throw new ArgumentException("Invalid service name", nameof(serviceName));
             }
 
-            var args = serviceName + " --stateless-rpc";
+            // safe.directory=*: git 2.35.2 and later refuse repositories owned by another account
+            // (e.g. folders copied in by an administrator); Bonobo decides who may access them.
+            var args = "-c safe.directory=* " + serviceName + " --stateless-rpc";
             args += options.ToCommandLineArgs();
             args += " \"" + repoLocator.GetRepositoryDirectoryPath(repositoryName).FullName + "\"";
 
@@ -70,9 +72,10 @@ namespace Bonobo.Git.Server.Git.GitService
             var teamsstr = "";
             var rolesstr = "";
             var displayname = "";
-            if(!string.IsNullOrEmpty(username)){
+            var userId = HttpContext.Current.User.Id();
+            // A CI job token has a name (gitlab-ci-token) but no account, so no teams or roles.
+            if(!string.IsNullOrEmpty(username) && userId != Guid.Empty){
                 ITeamRepository tr = DependencyResolver.Current.GetService<ITeamRepository>();
-                var userId = HttpContext.Current.User.Id();
                 var teams = tr.GetTeams(userId);
                 teamsstr = UserExtensions.StringlistToEscapedStringForEnvVar(teams.Select(x => x.Name));
 
@@ -112,6 +115,10 @@ namespace Bonobo.Git.Server.Git.GitService
                 info.EnvironmentVariables.Remove("HOME");
             }
             info.EnvironmentVariables.Add("HOME", gitHomePath);
+
+            // Use only Bonobo's own settings (HOME\.gitconfig), not a system-wide git
+            // configuration that happens to be installed on the server.
+            info.EnvironmentVariables["GIT_CONFIG_NOSYSTEM"] = "1";
         }
     }
 }

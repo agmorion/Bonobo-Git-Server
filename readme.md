@@ -1,67 +1,64 @@
 Bonobo Git Server
 ==============================================
 
-[![Build status](https://ci.appveyor.com/api/projects/status/4vyllwtb5i645lrt/branch/master?svg=true)](https://ci.appveyor.com/project/jakubgarfield/bonobo-git-server)
+Bonobo Git Server is a git server for Windows and IIS, written in ASP.NET MVC: it hosts git repositories over HTTP(S), with users, teams and permissions managed on its web pages.
 
-Thank you for downloading Bonobo Git Server. For more information please visit [http://bonobogitserver.com](http://bonobogitserver.com).
+It was created by **Jakub Chodounský** and the contributors of the original project, [jakubgarfield/Bonobo-Git-Server](https://github.com/jakubgarfield/Bonobo-Git-Server), and is published under the MIT license (see [license.md](license.md)); all credit for Bonobo itself goes to them.  For the original project and its history, see [bonobogitserver.com](https://bonobogitserver.com).
+
+This branch extends Bonobo 6.5 into version 7.  The extensions were developed by Jesse Beach with the help of Claude, Anthropic's AI assistant (using Claude Code).  It is not an official release of the original project.
+
+
+What version 7 adds
+-----------------------------------------------
+
+* **Groups and subgroups**: repositories organised in nested groups with GitLab-style URLs (`group/subgroup/repo.git`) and inherited roles (Reporter, Developer, Maintainer, Owner); moving and renaming, also by drag and drop, with old git URLs redirecting so existing clones keep working.  The old repository labels are converted into groups on upgrade.  Design: [docs/design/groups.md](docs/design/groups.md).
+* **CI/CD with GitLab Runner**: pipelines from `.bonobo-ci.yml` or `.gitlab-ci.yml`, run by the standard `gitlab-runner` program (shell executor); instance, group and repository runners, live job logs, encrypted CI variables and artifacts.  Design: [docs/design/runners.md](docs/design/runners.md).
+* **README files** rendered as GitHub-style markdown in every folder.
+* **A refreshed interface**: a wide-screen layout with a left navigation pane, light and dark themes, per-user text sizes, tab width and wrapping, and line numbers in the file view.
+* **Installing and upgrading** with a Web Deploy package and PowerShell scripts that back up first and never touch repositories or the database ([deploy/INSTALL.md](deploy/INSTALL.md)).
+* **Security and maintenance**: the admin account must change its default password, a current bundled git (MinGit), .NET Framework 4.8.1, NuGet packages upgraded past known vulnerabilities, and many fixes.
 
 
 Prerequisites
 -----------------------------------------------
 
-* Internet Information Services 7 and higher
-    * [How to Install IIS 8 on Windows 8](http://www.howtogeek.com/112455/how-to-install-iis-8-on-windows-8/)
-    * [Installing IIS 8 on Windows Server 2012](http://www.iis.net/learn/get-started/whats-new-in-iis-8/installing-iis-8-on-windows-server-2012)
-    * [Installing IIS 7 on Windows Server 2008 or Windows Server 2008 R2](http://www.iis.net/learn/install/installing-iis-7/installing-iis-7-and-above-on-windows-server-2008-or-windows-server-2008-r2)
-    * [Installing IIS 7 on Windows Vista and Windows 7](http://www.iis.net/learn/install/installing-iis-7/installing-iis-on-windows-vista-and-windows-7)
-* [.NET Framework 4.6](https://www.microsoft.com/en-gb/download/details.aspx?id=48130)
-    * Windows Vista SP2, Windows 7, Windows 8 and higher
-    * Windows Server 2008 R2, Windows Server 2008 SP2, Windows Server 2012 and higher
-    * Don't forget to register .NET framework with your IIS
-        * Run `%windir%\Microsoft.NET\Framework\v4.0.30319\aspnet_regiis.exe -ir` with administrator privileges
-
-<hr />
+* Windows 10/11 or Windows Server with IIS, including the IIS feature **ASP.NET 4.8** (Windows keeps that name with .NET 4.8.1).
+* **.NET Framework 4.8.1**.
+* **Microsoft Web Deploy** 3.6 or 4.0 (the core feature is enough), and PowerShell 5.1, for the install script.
 
 
-
-Update
+Installation and upgrades
 -----------------------------------------------
 
-Before each update please read carefully the information about **compatibility issues** between your version and the latest one in [changelog](/changelog.md).
+Build the release package (see "Building from source"): `deploy/build-package.sh` makes a folder with the Web Deploy package, `Install-Bonobo.ps1`, `Restore-Bonobo.ps1` and [INSTALL.md](deploy/INSTALL.md), which describes everything below in detail.
 
-* Delete all the files in the installation folder **except App_Data**.
-    * Default location is `C:\inetpub\wwwroot\Bonobo.Git.Server`.
-* Copy the files from the downloaded archive to the server location.
+* **Fresh installation:** in an administrator PowerShell on the server, run `.\Install-Bonobo.ps1 -Application "Default Web Site/Bonobo"`.  It creates the IIS application in an app pool of its own and gives that pool's account access to the data folder.
+* **Upgrading**, including from Bonobo 6.5: run the same command with the existing application's name.  The script backs the installation up, takes the site offline, replaces the program files, keeps repositories, the database and settings, and checks that the site answers.  The database is upgraded automatically at the first request.  `Restore-Bonobo.ps1` goes back to the backup.
+* Then browse to the application, for example `http://localhost/Bonobo`.  The first sign-in is username **admin**, password **admin**, and Bonobo asks for a new password before anything else.
 
-
-<hr />
-
+Before upgrading an existing installation, read [changelog.md](changelog.md) and INSTALL.md's "What an upgrade from 6.5.0 changes".
 
 
-Installation
+Building from source
 -----------------------------------------------
 
-These steps illustrate simple installation with Windows 2008 Server and IIS 7. They are exactly the same for higher platforms (Windows Server 2012 and IIS 8.0).
+You need Visual Studio 2019 or its Build Tools, with the "Web development build tools" workload and the .NET Framework 4.8 targeting pack (the projects compile against 4.8, which runs on the 4.8.1 the server needs).
 
-* **Extract the files** from the installation archive to `C:\inetpub\wwwroot`
+The NuGet packages the projects use are **not** in the repository: only their lists (`packages.config`) are.  A fresh clone must restore them before it builds, which downloads the listed versions from nuget.org into `packages/`.  Visual Studio restores them by itself when you build in the IDE; on the command line, run the restore first:
 
-* **Allow IIS User to modify** `C:\inetpub\wwwroot\Bonobo.Git.Server\App_Data` folder. To do so
-    * select Properties of App_Data folder,
-    * go to Security tab, 
-    * click edit, 
-    * select IIS user (in my case IIS_IUSRS) and add Modify and Write permission,
-    * confirm these settings with Apply button.
+```
+MSBuild Bonobo.Git.Server.sln -t:restore -p:RestorePackagesConfig=true
+MSBuild Bonobo.Git.Server.sln -p:Configuration=Release
+```
 
-* **Convert Bonobo.Git.Server to Application** in IIS
-    * Run IIS Manager and navigate to Sites -> Default Web Site. You should see Bonobo.Git.Server.
-    * Right click on Bonobo Git Server and convert to application.
-    * Check if the selected application pool runs on .NET 4.0 and convert the site.
+Without the restore, the build stops with "This project references NuGet package(s) that are missing on this computer".  The first build also downloads MinGit (the git that Bonobo bundles) and a portable git used by the tests, so it needs internet access.
 
-* **Launch your browser** and go to [http://localhost/Bonobo.Git.Server](http://localhost/Bonobo.Git.Server). Now you can see the initial page of Bonobo Git Server and everything is working.
-    * Default credentials are username: **admin** password: **admin**
+The version is `Major.Minor.Revision.Build`: the first three come from `BonoboVersion` in `Bonobo.Git.Server/Bonobo.Build.targets`, and the build number is the number of commits in the history being built.
 
+Tests:
 
-<hr />
+* Unit tests are in `Bonobo.Git.Server.Test` (the SQL Server variants need SQL Server Express LocalDB).  `.bonobo-ci.yml` shows the whole build and test run as Bonobo's own CI runs it.
+* End-to-end tests drive an installed copy in headless Microsoft Edge: `deploy/test-edge.sh` (settings in `deploy/local.env`, see `deploy/local.env.example`).
 
 
 Frequently Asked Questions
@@ -69,47 +66,44 @@ Frequently Asked Questions
 
 #### How to clone a repository?
 
-* Go to the **Repository Detail**.
-* Copy the value in the **Git Repository Location**.
-    * It should look like `http://servername/projectname.git`.
-* Go to your command line and run `git clone http://servername/projectname.git`.
+* Open the repository's page.
+* Copy its git URL.
+    * It looks like `http://servername/Bonobo/projectname.git`, or `http://servername/Bonobo/group/projectname.git` for a repository in a group.
+* Run `git clone` with that URL.
 
 #### How do I change my password?
 
-* Click on the **account settings** in the top right corner.
-* Enter new password and confirmation.
+* Click your name at the top right to open your profile.
+* Enter the new password and its confirmation.
 * Save.
 
-#### How to backup data?
+#### How to back up data?
 
-* Go to the installation folder of Bonobo Git Server on the server.
-    * Default location is `C:\inetpub\wwwroot\Bonobo.Git.Server`.
-* Copy the content of App_Data folder to your backup directory.
-* If you changed the location of your repositories, backup them as well.
+* Back up the application's `App_Data` folder (by default below `C:\inetpub\wwwroot\<application>`): it holds the database, the settings, the repositories, the CI logs and artifacts.
+* If you changed the location of the repositories, back them up as well.
+* If you use CI variables, export their key (Settings, "CI variable key") and keep it with the backup: the key file is protected for the computer it was made on.
 
-#### How to change repositories folder?
+#### How to change the repositories folder?
 
-* Log in as an administrator.
-* Go to **Global Settings**.
-* Set the desired value for the **Repository Directory**.
-    * Directory must exist on the hard drive.
-    * IIS User must have proper permissions to modify the folder.
-* Save changes.    
+* Sign in as an administrator and open **Settings**.
+* Set **Repository Directory** (an absolute path such as `D:\Repositories` works).
+    * The folder must exist, and the app pool's account needs Modify permission on it.
+    * Existing repositories aren't moved: stop the app pool, copy them, then change the setting.
+* Save.
 
 #### Can I allow anonymous access to a repository?
 
-* Edit the desired repository (or do this when creating the repository).
-* Check **Anonymous** check box.
+* Edit the repository (or do this when creating it).
+* Check **Anonymous**.
 * Save.
 
-For allowing anonymous push you have to modify global settings.
+To allow anonymous push as well:
 
-* Log in as an administrator.
-* Go to **Global Settings**.
-* Check the value **Allow push for anonymous repositories**
-* Save changes.
+* Sign in as an administrator and open **Settings**.
+* Check **Allow push for anonymous repositories**.
+* Save.
 
-#### I'd like to use git hooks to restrict access. How do I access the web frontend usernam?
+#### I'd like to use git hooks to restrict access. How do I get the web user's name?
 
 Bonobo provides the following environment variables:
 
@@ -120,11 +114,3 @@ Bonobo provides the following environment variables:
 * `AUTH_USER_DISPLAYNAME`: Given Name + Surname if available. Else the username.
 
 **Beware that due to the way HTTP basic authentication works, if anonymous operations (push/pull) are enabled the variables above will always be empty!**
-
-New release
------------------------------------------------
-
-* update [changelog](https://github.com/jakubgarfield/Bonobo-Git-Server/blob/master/changelog.md)
-* update version numbers in [appveyor.yml](https://github.com/jakubgarfield/Bonobo-Git-Server/blob/master/appveyor.yml)
-* add tag so it appears under [releases](https://github.com/jakubgarfield/Bonobo-Git-Server/releases) with `git tag -a 6.0.0 -m "Release 6.0.0"`
-* add zipped version to bonobogitserver.com at [Bonobo-Git-Server-Web](https://github.com/jakubgarfield/Bonobo-Git-Server-Web)

@@ -1,10 +1,20 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    var controller = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString();
+    var action = HttpContext.Current.Request.RequestContext.RouteData.Values["action"].ToString();
+    var isAdmin = User.IsInRole(Definitions.Roles.Administrator);
+    var showNav = Request.IsAuthenticated || isAdmin;
+    Func<string, object> current = name => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+}<!DOCTYPE html>
+<html lang="en" data-theme="@Html.CurrentTheme()"@Html.AppearanceAttributes()>
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="shortcut icon" href="~/favicon.ico?v=2" type="image/x-icon" />
     <title>@ViewBag.Title :: @UserConfiguration.Current.GetSiteTitle()</title>
+    @* Apply the remembered state of the navigation pane before the page is drawn, so it doesn't jump. *@
+    <script>try { if (localStorage.getItem('bonobo-nav') === 'collapsed') { document.documentElement.classList.add('nav-collapsed'); } } catch (e) { }</script>
     @Styles.Render("~/Content/bundledCss")
     @if (UserConfiguration.Current.HasCustomSiteCss)
     {
@@ -13,70 +23,105 @@
     @if (UserConfiguration.Current.HasCustomSiteLogo)
     {
     <style>
-        .navigation.pure-menu a.pure-menu-heading {
-            background: url('@Url.Content(UserConfiguration.Current.SiteLogoUrl)') no-repeat 0 4px;
+        .topbar a.site-title {
+            background-image: url('@Url.Content(UserConfiguration.Current.SiteLogoUrl)');
         }
     </style>
     }
 </head>
-<body class="@HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString() @HttpContext.Current.Request.RequestContext.RouteData.Values["action"].ToString()">
-    <div class="main">
-        <div class="header">
-            <div class="navigation pure-menu pure-menu-open pure-menu-horizontal">
-                @Html.ActionLink(UserConfiguration.Current.GetSiteTitle(), "", "", null, new { @class = "pure-menu-heading" })
+<body class="@controller @action@(showNav ? " has-nav" : "")">
+    <header class="topbar">
+        @if (showNav)
+        {
+            <button type="button" class="nav-toggle" aria-controls="sidenav" aria-expanded="true" title="@Resources.Layout_ToggleMenu">
+                <i class="fa fa-bars"></i><span class="sr-only">@Resources.Layout_ToggleMenu</span>
+            </button>
+        }
+        @Html.ActionLink(UserConfiguration.Current.GetSiteTitle(), "", "", null, new { @class = "site-title" })
+        @if (Request.IsAuthenticated)
+        {
+            var items = (IEnumerable<SelectListItem>)Html.ViewBag.PermittedRepositories;
+            @Html.DropDownList("Repositories", items, Resources.Repository_Go_To_Dropdown, new { @class = "repositories", aria_label = Resources.Repository_Go_To_Dropdown, @onChange = "javascript:location.href=this.options[this.selectedIndex].value;" })
+        }
+        <nav class="account" aria-label="@Resources.Layout_Account">
+            @if (Request.IsAuthenticated)
+            {
+                <a href="@Url.Action("Edit", "Account", new { id = User.Id() })" title="@Resources.Layout_Profile"><i class="fa fa-user"></i> <span class="label">@User.DisplayName()</span></a>
+                if (!User.IsWindowsAuthenticated())
+                {
+                    <a href="@Url.Action("LogOff", "Home")" title="@Resources.Layout_LogOff"><i class="fa fa-sign-out"></i> <span class="label">@Resources.Layout_LogOff</span></a>
+                }
+            }
+            else
+            {
+                <a href="@Url.Action("LogOn", "Home")" title="@Resources.Layout_LogOn"><i class="fa fa-sign-in"></i> <span class="label">@Resources.Layout_LogOn</span></a>
+                if (UserConfiguration.Current.AllowAnonymousRegistration)
+                {
+                    <a href="@Url.Action("Create", "Account")" title="@Resources.Layout_Register"><i class="fa fa-pencil"></i> <span class="label">@Resources.Layout_Register</span></a>
+                }
+            }
+        </nav>
+    </header>
 
+    <div class="shell">
+        @if (showNav)
+        {
+            <nav class="sidenav" id="sidenav" aria-label="@Resources.Layout_MainMenu">
                 <ul>
                     @if (Request.IsAuthenticated)
                     {
-                        var items = (IEnumerable<SelectListItem>)Html.ViewBag.PermittedRepositories;
-                        @Html.DropDownList("Repositories", items, Resources.Repository_Go_To_Dropdown, new { @class = "repositories", @onChange = "javascript:location.href=this.options[this.selectedIndex].value;" });
-                        <li><a href="@Url.Action("Index", "Repository")" class="repository"><i class="fa fa-hdd-o"></i> @Resources.Layout_Repositories</a></li>
-                    }
-                    @if (User.IsInRole(Definitions.Roles.Administrator))
-                    {
-                        <li><a href="@Url.Action("Index", "Account")" class="users"><i class="fa fa-user"></i> @Resources.Layout_AdministrationUsers</a></li>
-                        <li><a href="@Url.Action("Index", "Team")" class="teams"><i class="fa fa-group"></i> @Resources.Layout_AdministrationTeams</a></li>
-                        <li><a href="@Url.Action("Index", "Settings")" class="settings"><i class="fa fa-gears"></i> @Resources.Layout_AdministrationGlobalSettings</a></li>
-                    }
-                    @if (Request.IsAuthenticated)
-                    {
-                        <li class="separator"><a href="@Url.Action("Edit", "Account", new { id = User.Id() })"><i class="fa fa-male"></i> @User.DisplayName()</a></li>
-                        if (!User.IsWindowsAuthenticated())
+                        <li><a href="@Url.Action("Index", "Repository")" aria-current="@current("Repository")" title="@Resources.Layout_Repositories"><i class="fa fa-hdd-o"></i><span class="label">@Resources.Layout_Repositories</span></a></li>
+                        if (GroupFeature.IsEnabled)
                         {
-                            <li><a href="@Url.Action("LogOff", "Home")"><i class="fa fa-sign-out"></i> @Resources.Layout_LogOff</a></li>
-                        }
-                    }
-                    else
-                    {
-                        <li><a href="@Url.Action("LogOn", "Home", new { id = User.Id() })"><i class="fa fa-sign-in"></i> @Resources.Layout_LogOn</a></li>
-                        if (UserConfiguration.Current.AllowAnonymousRegistration)
-                        {
-                            <li><a href="@Url.Action("Create", "Account")"><i class="fa fa-pencil"></i> @Resources.Layout_Register</a></li>
+                            <li><a href="@Url.Action("Index", "Group")" aria-current="@current("Group")" title="@Resources.Group_Index_Title"><i class="fa fa-folder-o"></i><span class="label">@Resources.Group_Index_Title</span></a></li>
                         }
                     }
                 </ul>
-            </div>
-        </div>
+                @if (Request.IsAuthenticated && (Bonobo.Git.Server.Ci.CiSettings.Enabled || isAdmin))
+                {
+                    <div class="sidenav-heading">@Resources.Layout_Ci</div>
+                    <ul>
+                        <li><a href="@Url.Action("Pipelines", "Ci")" aria-current="@(controller == "Ci" && (action == "Pipelines" || action == "Pipeline" || action == "Job") ? "page" : null)" title="@Resources.Layout_CiPipelines"><i class="fa fa-rocket"></i><span class="label">@Resources.Layout_CiPipelines</span></a></li>
+                        <li><a href="@Url.Action("Validate", "Ci")" aria-current="@(controller == "Ci" && action == "Validate" ? "page" : null)" title="@Resources.Layout_CiValidate"><i class="fa fa-check-square-o"></i><span class="label">@Resources.Layout_CiValidate</span></a></li>
+                        @if (isAdmin)
+                        {
+                            <li><a href="@Url.Action("Runners", "Ci")" aria-current="@(controller == "Ci" && action == "Runners" ? "page" : null)" title="@Resources.Layout_CiRunners"><i class="fa fa-server"></i><span class="label">@Resources.Layout_CiRunners</span></a></li>
+                        }
+                    </ul>
+                }
+                @if (isAdmin)
+                {
+                    <div class="sidenav-heading">@Resources.Layout_Administration</div>
+                    <ul>
+                        <li><a href="@Url.Action("Index", "Account")" aria-current="@(controller == "Account" && action != "Edit" ? "page" : null)" title="@Resources.Layout_AdministrationUsers"><i class="fa fa-user"></i><span class="label">@Resources.Layout_AdministrationUsers</span></a></li>
+                        <li><a href="@Url.Action("Index", "Team")" aria-current="@current("Team")" title="@Resources.Layout_AdministrationTeams"><i class="fa fa-group"></i><span class="label">@Resources.Layout_AdministrationTeams</span></a></li>
+                        <li><a href="@Url.Action("Index", "Settings")" aria-current="@current("Settings")" title="@Resources.Layout_AdministrationGlobalSettings"><i class="fa fa-gears"></i><span class="label">@Resources.Layout_AdministrationGlobalSettings</span></a></li>
+                    </ul>
+                }
+            </nav>
+            <div class="nav-backdrop" hidden></div>
+        }
 
-        <div class="content" id="@ViewContext.ViewData["PageID"]">
-            @RenderBody()
-        </div>
+        <div class="page">
+            <main class="content" id="@ViewContext.ViewData["PageID"]">
+                @RenderBody()
+            </main>
 
-        <div class="footer">
-            <p>
+            <footer class="footer">
                 @if (UserConfiguration.Current.HasSiteFooterMessage)
                 {
                     @UserConfiguration.Current.SiteFooterMessage
                     @:&middot;
                 }
                 Bonobo Git Server (@Html.AssemblyVersion()) &copy; 2019 <a href="http://www.chodounsky.net">Jakub Chodounský</a>
-                &middot; <a href="http://bonobogitserver.com/">@Resources.Home</a> 
+                &middot; <a href="http://bonobogitserver.com/">@Resources.Home</a>
                 &middot; <a href="https://github.com/jakubgarfield/Bonobo-Git-Server">@Resources.Source</a>
-            </p>
+            </footer>
         </div>
     </div>
 
     @Scripts.Render("~/bundledJs")
+    <script src="@Url.Content("~/Scripts/Layout.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
     @RenderSection("scripts", required: false)
 </body>
 </html>

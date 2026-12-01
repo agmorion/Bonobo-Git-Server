@@ -1,4 +1,4 @@
-using Bonobo.Git.Server.App_GlobalResources;
+﻿using Bonobo.Git.Server.App_GlobalResources;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -25,6 +25,9 @@ namespace Bonobo.Git.Server.Data
         public Guid Id { get; set; }
         public string Name { get; set; }
         public string Group { get; set; }
+        /// <summary>The repository group this repository belongs to, or null for a top-level repository.</summary>
+        public Guid? GroupId { get; set; }
+        public virtual RepositoryGroup RepositoryGroup { get; set; }
         public string Description { get; set; }
         public bool Anonymous { get; set; }
         public byte[] Logo { get; set; }
@@ -89,7 +92,14 @@ namespace Bonobo.Git.Server.Data
             var knownRepos = repositoryRepository.GetRepository(incomingRepositoryName);
             if (knownRepos != null)
             {
-                return knownRepos.Name;
+                // For a repository in a group, only the repository name's case is corrected; the
+                // group part is matched case-insensitively wherever it's used.
+                var slash = incomingRepositoryName.LastIndexOf('/');
+                return slash < 0 ? knownRepos.Name : incomingRepositoryName.Substring(0, slash + 1) + knownRepos.Name;
+            }
+            if (incomingRepositoryName.Contains("/"))
+            {
+                return incomingRepositoryName;
             }
 
             // We might have a real repo, but it wasn't returned by GetRepository, because that's not 
@@ -99,7 +109,7 @@ namespace Bonobo.Git.Server.Data
             knownRepos =
                 repositoryRepository.GetAllRepositories()
                     .FirstOrDefault(
-                        repo => repo.Name.Equals(incomingRepositoryName, StringComparison.OrdinalIgnoreCase));
+                        repo => !repo.GroupId.HasValue && repo.Name.Equals(incomingRepositoryName, StringComparison.OrdinalIgnoreCase));
             if (knownRepos != null)
             {
                 // We've found it now

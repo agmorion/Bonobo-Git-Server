@@ -43,9 +43,12 @@
             };
         }
 
-        <a class="pure-button pure-button-primary" href="@Url.Action("Index", sortGroup)"><i class="fa fa-sort"></i> @Resources.Repository_Index_SortGroup</a>
+        @if (!GroupFeature.IsEnabled)
+        {
+            <a class="pure-button pure-button-primary" href="@Url.Action("Index", sortGroup)"><i class="fa fa-sort"></i> @Resources.Repository_Index_SortGroup</a>
+        }
 
-        @if (User.IsInRole(Definitions.Roles.Administrator) || UserConfiguration.Current.AllowUserRepositoryCreation)
+        @if (ViewBag.CanCreate == true)
         {
             <a class="pure-button pure-button-primary" href="@Url.Action("Create")"><i class="fa fa-plus-circle"></i> @Resources.Repository_Index_CreateNew</a>
         }
@@ -116,7 +119,9 @@
             // https://dusted.codes/making-font-awesome-awesome-using-icons-without-i-tags
             <div class="pure-u-1">
                 @{
-                    var permitted = new WebGrid(source: model.Value, defaultSort: "Name", rowsPerPage: 15);
+                    // With groups, one list sorted by full path ("tools / build / scripts"), as in GitLab.
+                    var sortColumn = GroupFeature.IsEnabled ? "FullPath" : "Name";
+                    var permitted = new WebGrid(source: model.Value, defaultSort: sortColumn, rowsPerPage: 15);
 
 
                     var columns = new List<WebGridColumn>();
@@ -124,19 +129,22 @@
                         format: item => Html.Raw(item.Logo.Exists ? string.Format("<img src='data:image/png;base64,{0}' class='repo-logo' />", item.Logo.Base64Image) : ""),
                         style: "logo"
                     ));
-                    columns.Add(permitted.Column("Name",
+                    columns.Add(permitted.Column(sortColumn,
                         header: typeof(RepositoryDetailModel).GetDisplayValue("Name"),
-                        format: (item) => Html.ActionLink(
-                                GetNameToDisplay((string)item.Name, (RepositoryDetailStatus)item.Status),
-
-                                "Detail",
-                                new { id = item.Id },
-                                new
-                                {
-                                    @class = "RepositoryName detail" + (item.Logo.Exists ? " customLogo" : ""),
-                                    @id = "repo_" + item.Id,
-                                }
-                                )));
+                        format: (item) =>
+                        {
+                            // Repositories in groups show their group path before the name: "tools / build / scripts".
+                            var repo = (RepositoryDetailModel)item.Value;
+                            var fullPath = repo.FullPath ?? repo.Name;
+                            var slash = fullPath.LastIndexOf('/');
+                            var prefix = slash < 0 ? "" : "<span class=\"repository-group-path\">" + Html.Encode(fullPath.Substring(0, slash).Replace("/", " / ")) + " / </span>";
+                            return Html.Raw(string.Format("<a href=\"{0}\" class=\"{1}\" id=\"{2}\">{3}{4}</a>",
+                                Url.Action("Detail", new { id = repo.Id }),
+                                "RepositoryName detail" + (repo.Logo.Exists ? " customLogo" : ""),
+                                "repo_" + repo.Id,
+                                prefix,
+                                Html.Encode(GetNameToDisplay(repo.Name, repo.Status))));
+                        }));
 
                     if (User.IsInRole(Definitions.Roles.Administrator))
                     {
@@ -183,6 +191,6 @@
 </div>
 
 @section scripts{
-    <script src="~/Scripts/RepositoryGroupToggle.js" defer="defer"></script>
+    <script src="@Url.Content("~/Scripts/RepositoryGroupToggle.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
     <script>new Clipboard('.copy-to-clip-button');</script>
 }

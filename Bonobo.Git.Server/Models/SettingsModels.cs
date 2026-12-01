@@ -20,6 +20,9 @@ namespace Bonobo.Git.Server.Models
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_AllowUserRepositoryCreation")]
         public bool AllowUserRepositoryCreation { get; set; }
 
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_AllowUserGroupCreation")]
+        public bool AllowUserGroupCreation { get; set; }
+
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_AllowPushToCreate")]
         public bool AllowPushToCreate { get; set; }
 
@@ -47,6 +50,21 @@ namespace Bonobo.Git.Server.Models
 
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_LinksUrl")]
         public string LinksUrl { get; set; }
+
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiEnabled")]
+        public bool CiEnabled { get; set; }
+
+        [Range(1, 10080, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Settings_Global_CiMaximumJobTimeout_Range")]
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiMaximumJobTimeout")]
+        public int CiMaximumJobTimeoutMinutes { get; set; }
+
+        [Range(1, 2047, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Settings_Global_CiMaximumArtifactSize_Range")]
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiMaximumArtifactSize")]
+        public int CiMaximumArtifactMegabytes { get; set; }
+
+        [Range(1, 3650, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Settings_Global_CiArtifactExpiry_Range")]
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiArtifactExpiry")]
+        public int CiArtifactExpiryDays { get; set; }
 
         [Remote("IsValidRegex", "Validation")]
         [IsValidRegex]

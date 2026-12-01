@@ -1,0 +1,63 @@
+@model GroupMovePageModel
+@* Selection bar, top-level drop zone and the move dialog for the group tree (GroupMove.js).
+   The server checks everything again; these only guide the user. *@
+@if (Model != null && Model.Enabled)
+{
+    var strings = new Dictionary<string, string>
+    {
+        { "selectedCount", Resources.BatchMove_SelectedCount },
+        { "pickTitle", Resources.BatchMove_PickTitle },
+        { "destination", Resources.BatchMove_Destination },
+        { "noDestinations", Resources.BatchMove_NoDestinations },
+        { "continue", Resources.BatchMove_Continue },
+        { "cancel", Resources.BatchMove_Cancel },
+        { "confirmTitle", Resources.BatchMove_ConfirmTitle },
+        { "confirmHint", Resources.BatchMove_ConfirmHint },
+        { "item", Resources.BatchMove_Item },
+        { "oldUrl", Resources.BatchMove_OldUrl },
+        { "newUrl", Resources.BatchMove_NewUrl },
+        { "repositoriesInside", Resources.BatchMove_RepositoriesInside },
+        { "repositoryInside", Resources.BatchMove_RepositoryInside },
+        { "movingWithGroup", Resources.BatchMove_MovingWithGroup },
+        { "alreadyThere", Resources.BatchMove_AlreadyThere },
+        { "problems", Resources.BatchMove_Problems },
+        { "confirm", Resources.BatchMove_Confirm },
+        { "moving", Resources.BatchMove_Moving },
+        { "done", Resources.BatchMove_Done },
+        { "notMoved", Resources.BatchMove_NotMoved },
+        { "nothingMoved", Resources.BatchMove_NothingMoved },
+        { "movedList", Resources.BatchMove_MovedList },
+        { "close", Resources.BatchMove_Close },
+        { "failed", Resources.BatchMove_Failed },
+        { "repository", Resources.Group_Tree_Repository },
+        { "group", Resources.BatchMove_Group },
+    };
+    <div id="group-move" hidden
+         data-check-url="@Url.Action("MoveCheck", "Group")"
+         data-move-url="@Url.Action("MoveSelected", "Group")"
+         data-destinations-url="@Url.Action("MoveDestinations", "Group")"
+         data-page-group="@(Model.PageGroupId.HasValue ? Model.PageGroupId.Value.ToString() : "")"
+         data-strings="@Json.Encode(strings)">
+        @Html.AntiForgeryToken()
+    </div>
+
+    <p class="hint move-help">@Resources.BatchMove_Help</p>
+
+    <div class="move-bar" hidden role="region" aria-label="@Resources.BatchMove_MoveSelected">
+        <span class="move-count" aria-live="polite"></span>
+        <button type="button" class="pure-button pure-button-primary move-open"><i class="fa fa-arrows"></i> @Resources.BatchMove_MoveSelected</button>
+        <button type="button" class="pure-button move-clear"><i class="fa fa-times"></i> @Resources.BatchMove_ClearSelection</button>
+    </div>
+
+    <div class="move-top-level" hidden
+         data-takes-repositories="@Model.TopLevelTakesRepositories.ToString().ToLowerInvariant()"
+         data-takes-groups="@Model.TopLevelTakesGroups.ToString().ToLowerInvariant()">
+        <i class="fa fa-level-up"></i> @Resources.BatchMove_DropTopLevel
+    </div>
+
+    <dialog class="move-dialog" aria-labelledby="move-dialog-title">
+        <h2 id="move-dialog-title"></h2>
+        <div class="move-dialog-body"></div>
+        <div class="move-dialog-buttons"></div>
+    </dialog>
+}

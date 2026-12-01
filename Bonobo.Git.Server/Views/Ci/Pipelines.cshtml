@@ -1,0 +1,50 @@
+@model Bonobo.Git.Server.Controllers.CiPipelinesModel
+@{
+    ViewBag.Title = Resources.Ci_Pipelines_Title;
+}
+<h1>@Resources.Ci_Pipelines_Title@if (Model.Repository != null) {<text> <span class="ci-muted">@if (Model.RepositoryId.HasValue) {<a href="@Url.Action("Detail", "Repository", new { id = Model.RepositoryId })">@Model.Repository</a>} else {@Model.Repository}</span></text>}</h1>
+@if (Model.MayManageRunners)
+{
+    <p class="ci-actions">
+        <a class="pure-button" href="@Url.Action("Runners", "Ci", new { repositoryId = Model.RepositoryId })"><i class="fa fa-server"></i> @Resources.Layout_CiRunners</a>
+        <a class="pure-button" href="@Url.Action("Variables", "Ci", new { repositoryId = Model.RepositoryId })"><i class="fa fa-key"></i> @Resources.Ci_Variables_Title</a>
+    </p>
+}
+
+@if (Model.Pipelines.Count == 0)
+{
+    <p>@Resources.Ci_Pipelines_None <a href="@Url.Action("Help", "Ci")">@Resources.Ci_Help_Link</a></p>
+}
+else
+{
+    <table class="pure-table ci-pipelines">
+        <thead>
+            <tr>
+                <th>@Resources.Ci_Status</th>
+                <th>@Resources.Ci_Pipeline</th>
+                @if (Model.Repository == null) { <th>@Resources.Ci_Validate_Repository</th> }
+                <th>@Resources.Ci_Validate_Ref</th>
+                <th>@Resources.Ci_Commit</th>
+                <th>@Resources.Ci_StartedBy</th>
+                <th>@Resources.Ci_Created</th>
+                <th>@Resources.Ci_Duration</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Pipelines)
+            {
+                var p = row.Pipeline;
+                <tr>
+                    <td>@Html.Partial("_Status", p.Status)</td>
+                    <td><a href="@Url.Action("Pipeline", "Ci", new { id = p.Id })">#@p.Id</a></td>
+                    @if (Model.Repository == null) { <td><a href="@Url.Action("Pipelines", "Ci", new { repository = row.RepositoryPath })">@row.RepositoryPath</a></td> }
+                    <td><i class="fa @(p.IsTag ? "fa-tag" : "fa-code-fork")"></i> @p.Ref</td>
+                    <td><code>@p.Sha.Substring(0, 8)</code> @Bonobo.Git.Server.Controllers.CiFormat.Title(p.CommitMessage)</td>
+                    <td>@p.UserName</td>
+                    <td>@Bonobo.Git.Server.Controllers.CiFormat.Time(p.Created)</td>
+                    <td>@Bonobo.Git.Server.Controllers.CiFormat.Duration(p.Started, p.Finished)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

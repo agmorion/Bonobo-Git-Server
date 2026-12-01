@@ -1,0 +1,13 @@
+@model GroupEditModel
+@{
+    ViewBag.Title = Model.ParentId.HasValue ? Resources.Group_Create_SubgroupTitle : Resources.Group_Create_Title;
+}
+
+@Html.GroupBreadcrumbs(Model.Breadcrumbs, ViewBag.Title as string, false)
+<h1>@ViewBag.Title</h1>
+
+@Html.Partial("~/Views/Group/_GroupForm.cshtml", Model)
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/GroupTree.js")?v=@Html.AssemblyVersion()" defer="defer"></script>
+}
