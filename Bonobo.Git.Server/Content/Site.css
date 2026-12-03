@@ -95,7 +95,7 @@ Tags .tag a { background-color: var(--tag-bg); border-radius: 5px; color: white;
 
 .Tree .pure-table tbody { font-size: 0.95em; }
 .Tree #files .path { width: 230px;}
-.Tree #files .date { width: 150px;}
+.Tree #files .date { width: 1%; white-space: nowrap; }
 .breadcrumbs { padding: 7px; margin: 0; }
 .breadcrumbs em { font-weight: bold; font-style: normal; }
 .inline-form { display: inline-block; }
@@ -361,6 +361,9 @@ img.repo-logo { width: 36px; height: 36px; object-fit: contain; vertical-align: 
 .ci-badge-soft { background: var(--accent-soft); color: var(--accent-text); }
 .ci-needs { display: block; font-size: 0.85em; color: var(--muted); margin-top: 0.15em; }
 .ci-muted { color: var(--muted); font-size: 0.9em; margin-left: 0.3em; }
+/* Settings: the data folder (read-only) and where the repository path points. */
+.settings-path { overflow-wrap: anywhere; }
+.pure-form-aligned .settings-path-note { margin: 0.3em 0 0 11em; }
 .ci-job dl { margin: 0; padding: 0.4em 0.6em; font-size: 0.9em; }
 .ci-job dt { font-weight: bold; color: var(--text-soft); margin-top: 0.4em; }
 .ci-job dd { margin: 0.1em 0 0; word-break: break-word; }

@@ -319,6 +319,7 @@
     <Compile Include="Data\UserPreference.cs" />
     <Compile Include="Git\BatchMoveService.cs" />
     <Compile Include="Data\Update\GroupLabelConverter.cs" />
+    <Compile Include="Git\DefaultBranch.cs" />
     <Compile Include="Git\RepositoryMoveService.cs" />
     <Compile Include="Controllers\CiController.cs" />
     <Compile Include="Controllers\CiController.Pipelines.cs" />
@@ -343,6 +344,7 @@
     <Compile Include="Configuration\AuthenticationSettings.cs" />
     <Compile Include="Configuration\DiagnosticReporter.cs" />
     <Compile Include="Configuration\FederationSettings.cs" />
+    <Compile Include="Configuration\DataFolder.cs" />
     <Compile Include="Configuration\HostingEnvironmentPathResolver.cs" />
     <Compile Include="Configuration\IPathResolver.cs" />
     <Compile Include="Controllers\ValidationController.cs" />
@@ -386,6 +388,7 @@
     <Compile Include="Git\GitService\GitExecutionResult.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\Durability\ReceivePackRecovery.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\Hooks\AuditPusherToGitNotes.cs" />
+    <Compile Include="Git\GitService\ReceivePackHook\Hooks\DefaultBranchHook.cs" />
     <Compile Include="Git\GitService\ReplicatingStream.cs" />
     <Compile Include="Helpers\ADHelper.cs" />
     <Compile Include="Helpers\ConfigurationHelper.cs" />

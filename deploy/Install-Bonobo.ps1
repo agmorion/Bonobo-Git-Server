@@ -4,28 +4,39 @@
 
 .DESCRIPTION
     Run this on the IIS server, as an administrator, from the folder that holds the package
-    (Bonobo.Git.Server.zip).  It needs Microsoft Web Deploy 3.6 or 4.0 (the core feature is enough).
+    (Bonobo.Git.Server.zip) and BonoboSetup.psm1.  It needs Microsoft Web Deploy 3.6 or 4.0 (the
+    core feature is enough).
+
+    Runtime data (the database, config.xml, repositories, logs, CI files) lives in the data folder:
+    the bonobo-data subfolder of the folder the web.config setting DataFolder names, or App_Data
+    when it is empty.
 
     Fresh install: the IIS application is created if it doesn't exist, in an app pool of its own
-    (see -AppPool).
-    Every install and upgrade grants the app pool's account Modify on App_Data, so Bonobo can
-    rename, move and delete repository folders it didn't create itself.
+    (see -AppPool).  The data goes in -DataFolder, by default
+    "C:\ProgramData\Bonobo Git Server\<application>" ("...\<website>\<application>" outside the
+    Default Web Site), a folder only SYSTEM, Administrators and the app pool's account can use.
+    The default folder must not hold data yet; a folder given with -DataFolder may (its data is used).
 
     Upgrade: the application's files are made identical to the package.  Files the package doesn't
     have are removed, which also clears out an old precompiled installation (PrecompiledApp.config,
-    bin\App_Web_*.dll).  Runtime data is never touched:
-      - App_Data\Repositories, App_Data\Logs, App_Data\Recovery, App_Data\ADBackend, App_Data\CI (job logs and artifacts)
-      - every file directly in App_Data (the database, config.xml, backups), except the two that
-        ship with the package (App_Data\Web.config and App_Data\.gitconfig)
-    The bundled git (App_Data\Git) is program files and is replaced.
+    bin\App_Web_*.dll).  Runtime data is never touched: a data folder outside the application isn't
+    part of it, and in App_Data everything except the program files (App_Data\Git,
+    App_Data\Web.config, App_Data\.gitconfig) is protected.  web.config is replaced, but the data
+    folder and the settings an administrator may have changed are carried over (DataFolder, the
+    data paths, the connection string, membership and authentication, Active Directory,
+    IsPushAuditEnabled, CiEnabled, CiDataPath).
 
-    Before changing anything, the script copies the whole application folder to a backup folder,
-    then asks Web Deploy for a preview and stops if the preview would delete anything protected.
-    While files are copied the site is offline.  An application with an app pool of its own has its
-    pool stopped (IIS then answers 503 without Retry-After, so GitLab runners try again within a
-    minute); one that shares its pool shows app_offline.htm instead, so the pool keeps running for
-    the other applications (ASP.NET then answers with Retry-After: 3600, and runners wait an hour).
-    On the first request after an upgrade the application upgrades its own database.
+    Before changing anything, the script backs up the program files, the database, config.xml and
+    the CI variable key (not repositories, logs or artifacts, which upgrades never change), then asks
+    Web Deploy for a preview and stops if the preview would delete anything protected.  While files
+    are copied the site is offline.  An application with an app pool of its own has its pool stopped
+    (IIS then answers 503 without Retry-After, so GitLab runners try again within a minute); one that
+    shares its pool shows app_offline.htm instead, so the pool keeps running for the other
+    applications (ASP.NET then answers with Retry-After: 3600, and runners wait an hour).  On the
+    first request after an upgrade the application upgrades its own database.
+
+    Upgrade with -DataFolder naming another folder: after the upgrade, and only if the site answers
+    -Url, the data is moved there with Move-BonoboData.ps1 (asked first; -Force skips the question).
 
 .PARAMETER Application
     The IIS application, as "Site/Path", e.g. "Default Web Site/git".
@@ -33,16 +44,21 @@
 .PARAMETER Package
     The Web Deploy package.  Defaults to Bonobo.Git.Server.zip next to this script.
 
+.PARAMETER DataFolder
+    Fresh install: where the data goes (default "C:\ProgramData\Bonobo Git Server\<application>",
+    see above; an empty string means App_Data).  The data goes in its bonobo-data subfolder; one that
+    already holds data is used.  Upgrade: a different folder moves the data there after the
+    upgrade (needs -Url).  A full path on a local drive, e.g. "D:\Bonobo Data\git" or "E:\".
+
 .PARAMETER BackupFolder
-    Where to copy the current application first.  Defaults to "<application folder>.backup-<date-time>".
+    Where to back up first.  Defaults to "<application folder>.backup-<date-time>".
 
 .PARAMETER NoBackup
     Skip the backup (not recommended for upgrades).
 
 .PARAMETER KeepBackups
     After a successful upgrade, keep this many of the newest backups with the default name and
-    remove older ones (default 3; 0 keeps all).  Each backup is a full copy of the application
-    folder, repositories included.
+    remove older ones (default 3; 0 keeps all).
 
 .PARAMETER AppPool
     Fresh install only: the app pool for the new application.  Defaults to the application's name
@@ -60,32 +76,38 @@
 .PARAMETER Preview
     Show what would change, and stop.
 
+.PARAMETER Force
+    Don't ask before moving the data.
+
 .EXAMPLE
     .\Install-Bonobo.ps1 -Application "Default Web Site/git" -Preview
     .\Install-Bonobo.ps1 -Application "Default Web Site/git" -Url https://server.example.com/git/Home/LogOn
+    .\Install-Bonobo.ps1 -Application "Default Web Site/git" -DataFolder "D:\Bonobo Data\git" -Url https://server.example.com/git/Home/LogOn
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$Application,
     [string]$Package = (Join-Path $PSScriptRoot 'Bonobo.Git.Server.zip'),
+    [AllowEmptyString()][string]$DataFolder,
     [string]$BackupFolder,
     [switch]$NoBackup,
     [int]$KeepBackups = 3,
     [string]$AppPool,
     [string]$ApplicationFolder,
     [string]$Url,
-    [switch]$Preview
+    [switch]$Preview,
+    [switch]$Force
 )
 
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
+Import-Module (Join-Path $PSScriptRoot 'BonoboSetup.psm1') -Force -DisableNameChecking
+$dataFolderGiven = $PSBoundParameters.ContainsKey('DataFolder')
 
-# ---- Runtime data that an upgrade must never touch (regular expressions on the full path) ----
-# Folders below App_Data holding data, and every file directly in App_Data except the two that ship.
-$ProtectedDirs = '\\App_Data\\(Repositories|Logs|Recovery|ADBackend|CI)($|\\)'
-$ProtectedFiles = '\\App_Data\\((Repositories|Logs|Recovery|ADBackend|CI)\\.*|(?!(Web\.config|\.gitconfig)$)[^\\]+)$'
-
-function Write-Step($text) { Write-Host "==> $text" -ForegroundColor Cyan }
+# ---- Runtime data in App_Data that an upgrade must never touch (regular expressions on the full path) ----
+# Every folder and file in App_Data except the program files (Git, Web.config, .gitconfig).
+$ProtectedDirs = '\\App_Data\\(?!Git($|\\))[^\\]+($|\\)'
+$ProtectedFiles = '\\App_Data\\((?!Git\\)[^\\]+\\.*|(?!(Web\.config|\.gitconfig)$)[^\\]+)$'
 
 function Find-MsDeploy {
     foreach ($key in 'HKLM:\SOFTWARE\Microsoft\IIS Extensions\MSDeploy\3', 'HKLM:\SOFTWARE\Microsoft\IIS Extensions\MSDeploy\4') {
@@ -110,30 +132,8 @@ function Invoke-MsDeploy([string]$exe, [string]$arguments, [string]$logFile) {
     return $output
 }
 
-# True if the IIS application exists.  Asked for a path that isn't an application, appcmd answers
-# with the application that would serve it (e.g. the site's root), so compare the names.
-function Test-IisApp([string]$app) {
-    $appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
-    $site, $path = $app.Split('/', 2)
-    $name = "$site/" + $path
-    $found = & $appcmd list app "/app.name:$name" /text:app.name 2>$null
-    return ($LASTEXITCODE -eq 0 -and $found -and $found.Trim() -eq $name)
-}
-
-function Get-PhysicalPath([string]$app) {
-    if (-not (Test-IisApp $app)) { return $null }
-    $appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
-    $site, $path = $app.Split('/', 2)
-    $vdir = "$site/" + $(if ($path) { "$path/" } else { '' })
-    $physical = & $appcmd list vdir $vdir /text:physicalPath 2>$null
-    if ($LASTEXITCODE -ne 0 -or -not $physical) { return $null }
-    return [Environment]::ExpandEnvironmentVariables($physical.Trim())
-}
-
 # ---- Checks ----
-if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    throw 'Run this script as an administrator.'
-}
+Assert-Administrator
 # web.config asks ASP.NET for 4.8.1 behaviour, so the site doesn't start on an older framework.
 # 533320 is the registry Release value of .NET Framework 4.8.1 (533325 on some Windows versions).
 $ndp = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -Name Release -ErrorAction SilentlyContinue
@@ -144,33 +144,71 @@ $Package = (Resolve-Path $Package).Path
 $msdeploy = Find-MsDeploy
 $physicalPath = Get-PhysicalPath $Application
 $isUpgrade = $physicalPath -and (Test-Path (Join-Path $physicalPath 'Web.config'))
+# Windows Installer keeps a record of the files it installed; changed behind its back, its upgrades,
+# repairs and uninstall would go wrong.
+$msiApplication = Get-MsiApplication
+if ($msiApplication -and $msiApplication.Trim('/') -eq $Application.Trim('/')) {
+    throw "$Application was installed with the MSI (Bonobo.Git.Server-<version>.msi).  Upgrade it with a newer MSI, not with this script.  Nothing was changed."
+}
+$appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
 
 Write-Step "Package:     $Package"
 Write-Step "Application: $Application"
+$moveTo = $null
 if ($isUpgrade) {
-    Write-Step "Upgrading the installation in $physicalPath"
+    $oldVersion = Get-BonoboVersion $physicalPath
+    Write-Step "Upgrading the installation in $physicalPath (version $(if ($oldVersion) { $oldVersion } else { 'unknown' }))"
     if (Test-Path (Join-Path $physicalPath 'PrecompiledApp.config')) {
         Write-Host '    This is a precompiled installation (e.g. the official 6.5.0 release); its compiled files will be removed.'
+    }
+    # Settings to carry into the new web.config, and where the data is now.
+    $carried = Get-CarriedSettings (Read-WebConfig $physicalPath)
+    $currentData = Resolve-DataFolder $(if ($carried.AppSettings.Contains('DataFolder')) { $carried.AppSettings['DataFolder'] } else { '' }) $physicalPath
+    Write-Host "    Data folder: $currentData"
+    if ($dataFolderGiven) {
+        $target = Resolve-DataFolder $DataFolder $physicalPath
+        if (-not (Test-SamePath $target $currentData)) {
+            if (-not $Url) { throw '-DataFolder moves the data after the upgrade, which needs -Url to check the site before and after the move.  Nothing was changed.' }
+            $moveSize = Measure-DataItems (Get-DataItems $currentData $physicalPath)
+            Assert-MoveTarget $currentData $target $physicalPath $moveSize.Bytes
+            $moveTo = $target
+            # What Move-BonoboData.ps1 is given: the chosen folder (it adds bonobo-data itself), or '' for App_Data.
+            $moveSetting = if ([string]::IsNullOrWhiteSpace($DataFolder)) { '' } else { Resolve-ChosenFolder $DataFolder $physicalPath }
+            Write-Host ("    After the upgrade, the data ({0:N0} files, {1:N0} MB) moves to {2}" -f $moveSize.Files, ($moveSize.Bytes / 1MB), $target)
+        }
     }
 } else {
     Write-Step 'Fresh installation'
     # Give the application its own app pool.  Left to Web Deploy, it would join the site's default
     # pool and share a worker process with whatever runs there, possibly another Bonobo with
     # different versions of the same native libraries.
-    $appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
     $site, $appPath = $Application.Split('/', 2)
     if (-not $appPath) { throw "Give the application as ""Site/Path"", e.g. ""Default Web Site/git""." }
-    if (-not $AppPool) { $AppPool = ($appPath -split '/')[-1] }
+    $leaf = ($appPath -split '/')[-1]
+    if (-not $AppPool) { $AppPool = $leaf }
     if (-not $ApplicationFolder) {
         $siteRoot = Get-PhysicalPath "$site/"
         if (-not $siteRoot) { throw "IIS site '$site' not found." }
         $ApplicationFolder = Join-Path $siteRoot ($appPath -replace '/', '\')
     }
+    if (-not $dataFolderGiven) { $DataFolder = Get-DefaultDataFolder $Application }
+    $newData = Resolve-DataFolder $DataFolder $ApplicationFolder
+    if ($newData.StartsWith('\\')) { throw "The data folder must be on a local drive, not a network share ($newData)." }
+    $carried = [pscustomobject]@{ AppSettings = [ordered]@{ DataFolder = $(if ([string]::IsNullOrWhiteSpace($DataFolder)) { '' } else { Resolve-ChosenFolder $DataFolder $ApplicationFolder }) }; ConnectionString = $null; ProviderName = $null }
     # appcmd prints "not found" errors on standard output, so go by its exit code.
     & $appcmd list apppool $AppPool 2>$null | Out-Null
     $poolExists = $LASTEXITCODE -eq 0
     $appExists = Test-IisApp $Application
     Write-Host "    Application folder: $ApplicationFolder"
+    Write-Host "    Data folder: $(Resolve-ChosenFolder $DataFolder $ApplicationFolder)"
+    if (-not [string]::IsNullOrWhiteSpace($DataFolder)) { Write-Host "    The data goes in its subfolder $newData" }
+    if (@(Get-DataItems $newData $ApplicationFolder).Count -gt 0) {
+        # Taken over only when asked for by name: the default folder may belong to another installation.
+        if (-not $dataFolderGiven) {
+            throw "The default data folder $newData already holds data, perhaps another installation's.  To use that data, give it with -DataFolder; otherwise choose another folder.  Nothing was changed."
+        }
+        Write-Host '    The data folder already holds data; the new installation will use it.' -ForegroundColor Yellow
+    }
     Write-Host ("    App pool: {0}{1}" -f $AppPool, $(if ($poolExists) { ' (exists)' } else { ' (new: .NET 4, integrated, ApplicationPoolIdentity)' }))
     if (-not $Preview) {
         if (-not $poolExists) {
@@ -183,6 +221,9 @@ if ($isUpgrade) {
             if ($LASTEXITCODE -ne 0) { throw "Couldn't create the IIS application '$Application'." }
         }
         $physicalPath = $ApplicationFolder
+        if (-not (Test-SamePath $newData (Join-Path $physicalPath 'App_Data'))) {
+            Initialize-DataFolder $newData (Get-PoolAccount (Get-AppPool $Application)) | Out-Null
+        }
     }
 }
 
@@ -193,11 +234,13 @@ New-Item -ItemType Directory -Force $logDir | Out-Null
 
 $common = '-source:package="{0}" -dest:auto -setParam:name="IIS Web Application Name",value="{1}"' -f $Package, $Application
 $skips = '-skip:objectName=dirPath,absolutePath="{0}" -skip:objectName=filePath,absolutePath="{1}"' -f $ProtectedDirs, $ProtectedFiles
+# The script's own app_offline.htm stays until the new web.config has its settings.
+$skips += ' -skip:objectName=filePath,absolutePath="\\app_offline\.htm$"'
 # The package's createApp step would move the application into the site's default app pool (its
 # app pool setting is empty); the application exists by now, created above or by the administrator.
 # The package's setAcl step still grants Write on App_Data; Modify is added after the install.
 $skips += ' -skip:objectName=createApp'
-$syncArgs = "-verb:sync $common $skips -enableRule:AppOffline -retryAttempts:5 -retryInterval:2000"
+$syncArgs = "-verb:sync $common $skips -retryAttempts:5 -retryInterval:2000"
 
 # ---- Preview ----
 Write-Step 'Previewing the changes'
@@ -230,123 +273,105 @@ if ($Preview) {
     return
 }
 
+# ---- Confirm the move ----
+if ($moveTo -and -not $Force) {
+    Write-Host ''
+    Write-Host "After the upgrade the data moves from $currentData to $moveTo."
+    Write-Host 'The site is offline during the copy.'
+    if ((Read-Host 'Continue with the upgrade and the move? [y/N]') -notmatch '^(y|yes)$') { Write-Host 'Cancelled; nothing was changed.'; return }
+}
+
 # ---- Backup ----
+# The program files, plus the database, config.xml, the CI variable key and the Active Directory
+# store: what an upgrade can change.  Repositories, logs, recovery files and CI logs and artifacts
+# aren't copied; upgrades never touch them.
 if ($isUpgrade -and -not $NoBackup) {
     if (-not $BackupFolder) { $BackupFolder = $physicalPath.TrimEnd('\') + '.backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss') }
-    $size = (Get-ChildItem $physicalPath -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+    $appData = Join-Path $physicalPath 'App_Data'
+    $bulk = @($BulkDataDirs | ForEach-Object { Join-Path $appData $_ })
+    $external = -not (Test-SamePath $currentData $appData)
+    $parts = @(Get-ChildItem -LiteralPath $physicalPath -Force | Where-Object { $_.Name -ne 'App_Data' }) +
+             @(Get-ChildItem -LiteralPath $appData -Force -ErrorAction SilentlyContinue | Where-Object { $BulkDataDirs -notcontains $_.Name })
+    if ($external) {
+        $parts += @(Get-ChildItem -LiteralPath $currentData -Force -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer -or $_.Name -eq 'ADBackend' })
+    }
+    $size = (Measure-DataItems $parts).Bytes
     $drive = Get-PSDrive -Name (Split-Path -Qualifier $BackupFolder).TrimEnd(':')
     if ($drive.Free -lt $size * 1.1) {
         throw ("Not enough free space for the backup: {0:N0} MB needed, {1:N0} MB free on {2}:" -f ($size / 1MB), ($drive.Free / 1MB), $drive.Name)
     }
-    Write-Step ("Backing up {0:N0} MB to {1}" -f ($size / 1MB), $BackupFolder)
+    Write-Step ("Backing up {0:N0} MB to {1} (program files, database, settings, CI variable key)" -f ($size / 1MB), $BackupFolder)
     # /E copies everything; /COPY:DAT keeps data, attributes and timestamps.  Robocopy exit codes below 8 mean success.
-    & robocopy $physicalPath $BackupFolder /E /COPY:DAT /R:2 /W:2 /NFL /NDL /NJH /NJS /NP | Out-Null
+    & robocopy $physicalPath $BackupFolder /E /COPY:DAT /XD $bulk /R:2 /W:2 /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "The backup failed (robocopy exit code $LASTEXITCODE).  Nothing was changed." }
+    # The data of an external data folder goes in the backup's DataFolder subfolder.
+    $dataBackup = if ($external) { Join-Path $BackupFolder 'DataFolder' } else { Join-Path $BackupFolder 'App_Data' }
+    if ($external) {
+        & robocopy $currentData $dataBackup /COPY:DAT /R:2 /W:2 /NFL /NDL /NJH /NJS /NP | Out-Null
+        if ($LASTEXITCODE -ge 8) { throw "The backup of the data folder failed (robocopy exit code $LASTEXITCODE).  Nothing was changed." }
+        if (Test-Path (Join-Path $currentData 'ADBackend')) {
+            & robocopy (Join-Path $currentData 'ADBackend') (Join-Path $dataBackup 'ADBackend') /E /COPY:DAT /R:2 /W:2 /NFL /NDL /NJH /NJS /NP | Out-Null
+            if ($LASTEXITCODE -ge 8) { throw "The backup of the data folder failed (robocopy exit code $LASTEXITCODE).  Nothing was changed." }
+        }
+    }
+    # The key is where CiDataPath says (CI in the data folder by default); the backup keeps it as CI\ci-variables.key.
+    $key = Get-CiKeyFile $carried.AppSettings['CiDataPath'] $currentData $physicalPath
+    if (Test-Path -LiteralPath $key) {
+        New-Item -ItemType Directory -Force (Join-Path $dataBackup 'CI') | Out-Null
+        Copy-Item -LiteralPath $key -Destination (Join-Path $dataBackup $CiKeyFile) -Force
+    }
 }
 
 # ---- Take the site offline and release its files ----
-$stoppedPool = $null
+# app_offline.htm stays until the new web.config has the carried settings, so no request starts the
+# new version on the wrong data folder.
 if ($isUpgrade) {
-    $appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
-    $pool = (& $appcmd list app "/app.name:$Application" /text:applicationPool 2>$null)
-    # @(...) around the whole if: assigning an if's result unwraps a one-item array, and strict mode has no .Count for a string.
-    $poolApps = @(if ($pool) { & $appcmd list app "/apppool.name:$pool" /text:app.name 2>$null | Where-Object { $_ } })
-    if ($pool -and $poolApps.Count -eq 1) {
-        # The application has its own pool: stop it.  While a pool is stopped, IIS answers 503 without
-        # a Retry-After header, and GitLab runners try again within a minute.  (With app_offline.htm,
-        # ASP.NET answers 503 with Retry-After: 3600, and gitlab-runner obeys it: an hour without jobs.)
-        # Stopping the pool also ends its worker process, which releases the native libraries.
-        Write-Step "Taking the site offline: stopping its app pool '$pool'"
-        & $appcmd stop apppool "/apppool.name:$pool" | Out-Null
-        $stoppedPool = $pool
-    } else {
-        Write-Step 'Taking the site offline'
-        Set-Content -Path (Join-Path $physicalPath 'app_offline.htm') -Value '<html><body><h1>Bonobo Git Server is being upgraded</h1><p>Please try again in a few minutes.</p></body></html>'
-        # app_offline.htm unloads the application, but native libraries (libgit2, SQLite) stay loaded
-        # in the worker process until it exits.  Recycling the app pool replaces the worker; with the
-        # site offline, the new one doesn't load them.  Other applications in the same pool only see
-        # an ordinary recycle.
-        if ($pool) {
-            Write-Host "    The app pool '$pool' is shared with other applications, so it keeps running and the site shows" -ForegroundColor Yellow
-            Write-Host '    app_offline.htm.  Meanwhile ASP.NET answers with Retry-After: 3600, so GitLab runners of this site' -ForegroundColor Yellow
-            Write-Host '    may wait up to an hour before asking for jobs again (restart them, or give the application its own pool).' -ForegroundColor Yellow
-            Write-Step "Recycling app pool '$pool' so its worker process releases the native libraries"
-            & $appcmd recycle apppool "/apppool.name:$pool" | Out-Null
-        }
-    }
-    $locked = { param($file) try { [IO.File]::Open($file, 'Open', 'ReadWrite', 'None').Dispose(); $false } catch { $true } }
-    $native = @(Get-ChildItem (Join-Path $physicalPath 'bin') -Recurse -Include 'git2-*.dll', 'SQLite.Interop.dll' -ErrorAction SilentlyContinue)
-    $deadline = (Get-Date).AddSeconds(120)
-    while (@($native | Where-Object { & $locked $_.FullName }).Count -gt 0) {
-        if ((Get-Date) -gt $deadline) {
-            if ($stoppedPool) {
-                throw "The application's libraries are still in use after 2 minutes, although its app pool '$pool' is stopped.  Nothing was changed apart from that; start the pool again to bring the site back."
-            }
-            throw "The application's libraries are still in use after 2 minutes.  The site is offline; nothing was changed apart from that.  Stop the app pool '$pool', then run the script again (or delete app_offline.htm to bring the old version back)."
-        }
-        Start-Sleep -Seconds 2
-    }
+    $siteState = Stop-BonoboSite $Application $physicalPath 'being upgraded' -Offline
+} else {
+    $offlineFile = Join-Path $physicalPath 'app_offline.htm'
+    Set-Content -Path $offlineFile -Value '<html><body><h1>Bonobo Git Server is being installed</h1><p>Please try again in a few minutes.</p></body></html>'
+    $siteState = [pscustomobject]@{ Pool = (Get-AppPool $Application); StoppedPool = $null; OfflineFile = $offlineFile }
 }
 
 # ---- Install ----
 Write-Step 'Installing'
 try {
     $lines = Invoke-MsDeploy $msdeploy $syncArgs (Join-Path $logDir 'install.log')
+    $lines | Where-Object { $_ -match '^Total changes' } | ForEach-Object { Write-Host "    $_" }
+    Write-Step 'Settings'
+    $config = Read-WebConfig $physicalPath
+    Set-CarriedSettings $config $carried
+    Save-WebConfig $config $physicalPath
 } catch {
     Write-Host ''
-    $how = if ($stoppedPool) { "its app pool '$stoppedPool' is stopped" } else { 'app_offline.htm' }
+    $how = if ($siteState.StoppedPool) { "its app pool '$($siteState.StoppedPool)' is stopped" } else { 'app_offline.htm' }
     Write-Host "The installation did not finish.  The site has been left offline ($how) on purpose," -ForegroundColor Red
     Write-Host 'because some files may already be new and others old.  Fix the problem and run the script again,' -ForegroundColor Red
     if ($BackupFolder) { Write-Host "or go back with: .\Restore-Bonobo.ps1 -Application `"$Application`" -BackupFolder `"$BackupFolder`"" -ForegroundColor Red }
     throw
 }
-$lines | Where-Object { $_ -match '^Total changes' } | ForEach-Object { Write-Host "    $_" }
+Start-BonoboSite $siteState
 
-if (-not $physicalPath) { $physicalPath = Get-PhysicalPath $Application }
-# Web Deploy normally removes app_offline.htm itself; make sure the site isn't left offline.
-$offline = Join-Path $physicalPath 'app_offline.htm'
-if (Test-Path $offline) { Remove-Item $offline -Force }
-if ($stoppedPool) {
-    Write-Step "Starting app pool '$stoppedPool'"
-    & (Join-Path $env:windir 'System32\inetsrv\appcmd.exe') start apppool "/apppool.name:$stoppedPool" | Out-Null
-}
-
-# ---- App_Data permissions ----
+# ---- Permissions ----
 # Bonobo creates, renames, moves and deletes repository folders.  Web Deploy's setAcl only grants
 # Write, which doesn't include deleting or renaming, so folders that Bonobo didn't create itself
 # (copied in and found by Rescan, or restored from a backup) couldn't be moved or deleted.  Grant
-# the app pool's account Modify on App_Data, inherited by everything below it.
-$appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
-$pool = (& $appcmd list app "/app.name:$Application" /text:applicationPool 2>$null)
-if ($pool) {
-    $identityType = (& $appcmd list apppool "/apppool.name:$pool" /text:processModel.identityType 2>$null)
-    $account = switch ($identityType) {
-        'ApplicationPoolIdentity' { "IIS AppPool\$pool" }
-        'NetworkService'          { 'NT AUTHORITY\NETWORK SERVICE' }
-        'LocalService'            { 'NT AUTHORITY\LOCAL SERVICE' }
-        'SpecificUser'            { (& $appcmd list apppool "/apppool.name:$pool" /text:processModel.userName 2>$null) }
-        default                   { $null }   # LocalSystem can already do everything
-    }
-    if ($account) {
-        $appData = Join-Path $physicalPath 'App_Data'
-        Write-Step "Granting '$account' Modify on App_Data"
-        $output = & icacls $appData /grant "${account}:(OI)(CI)M" /Q /C 2>&1
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host "    icacls failed: $output" -ForegroundColor Yellow
-            Write-Host "    Grant '$account' Modify on $appData by hand; without it, moving or deleting repositories can fail." -ForegroundColor Yellow
-        }
-    }
+# the app pool's account Modify on App_Data and the data folder, inherited by everything below.
+$account = Get-PoolAccount (Get-AppPool $Application)
+Grant-Modify (Join-Path $physicalPath 'App_Data') $account
+$dataNow = Resolve-DataFolder (Get-AppSetting (Read-WebConfig $physicalPath) 'DataFolder') $physicalPath
+if (-not (Test-SamePath $dataNow (Join-Path $physicalPath 'App_Data')) -and (Test-Path $dataNow)) {
+    Grant-Modify $dataNow $account
 }
 
 # ---- Check ----
+$answered = $false
 if ($Url) {
-    Write-Step "Requesting $Url (the first request upgrades the database; this can take a while)"
     try {
-        $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 300
-        Write-Host "    HTTP $($response.StatusCode)"
+        $answered = (Test-BonoboSite $Url) -eq 200
     } catch {
         Write-Host "    The request failed: $($_.Exception.Message)" -ForegroundColor Yellow
-        Write-Host "    Check $physicalPath\App_Data\Logs."
+        Write-Host "    Check the logs in $dataNow\Logs."
     }
 }
 
@@ -365,9 +390,22 @@ if ($KeepBackups -gt 0 -and $physicalPath) {
     }
 }
 
-Write-Step 'Done'
+Write-Step $(if ($isUpgrade) { 'Upgrade done' } else { 'Installation done' })
 if ($BackupFolder -and (Test-Path $BackupFolder)) {
     Write-Host "    Backup: $BackupFolder"
     Write-Host "    To go back: .\Restore-Bonobo.ps1 -Application `"$Application`" -BackupFolder `"$BackupFolder`""
 }
 Write-Host "    Logs: $logDir"
+
+# ---- Move the data ----
+# Only now: the new version reads DataFolder, whatever version the installation started from.
+if ($moveTo) {
+    if (-not $answered) {
+        Write-Host ''
+        Write-Host "The site didn't answer $Url after the upgrade, so the data was not moved." -ForegroundColor Red
+        Write-Host "Once the site works, move it with: .\Move-BonoboData.ps1 -Application `"$Application`" -DataFolder `"$moveSetting`" -Url $Url" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host ''
+    & (Join-Path $PSScriptRoot 'Move-BonoboData.ps1') -Application $Application -DataFolder $moveSetting -Url $Url -Force
+}

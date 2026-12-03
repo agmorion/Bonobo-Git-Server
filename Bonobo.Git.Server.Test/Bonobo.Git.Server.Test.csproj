@@ -151,9 +151,13 @@
     <Compile Include="EdgeTests\GroupPageTests.cs" />
     <Compile Include="EdgeTests\AppearanceTests.cs" />
     <Compile Include="EdgeTests\PageTests.cs" />
+    <Compile Include="EdgeTests\ReviewFixTests.cs" />
     <Compile Include="MembershipTests\EFTests\EFCiDataTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFCiServiceTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFUserPreferenceTest.cs" />
+    <Compile Include="Unit\DataFolderTest.cs" />
+    <Compile Include="Unit\DefaultBranchTest.cs" />
+    <Compile Include="Unit\RepositoryBrowserTest.cs" />
     <Compile Include="Unit\LogoImageTest.cs" />
     <Compile Include="Unit\ReceivePackTest.cs" />
     <Compile Include="MembershipTests\ADTests\ADBackendStoreTest.cs" />

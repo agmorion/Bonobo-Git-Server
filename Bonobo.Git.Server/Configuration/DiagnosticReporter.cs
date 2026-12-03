@@ -51,6 +51,12 @@ namespace Bonobo.Git.Server.Configuration
 
         private void CheckUserConfigurationFile()
         {
+            _report.AppendLine("Data folder:");
+            QuotedReport("Data folder", DataFolder.Chosen);
+            QuotedReport("Data kept in", DataFolder.Root);
+            QuotedReport("Data folder setting", DataFolder.IsApplicationDefault ? "(not set: App_Data)" : AppSetting(DataFolder.SettingName));
+            ReportDirectoryStatus("Data folder", DataFolder.Root);
+            _report.AppendLine();
             _report.AppendLine("User Configuration:");
             var configFile = MapPath(AppSetting("UserConfiguration"));
             QuotedReport("User config file", configFile);
@@ -263,7 +269,7 @@ namespace Bonobo.Git.Server.Configuration
 
         private string MapPath(string path)
         {
-            return Path.IsPathRooted(path) ? path : HostingEnvironment.MapPath(path);
+            return DataFolder.Resolve(path);
         }
 
         private string AppSetting(string name)

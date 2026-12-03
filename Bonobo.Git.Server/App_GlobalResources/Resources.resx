@@ -598,8 +598,26 @@
   <data name="Account_Edit_RolesHint" xml:space="preserve">
     <value>Administrators have access to all repositories and are allowed to do all operations with repositories, teams and users.</value>
   </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Default branch</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>The branch the repository browser and new clones start on.  A push into a repository whose default branch doesn't exist yet makes a pushed branch the default (main or master if pushed, otherwise the first).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>The default branch was not changed: that branch doesn't exist (any more), or the repository was busy.  Try again.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Where this installation keeps its database, settings, repositories, logs and CI files: the web.config setting DataFolder.  The data is in its bonobo-data subfolder; empty means App_Data, used as it is.  Move it with Move-BonoboData.ps1 on the server (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Now: {0}</value>
+  </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>All repositories are stored in this directory.</value>
+    <value>All repositories are stored in this directory.  A path that isn't a full path is in the data folder; one starting with ~ is in the application folder.</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
     <value>Administrators have full access to the repository. They can modify repository metadata or delete the repository.</value>

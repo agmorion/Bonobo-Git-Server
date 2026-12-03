@@ -58,9 +58,7 @@ namespace Bonobo.Git.Server.Controllers
             {
                 try
                 {
-                    if (Directory.Exists(Path.IsPathRooted(model.RepositoryPath)
-                                         ? model.RepositoryPath
-                                         : HttpContext.Server.MapPath(model.RepositoryPath)))
+                    if (Directory.Exists(DataFolder.Resolve(model.RepositoryPath)))
                     {
                         UserConfiguration.Current.AllowAnonymousPush = model.AllowAnonymousPush;
                         UserConfiguration.Current.RepositoryPath = model.RepositoryPath;
@@ -96,6 +94,11 @@ namespace Bonobo.Git.Server.Controllers
                 catch (UnauthorizedAccessException)
                 {
                     ModelState.AddModelError("RepositoryPath", Resources.Settings_RepositoryPathUnauthorized);
+                }
+                catch (System.Configuration.ConfigurationErrorsException)
+                {
+                    // A path such as C:Repositories, which depends on the drive's current folder.
+                    ModelState.AddModelError("RepositoryPath", Resources.Settings_RepositoryPathNotExists);
                 }
             }
 

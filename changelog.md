@@ -4,6 +4,46 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.2.0
+
+### Compatibility issues
+
+* An installation made or taken over by the MSI is upgraded with newer MSIs; `Install-Bonobo.ps1` refuses to change it.  Only one installation per server can be made with the MSI.
+
+### New features
+
+* A Windows Installer package, `Bonobo.Git.Server-<version>.msi`, installs, upgrades, repairs and removes Bonobo, interactively or unattended (`msiexec /qn` with properties such as `BONOBO_PATH`).  It sets up IIS and the data folder as `Install-Bonobo.ps1` does, takes over existing installations (moving data out of `App_Data`), and never removes the data.  The Web Deploy package and scripts remain for further installations on the same server.
+
+### Bug fixes
+
+* Upgrades and data moves end ASP.NET's compiler server (`bin\roslyn\VBCSCompiler.exe`) together with the site; it could keep its files in use for minutes.
+
+## Version 7.1.0
+
+### Compatibility issues
+
+* The data (database, settings, repositories, logs, CI files) can live outside the application folder: the `bonobo-data` subfolder of the folder named by the new `web.config` setting `DataFolder`, empty for `App_Data` as before.  Fresh installations use `C:\ProgramData\Bonobo Git Server\<application>\bonobo-data`; existing ones keep `App_Data` until they are moved.
+* The data paths in `web.config` (`UserConfiguration`, `DefaultRepositoriesDirectory`, `RecoveryDataPath`, `LogDirectory`, `ActiveDirectoryBackendPath`, `CiDataPath`) are relative to the data folder unless they are full paths; values starting with `~` still mean the application folder.
+* Upgrades keep `DataFolder`, the data paths, and the settings an administrator may have changed (connection string, membership and authentication, Active Directory, push auditing, CI); other `web.config` changes must still be applied again.
+* Upgrade backups no longer copy repositories, logs or CI logs and artifacts, and `Restore-Bonobo.ps1` leaves them as they are (it puts back the program files, database, settings and CI variable key).
+* The install scripts need `BonoboSetup.psm1` next to them.
+
+### New features
+
+* `Move-BonoboData.ps1` moves an installation's data to another folder, checking the copy and going back if the site doesn't start; `Install-Bonobo.ps1 -DataFolder` upgrades and then moves.
+* Settings and the diagnostics page show the data folder.
+* A repository's default branch: the first branch pushed into a new repository becomes the default (main or master if pushed together with others), as in GitLab, instead of a "master" that may never exist; the repository's Edit page can change it; the repository browser opens on an existing branch if the default is missing.
+
+### Bug fixes
+
+* The Clone page offers the groups it can clone into (it always cloned to the top level), and only users who can see the source repository may open it.
+* A missing folder, file or commit, and Blame on a binary file, answer "not found" instead of an error page; so does a download of a missing folder.
+* The Tags page no longer fails on a tag of another tag or of a file, and its pages show 10 tags each instead of all of them.
+* The language switch and Windows sign-in only return to addresses on the site, so their links can't send people elsewhere.
+* Changing the repository directory on the Settings page no longer stops git requests until the site restarts.
+* Saving a repository's Edit page while a push is running no longer shows an error page after the save.
+* A drive root (`E:\`) can be chosen as the data folder (the data goes in `E:\bonobo-data`); an invalid `DataFolder` is written to the log in `App_Data\Logs`; nested applications get their own default data folder; backups and restores find the CI variable key where `CiDataPath` says.
+
 ## Version 7.0.0
 
 **30 November 2026**

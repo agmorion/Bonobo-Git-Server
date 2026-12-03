@@ -15,7 +15,7 @@ What version 7 adds
 * **CI/CD with GitLab Runner**: pipelines from `.bonobo-ci.yml` or `.gitlab-ci.yml`, run by the standard `gitlab-runner` program (shell executor); instance, group and repository runners, live job logs, encrypted CI variables and artifacts.  Design: [docs/design/runners.md](docs/design/runners.md).
 * **README files** rendered as GitHub-style markdown in every folder.
 * **A refreshed interface**: a wide-screen layout with a left navigation pane, light and dark themes, per-user text sizes, tab width and wrapping, and line numbers in the file view.
-* **Installing and upgrading** with a Web Deploy package and PowerShell scripts that back up first and never touch repositories or the database ([deploy/INSTALL.md](deploy/INSTALL.md)).
+* **Installing and upgrading** with a Windows Installer package (MSI), or a Web Deploy package and PowerShell scripts; both back up first and never touch repositories or the database ([deploy/INSTALL.md](deploy/INSTALL.md)).
 * **Security and maintenance**: the admin account must change its default password, a current bundled git (MinGit), .NET Framework 4.8.1, NuGet packages upgraded past known vulnerabilities, and many fixes.
 
 
@@ -24,13 +24,15 @@ Prerequisites
 
 * Windows 10/11 or Windows Server with IIS, including the IIS feature **ASP.NET 4.8** (Windows keeps that name with .NET 4.8.1).
 * **.NET Framework 4.8.1**.
-* **Microsoft Web Deploy** 3.6 or 4.0 (the core feature is enough), and PowerShell 5.1, for the install script.
+* **Microsoft Web Deploy** 3.6 or 4.0 (the core feature is enough), and PowerShell 5.1, for the install script; the MSI needs neither.
 
 
 Installation and upgrades
 -----------------------------------------------
 
-Build the release package (see "Building from source"): `deploy/build-package.sh` makes a folder with the Web Deploy package, `Install-Bonobo.ps1`, `Restore-Bonobo.ps1` and [INSTALL.md](deploy/INSTALL.md), which describes everything below in detail.
+Build the release package (see "Building from source"): `deploy/build-package.sh` makes a folder with the MSI, the Web Deploy package, `Install-Bonobo.ps1`, `Restore-Bonobo.ps1` and [INSTALL.md](deploy/INSTALL.md), which describes everything below in detail.
+
+* **With the MSI:** run `Bonobo.Git.Server-<version>.msi` as an administrator and choose the website, application path and data folder (or `msiexec /i Bonobo.Git.Server-<version>.msi /qn BONOBO_PATH=git`).  A newer MSI upgrades the installation; uninstalling keeps the data.  It can also take over an existing installation.  One MSI installation per server; use the scripts for more.
 
 * **Fresh installation:** in an administrator PowerShell on the server, run `.\Install-Bonobo.ps1 -Application "Default Web Site/Bonobo"`.  It creates the IIS application in an app pool of its own and gives that pool's account access to the data folder.
 * **Upgrading**, including from Bonobo 6.5: run the same command with the existing application's name.  The script backs the installation up, takes the site offline, replaces the program files, keeps repositories, the database and settings, and checks that the site answers.  The database is upgraded automatically at the first request.  `Restore-Bonobo.ps1` goes back to the backup.
@@ -52,6 +54,8 @@ MSBuild Bonobo.Git.Server.sln -p:Configuration=Release
 ```
 
 Without the restore, the build stops with "This project references NuGet package(s) that are missing on this computer".  The first build also downloads MinGit (the git that Bonobo bundles) and a portable git used by the tests, so it needs internet access.
+
+The MSI is built by `deploy/build-package.sh` from the Web Deploy package's files, with the WiX Toolset v7 project `Bonobo.Git.Server.Setup` (WiX comes from NuGet).  WiX v7 is used under its Open Source Maintenance Fee EULA, which the project accepts for its builds: organisations with more than US$10,000 annual revenue that build the MSI are expected to pay the fee to the WiX maintainers (https://wixtoolset.org/osmf/).  Installing the MSI is not affected.
 
 The version is `Major.Minor.Revision.Build`: the first three come from `BonoboVersion` in `Bonobo.Git.Server/Bonobo.Build.targets`, and the build number is the number of commits in the history being built.
 
@@ -79,8 +83,8 @@ Frequently Asked Questions
 
 #### How to back up data?
 
-* Back up the application's `App_Data` folder (by default below `C:\inetpub\wwwroot\<application>`): it holds the database, the settings, the repositories, the CI logs and artifacts.
-* If you changed the location of the repositories, back them up as well.
+* Back up the **data folder**: it holds the database, the settings, the repositories, the CI logs and artifacts.  **Settings** shows where it is: `C:\ProgramData\Bonobo Git Server\<application>\bonobo-data` for installations made with version 7.1 or later, `App_Data` in the application folder for older ones until their data is moved ([deploy/INSTALL.md](deploy/INSTALL.md), "Moving the data").
+* If the repository directory is outside the data folder, back it up as well.
 * If you use CI variables, export their key (Settings, "CI variable key") and keep it with the backup: the key file is protected for the computer it was made on.
 
 #### How to change the repositories folder?

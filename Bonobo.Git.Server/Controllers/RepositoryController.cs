@@ -152,7 +152,26 @@ namespace Bonobo.Git.Server.Controllers
         {
             var model = ConvertRepositoryModel(RepositoryRepository.GetRepository(id), User);
             PopulateCheckboxListData(ref model);
+            PopulateBranches(model, overwrite: true);
             return View(model);
+        }
+
+        /// <summary>The branches for the Edit page's "Default branch" list (none if the folder can't be read).</summary>
+        private void PopulateBranches(RepositoryDetailModel model, bool overwrite)
+        {
+            if (model == null) return;
+            try
+            {
+                var repository = RepositoryRepository.GetRepository(model.Id);
+                if (repository == null) return;
+                var branches = DefaultBranch.Branches(PathResolver.GetDirectory(repository), out var current);
+                model.Branches = branches.Count > 0 ? branches : null;
+                if (overwrite || string.IsNullOrEmpty(model.DefaultBranch)) model.DefaultBranch = current;
+            }
+            catch (Exception ex)
+            {
+                Serilog.Log.Warning(ex, "Reading the branches of repository {Id} failed", model.Id);
+            }
         }
 
         [HttpPost]
@@ -183,7 +202,26 @@ namespace Bonobo.Git.Server.Controllers
                         try
                         {
                             RepositoryRepository.Update(repoModel);
-                            ViewBag.UpdateSuccess = true;
+                            if (!string.IsNullOrEmpty(model.DefaultBranch))
+                            {
+                                bool set;
+                                try
+                                {
+                                    // After a rename the folder has moved, so look it up again.
+                                    set = DefaultBranch.Set(PathResolver.GetDirectory(RepositoryRepository.GetRepository(model.Id)), model.DefaultBranch);
+                                }
+                                catch (Exception ex)
+                                {
+                                    // E.g. HEAD locked by a push at the same moment; the other settings are saved.
+                                    Serilog.Log.Warning(ex, "Setting the default branch of repository {Id} failed", model.Id);
+                                    set = false;
+                                }
+                                if (!set)
+                                {
+                                    ModelState.AddModelError("DefaultBranch", Resources.Repository_DefaultBranch_Missing);
+                                }
+                            }
+                            ViewBag.UpdateSuccess = ModelState.IsValid;
                         }
                         catch (System.Data.Entity.Infrastructure.DbUpdateException ex)
                         {
@@ -207,6 +245,7 @@ namespace Bonobo.Git.Server.Controllers
                 }
             }
             PopulateCheckboxListData(ref model);
+            PopulateBranches(model, overwrite: false);
             return View(model);
         }
 
@@ -501,7 +540,13 @@ namespace Bonobo.Git.Server.Controllers
             using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 string referenceName;
-                var files = browser.BrowseTree(name, path, out referenceName, includeDetails).ToList();
+                var tree = browser.BrowseTree(name, path, out referenceName, includeDetails);
+                if (tree == null)
+                {
+                    // No such folder (e.g. a README link to one that isn't there).
+                    return HttpNotFound();
+                }
+                var files = tree.ToList();
 
                 var readmeName = MarkdownRenderer.FindReadme(files.Where(x => !x.IsTree && !x.IsLink).Select(x => x.Name));
                 var readme = readmeName == null ? null : files.First(x => !x.IsTree && !x.IsLink && x.Name == readmeName);
@@ -616,6 +661,10 @@ namespace Bonobo.Git.Server.Controllers
                 var path = PathEncoder.Decode(encodedPath);
                 string referenceName;
                 var model = browser.GetBlame(name, path, out referenceName);
+                if (model == null)
+                {
+                    return HttpNotFound();
+                }
                 model.Logo = new RepositoryLogoDetailModel(repo.Logo);
                 PopulateBranchesData(browser, referenceName);
                 PopulateAddressBarData(path);
@@ -629,12 +678,20 @@ namespace Bonobo.Git.Server.Controllers
         {
             var name = PathEncoder.Decode(encodedName);
             var path = PathEncoder.Decode(encodedPath);
+            var repo = RepositoryRepository.GetRepository(id);
+            // Check before the headers go out: once the zip is being written, an error can't be reported.
+            using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
+            {
+                string checkedName;
+                if (browser.BrowseTree(name, path, out checkedName) == null)
+                {
+                    return HttpNotFound();
+                }
+            }
 
             Response.BufferOutput = false;
             Response.Charset = "";
             Response.ContentType = "application/zip";
-
-            var repo = RepositoryRepository.GetRepository(id);
             string headerValue = ContentDispositionUtil.GetHeaderValue((name ?? repo.Name) + ".zip");
             Response.AddHeader("Content-Disposition", headerValue);
 
@@ -694,7 +751,7 @@ namespace Bonobo.Git.Server.Controllers
         private static void AddTreeToZip(RepositoryBrowser browser, string name, string path, ZipArchive outputZip)
         {
             string referenceName;
-            var treeNode = browser.BrowseTree(name, path, out referenceName);
+            var treeNode = browser.BrowseTree(name, path, out referenceName) ?? Enumerable.Empty<RepositoryTreeDetailModel>();
 
             foreach (var item in treeNode)
             {
@@ -816,6 +873,10 @@ namespace Bonobo.Git.Server.Controllers
             using (var browser = new RepositoryBrowser(PathResolver.GetDirectory(repo)))
             {
                 var model = browser.GetCommitDetail(commit);
+                if (model == null)
+                {
+                    return HttpNotFound();
+                }
                 PopulateCommitPipelines(id, new[] { model.ID });
                 model.Name = repo.Name;
                 model.Logo = new RepositoryLogoDetailModel(repo.Logo);
@@ -824,6 +885,7 @@ namespace Bonobo.Git.Server.Controllers
         }
 
         [WebAuthorize]
+        [WebAuthorizeRepository]
         public ActionResult Clone(Guid id)
         {
             if (!CanCreateAnywhere())
@@ -837,7 +899,8 @@ namespace Bonobo.Git.Server.Controllers
             model.AvailableGroups = CreatableGroups(CanCreateIn(model.GroupId) ? model.GroupId : null);
             var selected = model.AvailableGroups.FirstOrDefault(g => g.Selected) ?? model.AvailableGroups.FirstOrDefault();
             model.GroupId = selected == null || selected.Value == "" ? (Guid?)null : Guid.Parse(selected.Value);
-            PopulateCheckboxListData(ref model);
+            // model.Id is the source's, so don't reload it from the database: that would undo the above.
+            PopulateCheckboxListData(ref model, reload: false);
             ViewBag.ID = id;
             return View(model);
         }
@@ -925,7 +988,7 @@ namespace Bonobo.Git.Server.Controllers
             }
 
             ViewBag.ID = id;
-            PopulateCheckboxListData(ref model);
+            PopulateCheckboxListData(ref model, reload: false);
             return View(model);
         }
 
@@ -950,9 +1013,9 @@ namespace Bonobo.Git.Server.Controllers
             }
         }
 
-        private void PopulateCheckboxListData(ref RepositoryDetailModel model)
+        private void PopulateCheckboxListData(ref RepositoryDetailModel model, bool reload = true)
         {
-            model = model.Id != Guid.Empty ? ConvertRepositoryModel(RepositoryRepository.GetRepository(model.Id), User) : model;
+            model = reload && model.Id != Guid.Empty ? ConvertRepositoryModel(RepositoryRepository.GetRepository(model.Id), User) : model;
             model.AllAdministrators = MembershipService.GetAllUsers().ToArray();
             model.AllUsers = MembershipService.GetAllUsers().ToArray();
             model.AllTeams = TeamRepository.GetAllTeams().ToArray();

@@ -17,8 +17,6 @@ namespace Bonobo.Git.Server.Git.GitService
         public string GitPath { get; set; }
         
         public string GitHomePath { get; set; }
-        
-        public string RepositoriesDirPath { get; set; }
     }
 
     public class GitServiceExecutor : IGitService
@@ -26,14 +24,12 @@ namespace Bonobo.Git.Server.Git.GitService
         private static readonly string[] _permittedServiceNames = {"upload-pack", "receive-pack"};
         private readonly string gitPath;
         private readonly string gitHomePath;
-        private readonly string repositoriesDirPath;
         private readonly IGitRepositoryLocator repoLocator;
 
         public GitServiceExecutor(GitServiceExecutorParams parameters, IGitRepositoryLocator repoLocator)
         {
             this.gitPath = parameters.GitPath;
             this.gitHomePath = parameters.GitHomePath;
-            this.repositoriesDirPath = parameters.RepositoriesDirPath;
             this.repoLocator = repoLocator;
         }
 
@@ -54,7 +50,10 @@ namespace Bonobo.Git.Server.Git.GitService
             // (e.g. folders copied in by an administrator); Bonobo decides who may access them.
             var args = "-c safe.directory=* " + serviceName + " --stateless-rpc";
             args += options.ToCommandLineArgs();
-            args += " \"" + repoLocator.GetRepositoryDirectoryPath(repositoryName).FullName + "\"";
+            // The repository directory is read from the settings on each request, so it follows a change
+            // on the Settings page; the repository itself is the working directory for the same reason.
+            var repositoryDirectory = repoLocator.GetRepositoryDirectoryPath(repositoryName).FullName;
+            args += " \"" + repositoryDirectory + "\"";
 
             var info = new ProcessStartInfo(gitPath, args)
             {
@@ -63,7 +62,7 @@ namespace Bonobo.Git.Server.Git.GitService
                 RedirectStandardInput = true,
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
-                WorkingDirectory = Path.GetDirectoryName(repositoriesDirPath),
+                WorkingDirectory = repositoryDirectory,
             };
 
             SetHomePath(info);

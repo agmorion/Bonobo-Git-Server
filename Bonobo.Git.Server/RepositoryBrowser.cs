@@ -9,6 +9,7 @@ using System.IO;
 using Bonobo.Git.Server.Helpers;
 using System.Text.RegularExpressions;
 using Bonobo.Git.Server.Configuration;
+using Bonobo.Git.Server.Git;
 using Serilog;
 
 namespace Bonobo.Git.Server
@@ -61,7 +62,7 @@ namespace Bonobo.Git.Server
         }
 
 
-        internal IEnumerable<RepositoryCommitModel> GetTags(string name, int page, int p, out string referenceName, out int totalCount)
+        public IEnumerable<RepositoryCommitModel> GetTags(string name, int page, int p, out string referenceName, out int totalCount)
         {
             var commit = GetCommitByName(name, out referenceName);
             if (commit == null)
@@ -73,13 +74,21 @@ namespace Bonobo.Git.Server
             var commits = new HashSet<RepositoryCommitModel>(AnonymousComparer.Create<RepositoryCommitModel>((x, y) => x.ID == y.ID, obj => obj.ID.GetHashCode()));
             foreach (var tag in tags)
             {
-                var c = _repository.Lookup(tag.Target.Id) as Commit;
-                commits.Add(ToModel(c));
-
+                // PeeledTarget follows tags of tags; a tag of a tree or blob has no commit to show.
+                var c = tag.PeeledTarget as Commit;
+                if (c != null)
+                {
+                    commits.Add(ToModel(c));
+                }
             }
-            totalCount = commits.Count();
+            totalCount = commits.Count;
 
-            return commits.OrderByDescending(x => x, (x, y) => x.Date.CompareTo(y.Date));
+            IEnumerable<RepositoryCommitModel> sorted = commits.OrderByDescending(x => x, (x, y) => x.Date.CompareTo(y.Date));
+            if (page >= 1 && p >= 1)
+            {
+                sorted = sorted.Skip((page - 1) * p).Take(p);
+            }
+            return sorted.ToList();
         }
 
         public RepositoryCommitModel GetCommitDetail(string name)
@@ -107,6 +116,11 @@ namespace Bonobo.Git.Server
             else
             {
                 var treeEntry = commit[path];
+                if (treeEntry == null)
+                {
+                    // No such path: the callers answer 404.
+                    return null;
+                }
                 if (treeEntry.TargetType == TreeEntryTargetType.Blob)
                 {
                     return new[] { CreateRepositoryDetailModel(treeEntry, null, referenceName) };
@@ -310,8 +324,19 @@ namespace Bonobo.Git.Server
 
             if (string.IsNullOrEmpty(name))
             {
-                referenceName = _repository.Head.FriendlyName;
-                return _repository.Head.Tip;
+                if (_repository.Head.Tip != null || DefaultBranch.Exists(_repository))
+                {
+                    referenceName = _repository.Head.FriendlyName;
+                    return _repository.Head.Tip;
+                }
+                // HEAD names a branch that doesn't exist (a new repository's "master" that was never
+                // pushed): show a branch that does.
+                name = DefaultBranch.Fallback(_repository);
+                if (name == null)
+                {
+                    referenceName = _repository.Head.FriendlyName;
+                    return null;
+                }
             }
 
             var branch = _repository.Branches[name];

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of WixUI's standard dialogs that name the installation: the IIS application and folder this
+  MSI manages (remembered in the registry, so they are known for repairs and removal too).
+-->
+<WixLocalization Culture="en-US" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="VerifyReadyDlgInstallText" Value="Click Install to install [ProductName] [BONOBO_VERSION] as the IIS application [BONOBO_SITE]/[BONOBO_PATH].  Click Back to review or change the settings.  Click Cancel to exit the wizard." />
+  <String Id="VerifyReadyDlgRepairText" Value="Click Repair to repair [ProductName] for the IIS application [BONOBO_SITE]/[BONOBO_PATH], program files in [BONOBO_APPFOLDER].  web.config and the data are left as they are.  Click Back to go back, or Cancel to exit the wizard." />
+  <String Id="VerifyReadyDlgRemoveText" Value="Click Remove to remove [ProductName] from the IIS application [BONOBO_SITE]/[BONOBO_PATH]: its program files in [BONOBO_APPFOLDER] and the IIS application.  The data folder is kept.  Click Back to go back, or Cancel to exit the wizard." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="This Setup Wizard repairs or removes [ProductName] for the IIS application [BONOBO_SITE]/[BONOBO_PATH] (program files in [BONOBO_APPFOLDER]).  Click Next to continue or Cancel to exit the Setup Wizard." />
+  <String Id="MaintenanceTypeDlgRepairText" Value="Puts back missing or damaged program files of [BONOBO_SITE]/[BONOBO_PATH].  web.config and the data are left as they are." />
+  <String Id="MaintenanceTypeDlgRemoveText" Value="Removes [ProductName] from [BONOBO_SITE]/[BONOBO_PATH].  The data folder is kept." />
+  <String Id="FatalErrorDescription1" Value="[ProductName] Setup Wizard ended because of an error, and has put everything back as it was.  The reason is in the setup log, [CommonAppDataFolder]Bonobo Git Server\setup.log: the last line that starts with &quot;Bonobo: ERROR&quot;." />
+</WixLocalization>

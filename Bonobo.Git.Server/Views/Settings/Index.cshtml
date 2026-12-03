@@ -22,9 +22,15 @@
     <fieldset>
 
         <div class="pure-control-group">
+            <label>@Resources.Settings_Global_DataFolder</label>
+            <code class="settings-path">@Bonobo.Git.Server.Configuration.DataFolder.Chosen</code>
+            <i class="fa fa-info-circle" title="@Resources.Settings_Global_DataFolder_Hint"></i>
+        </div>
+        <div class="pure-control-group">
             @Html.LabelFor(m => m.RepositoryPath)
             @Html.TextBoxFor(m => m.RepositoryPath, new { @class = "medium", autofocus = "" })<em>*</em>
             <i class="fa fa-info-circle" title="@Resources.Settings_Global_DirectoryHint"></i>
+            <p class="ci-muted settings-path-note">@string.Format(Resources.Settings_Global_RepositoryFolder, Bonobo.Git.Server.Configuration.UserConfiguration.Current.Repositories)</p>
         </div>
         <div class="pure-control-group">
             @Html.LabelFor(m => m.SiteTitle)

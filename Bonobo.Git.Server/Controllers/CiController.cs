@@ -94,7 +94,8 @@ namespace Bonobo.Git.Server.Controllers
                         model.Problem = Resources.Ci_Validate_EmptyRepository;
                         return;
                     }
-                    var defaultBranch = git.Head?.FriendlyName;
+                    // HEAD may name a branch that was never pushed; then validate an existing one.
+                    var defaultBranch = Git.DefaultBranch.Exists(git) ? git.Head?.FriendlyName : Git.DefaultBranch.Fallback(git);
                     if (string.IsNullOrWhiteSpace(model.Ref))
                     {
                         model.Ref = defaultBranch;

@@ -6,6 +6,7 @@
 #       Install-Bonobo.ps1      installs or upgrades it in IIS (run on the server)
 #       Restore-Bonobo.ps1      puts an installation back to the backup Install-Bonobo.ps1 made
 #       INSTALL.md              instructions for administrators
+#       Bonobo.Git.Server-<version>.msi   the Windows Installer package (Bonobo.Git.Server.Setup)
 #
 # Usage:  deploy/build-package.sh [--no-build]
 # Prints the release folder's path on the last line.
@@ -43,8 +44,16 @@ release_name="${version%%+*}"
 release="$REPO_ROOT/dist/Bonobo.Git.Server-$release_name"
 rm -rf "$release"
 mkdir -p "$release"
-cp "$PACKAGE_ZIP" "$REPO_ROOT/deploy/Install-Bonobo.ps1" "$REPO_ROOT/deploy/Restore-Bonobo.ps1" "$release/"
+cp "$PACKAGE_ZIP" "$REPO_ROOT/deploy/Install-Bonobo.ps1" "$REPO_ROOT/deploy/Restore-Bonobo.ps1" "$REPO_ROOT/deploy/Move-BonoboData.ps1" "$REPO_ROOT/deploy/BonoboSetup.psm1" "$release/"
 cp "$REPO_ROOT/deploy/INSTALL.md" "$release/INSTALL.md"
+
+# The MSI, from the same files (docs/design/msi.md).
+echo "==> Building the MSI" >&2
+SETUP="$REPO_ROOT/Bonobo.Git.Server.Setup"
+rm -rf "$SETUP/bin/Release"
+"$MSBUILD" "$SETUP/Bonobo.Git.Server.Setup.wixproj" -restore -p:Configuration=Release -nologo -v:q -nodeReuse:false >&2
+msi=$(find "$SETUP/bin/Release" -name "*.msi" | head -1)   # bin/Release/<culture>/
+cp "$msi" "$release/"
 echo "$version" > "$release/VERSION.txt"
 echo "==> Release folder ($(du -sh "$release" | cut -f1)):" >&2
 echo "$release"

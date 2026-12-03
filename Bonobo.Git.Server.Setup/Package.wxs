@@ -1,0 +1,163 @@
+<!--
+  Bonobo Git Server's Windows Installer package (docs/design/msi.md).
+
+  One MSI installation per server.  The program files go in the IIS application's folder (default
+  C:\inetpub\wwwroot\<path>), the setup scripts in C:\Program Files\Bonobo Git Server\Setup, and the
+  data in a data folder outside both, which the MSI never removes.  IIS, web.config and the data
+  folder are set up by the same PowerShell module as the Web Deploy package's scripts (custom
+  actions below).
+
+  Properties for unattended installations (msiexec /i ... /qn BONOBO_PATH=git):
+    BONOBO_SITE        IIS website (Default Web Site)
+    BONOBO_PATH        application path (Bonobo)
+    BONOBO_APPPOOL     app pool for a new application (the path's last part)
+    BONOBO_APPFOLDER   program files (C:\inetpub\wwwroot\<path>)
+    BONOBO_DATAFOLDER  data folder of a new installation, or where a converted one's App_Data data
+                       goes (C:\ProgramData\Bonobo Git Server\<path>); the data is in its bonobo-data
+    BONOBO_URL         page to check afterwards (the sign-in page on the site's first binding)
+    BONOBO_TESTFAIL    tests only: 1 makes the installation fail at the end and roll back
+  Upgrades and repairs use the website, path and folder remembered at installation.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <?include $(var.PrepareScriptWxi) ?>
+
+  <Package Name="Bonobo Git Server" Manufacturer="Bonobo Git Server" Version="$(var.MsiVersion)"
+           UpgradeCode="153cf9d0-7405-4222-9d7b-a617330b2563" Scope="perMachine" Compressed="yes">
+    <SummaryInformation Description="Bonobo Git Server $(var.FullVersion)" />
+    <!-- The new version is installed first and the old one removed afterwards, so the old version's
+         removal can't take the site down: Windows Installer doesn't allow RemoveExistingProducts after
+         deferred custom actions (BonoboPrepare) in the same script, so it can't come first. -->
+    <MajorUpgrade Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Bonobo Git Server is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="BONOBO_VERSION" Value="$(var.FullVersion)" />
+    <!-- Programs and Features shows which IIS application this is (Comments). -->
+    <SetProperty Id="ARPCOMMENTS" Value="[BONOBO_SITE]/[BONOBO_PATH], version $(var.FullVersion)" Sequence="execute" Before="CostInitialize" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jakubgarfield/Bonobo-Git-Server" />
+
+    <!-- ==== Questions, remembered for upgrades and repairs ==== -->
+    <Property Id="BONOBO_SITE" Value="Default Web Site" Secure="yes">
+      <RegistrySearch Id="RememberedSite" Root="HKLM" Key="SOFTWARE\Bonobo Git Server" Name="Site" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="BONOBO_PATH" Value="Bonobo" Secure="yes">
+      <RegistrySearch Id="RememberedPath" Root="HKLM" Key="SOFTWARE\Bonobo Git Server" Name="Path" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="BONOBO_APPFOLDER" Secure="yes">
+      <RegistrySearch Id="RememberedFolder" Root="HKLM" Key="SOFTWARE\Bonobo Git Server" Name="AppFolder" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="BONOBO_APPPOOL" Secure="yes" />
+    <Property Id="BONOBO_DATAFOLDER" Secure="yes" />
+    <Property Id="BONOBO_URL" Secure="yes" />
+
+    <!-- ==== Prerequisites ==== -->
+    <Property Id="NETFXRELEASE">
+      <RegistrySearch Id="NetFxRelease" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="IISMAJORVERSION">
+      <RegistrySearch Id="IisVersion" Root="HKLM" Key="SOFTWARE\Microsoft\InetStp" Name="MajorVersion" Type="raw" Bitness="always64" />
+    </Property>
+    <Property Id="IISASPNET45">
+      <RegistrySearch Id="IisAspNet45" Root="HKLM" Key="SOFTWARE\Microsoft\InetStp\Components" Name="ASPNET45" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Privileged" Message="Bonobo Git Server must be installed by an administrator." />
+    <!-- 533320 is .NET Framework 4.8.1's registry Release value; both are "#" plus six digits, so they compare as text. -->
+    <Launch Condition="Installed OR NETFXRELEASE &gt;= &quot;#533320&quot;"
+            Message="Bonobo Git Server needs .NET Framework 4.8.1.  Install it from Microsoft (and restart if asked), then run this installation again." />
+    <Launch Condition="Installed OR IISMAJORVERSION"
+            Message="Bonobo Git Server needs IIS.  Turn on the Windows feature Internet Information Services (Web Server), then run this installation again." />
+    <Launch Condition="Installed OR IISASPNET45 = &quot;#1&quot;"
+            Message="Bonobo Git Server needs ASP.NET 4.8 in IIS.  Turn on the Windows feature Internet Information Services &gt; World Wide Web Services &gt; Application Development Features &gt; ASP.NET 4.8, then run this installation again." />
+
+    <!-- ==== Folders ==== -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="PRODUCTFOLDER" Name="Bonobo Git Server">
+        <Directory Id="SETUPFOLDER" Name="Setup" />
+        <!-- The program files' folder is set from BONOBO_APPFOLDER below.  This place in the package is
+             a placeholder, but it fixes the generated component GUIDs, so don't move it. -->
+        <Directory Id="INSTALLFOLDER" Name="Application">
+          <Directory Id="APPDATAFOLDER" Name="App_Data" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <SetProperty Id="BONOBO_APPFOLDER" Value="[WindowsVolume]inetpub\wwwroot\[BONOBO_PATH]" Sequence="execute"
+                 Before="SetINSTALLFOLDER" Condition="NOT BONOBO_APPFOLDER" />
+    <SetDirectory Id="INSTALLFOLDER" Value="[BONOBO_APPFOLDER]" Sequence="execute" />
+
+    <!-- ==== Files ==== -->
+    <ComponentGroup Id="ProgramFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.AppDir)\**">
+        <Exclude Files="$(var.AppDir)\Web.config" />
+        <!-- A placeholder (note.txt) from the web project; repositories go in the data folder. -->
+        <Exclude Files="$(var.AppDir)\App_Data\Repositories\**" />
+      </Files>
+      <!-- web.config holds administrators' settings, so the MSI installs it under another name and
+           Configure-BonoboMsi.ps1 writes web.config from it with those settings carried over. -->
+      <Component Id="WebConfigInstall">
+        <File Id="WebConfigInstall" Source="$(var.AppDir)\Web.config" Name="web.config.install" />
+      </Component>
+    </ComponentGroup>
+    <ComponentGroup Id="SetupFiles" Directory="SETUPFOLDER">
+      <Component><File Source="Scripts\Configure-BonoboMsi.ps1" /></Component>
+      <Component><File Source="$(var.DeployDir)\BonoboSetup.psm1" /></Component>
+      <Component><File Source="$(var.DeployDir)\Move-BonoboData.ps1" /></Component>
+      <Component><File Source="$(var.DeployDir)\Restore-Bonobo.ps1" /></Component>
+      <Component><File Source="$(var.DeployDir)\INSTALL.md" /></Component>
+      <Component Id="Remembered">
+        <RegistryKey Root="HKLM" Key="SOFTWARE\Bonobo Git Server">
+          <RegistryValue Name="Site" Value="[BONOBO_SITE]" Type="string" KeyPath="yes" />
+          <RegistryValue Name="Path" Value="[BONOBO_PATH]" Type="string" />
+          <RegistryValue Name="AppFolder" Value="[INSTALLFOLDER]" Type="string" />
+          <RegistryValue Name="Version" Value="$(var.FullVersion)" Type="string" />
+        </RegistryKey>
+        <!-- A converted installation's folders existed before the MSI, so Windows Installer wouldn't
+             remove them; these remove them on uninstall if they are empty (never if anything is left). -->
+        <RemoveFolder Id="RemoveAppData" Directory="APPDATAFOLDER" On="uninstall" />
+        <RemoveFolder Id="RemoveAppFolder" Directory="INSTALLFOLDER" On="uninstall" />
+      </Component>
+    </ComponentGroup>
+    <Feature Id="Main" Title="Bonobo Git Server">
+      <ComponentGroupRef Id="ProgramFiles" />
+      <ComponentGroupRef Id="SetupFiles" />
+    </Feature>
+
+    <!-- ==== Custom actions (docs/design/msi.md) ==== -->
+    <!-- Before any file changes: checks, backup, site offline (Prepare-BonoboMsi.ps1, embedded). -->
+    <SetProperty Id="BonoboRollback" Sequence="execute" Before="BonoboRollback"
+                 Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;&amp; ([\[]scriptblock[\]]::Create([\[]Text.Encoding[\]]::UTF8.GetString([\[]Convert[\]]::FromBase64String('$(var.PrepareScript)')))) 'Rollback' '[BONOBO_SITE]' '[BONOBO_PATH]' '[INSTALLFOLDER]' '[Installed]' '[WIX_UPGRADE_DETECTED]' '[BONOBO_DATAFOLDER]'; exit $LASTEXITCODE&quot;" />
+    <SetProperty Id="BonoboPrepare" Sequence="execute" Before="BonoboPrepare"
+                 Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;&amp; ([\[]scriptblock[\]]::Create([\[]Text.Encoding[\]]::UTF8.GetString([\[]Convert[\]]::FromBase64String('$(var.PrepareScript)')))) 'Prepare' '[BONOBO_SITE]' '[BONOBO_PATH]' '[INSTALLFOLDER]' '[Installed]' '[WIX_UPGRADE_DETECTED]' '[BONOBO_DATAFOLDER]'; exit $LASTEXITCODE&quot;" />
+    <!-- After the files: web.config, IIS, data folder, start and check (Configure-BonoboMsi.ps1).
+         If anything fails from here on, BonoboOffline first takes the site offline again, so that
+         Windows Installer can remove the files it installed (files in use are only renamed). -->
+    <SetProperty Id="BonoboOffline" Sequence="execute" Before="BonoboOffline"
+                 Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;&amp; ([\[]scriptblock[\]]::Create([\[]Text.Encoding[\]]::UTF8.GetString([\[]Convert[\]]::FromBase64String('$(var.PrepareScript)')))) 'Offline' '[BONOBO_SITE]' '[BONOBO_PATH]' '[INSTALLFOLDER]' '[Installed]' '[WIX_UPGRADE_DETECTED]' '[BONOBO_DATAFOLDER]'; exit $LASTEXITCODE&quot;" />
+    <SetProperty Id="BonoboConfigure" Sequence="execute" Before="BonoboConfigure"
+                 Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;&amp; '[SETUPFOLDER]Configure-BonoboMsi.ps1' -Step Configure -Site '[BONOBO_SITE]' -AppPath '[BONOBO_PATH]' -AppFolder '[INSTALLFOLDER]' -AppPool '[BONOBO_APPPOOL]' -DataFolder '[BONOBO_DATAFOLDER]' -Url '[BONOBO_URL]' -TestFail '[BONOBO_TESTFAIL]'; exit $LASTEXITCODE&quot;" />
+    <SetProperty Id="BonoboUninstall" Sequence="execute" Before="BonoboUninstall"
+                 Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;&amp; '[SETUPFOLDER]Configure-BonoboMsi.ps1' -Step Uninstall -Site '[BONOBO_SITE]' -AppPath '[BONOBO_PATH]' -AppFolder '[INSTALLFOLDER]'; exit $LASTEXITCODE&quot;" />
+
+    <CustomAction Id="BonoboRollback" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="rollback" Impersonate="no" Return="ignore" />
+    <CustomAction Id="BonoboPrepare" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="check" />
+    <CustomAction Id="BonoboOffline" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="rollback" Impersonate="no" Return="ignore" />
+    <CustomAction Id="BonoboConfigure" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="check" />
+    <!-- A failure here mustn't make the product impossible to remove; the log has the details. -->
+    <CustomAction Id="BonoboUninstall" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="BonoboRollback" Before="BonoboPrepare" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="BonoboPrepare" After="InstallInitialize" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="BonoboOffline" After="RemoveExistingProducts" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <Custom Action="BonoboConfigure" After="BonoboOffline" Condition="NOT REMOVE~=&quot;ALL&quot;" />
+      <!-- Not when an upgrade removes the old version: the application stays. -->
+      <Custom Action="BonoboUninstall" Before="RemoveFiles" Condition="REMOVE~=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <!-- ==== User interface ==== -->
+    <UIRef Id="BonoboUI" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Bonobo Git Server keeps its data in the bonobo-data subfolder of its data folder (shown on its Settings page).  Uninstalling never removes it." />
+  </Package>
+</Wix>

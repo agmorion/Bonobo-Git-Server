@@ -73,8 +73,25 @@ namespace Bonobo.Git.Server
 
         protected void Application_Start()
         {
-            ConfigureLogging();
+            ConfigurationErrorsException dataFolderError = null;
+            try
+            {
+                ConfigureLogging(GetLogFileNameFormat());
+            }
+            catch (ConfigurationErrorsException e)
+            {
+                // An invalid DataFolder (or LogDirectory): log in App_Data\Logs, so the reason is written somewhere.
+                dataFolderError = e;
+                ConfigureLogging(Path.Combine(DataFolder.MapApplicationPath(@"~\App_Data\Logs"), "log-{Date}.txt"));
+            }
             Log.Information("Bonobo starting");
+            if (dataFolderError != null)
+            {
+                Log.Fatal(dataFolderError, "Bonobo can't start: {Message}", dataFolderError.Message);
+                throw dataFolderError;
+            }
+            // Before anything opens the database: |DataDirectory| in the SQLite connection string.
+            DataFolder.Prepare();
 
             AreaRegistration.RegisterAllAreas();
             BundleConfig.RegisterBundles(BundleTable.Bundles);
@@ -111,22 +128,17 @@ namespace Bonobo.Git.Server
             }
         }
 
-        private void ConfigureLogging()
+        private static void ConfigureLogging(string logFileNameFormat)
         {
             Log.Logger = new LoggerConfiguration()
                 .ReadFrom.AppSettings()
-                .WriteTo.RollingFile(GetLogFileNameFormat())
+                .WriteTo.RollingFile(logFileNameFormat)
                 .CreateLogger();
         }
 
         public static string GetLogFileNameFormat()
         {
-            string logDirectory = ConfigurationManager.AppSettings["LogDirectory"];
-            if (string.IsNullOrEmpty(logDirectory))
-            {
-                logDirectory = @"~\App_Data\Logs";
-            }
-            return Path.Combine(HostingEnvironment.MapPath(logDirectory), "log-{Date}.txt");
+            return Path.Combine(DataFolder.ResolveSetting("LogDirectory", "Logs"), "log-{Date}.txt");
         }
 
         private static void RegisterDependencyResolver()
@@ -190,7 +202,6 @@ namespace Bonobo.Git.Server
                 {
                     GitPath = GetRootPath(ConfigurationManager.AppSettings["GitPath"]),
                     GitHomePath = GetRootPath(ConfigurationManager.AppSettings["GitHomePath"]),
-                    RepositoriesDirPath = UserConfiguration.Current.Repositories,
                 });
 
             container.RegisterType<IDatabaseResetManager, DatabaseResetManager>();
@@ -221,7 +232,7 @@ namespace Bonobo.Git.Server
             if (!string.IsNullOrEmpty(recoveryPath))
             {
                 recoveryFiles = new AutoCreateMissingRecoveryDirectories(new OneFolderRecoveryFilePathBuilder(
-                    new NamedArguments.ReceivePackRecoveryDirectory(Path.IsPathRooted(recoveryPath) ? recoveryPath : HostingEnvironment.MapPath(recoveryPath))));
+                    new NamedArguments.ReceivePackRecoveryDirectory(DataFolder.Resolve(recoveryPath))));
             }
 
             Func<IUnityContainer, TimeSpan, IHookReceivePack> hooks = (c, wait) =>
@@ -231,7 +242,9 @@ namespace Bonobo.Git.Server
                 {
                     hook = new AuditPusherToGitNotes(hook, c.Resolve<IGitRepositoryLocator>(), c.Resolve<IRepositoryRepository>(), c.Resolve<IMembershipService>());
                 }
-                hook = new Ci.CiPushHook(hook, c.Resolve<IRepositoryRepository>(), c.Resolve<IRepositoryPathResolver>(), c.Resolve<IMembershipService>(), c.Resolve<Ci.CiService>(),
+                // Before CI (the wrappers call the inner hook first), so pipelines see the new default branch.
+                hook = new DefaultBranchHook(hook, c.Resolve<IRepositoryRepository>(), c.Resolve<IRepositoryPathResolver>());
+                hook = new Ci.CiPushHook(hook,c.Resolve<IRepositoryRepository>(), c.Resolve<IRepositoryPathResolver>(), c.Resolve<IMembershipService>(), c.Resolve<Ci.CiService>(),
                     c.IsRegistered<IRepositoryGroupRepository>() ? c.Resolve<IRepositoryGroupRepository>() : null);
                 return recoveryFiles == null ? hook :
                     new ReceivePackRecovery(hook, new NamedArguments.FailedPackWaitTimeBeforeExecution(wait), recoveryFiles, new GitServiceResultParser());

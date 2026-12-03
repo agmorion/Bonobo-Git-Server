@@ -1,0 +1,62 @@
+<!--
+  The Windows Installer package (docs/design/msi.md).  Built by deploy/build-package.sh after the
+  Web Deploy package, from the same files (obj\Release\Package\PackageTmp):
+
+    MSBuild Bonobo.Git.Server.Setup\Bonobo.Git.Server.Setup.wixproj -restore -p:Configuration=Release
+
+  WiX v7 is used under its Open Source Maintenance Fee EULA (https://wixtoolset.org/osmf/); setting
+  AcceptEula accepts it for this build.  Organisations with more than US$10,000 annual revenue that
+  build this project are expected to pay the fee to the WiX maintainers.  Installing the MSI is not
+  affected.
+
+  Signing: with -p:SignOutput=true and the environment variable BONOBO_SIGN_THUMBPRINT (a code-signing
+  certificate in the current user's or the machine's store), the MSI is signed with signtool.
+-->
+<Project Sdk="WixToolset.Sdk/7.0.1">
+  <PropertyGroup>
+    <AcceptEula>wix7</AcceptEula>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <WebProject>$(MSBuildThisFileDirectory)..\Bonobo.Git.Server\</WebProject>
+    <AppDir Condition=" '$(AppDir)' == '' ">$(WebProject)obj\Release\Package\PackageTmp</AppDir>
+    <DeployDir>$(MSBuildThisFileDirectory)..\deploy</DeployDir>
+    <!-- Written by the web project's build (Bonobo.Build.targets), e.g. 7.2.0.1250+ab12cd3-dirty. -->
+    <BonoboVersionFile>$(WebProject)obj\Release\BonoboVersion.txt</BonoboVersionFile>
+    <BonoboVersionText Condition="Exists('$(BonoboVersionFile)')">$([System.IO.File]::ReadAllText('$(BonoboVersionFile)').Trim())</BonoboVersionText>
+    <BonoboFullVersion>$([System.Text.RegularExpressions.Regex]::Match('$(BonoboVersionText)', '^\d+\.\d+\.\d+\.\d+').Value)</BonoboFullVersion>
+    <!-- Windows Installer compares only three fields: Major.Minor.Build (the commit count). -->
+    <BonoboMsiVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(BonoboFullVersion)', '^(\d+)\.(\d+)\.\d+\.(\d+)$', '$1.$2.$3'))</BonoboMsiVersion>
+    <BonoboReleaseName>$(BonoboFullVersion)</BonoboReleaseName>
+    <BonoboReleaseName Condition="$(BonoboVersionText.EndsWith('-dirty'))">$(BonoboFullVersion)-dirty</BonoboReleaseName>
+    <OutputName>Bonobo.Git.Server-$(BonoboReleaseName)</OutputName>
+    <PrepareScriptWxi>$(MSBuildProjectDirectory)\obj\$(Configuration)\PrepareScript.wxi</PrepareScriptWxi>
+    <DefineConstants>AppDir=$(AppDir);DeployDir=$(DeployDir);MsiVersion=$(BonoboMsiVersion);FullVersion=$(BonoboFullVersion);PrepareScriptWxi=$(PrepareScriptWxi)</DefineConstants>
+    <!-- Validation warnings that are intended:
+         ICE03  the custom actions' command lines are longer than the column's nominal 255 characters
+                (Windows Installer doesn't limit them; one embeds Prepare-BonoboMsi.ps1);
+         ICE60  some of MinGit's files have a version but no language;
+         ICE61  same-version upgrades are allowed (builds with uncommitted changes share a version). -->
+    <SuppressIces>ICE03;ICE60;ICE61</SuppressIces>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="7.0.1" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="7.0.1" />
+  </ItemGroup>
+
+  <Target Name="BonoboCheckInputs" BeforeTargets="CoreCompile">
+    <Error Condition=" '$(BonoboFullVersion)' == '' " Text="No version in $(BonoboVersionFile): build the web project's package first (deploy/build-package.sh)." />
+    <Error Condition="!Exists('$(AppDir)\Web.config')" Text="No package files in $(AppDir): build the web project's package first (deploy/build-package.sh)." />
+    <Error Condition="Exists('$(AppDir)\App_Data\Bonobo.Git.Server.db')" Text="$(AppDir) holds a database; it must hold only program files." />
+  </Target>
+
+  <!-- Prepare-BonoboMsi.ps1 runs before the MSI's files are on disk, so it is embedded (base64) in the custom action's command line. -->
+  <Target Name="BonoboEmbedPrepareScript" BeforeTargets="CoreCompile" Inputs="Scripts\Prepare-BonoboMsi.ps1" Outputs="$(PrepareScriptWxi)">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Build\Embed-Script.ps1&quot; -Script &quot;$(MSBuildProjectDirectory)\Scripts\Prepare-BonoboMsi.ps1&quot; -Out &quot;$(PrepareScriptWxi)&quot;" />
+  </Target>
+
+  <Target Name="SignMsi" Condition=" '$(SignOutput)' == 'true' ">
+    <Error Condition=" '$(BONOBO_SIGN_THUMBPRINT)' == '' " Text="SignOutput=true needs the environment variable BONOBO_SIGN_THUMBPRINT." />
+    <Exec Command="signtool.exe sign /sha1 $(BONOBO_SIGN_THUMBPRINT) /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 &quot;%(SignMsi.FullPath)&quot;" />
+  </Target>
+</Project>

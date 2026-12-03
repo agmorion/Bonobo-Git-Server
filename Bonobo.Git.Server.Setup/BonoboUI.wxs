@@ -1,0 +1,113 @@
+<!--
+  The installation's dialogs: Welcome, then the IIS application and data folder (BonoboDlg), then
+  Ready.  Maintenance (Programs and Features): Repair or Remove.  Built from WixUI's standard
+  dialogs, like WixUI_InstallDir.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <UI Id="BonoboUI">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Tahoma" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Tahoma" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Tahoma" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="BonoboDlg" Condition="NOT Installed" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
+
+      <Publish Dialog="BonoboDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" />
+      <!-- The summary shows what each empty field stands for, worked out as the installation will
+           (Configure-BonoboMsi.ps1 and Get-DefaultDataFolder in BonoboSetup.psm1). -->
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_ACTION" Value="Upgrade of the installation this installer made (backed up first)." Order="1" Condition="WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_ACTION" Value="New installation.  If this IIS application already exists, it is backed up and taken over by the installer." Order="2" Condition="NOT WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_POOL" Value="[BONOBO_APPPOOL]" Order="3" Condition="BONOBO_APPPOOL" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_POOL" Value="[BONOBO_PATH] (created if it doesn't exist)" Order="4" Condition="NOT BONOBO_APPPOOL AND NOT (BONOBO_PATH &gt;&lt; &quot;/&quot;)" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_POOL" Value="the last part of [BONOBO_PATH] (created if it doesn't exist)" Order="5" Condition="NOT BONOBO_APPPOOL AND BONOBO_PATH &gt;&lt; &quot;/&quot;" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_POOL" Value="the application's current app pool" Order="6" Condition="WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_FOLDER" Value="[BONOBO_APPFOLDER]" Order="7" Condition="BONOBO_APPFOLDER" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_FOLDER" Value="[WindowsVolume]inetpub\wwwroot\[BONOBO_PATH]" Order="8" Condition="NOT BONOBO_APPFOLDER" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_DATA" Value="[BONOBO_DATAFOLDER]" Order="9" Condition="BONOBO_DATAFOLDER" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_DATA" Value="[CommonAppDataFolder]Bonobo Git Server\[BONOBO_PATH]" Order="10" Condition="NOT BONOBO_DATAFOLDER AND BONOBO_SITE = &quot;Default Web Site&quot;" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_DATA" Value="[CommonAppDataFolder]Bonobo Git Server\[BONOBO_SITE]\[BONOBO_PATH]" Order="11" Condition="NOT BONOBO_DATAFOLDER AND BONOBO_SITE &lt;&gt; &quot;Default Web Site&quot;" />
+      <Publish Dialog="BonoboDlg" Control="Next" Property="SUMMARY_DATA" Value="unchanged (as the installation's web.config says)" Order="12" Condition="WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="BonoboDlg" Control="Next" Event="NewDialog" Value="BonoboSummaryDlg" Order="20" />
+
+      <Publish Dialog="BonoboSummaryDlg" Control="Back" Event="NewDialog" Value="BonoboDlg" />
+      <Publish Dialog="BonoboSummaryDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
+
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="BonoboSummaryDlg" Order="1" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2" Condition="Installed AND NOT PATCH" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="3" Condition="Installed AND PATCH" />
+
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
+
+      <Dialog Id="BonoboDlg" Width="370" Height="270" Title="!(loc.InstallDirDlg_Title)">
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="!(loc.InstallDirDlgBannerBitmap)" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Title}Website and data folder" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="Where Bonobo Git Server runs in IIS, and where it keeps its data." />
+
+        <Control Id="SiteLabel" Type="Text" X="20" Y="52" Width="100" Height="10" Text="IIS &amp;website:" />
+        <Control Id="Site" Type="Edit" X="125" Y="50" Width="225" Height="15" Property="BONOBO_SITE" DisableCondition="WIX_UPGRADE_DETECTED" />
+        <Control Id="PathLabel" Type="Text" X="20" Y="72" Width="100" Height="10" Text="Application &amp;path:" />
+        <Control Id="Path" Type="Edit" X="125" Y="70" Width="225" Height="15" Property="BONOBO_PATH" DisableCondition="WIX_UPGRADE_DETECTED" />
+        <Control Id="PoolLabel" Type="Text" X="20" Y="92" Width="100" Height="10" Text="App p&amp;ool:" />
+        <Control Id="Pool" Type="Edit" X="125" Y="90" Width="225" Height="15" Property="BONOBO_APPPOOL" DisableCondition="WIX_UPGRADE_DETECTED" />
+        <Control Id="FolderLabel" Type="Text" X="20" Y="112" Width="100" Height="10" Text="Program &amp;folder:" />
+        <Control Id="Folder" Type="Edit" X="125" Y="110" Width="225" Height="15" Property="BONOBO_APPFOLDER" DisableCondition="WIX_UPGRADE_DETECTED" />
+        <Control Id="DataLabel" Type="Text" X="20" Y="132" Width="100" Height="10" Text="&amp;Data folder:" />
+        <Control Id="Data" Type="Edit" X="125" Y="130" Width="225" Height="15" Property="BONOBO_DATAFOLDER" DisableCondition="WIX_UPGRADE_DETECTED" />
+        <Control Id="Help" Type="Text" X="20" Y="152" Width="330" Height="78" NoPrefix="yes"
+                 Text="Leave a field empty for its default.  App pool: the application path's last part (created if it doesn't exist).  Program folder: C:\inetpub\wwwroot\ followed by the application path.  Data folder: C:\ProgramData\Bonobo Git Server\ followed by the application path; the data goes in its bonobo-data subfolder and is never removed by the installer.  An existing Bonobo installation at this path is upgraded and taken over by the installer (backed up first; data in App_Data moves to the data folder).  An upgrade keeps the values chosen at installation." />
+
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)"
+                 DisableCondition="NOT BONOBO_PATH OR NOT BONOBO_SITE" EnableCondition="BONOBO_PATH AND BONOBO_SITE" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="BonoboSummaryDlg" Width="370" Height="270" Title="!(loc.InstallDirDlg_Title)">
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="!(loc.InstallDirDlgBannerBitmap)" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Title}Summary" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="What will be installed.  Click Back to change it." />
+
+        <Control Id="Action" Type="Text" X="20" Y="52" Width="330" Height="20" NoPrefix="yes" Text="[SUMMARY_ACTION]" />
+        <Control Id="AppLabel" Type="Text" X="20" Y="78" Width="95" Height="10" NoPrefix="yes" Text="IIS application:" />
+        <Control Id="App" Type="Text" X="120" Y="78" Width="230" Height="10" NoPrefix="yes" Text="[BONOBO_SITE]/[BONOBO_PATH]" />
+        <Control Id="PoolLabel" Type="Text" X="20" Y="94" Width="95" Height="10" NoPrefix="yes" Text="App pool:" />
+        <Control Id="Pool" Type="Text" X="120" Y="94" Width="230" Height="20" NoPrefix="yes" Text="[SUMMARY_POOL]" />
+        <Control Id="FolderLabel" Type="Text" X="20" Y="116" Width="95" Height="10" NoPrefix="yes" Text="Program folder:" />
+        <Control Id="Folder" Type="Text" X="120" Y="116" Width="230" Height="20" NoPrefix="yes" Text="[SUMMARY_FOLDER]" />
+        <Control Id="DataLabel" Type="Text" X="20" Y="138" Width="95" Height="10" NoPrefix="yes" Text="Data folder:" />
+        <Control Id="Data" Type="Text" X="120" Y="138" Width="230" Height="20" NoPrefix="yes" Text="[SUMMARY_DATA]" />
+        <Control Id="Note" Type="Text" X="20" Y="166" Width="330" Height="60" NoPrefix="yes"
+                 Text="The data goes in the data folder's bonobo-data subfolder, which only SYSTEM, Administrators and the app pool can open; the installer never removes it.  A default data folder that already holds data is refused (it may be another installation's): to use such data, enter its folder on the previous page.  If the installation stops, the reason is in [CommonAppDataFolder]Bonobo Git Server\setup.log." />
+
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Fragment>
+</Wix>

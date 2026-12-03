@@ -1,12 +1,11 @@
 ﻿using System.Configuration;
-using System.IO;
-using System.Web.Hosting;
 
 namespace Bonobo.Git.Server.Configuration
 {
     internal class HostingEnvironmentPathResolver : IPathResolver
     {
-        public string Resolve(string path) => Path.IsPathRooted(path) ? path : HostingEnvironment.MapPath(path);
+        /// <summary>Data paths: full, relative to the application (~), or relative to the data folder.</summary>
+        public string Resolve(string path) => DataFolder.Resolve(path);
 
         public string ResolveWithConfiguration(string configKey) => Resolve(ConfigurationManager.AppSettings[configKey]);
     }

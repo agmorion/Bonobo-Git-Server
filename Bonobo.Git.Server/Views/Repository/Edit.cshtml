@@ -53,6 +53,15 @@ else
                 @Html.LabelFor(m => m.Description)
                     @Html.TextAreaFor(m => m.Description, new { @class = "medium" })
             </div>
+            @if (Model.Branches != null)
+            {
+                <div class="pure-control-group">
+                    @Html.LabelFor(m => m.DefaultBranch)
+                    @Html.DropDownListFor(m => m.DefaultBranch, new SelectList(Model.Branches, Model.DefaultBranch))
+                    <i class="fa fa-info-circle" title="@Resources.Repository_DefaultBranchHint"></i>
+                    @Html.ValidationMessageFor(m => m.DefaultBranch)
+                </div>
+            }
 
             <div class="pure-control-group">
                 @Html.LabelFor(m => m.Logo.PostedFile)

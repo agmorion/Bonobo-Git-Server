@@ -58,7 +58,8 @@ namespace Bonobo.Git.Server.Ci
         /// <summary>How often the runner sends its log while a job runs (seconds, sent to the runner).</summary>
         public static int TraceUpdateIntervalSeconds = 3;
 
-        /// <summary>The folder for job logs (and later artifacts): App_Data\CI unless CiDataPath says otherwise.</summary>
+        /// <summary>The folder for job logs, artifacts and the variable key: CI in the data folder unless
+        /// CiDataPath says otherwise.  Outside IIS (unit tests) a relative path means a temporary folder.</summary>
         public static string DataPath
         {
             get
@@ -66,10 +67,10 @@ namespace Bonobo.Git.Server.Ci
                 if (_dataPath == null)
                 {
                     var configured = ConfigurationManager.AppSettings["CiDataPath"];
-                    if (string.IsNullOrEmpty(configured)) configured = "~/App_Data/CI";
-                    _dataPath = configured.StartsWith("~") && HostingEnvironment.IsHosted
-                        ? HostingEnvironment.MapPath(configured)
-                        : configured.StartsWith("~") ? Path.Combine(Path.GetTempPath(), "bonobo-ci") : configured;
+                    if (string.IsNullOrEmpty(configured)) configured = "CI";
+                    _dataPath = HostingEnvironment.IsHosted || Path.IsPathRooted(configured)
+                        ? Configuration.DataFolder.Resolve(configured)
+                        : Path.Combine(Path.GetTempPath(), "bonobo-ci");
                 }
                 return _dataPath;
             }

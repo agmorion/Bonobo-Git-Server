@@ -149,14 +149,14 @@ namespace Bonobo.Git.Server.Controllers
             {
                 AuthenticationProperties authenticationProperties = new AuthenticationProperties()
                 {
-                    RedirectUri = returnUrl
+                    RedirectUri = LocalUrl(returnUrl)
                 };
 
                 Request.GetOwinContext().Authentication.Challenge(authenticationProperties, WindowsAuthenticationDefaults.AuthenticationType);
                 return new EmptyResult();
             }
 
-            return Redirect(returnUrl);
+            return Redirect(LocalUrl(returnUrl));
         }
 
         public ActionResult LogOn(string returnUrl)
@@ -211,8 +211,21 @@ namespace Bonobo.Git.Server.Controllers
 
         public ActionResult ChangeCulture(string lang, string returnUrl)
         {
-            Session["Culture"] = new CultureInfo(lang);
-            return Redirect(returnUrl);
+            try
+            {
+                Session["Culture"] = new CultureInfo(lang);
+            }
+            catch (Exception ex) when (ex is CultureNotFoundException || ex is ArgumentNullException)
+            {
+                // An unknown language leaves the current one in place.
+            }
+            return Redirect(LocalUrl(returnUrl));
+        }
+
+        /// <summary>Only addresses on this site, so links here can't be used to send people elsewhere.</summary>
+        private string LocalUrl(string returnUrl)
+        {
+            return Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Action("Index", "Home");
         }
 
         public ActionResult Diagnostics()

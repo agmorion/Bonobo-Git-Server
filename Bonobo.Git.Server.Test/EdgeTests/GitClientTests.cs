@@ -180,6 +180,29 @@ namespace Bonobo.Git.Server.Test.EdgeTests
         }
 
         [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void TheFirstBranchPushedBecomesTheDefault()
+        {
+            // A new repository's HEAD names "master"; a push of only "develop" must not leave clones
+            // and the repository browser on a branch that doesn't exist.
+            ForAllGits(git =>
+            {
+                var name = Unique("repo");
+                git.Init("work");
+                git.Run("remote add origin " + AdminUrl(name)).ExpectSuccess();
+                git.Commit("file.txt", "x", "First");
+                WithSetting("AllowPushToCreate", true, () => git.Push("develop").ExpectSuccess());
+                // A commit of its own, so even old clients (which guess the default branch from HEAD's
+                // commit; ls-remote --symref is newer than git 2.6) can only find develop.
+                git.Commit("later.txt", "y", "Later");
+                git.Push("feature/later").ExpectSuccess();
+                git.Leave();
+                git.Clone(AdminUrl(name), "again").ExpectSuccess();
+                Assert.AreEqual("develop", git.Run("rev-parse --abbrev-ref HEAD").ExpectSuccess().StdOut.Trim());
+                Assert.IsTrue(File.Exists(Path.Combine(git.WorkingDirectory, "file.txt")));
+            });
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
         public void OldPathsRedirect()
         {
             ForAllGits(git =>

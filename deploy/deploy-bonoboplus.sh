@@ -12,10 +12,10 @@
 #   DEPLOY_APP    the IIS application (default "Default Web Site/BonoboPlus")
 #   KEEP_BACKUPS  (default 3), MSBUILD
 #
-# Install-Bonobo.ps1 backs up the application folder, never touches runtime data in App_Data
-# (database, config.xml, Logs, Repositories, ...), removes files that are no longer part of the
-# application, keeps the app pool running (app_offline.htm) and keeps only the newest
-# KEEP_BACKUPS backups.
+# Install-Bonobo.ps1 backs up the program files, database, config.xml and CI variable key, never
+# touches runtime data (the data folder, or App_Data apart from the program files), carries the
+# installation's settings into the new web.config, removes files that are no longer part of the
+# application and keeps only the newest KEEP_BACKUPS backups.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -45,7 +45,7 @@ namespace Bonobo.Git.Server.Configuration
         public static void LoadSettings()
         {
             MemberGroupName = ConfigurationManager.AppSettings["ActiveDirectoryMemberGroupName"];
-            BackendPath = ConfigurationManager.AppSettings["ActiveDirectoryBackendPath"];
+            BackendPath = DataFolder.Resolve(ConfigurationManager.AppSettings["ActiveDirectoryBackendPath"]);
 
             RoleNameToGroupNameMapping = CreateMapping(ConfigurationManager.AppSettings["ActiveDirectoryRoleMapping"]);
             TeamNameToGroupNameMapping = CreateMapping(ConfigurationManager.AppSettings["ActiveDirectoryTeamMapping"]);

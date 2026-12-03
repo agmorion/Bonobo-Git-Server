@@ -2070,7 +2070,61 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to All repositories are stored in this directory..
+        ///   Looks up a localized string similar to Default branch.
+        /// </summary>
+        public static string Repository_Detail_DefaultBranch {
+            get {
+                return ResourceManager.GetString("Repository_Detail_DefaultBranch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The branch the repository browser and new clones start on.  A push into a repository whose default branch doesn't exist yet makes a pushed branch the default (main or master if pushed, otherwise the first)..
+        /// </summary>
+        public static string Repository_DefaultBranchHint {
+            get {
+                return ResourceManager.GetString("Repository_DefaultBranchHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The default branch was not changed: that branch doesn't exist (any more), or the repository was busy.  Try again..
+        /// </summary>
+        public static string Repository_DefaultBranch_Missing {
+            get {
+                return ResourceManager.GetString("Repository_DefaultBranch_Missing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Data folder.
+        /// </summary>
+        public static string Settings_Global_DataFolder {
+            get {
+                return ResourceManager.GetString("Settings_Global_DataFolder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Where this installation keeps its database, settings, repositories, logs and CI files: the web.config setting DataFolder.  The data is in its bonobo-data subfolder; empty means App_Data, used as it is.  Move it with Move-BonoboData.ps1 on the server (deploy/INSTALL.md).
+        /// </summary>
+        public static string Settings_Global_DataFolder_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_DataFolder_Hint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Now: {0}.
+        /// </summary>
+        public static string Settings_Global_RepositoryFolder {
+            get {
+                return ResourceManager.GetString("Settings_Global_RepositoryFolder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All repositories are stored in this directory.  A path that isn't a full path is in the data folder; one starting with ~ is in the application folder..
         /// </summary>
         public static string Settings_Global_DirectoryHint {
             get {
