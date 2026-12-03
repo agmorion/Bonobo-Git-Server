@@ -22,6 +22,7 @@ Gits/*.*
 [Rr]elease/
 x64/
 build/
+!Bonobo.Git.Server.Setup/Build/
 bld/
 [Bb]in/
 [Oo]bj/
