@@ -15,7 +15,7 @@ using Unity;
 
 namespace Bonobo.Git.Server.Controllers
 {
-    public class AccountController : Controller
+    public partial class AccountController : Controller
     {
         [Dependency]
         public IMembershipService MembershipService { get; set; }
@@ -71,8 +71,16 @@ namespace Bonobo.Git.Server.Controllers
             return !string.IsNullOrEmpty(url) && Url.IsLocalUrl(url) ? (ActionResult)Redirect(url) : RedirectToAction("Index", "Home");
         }
 
+        /// <summary>The signed-in user's own Appearance page (from the menu on their name in the top bar).</summary>
+        [HttpGet]
+        [WebAuthorize]
+        public ActionResult Appearance()
+        {
+            return View();
+        }
+
         /// <summary>
-        /// Saves the signed-in user's own Appearance settings (profile page): theme, text sizes, line wrapping
+        /// Saves the signed-in user's own Appearance settings: theme, text sizes, line wrapping
         /// in the file view, tab width.  A value that isn't one of the offered steps is saved as the default.
         /// </summary>
         [HttpPost]
@@ -90,8 +98,7 @@ namespace Bonobo.Git.Server.Controllers
                 WrapLines = wrapLines,
             });
             TempData["AppearanceSaved"] = true;
-            var page = MembershipService.IsReadOnly() ? "Detail" : "Edit";
-            return Redirect(Url.Action(page, new { id = User.Id() }) + "#appearance");
+            return RedirectToAction("Appearance");
         }
 
         [WebAuthorize]

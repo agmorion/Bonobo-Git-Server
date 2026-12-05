@@ -80,6 +80,20 @@ namespace Bonobo.Git.Server.Test.EdgeTests
         }
 
         [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void RolesAreCalledSystemAdministratorAndOwners()
+        {
+            var id = CreateUser(Unique("user"));
+            Go("Account/Edit/" + id);
+            StringAssert.Contains(Browser.Text(".checkboxlist"), Resources.Role_SystemAdministrator);
+            Assert.IsFalse(Browser.Text(".checkboxlist").Contains("Administrator"), "the stored role name isn't shown");
+            Go("Account/Detail/3eb9995e-99e3-425a-b978-1409bdd61fb6");
+            StringAssert.Contains(Browser.Text("body"), Resources.Role_SystemAdministrator, "the admin's roles");
+            Go("Repository/Create");
+            StringAssert.Contains(Browser.Text("body"), Resources.Repository_Detail_Administrators);
+            Assert.AreEqual("Owners", Resources.Repository_Detail_Administrators);
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
         public void DuplicateUserNameIsReportedWhileEditing()
         {
             var name = Unique("user");
@@ -460,6 +474,58 @@ namespace Bonobo.Git.Server.Test.EdgeTests
         }
 
         [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void YourNameOpensAMenuOfYourOwnPages()
+        {
+            var user = Unique("menu");
+            var id = CreateUser(user);
+            SignIn(user, UserPassword);
+            Go("Repository/Index");
+            const string open = "!document.getElementById('account-items').hidden";
+            Assert.IsFalse(Browser.Eval<bool>(open));
+            Browser.Click("#account-button");
+            Assert.IsTrue(Browser.Eval<bool>(open));
+            Assert.AreEqual("true", Browser.Eval<string>("document.getElementById('account-button').getAttribute('aria-expanded')"));
+            CollectionAssert.AreEqual(new[] { Resources.Layout_Profile, Resources.Layout_Appearance, Resources.Layout_AccessTokens, Resources.Layout_LogOff },
+                Browser.Texts("#account-items a").Select(t => t.Trim()).ToArray());
+            StringAssert.EndsWith(Browser.Property<string>("#menu-profile", "href"), "/Account/Edit/" + id);
+
+            // Keyboard: Escape closes it and gives the focus back; Down opens it on the first item.
+            Browser.Press("Escape", 27);
+            Assert.IsFalse(Browser.Eval<bool>(open));
+            Assert.AreEqual("account-button", Browser.Eval<string>("document.activeElement.id"));
+            Browser.Press("ArrowDown", 40);
+            Assert.AreEqual("menu-profile", Browser.Eval<string>("document.activeElement.id"));
+            Browser.Press("ArrowUp", 38);
+            Assert.AreEqual("menu-logoff", Browser.Eval<string>("document.activeElement.id"));
+            // A click elsewhere closes it.
+            Browser.Run("document.querySelector('.content').click();");
+            Assert.IsFalse(Browser.Eval<bool>(open));
+
+            // The profile is just the profile now, and the browser isn't invited to fill in passwords.
+            Browser.Navigate(Browser.Property<string>("#menu-profile", "href"));
+            Assert.IsFalse(Browser.Exists("#appearance"));
+            Assert.IsFalse(Browser.Exists("#manage-tokens"));
+            Assert.AreEqual("current-password", Browser.Property<string>("#OldPassword", "autocomplete"));
+            Assert.AreEqual("new-password", Browser.Property<string>("#NewPassword", "autocomplete"));
+            Assert.IsTrue(Browser.Exists("#password-hint"));
+            Browser.Navigate(Browser.Property<string>("#menu-appearance", "href"));
+            AssertOnPage("Account/Appearance");
+            Assert.IsTrue(Browser.Exists("#appearance"));
+            Browser.Navigate(Browser.Property<string>("#menu-tokens", "href"));
+            AssertOnPage("Account/Tokens");
+
+            // An administrator still reaches another user's tokens from that user's profile.
+            SignInAsAdmin();
+            Go("Account/Edit/" + id);
+            Assert.IsTrue(Browser.Exists("#manage-tokens"));
+            WithSetting("AccessTokensEnabled", false, () =>
+            {
+                Go("Repository/Index");
+                Assert.IsFalse(Browser.Exists("#menu-tokens"), "no menu item for a page that's switched off");
+            });
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
         public void CurrentPageIsMarkedInTheMenu()
         {
             foreach (var page in new[] { "Repository", "Group", "Account", "Team", "Settings" })
@@ -476,7 +542,7 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             var user = Unique("user");
             CreateUser(user);
             SignIn(user, UserPassword);
-            OpenProfile();
+            OpenAppearance();
             var light = Browser.Eval<string>(Background);
             Browser.Click("input[name=theme][value=Dark]");
             Assert.AreNotEqual(light, Browser.Eval<string>(Background), "Previewed at once");
@@ -502,9 +568,9 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             Assert.AreNotEqual(light, Browser.Eval<string>(Background));
         }
 
-        private static void OpenProfile()
+        private static void OpenAppearance()
         {
-            Browser.Navigate(Browser.Property<string>(".topbar .account a", "href"));
+            Browser.Navigate(Browser.Property<string>("#menu-appearance", "href"));
         }
     }
 }

@@ -33,6 +33,10 @@ namespace Bonobo.Git.Server.Configuration
         public int CiMaximumArtifactMegabytes { get; set; }
         /// <summary>Days artifacts are kept when the job doesn't say; 0 means the default (30).</summary>
         public int CiArtifactExpiryDays { get; set; }
+        /// <summary>Personal access tokens switched off on the settings page (existing tokens stop working but are kept).  Off by default, so tokens are allowed.</summary>
+        public bool AccessTokensDisabled { get; set; }
+        /// <summary>The longest lifetime of a new personal access token (days); 0 means the default (365).</summary>
+        public int AccessTokenMaximumDays { get; set; }
 
         public string Repositories => PathResolver.Resolve(RepositoryPath);
 

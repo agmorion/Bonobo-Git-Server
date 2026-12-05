@@ -308,14 +308,17 @@
     <Compile Include="Attributes\DefaultPasswordFilter.cs" />
     <Compile Include="Security\DefaultPassword.cs" />
     <Compile Include="Data\CiData.cs" />
+    <Compile Include="Data\AccessTokenData.cs" />
     <Compile Include="Data\Update\SqlServer\AddCi.cs" />
     <Compile Include="Data\Update\SqlServer\AddCiVariableType.cs" />
     <Compile Include="Data\Update\Sqlite\AddCi.cs" />
     <Compile Include="Data\Update\Sqlite\AddCiVariableType.cs" />
     <Compile Include="Data\Update\SqlServer\AddUserPreference.cs" />
     <Compile Include="Data\Update\SqlServer\AddAppearanceSettings.cs" />
+    <Compile Include="Data\Update\SqlServer\AddAccessTokens.cs" />
     <Compile Include="Data\Update\Sqlite\AddUserPreference.cs" />
     <Compile Include="Data\Update\Sqlite\AddAppearanceSettings.cs" />
+    <Compile Include="Data\Update\Sqlite\AddAccessTokens.cs" />
     <Compile Include="Data\UserPreference.cs" />
     <Compile Include="Git\BatchMoveService.cs" />
     <Compile Include="Data\Update\GroupLabelConverter.cs" />
@@ -434,6 +437,7 @@
     <Compile Include="Configuration\ConfigurationEntry.cs" />
     <Compile Include="Configuration\UserConfiguration.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AccountController.Tokens.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\RepositoryController.cs" />
     <Compile Include="Controllers\SettingsController.cs" />
@@ -456,6 +460,7 @@
     <Compile Include="Data\IRepositoryRepository.cs" />
     <Compile Include="Data\ITeamRepository.cs" />
     <Compile Include="Attributes\EmailAttribute.cs" />
+    <Compile Include="Attributes\NotAccessTokenAttribute.cs" />
     <Compile Include="Extensions\TypeExtensions.cs" />
     <Compile Include="FileActionResult.cs" />
     <Compile Include="Attributes\FileNameAttribute.cs" />
@@ -482,6 +487,7 @@
     <Compile Include="Attributes\WebAuthorizeRepositoryAttribute.cs" />
     <Compile Include="RepositoryBrowser.cs" />
     <Compile Include="Security\EFMembershipService.cs" />
+    <Compile Include="Security\AccessTokenService.cs" />
     <Compile Include="Security\RepositoryPermissionService.cs" />
     <Compile Include="Controllers\GitController.cs" />
     <Compile Include="Controllers\RunnerApiController.cs" />
@@ -491,6 +497,7 @@
     <Compile Include="Ci\CiMultipart.cs" />
     <Compile Include="Ci\CiJobPayload.cs" />
     <Compile Include="Ci\CiService.cs" />
+    <Compile Include="Ci\CiService.Registration.cs" />
     <Compile Include="Ci\CiSupport.cs" />
     <Compile Include="Ci\CiPushHook.cs" />
     <Compile Include="Ci\Config\CiConfig.cs" />
@@ -651,6 +658,8 @@
     <Content Include="Views\Account\Index.cshtml" />
     <Content Include="Views\Account\Detail.cshtml" />
     <Content Include="Views\Account\Edit.cshtml" />
+    <Content Include="Views\Account\Appearance.cshtml" />
+    <Content Include="Views\Account\Tokens.cshtml" />
     <Content Include="Views\Settings\Index.cshtml" />
     <Content Include="Views\Team\Detail.cshtml" />
     <Content Include="Views\Repository\Edit.cshtml" />

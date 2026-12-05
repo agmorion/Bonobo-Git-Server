@@ -95,7 +95,7 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             var user = Unique("looks");
             CreateUser(user);
             SignIn(user, UserPassword);
-            Browser.Navigate(Browser.Property<string>(".topbar .account a", "href"));
+            Browser.Navigate(Browser.Property<string>("#menu-appearance", "href"));
             Browser.WaitFor("!!document.querySelector('.appearance-preview .code-line')");
             const string preview = "getComputedStyle(document.querySelector('.appearance-preview pre'))";
             Assert.AreEqual("16px", Browser.Eval<string>(preview + ".fontSize"));

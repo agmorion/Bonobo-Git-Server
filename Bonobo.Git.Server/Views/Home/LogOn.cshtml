@@ -19,7 +19,7 @@
         </div>
         <div class="pure-control-group">
             @Html.LabelFor(m => m.Password, new { accesskey = "p" })
-            @Html.PasswordFor(m => m.Password, new { @class = "textInput small" })<em>*</em>
+            @Html.PasswordFor(m => m.Password, new { @class = "textInput small", autocomplete = "current-password" })<em>*</em>
             @Html.ValidationMessageFor(m => m.Password)
         </div>
         <div class="pure-control-group">

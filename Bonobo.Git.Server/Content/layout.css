@@ -20,6 +20,17 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .topbar .account { margin-left: auto; display: flex; align-items: center; gap: 0.2em; font-size: 0.9em; white-space: nowrap; }
 .topbar .account a { padding: 0.45em 0.7em; border-radius: 4px; }
 .topbar .account a:hover, .topbar .account a:focus { background: rgba(255, 255, 255, 0.1); }
+/* The menu on your name: Profile, Appearance, Access tokens, Sign out (Layout.js). */
+.account-menu { position: relative; }
+.account-button { display: flex; align-items: center; gap: 0.35em; padding: 0.45em 0.7em; border: none; border-radius: 4px; background: transparent; color: var(--topbar-text); font: inherit; cursor: pointer; }
+.account-button:hover, .account-button:focus, .account-button[aria-expanded="true"] { background: rgba(255, 255, 255, 0.1); color: var(--topbar-hover); }
+.account-caret { font-size: 0.85em; }
+.account-items { position: absolute; right: 0; top: calc(100% + 0.3em); z-index: 50; min-width: 12em; margin: 0; padding: 0.3em 0; list-style: none; background: var(--surface-raised); border: 1px solid var(--border-light); border-radius: 6px; box-shadow: 0 4px 16px var(--shadow); }
+.account-items[hidden] { display: none; }
+.topbar .account .account-items a { display: flex; align-items: center; gap: 0.6em; padding: 0.55em 1em; border-radius: 0; color: var(--text); }
+.topbar .account .account-items a:hover, .topbar .account .account-items a:focus { background: var(--nav-hover); color: var(--text); outline: none; }
+.account-items .fa { width: 1.1em; text-align: center; margin: 0; color: var(--muted); }
+.account-separator { margin-top: 0.3em; padding-top: 0.3em; border-top: 1px solid var(--border-light); }
 
 /* ---- Navigation pane and content ---- */
 .shell { flex: 1 0 auto; display: flex; align-items: stretch; }
@@ -58,7 +69,7 @@ html.nav-collapsed .sidenav a { justify-content: center; padding-left: 0; paddin
     .topbar .repositories { display: none; }
     /* Icons only (the names stay as tooltips and for screen readers). */
     .topbar .account .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-    .topbar .account .fa { font-size: 1.2em; margin: 0; }
+    .topbar .account > a .fa, .topbar .account .account-button .fa-user { font-size: 1.2em; margin: 0; }
     .content { padding: 1em; }
     /* The heading, then its buttons below it; wide tables scroll by themselves, not the page. */
     .content > .pure-g:first-child > [class*="pure-u"] { width: 100%; }

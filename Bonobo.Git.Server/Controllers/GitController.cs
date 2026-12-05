@@ -37,6 +37,23 @@ namespace Bonobo.Git.Server.Controllers
         [Dependency]
         public PushToCreateService PushToCreate { get; set; }
 
+        [Dependency]
+        public AccessTokenService AccessTokens { get; set; }
+
+        /// <summary>The personal access token this request was made with, or null (see GitAuthorizeAttribute).</summary>
+        private AccessToken RequestToken
+        {
+            get
+            {
+                var token = HttpContext == null ? null : HttpContext.Items[GitAuthorizeAttribute.AccessTokenItem] as AccessToken;
+                if (token != null) return token;
+                var principal = User as System.Security.Claims.ClaimsPrincipal;
+                var claim = principal == null ? null : principal.FindFirst(GitAuthorizeAttribute.AccessTokenClaim);
+                long id;
+                return claim != null && long.TryParse(claim.Value, out id) ? AccessTokens.Get(id) : null;
+            }
+        }
+
         /// <summary>Old paths of moved and renamed repositories; null in Active Directory mode.</summary>
         [OptionalDependency]
         public IRepositoryRedirectRepository RedirectRepository { get; set; }
@@ -75,9 +92,22 @@ namespace Bonobo.Git.Server.Controllers
                         Log.Information("GitC: refusing push-to-create of {Path} by {User}: old path of a moved repository", repositoryName, User.Username());
                         return GitError(service, string.Format(App_GlobalResources.Resources.PushToCreate_OldPath, repositoryName.TrimEnd('/')));
                     }
-                    // Checks the permissions for the repository and any groups it needs.
-                    if (PushToCreate.TryCreate(User.Id(), repositoryName) == null)
+                    // A personal access token needs create_repository, and creates only within its resources.
+                    var token = RequestToken;
+                    if (token != null && !AccessTokenScopes.AllowCreate(AccessTokenScopes.Parse(token.Scopes)))
                     {
+                        Log.Information("GitC: refusing push-to-create of {Path}: access token {TokenId} lacks create_repository", repositoryName, token.Id);
+                        return GitError(service, App_GlobalResources.Resources.Tokens_Git_NoCreate);
+                    }
+                    // Checks the permissions for the repository and any groups it needs.
+                    Func<Guid?, bool> tokenAllows = null;
+                    if (token != null) tokenAllows = parent => AccessTokens.AllowsCreate(token, parent);
+                    if (PushToCreate.TryCreate(User.Id(), repositoryName, tokenAllows) == null)
+                    {
+                        if (token != null)
+                        {
+                            return GitError(service, App_GlobalResources.Resources.Tokens_Git_NoCreateHere);
+                        }
                         return UnauthorizedResult();
                     }
                 }
@@ -94,6 +124,15 @@ namespace Bonobo.Git.Server.Controllers
             }
             else
             {
+                var token = RequestToken;
+                if (token != null && RepositoryPermissionService.HasPermission(User.Id(), repositoryName, requiredLevel))
+                {
+                    // The owner may, the token may not: say so, rather than ask for a password again.
+                    Log.Warning("GitC: access token {TokenId} of {User} doesn't allow {Permission} on {RepositoryName}",
+                        token.Id, User.Username(), requiredLevel, repositoryName);
+                    return GitError(service, string.Format(App_GlobalResources.Resources.Tokens_Git_NotAllowed,
+                        isPush ? AccessTokenScopes.WriteRepository : AccessTokenScopes.ReadRepository));
+                }
                 Log.Warning("GitC: SecureGetInfoRefs unauth because User {UserId} doesn't have permission {Permission} on  repo {RepositoryName}",
                     User.Id(),
                     requiredLevel,
@@ -136,7 +175,7 @@ namespace Bonobo.Git.Server.Controllers
                 return new HttpNotFoundResult();
             }
 
-            if (RepositoryPermissionService.HasPermission(User.Id(), repositoryName, RepositoryAccessLevel.Push))
+            if (MayAccess(repositoryName, RepositoryAccessLevel.Push))
             {
                 return ExecuteReceivePack(repositoryName);
             }
@@ -149,7 +188,7 @@ namespace Bonobo.Git.Server.Controllers
 
         /// <summary>
         /// A CI job token (see GitAuthorizeAttribute) may only pull its job's repository; everyone else
-        /// gets their permissions.
+        /// gets their permissions, limited by the scopes and resources of a personal access token.
         /// </summary>
         private bool MayAccess(string repositoryName, RepositoryAccessLevel level)
         {
@@ -160,6 +199,12 @@ namespace Bonobo.Git.Server.Controllers
                 if (level != RepositoryAccessLevel.Pull) return false;
                 var repository = RepositoryRepository.GetRepository(repositoryName);
                 return repository != null && repository.Id.ToString() == jobRepository.Value;
+            }
+            var token = RequestToken;
+            if (token != null)
+            {
+                var repository = RepositoryRepository.GetRepository(repositoryName);
+                if (repository == null || !AccessTokens.Allows(token, repository.Id, level)) return false;
             }
             return RepositoryPermissionService.HasPermission(User.Id(), repositoryName, level);
         }
@@ -201,6 +246,12 @@ namespace Bonobo.Git.Server.Controllers
             }
             var id = RedirectRepository.Find(oldPath);
             if (!id.HasValue || !RepositoryPermissionService.HasPermission(User.Id(), id.Value, RepositoryAccessLevel.Pull))
+            {
+                return null;
+            }
+            // A personal access token learns where a repository went only if the repository is within its reach.
+            var token = RequestToken;
+            if (token != null && !AccessTokens.Reaches(token, id.Value))
             {
                 return null;
             }

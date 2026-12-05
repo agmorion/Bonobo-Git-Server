@@ -1,0 +1,231 @@
+@model Bonobo.Git.Server.Controllers.AccessTokensModel
+@using Bonobo.Git.Server.Controllers
+@using Bonobo.Git.Server.Data
+@using Bonobo.Git.Server.Security
+@{
+    ViewBag.Title = Resources.Tokens_Title;
+    Guid? pageId = Model.IsSelf ? (Guid?)null : Model.OwnerId;
+}
+<h1>@Resources.Tokens_Title@if (!Model.IsSelf) {<text> <span class="ci-muted">@Model.OwnerName</span></text>}</h1>
+<p>@Resources.Tokens_Intro</p>
+
+@if (!Model.Enabled)
+{
+    <p class="tokens-off" id="tokens-off"><i class="fa fa-info-circle"></i> @Resources.Tokens_Disabled</p>
+}
+
+@if (Model.Created != null)
+{
+    <div class="ci-result ci-result-ok ci-created" role="status" id="token-created">
+        <h2>@string.Format(Resources.Tokens_Created, Model.Created.Token.Name)</h2>
+        <p>@Resources.Tokens_Once</p>
+        <pre class="ci-script" id="new-token">@Model.Created.Secret</pre>
+        <p>@Resources.Tokens_HowToUse</p>
+        <pre class="ci-script">git clone @Model.ExampleUrl</pre>
+        <p class="ci-muted">@Resources.Tokens_CredentialManager</p>
+    </div>
+}
+
+@if (Model.Tokens.Count == 0)
+{
+    <p id="no-tokens">@Resources.Tokens_None</p>
+}
+else
+{
+    <table class="pure-table tokens-table">
+        <thead>
+            <tr>
+                <th>@Resources.Tokens_Name</th>
+                <th>@Resources.Tokens_Scopes</th>
+                <th>@Resources.Tokens_Reaches</th>
+                <th>@Resources.Tokens_CreatedAt</th>
+                <th>@Resources.Tokens_Expires</th>
+                <th>@Resources.Tokens_LastUsed</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Tokens)
+            {
+                var t = row.Token;
+                <tr class="@(row.Expired ? "tokens-expired" : "")" data-token="@t.Id">
+                    <td class="tokens-name">@t.Name</td>
+                    <td>@string.Join(", ", row.Scopes)</td>
+                    <td>
+                        @if (t.ResourceKind == AccessTokenResourceKind.All)
+                        {
+                            <text>@Resources.Tokens_AllRepositories</text>
+                        }
+                        else if (row.Resources.Count == 0)
+                        {
+                            <span class="ci-muted">@Resources.Tokens_NothingLeft</span>
+                        }
+                        else
+                        {
+                            <text>@string.Join(", ", row.Resources)</text>
+                        }
+                    </td>
+                    <td>@t.Created.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @t.ExpiresAt.AddSeconds(-1).ToString("yyyy-MM-dd")
+                        @if (row.Expired)
+                        {
+                            <span class="ci-badge ci-badge-soft tokens-expired-badge">@Resources.Tokens_Expired</span>
+                        }
+                        else if (row.DaysLeft <= 7)
+                        {
+                            <span class="ci-badge ci-badge-soft">@string.Format(Resources.Tokens_DaysLeft, row.DaysLeft)</span>
+                        }
+                    </td>
+                    <td>
+                        @if (t.LastUsedAt.HasValue)
+                        {
+                            <text>@CiFormat.Time(t.LastUsedAt)<br /><span class="ci-muted">@t.LastUsedAddress</span></text>
+                        }
+                        else
+                        {
+                            <span class="ci-muted">@Resources.Ci_Runners_Never</span>
+                        }
+                    </td>
+                    <td>
+                        @using (Html.BeginForm("RevokeToken", "Account", new { tokenId = t.Id, id = pageId }, FormMethod.Post, new { @class = "ci-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="pure-button tokens-revoke">@Resources.Tokens_Revoke</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    using (Html.BeginForm("RevokeAllTokens", "Account", new { id = pageId }, FormMethod.Post, new { @class = "tokens-revoke-all" }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="pure-button" id="revoke-all">@Resources.Tokens_RevokeAll</button>
+        <span class="ci-muted">@Resources.Tokens_RevokeAllHint</span>
+    }
+}
+
+@if (Model.IsSelf && Model.Enabled)
+{
+    <h2 id="new">@Resources.Tokens_New</h2>
+    if (Model.Error != null)
+    {
+        <p class="validation-summary-errors" id="token-error">@Model.Error</p>
+    }
+    using (Html.BeginForm("CreateToken", "Account", FormMethod.Post, new { @class = "pure-form pure-form-aligned tokens-form" }))
+    {
+        @Html.AntiForgeryToken()
+        <fieldset>
+            <div class="pure-control-group">
+                <label for="name">@Resources.Tokens_Name</label>
+                <input type="text" id="name" name="name" maxlength="@AccessTokenService.MaxNameLength" value="@Model.Name" required />
+            </div>
+            <div class="pure-control-group">
+                <label for="expires">@Resources.Tokens_Expires</label>
+                <input type="date" id="expires" name="expires" value="@Model.Expires" min="@Model.Today" max="@Model.LastDay" required />
+                <span class="ci-muted">@string.Format(Resources.Tokens_ExpiresHint, Model.MaximumDays)</span>
+            </div>
+            @* One choice per line: the name on the left, what it allows on the right. *@
+            <div class="pure-control-group tokens-choices" role="group" aria-labelledby="scopes-label">
+                <label id="scopes-label">@Resources.Tokens_Scopes</label>
+                <div class="tokens-options" id="scopes" data-included-text="@Resources.Tokens_ScopeIncluded">
+                    @foreach (var scope in AccessTokenScopes.All)
+                    {
+                        var help = scope == AccessTokenScopes.ReadRepository ? Resources.Tokens_Scope_Read
+                            : scope == AccessTokenScopes.WriteRepository ? Resources.Tokens_Scope_Write
+                            : Resources.Tokens_Scope_Create;
+                        string includes;
+                        AccessTokenScopes.Includes.TryGetValue(scope, out includes);
+                        <label class="tokens-option"><span class="tokens-option-name"><input type="checkbox" name="scopes" value="@scope" data-includes="@includes" @(Model.Scopes.Contains(scope) ? "checked" : "") /> <code>@scope</code></span><span class="tokens-option-help">@help</span></label>
+                    }
+                </div>
+            </div>
+            <div class="pure-control-group tokens-choices" role="radiogroup" aria-labelledby="reaches-label">
+                <label id="reaches-label">@Resources.Tokens_Reaches</label>
+                <div class="tokens-reaches" id="reaches">
+                    <label class="tokens-reach"><input type="radio" name="kind" value="All" @(Model.Kind == AccessTokenResourceKind.All ? "checked" : "") /> @Resources.Tokens_AllRepositories</label>
+                    @if (Model.GroupsAvailable)
+                    {
+                        <label class="tokens-reach"><input type="radio" name="kind" value="Groups" @(Model.Kind == AccessTokenResourceKind.Groups ? "checked" : "") /> @Resources.Tokens_ChosenGroups</label>
+                        <select name="groups" id="groups" multiple size="6" class="tokens-list" data-kind="Groups" aria-label="@Resources.Tokens_ChosenGroups">
+                            @foreach (var g in Model.GroupChoices)
+                            {
+                                <option value="@g.Key" @(Model.ChosenGroups.Contains(g.Key) ? "selected" : "")>@g.Value</option>
+                            }
+                        </select>
+                    }
+                    <label class="tokens-reach"><input type="radio" name="kind" value="Repositories" @(Model.Kind == AccessTokenResourceKind.Repositories ? "checked" : "") /> @Resources.Tokens_ChosenRepositories</label>
+                    <select name="repositories" id="repositories" multiple size="8" class="tokens-list" data-kind="Repositories" aria-label="@Resources.Tokens_ChosenRepositories">
+                        @foreach (var r in Model.RepositoryChoices)
+                        {
+                            <option value="@r.Key" @(Model.ChosenRepositories.Contains(r.Key) ? "selected" : "")>@r.Value</option>
+                        }
+                    </select>
+                    <span class="ci-muted tokens-list-hint" data-kind="lists">@Resources.Tokens_ReachesHint</span>
+                </div>
+            </div>
+            <div class="pure-controls">
+                <button type="submit" class="pure-button pure-button-primary" id="create-token">@Resources.Tokens_Create</button>
+            </div>
+        </fieldset>
+    }
+    <script>
+        (function () {
+            var form = document.querySelector('.tokens-form');
+            // A scope that a ticked scope includes (write includes read, create includes write) is
+            // ticked and disabled; it is enabled again, still ticked, when nothing ticked includes it.
+            // The server adds included scopes itself, since browsers don't post disabled checkboxes.
+            var includedIn = document.getElementById('scopes').getAttribute('data-included-text');
+            function updateScopes() {
+                var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name=scopes]'));
+                var by = {};
+                boxes.slice().reverse().forEach(function (box) {
+                    var included = box.getAttribute('data-includes');
+                    if (included && (box.checked || by[box.value])) {
+                        by[included] = box.value;
+                    }
+                });
+                boxes.forEach(function (box) {
+                    var label = box.closest('.tokens-option');
+                    if (by[box.value]) {
+                        box.checked = true;
+                        box.disabled = true;
+                        label.title = includedIn.replace('{0}', by[box.value]);
+                    } else {
+                        box.disabled = false;
+                        label.removeAttribute('title');
+                    }
+                    label.classList.toggle('tokens-option-included', !!by[box.value]);
+                });
+            }
+            Array.prototype.forEach.call(form.querySelectorAll('input[name=scopes]'), function (box) {
+                box.addEventListener('change', updateScopes);
+            });
+            updateScopes();
+            function update() {
+                var kind = (form.querySelector('input[name=kind]:checked') || {}).value;
+                Array.prototype.forEach.call(form.querySelectorAll('.tokens-list'), function (list) {
+                    list.hidden = list.getAttribute('data-kind') !== kind;
+                });
+                // "Hold Ctrl to choose several" only matters while a list shows.
+                form.querySelector('.tokens-list-hint').hidden = kind !== 'Groups' && kind !== 'Repositories';
+            }
+            Array.prototype.forEach.call(form.querySelectorAll('input[name=kind]'), function (radio) {
+                radio.addEventListener('change', update);
+            });
+            update();
+        })();
+    </script>
+}
+
+<p>
+    @if (Model.IsSelf)
+    {
+        <a class="pure-button" href="@Url.Action(Model.ProfileReadOnly ? "Detail" : "Edit", new { id = Model.OwnerId })"><i class="fa fa-long-arrow-left"></i> @Resources.Tokens_BackToProfile</a>
+    }
+    else
+    {
+        <a class="pure-button" href="@Url.Action("Detail", new { id = Model.OwnerId })"><i class="fa fa-long-arrow-left"></i> @Resources.Tokens_BackToUser</a>
+    }
+</p>

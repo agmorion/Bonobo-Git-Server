@@ -56,8 +56,12 @@ namespace Bonobo.Git.Server.Git
             return RedirectRepository != null && !string.IsNullOrEmpty(fullPath) && RedirectRepository.Find(fullPath).HasValue;
         }
 
-        /// <summary>Creates the repository and returns it, or returns null and logs why it can't.</summary>
-        public RepositoryModel TryCreate(Guid userId, string fullPath)
+        /// <summary>
+        /// Creates the repository and returns it, or returns null and logs why it can't.
+        /// <paramref name="tokenAllows"/>, for a push made with a personal access token, says whether the
+        /// token may create under a group (the deepest existing group of the path; null for the top level).
+        /// </summary>
+        public RepositoryModel TryCreate(Guid userId, string fullPath, Func<Guid?, bool> tokenAllows = null)
         {
             if (userId == Guid.Empty)
             {
@@ -170,6 +174,12 @@ namespace Bonobo.Git.Server.Git
                 GroupRepository.GetChildGroups(parentId).Any(g => string.Equals(g.Path, name, StringComparison.OrdinalIgnoreCase)))
             {
                 Log.Warning("PushToCreate: can't create '{Path}' - a group with that name is in the way", fullPath);
+                return null;
+            }
+
+            if (tokenAllows != null && !tokenAllows(parentId))
+            {
+                Log.Warning("PushToCreate: the access token of user {UserId} may not create '{Path}'", userId, fullPath);
                 return null;
             }
 

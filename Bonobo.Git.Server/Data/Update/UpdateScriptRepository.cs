@@ -29,6 +29,7 @@ namespace Bonobo.Git.Server.Data.Update
                         new Sqlite.AddCi(),
                         new Sqlite.AddCiVariableType(),
                         new Sqlite.AddAppearanceSettings(),
+                        new Sqlite.AddAccessTokens(),
                         new Sqlite.InsertDefaultData()
                     };
                 case "SqlConnection":
@@ -48,6 +49,7 @@ namespace Bonobo.Git.Server.Data.Update
                         new SqlServer.AddCi(),
                         new SqlServer.AddCiVariableType(),
                         new SqlServer.AddAppearanceSettings(),
+                        new SqlServer.AddAccessTokens(),
                         new SqlServer.InsertDefaultData()
                     };
                 default:

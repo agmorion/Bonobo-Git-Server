@@ -46,11 +46,24 @@
         <nav class="account" aria-label="@Resources.Layout_Account">
             @if (Request.IsAuthenticated)
             {
-                <a href="@Url.Action("Edit", "Account", new { id = User.Id() })" title="@Resources.Layout_Profile"><i class="fa fa-user"></i> <span class="label">@User.DisplayName()</span></a>
-                if (!User.IsWindowsAuthenticated())
-                {
-                    <a href="@Url.Action("LogOff", "Home")" title="@Resources.Layout_LogOff"><i class="fa fa-sign-out"></i> <span class="label">@Resources.Layout_LogOff</span></a>
-                }
+                @* The menu on your name: your own pages (Layout.js opens and closes it). *@
+                <div class="account-menu">
+                    <button type="button" class="account-button" id="account-button" aria-haspopup="true" aria-expanded="false" aria-controls="account-items" title="@Resources.Layout_AccountMenu">
+                        <i class="fa fa-user"></i> <span class="label">@User.DisplayName()</span> <i class="fa fa-caret-down account-caret"></i>
+                    </button>
+                    <ul class="account-items" id="account-items" role="menu" aria-labelledby="account-button" hidden>
+                        <li role="none"><a role="menuitem" id="menu-profile" href="@Url.Action("Edit", "Account", new { id = User.Id() })"><i class="fa fa-pencil-square-o"></i> @Resources.Layout_Profile</a></li>
+                        <li role="none"><a role="menuitem" id="menu-appearance" href="@Url.Action("Appearance", "Account")"><i class="fa fa-paint-brush"></i> @Resources.Layout_Appearance</a></li>
+                        @if (Bonobo.Git.Server.Security.AccessTokenSettings.Enabled)
+                        {
+                            <li role="none"><a role="menuitem" id="menu-tokens" href="@Url.Action("Tokens", "Account")"><i class="fa fa-key"></i> @Resources.Layout_AccessTokens</a></li>
+                        }
+                        @if (!User.IsWindowsAuthenticated())
+                        {
+                            <li role="none" class="account-separator"><a role="menuitem" id="menu-logoff" href="@Url.Action("LogOff", "Home")"><i class="fa fa-sign-out"></i> @Resources.Layout_LogOff</a></li>
+                        }
+                    </ul>
+                </div>
             }
             else
             {

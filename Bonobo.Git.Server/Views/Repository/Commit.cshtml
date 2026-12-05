@@ -8,7 +8,7 @@
 {
     <div class="item">
         <p>
-            <a href="@("#change-" + item.ChangeId)"><i class="fa fa-share-square-o" title="Go To Change"></i></a>
+            <a href="@("#change-" + item.ChangeId)"><i class="fa fa-share-square-o" title="@Resources.Repository_Commit_GoToChange"></i></a>
             @if (item.Status == LibGit2Sharp.ChangeKind.Added)
             {
                 <text><i class="fa fa-plus-square-o" title="@Resources.Repository_Commit_Added"></i></text>

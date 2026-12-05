@@ -92,6 +92,15 @@ namespace Bonobo.Git.Server.Ci
             return "glrt-" + Random(20);
         }
 
+        /// <summary>
+        /// Runner registration tokens (docs/design/access-tokens.md).  Not "glrt-": newer runners treat a
+        /// glrt- token as an authentication token and skip registration.
+        /// </summary>
+        public static string NewRegistrationToken()
+        {
+            return "bnrr_" + Random(20);
+        }
+
         public static string NewJobToken()
         {
             return "glcbt-" + Random(24);

@@ -157,7 +157,7 @@
     <value>Cancel</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Can't remove yourself from administrators.</value>
+    <value>You can't take away your own System administrator role.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Confirm Password</value>
@@ -178,7 +178,7 @@
     <value>Current password should not be empty.</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Password does not match the current password.</value>
+    <value>That isn't your current password.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Roles</value>
@@ -217,7 +217,7 @@
     <value>Account Information</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>Login was unsuccessful. Please correct the errors and try again.</value>
+    <value>Sign-in was unsuccessful. Please correct the errors and try again.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Sign In</value>
@@ -361,7 +361,7 @@
     <value>Repository creation was unsuccessful. Please correct the errors and try again.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Repository with selected name already exists.</value>
+    <value>A repository with this name already exists.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Repository information</value>
@@ -379,7 +379,7 @@
     <value>Repository was deleted successfully.</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Administrators</value>
+    <value>Owners</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Anonymous</value>
@@ -400,7 +400,7 @@
     <value>Edit</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Admin</value>
+    <value>Owner</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Git URL</value>
@@ -428,7 +428,7 @@
     <value>Back</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>You can't remove yourself from administrators.</value>
+    <value>You can't remove yourself from the Owners.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>Repository update was unsuccessful. Please correct the errors and try again.</value>
@@ -443,7 +443,7 @@
     <value>Repository was updated successfully.</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Administered Repositories</value>
+    <value>Repositories you own</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>All Repositories</value>
@@ -506,7 +506,7 @@
     <value>Selected path does not exist. Please create the folder or choose a different one.</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>You don't have privileges to write to the folder. Please choose a different one.</value>
+    <value>Bonobo isn't allowed to use this folder: its app pool needs Modify permission on it. Grant that, or choose another folder.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Back</value>
@@ -515,7 +515,7 @@
     <value>New team creation was unsuccessful. Please correct the errors and try again.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>Team with selected name already exists. Team wasn't created.</value>
+    <value>A team with this name already exists.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Save</value>
@@ -563,7 +563,7 @@
     <value>Team update was unsuccessful. Please correct the errors and try again.</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>Update</value>
+    <value>Save</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
     <value>Edit Team</value>
@@ -596,7 +596,7 @@
     <value>Teams</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Administrators have access to all repositories and are allowed to do all operations with repositories, teams and users.</value>
+    <value>System administrators can reach every repository and group, and manage the teams, the users and the settings.</value>
   </data>
   <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
     <value>Default branch</value>
@@ -620,10 +620,10 @@
     <value>All repositories are stored in this directory.  A path that isn't a full path is in the data folder; one starting with ~ is in the application folder.</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Administrators have full access to the repository. They can modify repository metadata or delete the repository.</value>
+    <value>Owners have full control of the repository: besides pulling and pushing, they can change its settings, users and teams, or delete it. The Maintainers and Owners of the repository's group have the same rights.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>If anonymous access is allowed, everyone can pull or clone the repository and view repository metadata. Push is available only if set in Global Settings.</value>
+    <value>If anonymous access is allowed, anyone can see the repository and pull or clone it without signing in. Whether they can also push is set by Anonymous push.</value>
   </data>
   <data name="Repository_Create_NameFailure" xml:space="preserve">
     <value>"Name" shouldn't contain only whitespace characters.</value>
@@ -638,10 +638,10 @@
     <value>"{0}" contains characters that can't be in a file or directory name.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" should be shorter than {1} characters.</value>
+    <value>"{0}" can be at most {1} characters long.</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>Account with this username already exists.</value>
+    <value>A user with this username already exists.</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>Account information</value>
@@ -692,19 +692,19 @@
     <value>Allow anonymous registration</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>If checkbox is unchecked, only administrators can add new users and anonymous user registration is disabled.</value>
+    <value>Lets visitors create their own account (Register, at the top right). When this is off, only system administrators can add users.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Allow user repository creation</value>
+    <value>Allow users to create top-level repositories</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>If checkbox is unchecked, only administrators can create repositories.</value>
+    <value>When this is off, only system administrators can create repositories outside groups. A group's Maintainers and Owners can always create repositories in it.</value>
   </data>
   <data name="Settings_Global_AllowPushToCreate" xml:space="preserve">
     <value>Allow push to create repositories</value>
   </data>
   <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
-    <value>If checkbox is checked, Administrators can push a new repository </value>
+    <value>Pushing to a path where no repository exists creates the repository there, and any missing groups on the way, if the pusher may create them: at the top level, users allowed to create top-level repositories (or groups); in a group, its Maintainers (Owners, for new subgroups). The pusher becomes the repository's Owner.</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>Back</value>
@@ -722,7 +722,7 @@
     <value>Language</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>Language set by default in the application.</value>
+    <value>The language the site uses by default.</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>Status</value>
@@ -746,7 +746,7 @@
     <value>Official Page</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>Github</value>
+    <value>GitHub</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Clone</value>
@@ -767,7 +767,7 @@
     <value>Site Footer Message</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>Message displayed in footer area of site pages.</value>
+    <value>Text shown at the bottom of every page.</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>Site Logo URL</value>
@@ -779,19 +779,19 @@
     <value>Site Title</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>Title for this git site.</value>
+    <value>The name shown at the top of every page and in the browser's tab.</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>Not declared</value>
+    <value>(no message)</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
     <value>Audit Pushes</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>Record user that pushed commits to the server</value>
+    <value>Record who pushed each commit, as git notes (refs/notes/pusher).</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>Only characters, numbers, dots, minus and underscore are allowed for "{0}".</value>
+    <value>"{0}" may contain only letters, digits, dots (.), hyphens (-) and underscores (_), and must end with a letter, digit or underscore.</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>History</value>
@@ -823,7 +823,7 @@
     <value>Bonobo - Password Reset Request</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>Unable to send email. Validate SMTP settings.</value>
+    <value>The email couldn't be sent. Ask a system administrator to check the server's email (SMTP) settings.</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>Email sent</value>
@@ -841,7 +841,7 @@
     <value>Username</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>Could not find username</value>
+    <value>There is no user with this username.</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>Forgot Password?</value>
@@ -887,15 +887,10 @@
     <value>Link Regex</value>
   </data>
   <data name="Settings_Global_LinksUrl" xml:space="preserve">
-    <value>Link Url</value>
+    <value>Link URL</value>
   </data>
   <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
-    <value>This uses the C# regex library to parse the provided regex. Capturing groups are supported.
-
-The pattern is {0} for the whole regex match.
-{1} onwards is each capturing group.
-
-The regular C# string formatting rules apply: To get {} in your link you need to write {{}}.</value>
+    <value>The link made from each match of the Link Regex (a .NET regular expression). {0} is the whole match; {1}, {2} and so on are its capturing groups. To put a { or } in the link itself, write {{ or }}.</value>
   </data>
   <data name="Account_Edit_Username" xml:space="preserve">
     <value>Username</value>
@@ -904,7 +899,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>Go to "{0}"</value>
   </data>
   <data name="Repository_Needs_Administrator" xml:space="preserve">
-    <value>Repository requires at least one administrator.</value>
+    <value>A repository needs at least one Owner.</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Copy</value>
@@ -934,7 +929,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>Anonymous push</value>
   </data>
   <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
-    <value>Allows anonymous users to push to this repository if anonymous access is granted. If "Global" is selected the option set under your global settings is used.</value>
+    <value>Lets anonymous users push to this repository, if it allows anonymous access. "Global" uses the setting on the Settings page.</value>
   </data>
   <data name="Global" xml:space="preserve">
     <value>Global</value>
@@ -1078,7 +1073,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>Members</value>
   </data>
   <data name="Group_Members_Hint" xml:space="preserve">
-    <value>Reporters can pull, Developers can also push, Maintainers can also administer and create repositories, and Owners can also manage the group, its members and its subgroups. Roles apply to all subgroups and repositories below this group.</value>
+    <value>Reporters can pull, Developers can also push, Maintainers can also create repositories and have an Owner's rights on them, and Owners can also manage the group, its members and its subgroups. Roles apply to all subgroups and repositories below this group.</value>
   </data>
   <data name="Group_Members_Users" xml:space="preserve">
     <value>Users</value>
@@ -1396,7 +1391,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>These items were moved:</value>
   </data>
   <data name="PushToCreate_OldPath" xml:space="preserve">
-    <value>{0} can't be created: it is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. To use this address for a new repository, ask someone who may move that repository (an Owner of its group, or a Bonobo administrator) to remove {0} from the repository's old paths, on the repository's page. Or push to a different address.</value>
+    <value>{0} can't be created: it is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. To use this address for a new repository, ask someone who may move that repository (an Owner of its group, or a system administrator) to remove {0} from the repository's old paths, on the repository's page. Or push to a different address.</value>
   </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Show or hide the menu</value>
@@ -1405,7 +1400,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>Account</value>
   </data>
   <data name="Layout_Profile" xml:space="preserve">
-    <value>Your profile and appearance</value>
+    <value>Profile</value>
   </data>
   <data name="Layout_MainMenu" xml:space="preserve">
     <value>Main menu</value>
@@ -1435,7 +1430,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>Your appearance setting was saved.</value>
   </data>
   <data name="Repository_Create_OldPathRefused" xml:space="preserve">
-    <value>{0} is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. Choose another name or group, or ask someone who may move that repository (an Owner of its group, or a Bonobo administrator) to remove {0} from its old paths first.</value>
+    <value>{0} is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. Choose another name or group, or ask someone who may move that repository (an Owner of its group, or a system administrator) to remove {0} from its old paths first.</value>
   </data>
   <data name="Repository_Create_OldPathWarning" xml:space="preserve">
     <value>{0} is the old address of {1}, and git requests for it are sent there. Creating a repository here removes that redirect: clones that still use the old address will reach the new repository instead. To go ahead, tick the box below and create again.</value>
@@ -1486,7 +1481,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>CI file</value>
   </data>
   <data name="Ci_Validate_ContentHint" xml:space="preserve">
-    <value>Leave this empty to check the file committed on that branch or tag. A pasted file is checked as if it were committed there, so include: local reads the other files from that branch or tag.</value>
+    <value>Leave this empty to check the file committed on that branch or tag. A pasted file is checked as if it were committed there, so "include: local" reads the other files from that branch or tag.</value>
   </data>
   <data name="Ci_Validate_Submit" xml:space="preserve">
     <value>Validate</value>
@@ -1642,7 +1637,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>Cancel</value>
   </data>
   <data name="Ci_Canceling" xml:space="preserve">
-    <value>Cancelling...</value>
+    <value>Canceling...</value>
   </data>
   <data name="Ci_Stage" xml:space="preserve">
     <value>Stage</value>
@@ -1708,7 +1703,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>These instance runners take jobs of every repository. A runner is the gitlab-runner program on another machine, registered with a token created here; Bonobo itself never runs anything from a CI file.</value>
   </data>
   <data name="Ci_Runners_Trust" xml:space="preserve">
-    <value>Anyone who can push to a repository can change its CI file, and so run any command on the runners that take its jobs. Use runner machines and accounts that you would trust everyone with push access with.</value>
+    <value>Anyone who can push to a repository can change its CI file, and so run any command on the runners that take its jobs. Run runners only on machines, and under accounts, that you would trust everyone with push access to use.</value>
   </data>
   <data name="Ci_Runners_Created" xml:space="preserve">
     <value>Runner #{0} created</value>
@@ -1933,7 +1928,7 @@ The regular C# string formatting rules apply: To get {} in your link you need to
     <value>CI variable key</value>
   </data>
   <data name="Ci_Key_Intro" xml:space="preserve">
-    <value>CI variable values are encrypted with a key kept on this server (App_Data\CI\ci-variables.key, protected by Windows for this computer). To move Bonobo to another server, export the key here, move the data, and import the key there. Without it, the variables can't be read.</value>
+    <value>CI variable values are encrypted with a key kept on this server (CI\ci-variables.key in the data folder, protected by Windows for this computer). To move Bonobo to another server, export the key here, move the data, and import the key there. Without it, the variables can't be read.</value>
   </data>
   <data name="Ci_Key_None" xml:space="preserve">
     <value>There is no key yet: it is created when the first CI variable is saved.</value>
@@ -2093,5 +2088,206 @@ The regular C# string formatting rules apply: To get {} in your link you need to
   </data>
   <data name="Account_Appearance_SampleLong" xml:space="preserve">
     <value>a long line, to try wrapping:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Access tokens</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>A personal access token is a password for git over HTTPS that does less than your own password: only what its scopes allow, only in the groups or repositories you choose, and only until it expires. Use it for scripts, build machines and other computers. It never signs in to these pages, and it can never do more than you can.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Personal access tokens are switched off on this server: existing tokens don't work and no new ones can be made.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Your new token "{0}"</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Copy it now: it is shown only this once. Bonobo keeps only a fingerprint of it.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Use it as the password when git asks for one (the user name can be anything), for example:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>On Windows, git's credential manager remembers it like a password. Don't put the token itself into a URL: git would keep it in the repository's .git/config.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>No access tokens.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Scopes</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Reaches</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Expires</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Last used</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>All my repositories</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Chosen groups (with their subgroups)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Chosen repositories</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Hold Ctrl to choose several. Groups and repositories are remembered by identity, so moving or renaming them doesn't change what a token reaches.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (and below)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>nothing: the chosen groups or repositories were deleted</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>expired</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>{0} days left</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>Revoke</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Revoke all</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Changing a password doesn't revoke tokens.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>New access token</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>The token works until the end of this day (UTC); at most {0} days ahead.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone, fetch and pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (includes read)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>create repositories by pushing to a new path, within what the token reaches (includes write)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Create token</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Back to your profile</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Back to the user</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Passwords for git that are limited to chosen repositories and operations, and expire.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Manage access tokens</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Give the token a name of at most {0} characters.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>Choose at least one scope.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Choose an expiry date from today to at most {0} days ahead.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>Choose at least one group.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>Choose at least one repository.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>A password can't start with bnpat_ (that is how access tokens start).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>The access token used doesn't allow this here: it needs the {0} scope and must reach this repository.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>The access token used can't create repositories: it needs the create_repository scope.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>The access token used can't create a repository at this path: it creates only inside the groups it reaches, and you need permission to create there.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Registration token</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>For runners that register themselves (gitlab-runner register --registration-token), such as older gitlab-runner versions. A runner that registers with it is created here, as if you had created it with the form below.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>New registration token</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Register a runner with it, for example:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>A registration token was made on {0}. It was shown only then; make a new one if you need it again (the old one stops working).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>There is no registration token: runners can't register themselves here.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Make a registration token</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Make a new registration token</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Remove the registration token</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Users may use personal access tokens</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Off: tokens stop working for git and no new ones can be made; they are kept, and work again when this is switched back on.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>Longest token lifetime (days)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>How far ahead a new personal access token may expire.  Tokens already made keep their date.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>Between 1 and 3650 days.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Your account</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Access tokens</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Leave the password fields empty to keep your current password.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>Included in {0}</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Used by repositories whose Anonymous push is set to "Global": anonymous users may then push to them, if they allow anonymous access.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Shows a picture next to commit authors, from gravatar.com: each visitor's browser asks gravatar.com for it, by a hash of the author's email address.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Go to change</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>System administrator</value>
   </data>
 </root>

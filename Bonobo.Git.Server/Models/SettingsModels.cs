@@ -66,6 +66,13 @@ namespace Bonobo.Git.Server.Models
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiArtifactExpiry")]
         public int CiArtifactExpiryDays { get; set; }
 
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_AccessTokensEnabled")]
+        public bool AccessTokensEnabled { get; set; }
+
+        [Range(1, 3650, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Settings_Global_AccessTokenMaximumDays_Range")]
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_AccessTokenMaximumDays")]
+        public int AccessTokenMaximumDays { get; set; }
+
         [Remote("IsValidRegex", "Validation")]
         [IsValidRegex]
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_LinksRegex")]

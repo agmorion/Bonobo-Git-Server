@@ -1,6 +1,6 @@
 @using Bonobo.Git.Server.Data
 @model AppearanceSettings
-@* The signed-in user's own Appearance settings (shown only on their own profile).  Choosing an option
+@* The signed-in user's own Appearance settings (Account/Appearance, from the menu on their name).  Choosing an option
    previews it at once (Layout.js); Save keeps it. *@
 @{
     var sizeNames = new[] {
@@ -14,7 +14,7 @@
         + "}\n";
 }
 <section class="appearance" id="appearance">
-    <h2>@Resources.Account_Appearance_Title</h2>
+    <h1>@Resources.Account_Appearance_Title</h1>
     @if (TempData["AppearanceSaved"] != null)
     {
         <div class="summary-success"><p>@Resources.Account_Appearance_Saved</p></div>

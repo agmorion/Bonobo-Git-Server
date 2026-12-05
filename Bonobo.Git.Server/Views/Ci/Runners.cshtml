@@ -55,6 +55,43 @@ else
     }
 }
 
+<h2 id="registration">@Resources.Ci_Registration_Title</h2>
+<p>@Resources.Ci_Registration_Intro</p>
+@if (Model.NewRegistration != null)
+{
+    <div class="ci-result ci-result-ok ci-created" role="status">
+        <h2>@Resources.Ci_Registration_Made</h2>
+        <p>@Resources.Ci_Runners_TokenOnce</p>
+        <pre class="ci-script" id="registration-token">@Model.NewRegistration.Secret</pre>
+        <p>@Resources.Ci_Registration_Command</p>
+        <pre class="ci-script">gitlab-runner register --non-interactive --url "@Model.ServerUrl/" --registration-token "@Model.NewRegistration.Secret" --executor shell --description "my-runner"</pre>
+        <p class="ci-muted">@Resources.Ci_Runners_Certificate</p>
+    </div>
+}
+else if (Model.Registration != null)
+{
+    <p id="registration-exists">@string.Format(Resources.Ci_Registration_Exists, Model.Registration.Created.ToString("yyyy-MM-dd HH:mm") + " UTC")</p>
+}
+else
+{
+    <p id="no-registration" class="ci-muted">@Resources.Ci_Registration_None</p>
+}
+<div class="ci-registration-actions">
+    @using (Html.BeginForm("ResetRegistrationToken", "Ci", new { repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form ci-inline-form" }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="pure-button" id="reset-registration">@(Model.Registration == null ? Resources.Ci_Registration_Create : Resources.Ci_Registration_Reset)</button>
+    }
+    @if (Model.Registration != null)
+    {
+        using (Html.BeginForm("RemoveRegistrationToken", "Ci", new { repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form ci-inline-form" }))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="pure-button" id="remove-registration">@Resources.Ci_Registration_Remove</button>
+        }
+    }
+</div>
+
 <h2>@Resources.Ci_Runners_New</h2>
 @using (Html.BeginForm("CreateRunner", "Ci", new { repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form" }))
 {

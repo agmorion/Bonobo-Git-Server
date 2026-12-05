@@ -108,6 +108,7 @@ namespace Bonobo.Git.Server.Data
                     // Remove redirects explicitly: SQLite doesn't enforce the ON DELETE CASCADE.
                     db.RepositoryRedirects.RemoveRange(db.RepositoryRedirects.Where(r => r.RepositoryId == id));
                     CiCleanup.DeleteForRepository(db, id);
+                    AccessTokenCleanup.DeleteForRepository(db, id);
                     db.Repositories.Remove(repo);
                     db.SaveChanges();
                 }

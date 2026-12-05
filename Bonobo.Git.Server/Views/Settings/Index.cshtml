@@ -71,8 +71,8 @@
             <label for="AllowUserGroupCreation" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowUserGroupCreation) @Model.GetType().GetDisplayValue("AllowUserGroupCreation") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowUserGroupCreation_Hint"></i></label>
             }
             <label for="AllowPushToCreate" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowPushToCreate) @Model.GetType().GetDisplayValue("AllowPushToCreate") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowPushToCreate_Hint"></i></label>
-            <label for="AllowAnonymousPush" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowAnonymousPush) @Model.GetType().GetDisplayValue("AllowAnonymousPush")</label>
-            <label for="IsCommitAuthorAvatarVisible" class="pure-checkbox">@Html.CheckBoxFor(m => m.IsCommitAuthorAvatarVisible) @Model.GetType().GetDisplayValue("IsCommitAuthorAvatarVisible")</label>
+            <label for="AllowAnonymousPush" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowAnonymousPush) @Model.GetType().GetDisplayValue("AllowAnonymousPush") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowAnonymousPush_Hint"></i></label>
+            <label for="IsCommitAuthorAvatarVisible" class="pure-checkbox">@Html.CheckBoxFor(m => m.IsCommitAuthorAvatarVisible) @Model.GetType().GetDisplayValue("IsCommitAuthorAvatarVisible") <i class="fa fa-info-circle" title="@Resources.Settings_Global_IsCommitAuthorAvatarVisible_Hint"></i></label>
         </div>
         <div class="pure-control-group">
             @Html.LabelFor(m => m.LinksRegex)
@@ -112,6 +112,16 @@
         </div>
         <div class="pure-controls">
             <a href="@Url.Action("Key", "Ci")" id="ci-key-link"><i class="fa fa-key"></i> @Resources.Ci_Key_Title</a>
+        </div>
+        <h2 class="settings-section">@Resources.Tokens_Title</h2>
+        <div class="pure-controls">
+            <label for="AccessTokensEnabled" class="pure-checkbox">@Html.CheckBoxFor(m => m.AccessTokensEnabled) @Model.GetType().GetDisplayValue("AccessTokensEnabled") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AccessTokensEnabled_Hint"></i></label>
+        </div>
+        <div class="pure-control-group">
+            @Html.LabelFor(m => m.AccessTokenMaximumDays)
+            @Html.TextBoxFor(m => m.AccessTokenMaximumDays, new { type = "number", min = "1", max = "3650", @class = "short" })
+            <i class="fa fa-info-circle" title="@Resources.Settings_Global_AccessTokenMaximumDays_Hint"></i>
+            @Html.ValidationMessageFor(m => m.AccessTokenMaximumDays)
         </div>
         <div class="pure-controls">
             <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-save"></i> @Resources.Settings_Index_Save</button>

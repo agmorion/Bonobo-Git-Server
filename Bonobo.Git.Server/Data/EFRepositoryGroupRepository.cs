@@ -174,6 +174,7 @@ namespace Bonobo.Git.Server.Data
                 db.UserRepositoryGroupRoles.RemoveRange(db.UserRepositoryGroupRoles.Where(r => r.GroupId == id));
                 db.TeamRepositoryGroupRoles.RemoveRange(db.TeamRepositoryGroupRoles.Where(r => r.GroupId == id));
                 CiCleanup.DeleteForGroup(db, id);
+                AccessTokenCleanup.DeleteForGroup(db, id);
                 db.RepositoryGroups.Remove(group);
                 return Save(db, "delete", group.Path);
             }

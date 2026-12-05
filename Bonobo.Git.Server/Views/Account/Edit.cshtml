@@ -52,19 +52,22 @@ else
                 {
                     <div class="pure-control-group">
                         @Html.LabelFor(m => m.OldPassword)
-                        @Html.PasswordFor(m => m.OldPassword)<em>*</em>
+                        @Html.PasswordFor(m => m.OldPassword, new { autocomplete = "current-password" })
                         @Html.ValidationMessageFor(m => m.OldPassword)
                     </div>
                 }
                 <div class="pure-control-group">
                     @Html.LabelFor(m => m.NewPassword)
-                    @Html.PasswordFor(m => m.NewPassword)<em>*</em>
+                    @Html.PasswordFor(m => m.NewPassword, new { autocomplete = "new-password" })
                     @Html.ValidationMessageFor(m => m.NewPassword)
                 </div>
                 <div class="pure-control-group">
                     @Html.LabelFor(m => m.ConfirmPassword)
-                    @Html.PasswordFor(m => m.ConfirmPassword)<em>*</em>
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { autocomplete = "new-password" })
                     @Html.ValidationMessageFor(m => m.ConfirmPassword)
+                </div>
+                <div class="pure-controls">
+                    <span class="hint" id="password-hint">@Resources.Account_Edit_PasswordHint</span>
                 </div>
             }
             @if (User.IsInRole(Definitions.Roles.Administrator))
@@ -72,7 +75,7 @@ else
                 <div class="pure-control-group checkboxlist">
                     @Html.LabelFor(m => m.Roles)
                     <span>
-                        @Html.CheckBoxListFor(m => m.PostedSelectedRoles, m => m.Roles, m => m, m => m, m => m.SelectedRoles, Position.Vertical)
+                        @Html.CheckBoxListFor(m => m.PostedSelectedRoles, m => m.Roles, m => m, m => Definitions.Roles.DisplayName(m), m => m.SelectedRoles, Position.Vertical)
                     </span>
                     <i class="fa fa-info-circle" title="@Resources.Account_Edit_RolesHint"></i>
                 </div>
@@ -86,9 +89,12 @@ else
             </div>
         </fieldset>
     }
-    @if (Model.Id == User.Id())
+    @* Your own Appearance and Access tokens are in the menu on your name; an administrator reaches
+       another user's tokens from here. *@
+    @if (Model.Id != User.Id() && User.IsInRole(Definitions.Roles.Administrator))
     {
-        @Html.Partial("_Appearance", Html.CurrentAppearance())
+        <h2 id="tokens">@Resources.Tokens_Title</h2>
+        <p>@Resources.Tokens_ProfileIntro <a href="@Url.Action("Tokens", new { id = Model.Id })" id="manage-tokens">@Resources.Tokens_Manage</a></p>
     }
     </text>
 }

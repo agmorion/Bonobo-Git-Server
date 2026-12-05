@@ -19,7 +19,11 @@ namespace Bonobo.Git.Server.App_Start
             routes.MapRoute("RunnerVerify", "api/v4/runners/verify", new { controller = "RunnerApi", action = "Verify" });
             // gitlab-runner unregister: DELETE runners/managers for tokens created on a page, DELETE runners for older ones.
             routes.MapRoute("RunnerUnregisterManager", "api/v4/runners/managers", new { controller = "RunnerApi", action = "UnregisterManager" });
-            routes.MapRoute("RunnerUnregister", "api/v4/runners", new { controller = "RunnerApi", action = "Unregister" });
+            // POST runners: registration with a registration token; DELETE runners: unregister (older runners).
+            routes.MapRoute("RunnerRegister", "api/v4/runners", new { controller = "RunnerApi", action = "Register" },
+                new { method = new System.Web.Routing.HttpMethodConstraint("POST") });
+            routes.MapRoute("RunnerUnregister", "api/v4/runners", new { controller = "RunnerApi", action = "Unregister" },
+                new { method = new System.Web.Routing.HttpMethodConstraint("DELETE") });
             routes.MapRoute("RunnerRequestJob", "api/v4/jobs/request", new { controller = "RunnerApi", action = "RequestJob" });
             routes.MapRoute("RunnerTrace", "api/v4/jobs/{id}/trace", new { controller = "RunnerApi", action = "PatchTrace" }, new { id = @"\d+" });
             routes.MapRoute("RunnerUploadArtifacts", "api/v4/jobs/{id}/artifacts", new { controller = "RunnerApi", action = "UploadArtifacts" },

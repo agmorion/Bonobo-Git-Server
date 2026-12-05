@@ -33,12 +33,12 @@
         </div> 
         <div class="pure-control-group">
             @Html.LabelFor(m => m.Password)
-            @Html.PasswordFor(m => m.Password)<em>*</em>
+            @Html.PasswordFor(m => m.Password, new { autocomplete = "new-password" })<em>*</em>
             @Html.ValidationMessageFor(m => m.Password)
         </div> 
         <div class="pure-control-group">
             @Html.LabelFor(m => m.ConfirmPassword)
-            @Html.PasswordFor(m => m.ConfirmPassword)<em>*</em>
+            @Html.PasswordFor(m => m.ConfirmPassword, new { autocomplete = "new-password" })<em>*</em>
             @Html.ValidationMessageFor(m => m.ConfirmPassword)
         </div> 
 

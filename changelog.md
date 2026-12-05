@@ -4,6 +4,26 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.3.0
+
+### Compatibility issues
+
+* A new password can't start with `bnpat_`, the prefix of personal access tokens (git treats such a password as a token).  Existing passwords are unaffected.
+* A CI job token (`gitlab-ci-token`) can no longer push, even to a repository that allows anonymous push: pushes now go through the same check as clones, and a job token only fetches.
+
+### New features
+
+* Personal access tokens (your name at the top right > Access tokens): passwords for git over HTTPS that can do only what their scopes allow (`read_repository`, `write_repository`, `create_repository` for push-to-create), only in chosen groups (with their subgroups) or repositories, and only until they expire.  A token identifies its owner whatever user name is typed, never signs in to the web pages, and never does more than its owner can at that moment.  Tokens are shown once and stored as hashes; their page shows when and from where each was last used, and they can be revoked one by one or all at once.  System administrators see and revoke any user's tokens.  Settings: tokens on or off, and the longest lifetime (365 days by default).
+* Clearer names for roles: a repository's administrators are now called its **Owners** (as for groups), and the site-wide Administrator role is shown as **System administrator**.  Only the names on the pages changed; nobody gains or loses access.
+* Your name at the top right opens a menu of your own pages: Profile, Appearance (now a page of its own instead of part of the profile), Access tokens and Sign Out.
+* Runner registration tokens: each Runners page (instance, group, repository) can make one, so runners that register themselves (`gitlab-runner register --registration-token`, as older versions such as 12.5 do) are created at that level.
+
+### Bug fixes
+
+* Hover text and hints that no longer matched what Bonobo does were corrected (push-to-create, who may create repositories, anonymous push, the CI key's location, length limits and others), and two Settings checkboxes got hints of their own, one saying that commit author pictures come from gravatar.com.
+* Browsers filled the saved sign-in password into the profile's New Password field (and into the new user form), because the password fields didn't say what they were for.  They now do, and the profile says the password fields can be left empty.
+* After a runner reported a job's final state, Bonobo's answer repeated it in `Job-Status`, which gitlab-runner 12.5 logged as "Submitting job to coordinator... aborted".
+
 ## Version 7.2.0
 
 ### Compatibility issues

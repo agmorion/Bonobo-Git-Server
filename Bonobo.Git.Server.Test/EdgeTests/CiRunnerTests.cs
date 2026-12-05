@@ -159,6 +159,45 @@ namespace Bonobo.Git.Server.Test.EdgeTests
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(long.Parse).ToArray();
         }
 
+        /// <summary>Older runners register themselves with a registration token (POST runners), as gitlab-runner 12.5 does.</summary>
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void RunnersRegisterWithARegistrationToken()
+        {
+            Go("Ci/Runners");
+            Browser.AndWaitForPage(() => Browser.Click("#reset-registration"));
+            var registration = Browser.Text("#registration-token");
+            StringAssert.StartsWith(registration, "bnrr_");
+            StringAssert.Contains(Browser.Text(".ci-created"), "--registration-token");
+
+            var description = Unique("registered");
+            var info = new { name = "gitlab-runner", version = "12.5.0", revision = "577f813d", platform = "windows", architecture = "386", executor = "shell", shell = "cmd" };
+            var answer = Call("POST", "runners", new { token = registration, description, tag_list = "XP, vc6", run_untagged = false, locked = true, active = true, maximum_timeout = 0, info });
+            Assert.AreEqual(201, answer.Status, answer.Body);
+            var token = (string)answer.Json["token"];
+            StringAssert.StartsWith(token, "glrt-");
+            Assert.AreEqual(200, Call("POST", "runners/verify", new { token }).Status);
+            Assert.AreEqual(403, Call("POST", "runners", new { token = registration + "x", description }).Status);
+
+            Go("Ci/Runners");
+            Assert.IsTrue(Browser.Exists("#registration-exists"), "the token isn't shown again");
+            Assert.IsFalse(Browser.Text("body").Contains(registration));
+            var row = Browser.Eval<string>("Array.from(document.querySelectorAll('.ci-runners tr')).map(r => r.textContent).find(t => t.includes(" + EdgeBrowser.Js(description) + ")) || ''");
+            StringAssert.Contains(row, "xp, vc6");
+            StringAssert.Contains(row, "12.5.0");
+
+            // A new registration token replaces the old one; removing it stops registration.
+            Browser.AndWaitForPage(() => Browser.Click("#reset-registration"));
+            var second = Browser.Text("#registration-token");
+            Assert.AreEqual(403, Call("POST", "runners", new { token = registration, description }).Status);
+            Browser.AndWaitForPage(() => Browser.Click("#remove-registration"));
+            Assert.IsTrue(Browser.Exists("#no-registration"));
+            Assert.AreEqual(403, Call("POST", "runners", new { token = second, description }).Status);
+
+            // gitlab-runner 12.5 unregisters with DELETE runners, which removes the runner.
+            Assert.AreEqual(204, Call("DELETE", "runners", new { token }).Status);
+            Assert.AreEqual(403, Call("POST", "runners/verify", new { token }).Status);
+        }
+
         [TestMethod, TestCategory(TC.IntegrationTest)]
         public void GroupOwnersAndRepositoryAdministratorsHaveRunnerPages()
         {
@@ -558,7 +597,7 @@ namespace Bonobo.Git.Server.Test.EdgeTests
                 Assert.AreEqual("building", Browser.Text("#log .ci-fg-2.ci-bold"), "colours");
                 var done = Call("PUT", "jobs/" + jobId, new { token = jobToken, state = "success", exit_code = 0 }, jobToken);
                 Assert.AreEqual(200, done.Status);
-                Assert.AreEqual("success", done.Headers["Job-Status"]);
+                Assert.IsNull(done.Headers["Job-Status"], "the job is in the state the runner reported: no Job-Status (runner 12.5 reads \"failed\" there as an abort)");
                 Assert.AreNotEqual(0, git.Run("ls-remote " + GitUrl(name, "gitlab-ci-token", jobToken)).ExitCode, "the token ends with the job");
                 Browser.WaitFor("!window.__sameLogPage && document.readyState === 'complete' && document.querySelector('h1 .ci-status-success')");
                 CollectionAssert.AreEqual(new[] { "$ echo building", "building" }, Browser.Texts("#log .ci-log-line"));

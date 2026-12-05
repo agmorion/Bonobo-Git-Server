@@ -13,6 +13,7 @@ What version 7 adds
 
 * **Groups and subgroups**: repositories organised in nested groups with GitLab-style URLs (`group/subgroup/repo.git`) and inherited roles (Reporter, Developer, Maintainer, Owner); moving and renaming, also by drag and drop, with old git URLs redirecting so existing clones keep working.  The old repository labels are converted into groups on upgrade.  Design: [docs/design/groups.md](docs/design/groups.md).
 * **CI/CD with GitLab Runner**: pipelines from `.bonobo-ci.yml` or `.gitlab-ci.yml`, run by the standard `gitlab-runner` program (shell executor); instance, group and repository runners, live job logs, encrypted CI variables and artifacts.  Design: [docs/design/runners.md](docs/design/runners.md).
+* **Personal access tokens**: passwords for git that are limited to chosen scopes (read, write, create by push), groups or repositories, and expire; and runner registration tokens for runners that register themselves.  Design: [docs/design/access-tokens.md](docs/design/access-tokens.md).
 * **README files** rendered as GitHub-style markdown in every folder.
 * **A refreshed interface**: a wide-screen layout with a left navigation pane, light and dark themes, per-user text sizes, tab width and wrapping, and line numbers in the file view.
 * **Installing and upgrading** with a Windows Installer package (MSI), or a Web Deploy package and PowerShell scripts; both back up first and never touch repositories or the database ([deploy/INSTALL.md](deploy/INSTALL.md)).
@@ -75,9 +76,15 @@ Frequently Asked Questions
     * It looks like `http://servername/Bonobo/projectname.git`, or `http://servername/Bonobo/group/projectname.git` for a repository in a group.
 * Run `git clone` with that URL.
 
+#### How do I use git without my own password?
+
+* Click your name at the top right, then **Access tokens**.
+* Make a token with the scopes and repositories it needs and an expiry date, and copy it (it is shown once).
+* Use it as the password when git asks for one; the user name can be anything.
+
 #### How do I change my password?
 
-* Click your name at the top right to open your profile.
+* Click your name at the top right, then **Profile**.
 * Enter the new password and its confirmation.
 * Save.
 
@@ -89,7 +96,7 @@ Frequently Asked Questions
 
 #### How to change the repositories folder?
 
-* Sign in as an administrator and open **Settings**.
+* Sign in as a system administrator and open **Settings**.
 * Set **Repository Directory** (an absolute path such as `D:\Repositories` works).
     * The folder must exist, and the app pool's account needs Modify permission on it.
     * Existing repositories aren't moved: stop the app pool, copy them, then change the setting.
@@ -103,7 +110,7 @@ Frequently Asked Questions
 
 To allow anonymous push as well:
 
-* Sign in as an administrator and open **Settings**.
+* Sign in as a system administrator and open **Settings**.
 * Check **Allow push for anonymous repositories**.
 * Save.
 

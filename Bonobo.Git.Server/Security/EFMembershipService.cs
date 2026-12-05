@@ -195,6 +195,7 @@ namespace Bonobo.Git.Server.Security
                     user.Repositories.Clear();
                     user.Teams.Clear();
                     db.UserRepositoryGroupRoles.RemoveRange(db.UserRepositoryGroupRoles.Where(r => r.UserId == id));
+                    AccessTokenCleanup.DeleteForUser(db, id);
                     db.Users.Remove(user);
                     db.SaveChanges();
                 }

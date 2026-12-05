@@ -96,6 +96,63 @@ namespace Bonobo.Git.Server.Controllers
             return Status(HttpStatusCode.NoContent);
         }
 
+        // POST runners: a runner registers itself with a registration token (gitlab-runner register
+        // --registration-token, the older way; docs/design/access-tokens.md).  The runner is created at
+        // the token's level, as if on that level's Runners page.
+        [HttpPost]
+        public ActionResult Register()
+        {
+            var registration = Ci.FindRegistrationToken((string)Body["token"]);
+            if (registration == null)
+            {
+                Log.Warning("Runner API: registration with an unknown token from {Address}", Request.UserHostAddress);
+                return Status(HttpStatusCode.Forbidden);
+            }
+            var info = Body["info"] as JObject;
+            var created = Ci.RegisterRunner(registration, new CiRegistrationRequest
+            {
+                Description = (string)Body["description"],
+                Tags = TagList(Body["tag_list"]),
+                RunUntagged = Flag(Body["run_untagged"]),
+                Paused = Flag(Body["paused"]) == true || Flag(Body["active"]) == false,
+                MaximumTimeout = Number(Body["maximum_timeout"]),
+                Info = new CiRunnerInfo
+                {
+                    Version = (string)info?["version"],
+                    Platform = (string)info?["platform"],
+                    Architecture = (string)info?["architecture"],
+                    Executor = (string)info?["executor"],
+                    Shell = (string)info?["shell"],
+                    IpAddress = Request.UserHostAddress,
+                },
+            });
+            return new JsonContentResult(HttpStatusCode.Created, new { id = created.Runner.Id, token = created.Token, token_expires_at = (DateTime?)null });
+        }
+
+        /// <summary>tag_list as a comma-separated string (gitlab-runner) or an array.</summary>
+        private static IEnumerable<string> TagList(JToken value)
+        {
+            if (value == null || value.Type == JTokenType.Null) return Enumerable.Empty<string>();
+            if (value.Type == JTokenType.Array) return value.Select(t => (string)t);
+            return new[] { (string)value };
+        }
+
+        private static bool? Flag(JToken value)
+        {
+            if (value == null || value.Type == JTokenType.Null) return null;
+            if (value.Type == JTokenType.Boolean) return (bool)value;
+            bool parsed;
+            return bool.TryParse((string)value, out parsed) ? parsed : (bool?)null;
+        }
+
+        private static int? Number(JToken value)
+        {
+            if (value == null || value.Type == JTokenType.Null) return null;
+            if (value.Type == JTokenType.Integer) return (int)value;
+            int parsed;
+            return int.TryParse((string)value, out parsed) ? parsed : (int?)null;
+        }
+
         // DELETE runners: the older way to unregister, which removes the runner.
         [HttpDelete]
         public ActionResult Unregister()
@@ -171,9 +228,16 @@ namespace Bonobo.Git.Server.Controllers
             return job != null && job.Id == id ? job : null;
         }
 
-        private void AddJobState(CiJob job)
+        /// <param name="reported">The state the runner just reported, if any.  When the job is now exactly
+        /// in that final state, Job-Status is left out: runner 12.5 reads "failed" in the answer to its own
+        /// failure report as "the server aborted the job" and logs it as such.</param>
+        private void AddJobState(CiJob job, string reported = null)
         {
-            Response.AddHeader("Job-Status", CiService.StatusForRunner(job));
+            var status = CiService.StatusForRunner(job);
+            if (!(reported != null && CiStatus.IsFinished(reported) && status == reported))
+            {
+                Response.AddHeader("Job-Status", status);
+            }
             Response.AddHeader("X-GitLab-Trace-Update-Interval", CiSettings.TraceUpdateIntervalSeconds.ToString());
         }
 
@@ -189,7 +253,7 @@ namespace Bonobo.Git.Server.Controllers
             {
                 Log.Information("CI: job {JobId} reported {State} (exit code {ExitCode}), now {Status}", id, state, (int?)Body["exit_code"], updated.Status);
             }
-            AddJobState(updated);
+            AddJobState(updated, state);
             return Status(HttpStatusCode.OK);
         }
 

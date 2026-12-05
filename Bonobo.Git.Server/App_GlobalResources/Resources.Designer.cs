@@ -3902,7 +3902,7 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your profile and appearance.
+        ///   Looks up a localized string similar to Profile.
         /// </summary>
         public static string Layout_Profile {
             get {
@@ -5959,6 +5959,604 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         public static string Ci_Help_Link {
             get {
                 return ResourceManager.GetString("Ci_Help_Link", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Access tokens.
+        /// </summary>
+        public static string Tokens_Title {
+            get {
+                return ResourceManager.GetString("Tokens_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A personal access token is a password for git over HTTPS that does less than you.
+        /// </summary>
+        public static string Tokens_Intro {
+            get {
+                return ResourceManager.GetString("Tokens_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Personal access tokens are switched off on this server: existing tokens don't wo.
+        /// </summary>
+        public static string Tokens_Disabled {
+            get {
+                return ResourceManager.GetString("Tokens_Disabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your new token "{0}".
+        /// </summary>
+        public static string Tokens_Created {
+            get {
+                return ResourceManager.GetString("Tokens_Created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy it now: it is shown only this once. Bonobo keeps only a fingerprint of it..
+        /// </summary>
+        public static string Tokens_Once {
+            get {
+                return ResourceManager.GetString("Tokens_Once", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use it as the password when git asks for one (the user name can be anything), fo.
+        /// </summary>
+        public static string Tokens_HowToUse {
+            get {
+                return ResourceManager.GetString("Tokens_HowToUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On Windows, git's credential manager remembers it like a password. Don't put the.
+        /// </summary>
+        public static string Tokens_CredentialManager {
+            get {
+                return ResourceManager.GetString("Tokens_CredentialManager", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No access tokens..
+        /// </summary>
+        public static string Tokens_None {
+            get {
+                return ResourceManager.GetString("Tokens_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Tokens_Name {
+            get {
+                return ResourceManager.GetString("Tokens_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scopes.
+        /// </summary>
+        public static string Tokens_Scopes {
+            get {
+                return ResourceManager.GetString("Tokens_Scopes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reaches.
+        /// </summary>
+        public static string Tokens_Reaches {
+            get {
+                return ResourceManager.GetString("Tokens_Reaches", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Created.
+        /// </summary>
+        public static string Tokens_CreatedAt {
+            get {
+                return ResourceManager.GetString("Tokens_CreatedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expires.
+        /// </summary>
+        public static string Tokens_Expires {
+            get {
+                return ResourceManager.GetString("Tokens_Expires", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last used.
+        /// </summary>
+        public static string Tokens_LastUsed {
+            get {
+                return ResourceManager.GetString("Tokens_LastUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All my repositories.
+        /// </summary>
+        public static string Tokens_AllRepositories {
+            get {
+                return ResourceManager.GetString("Tokens_AllRepositories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chosen groups (with their subgroups).
+        /// </summary>
+        public static string Tokens_ChosenGroups {
+            get {
+                return ResourceManager.GetString("Tokens_ChosenGroups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chosen repositories.
+        /// </summary>
+        public static string Tokens_ChosenRepositories {
+            get {
+                return ResourceManager.GetString("Tokens_ChosenRepositories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold Ctrl to choose several. Groups and repositories are remembered by identity,.
+        /// </summary>
+        public static string Tokens_ReachesHint {
+            get {
+                return ResourceManager.GetString("Tokens_ReachesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (and below).
+        /// </summary>
+        public static string Tokens_GroupAndBelow {
+            get {
+                return ResourceManager.GetString("Tokens_GroupAndBelow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to nothing: the chosen groups or repositories were deleted.
+        /// </summary>
+        public static string Tokens_NothingLeft {
+            get {
+                return ResourceManager.GetString("Tokens_NothingLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to expired.
+        /// </summary>
+        public static string Tokens_Expired {
+            get {
+                return ResourceManager.GetString("Tokens_Expired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} days left.
+        /// </summary>
+        public static string Tokens_DaysLeft {
+            get {
+                return ResourceManager.GetString("Tokens_DaysLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revoke.
+        /// </summary>
+        public static string Tokens_Revoke {
+            get {
+                return ResourceManager.GetString("Tokens_Revoke", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revoke all.
+        /// </summary>
+        public static string Tokens_RevokeAll {
+            get {
+                return ResourceManager.GetString("Tokens_RevokeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changing a password doesn't revoke tokens..
+        /// </summary>
+        public static string Tokens_RevokeAllHint {
+            get {
+                return ResourceManager.GetString("Tokens_RevokeAllHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New access token.
+        /// </summary>
+        public static string Tokens_New {
+            get {
+                return ResourceManager.GetString("Tokens_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The token works until the end of this day (UTC); at most {0} days ahead..
+        /// </summary>
+        public static string Tokens_ExpiresHint {
+            get {
+                return ResourceManager.GetString("Tokens_ExpiresHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to clone, fetch and pull.
+        /// </summary>
+        public static string Tokens_Scope_Read {
+            get {
+                return ResourceManager.GetString("Tokens_Scope_Read", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to push (includes read).
+        /// </summary>
+        public static string Tokens_Scope_Write {
+            get {
+                return ResourceManager.GetString("Tokens_Scope_Write", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to create repositories by pushing to a new path, within what the token reaches (inc.
+        /// </summary>
+        public static string Tokens_Scope_Create {
+            get {
+                return ResourceManager.GetString("Tokens_Scope_Create", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create token.
+        /// </summary>
+        public static string Tokens_Create {
+            get {
+                return ResourceManager.GetString("Tokens_Create", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back to the profile.
+        /// </summary>
+        public static string Tokens_BackToProfile {
+            get {
+                return ResourceManager.GetString("Tokens_BackToProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back to the user.
+        /// </summary>
+        public static string Tokens_BackToUser {
+            get {
+                return ResourceManager.GetString("Tokens_BackToUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passwords for git that are limited to chosen repositories and operations, and ex.
+        /// </summary>
+        public static string Tokens_ProfileIntro {
+            get {
+                return ResourceManager.GetString("Tokens_ProfileIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage access tokens.
+        /// </summary>
+        public static string Tokens_Manage {
+            get {
+                return ResourceManager.GetString("Tokens_Manage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the token a name of at most {0} characters..
+        /// </summary>
+        public static string Tokens_Error_Name {
+            get {
+                return ResourceManager.GetString("Tokens_Error_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose at least one scope..
+        /// </summary>
+        public static string Tokens_Error_Scopes {
+            get {
+                return ResourceManager.GetString("Tokens_Error_Scopes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an expiry date from tomorrow to at most {0} days ahead..
+        /// </summary>
+        public static string Tokens_Error_Expiry {
+            get {
+                return ResourceManager.GetString("Tokens_Error_Expiry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose at least one group..
+        /// </summary>
+        public static string Tokens_Error_Groups {
+            get {
+                return ResourceManager.GetString("Tokens_Error_Groups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose at least one repository..
+        /// </summary>
+        public static string Tokens_Error_Repositories {
+            get {
+                return ResourceManager.GetString("Tokens_Error_Repositories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A password can't start with bnpat_ (that is how access tokens start)..
+        /// </summary>
+        public static string Tokens_PasswordPrefix {
+            get {
+                return ResourceManager.GetString("Tokens_PasswordPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The access token used doesn't allow this here: it needs the {0} scope and must r.
+        /// </summary>
+        public static string Tokens_Git_NotAllowed {
+            get {
+                return ResourceManager.GetString("Tokens_Git_NotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The access token used can't create repositories: it needs the create_repository .
+        /// </summary>
+        public static string Tokens_Git_NoCreate {
+            get {
+                return ResourceManager.GetString("Tokens_Git_NoCreate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The access token used can't create a repository at this path: it creates only in.
+        /// </summary>
+        public static string Tokens_Git_NoCreateHere {
+            get {
+                return ResourceManager.GetString("Tokens_Git_NoCreateHere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registration token.
+        /// </summary>
+        public static string Ci_Registration_Title {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For runners that register themselves (gitlab-runner register --registration-toke.
+        /// </summary>
+        public static string Ci_Registration_Intro {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New registration token.
+        /// </summary>
+        public static string Ci_Registration_Made {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Made", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Register a runner with it, for example:.
+        /// </summary>
+        public static string Ci_Registration_Command {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Command", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A registration token was made on {0}. It was shown only then; make a new one if .
+        /// </summary>
+        public static string Ci_Registration_Exists {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Exists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no registration token: runners can't register themselves here..
+        /// </summary>
+        public static string Ci_Registration_None {
+            get {
+                return ResourceManager.GetString("Ci_Registration_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make a registration token.
+        /// </summary>
+        public static string Ci_Registration_Create {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Create", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make a new registration token.
+        /// </summary>
+        public static string Ci_Registration_Reset {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove the registration token.
+        /// </summary>
+        public static string Ci_Registration_Remove {
+            get {
+                return ResourceManager.GetString("Ci_Registration_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Users may use personal access tokens.
+        /// </summary>
+        public static string Settings_Global_AccessTokensEnabled {
+            get {
+                return ResourceManager.GetString("Settings_Global_AccessTokensEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off: tokens stop working for git and no new ones can be made; they are kept, and.
+        /// </summary>
+        public static string Settings_Global_AccessTokensEnabled_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_AccessTokensEnabled_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Longest token lifetime (days).
+        /// </summary>
+        public static string Settings_Global_AccessTokenMaximumDays {
+            get {
+                return ResourceManager.GetString("Settings_Global_AccessTokenMaximumDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How far ahead a new personal access token may expire.  Tokens already made keep .
+        /// </summary>
+        public static string Settings_Global_AccessTokenMaximumDays_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_AccessTokenMaximumDays_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Between 1 and 3650 days..
+        /// </summary>
+        public static string Settings_Global_AccessTokenMaximumDays_Range {
+            get {
+                return ResourceManager.GetString("Settings_Global_AccessTokenMaximumDays_Range", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Your account.
+        /// </summary>
+        public static string Layout_AccountMenu {
+            get {
+                return ResourceManager.GetString("Layout_AccountMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance.
+        /// </summary>
+        public static string Layout_Appearance {
+            get {
+                return ResourceManager.GetString("Layout_Appearance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access tokens.
+        /// </summary>
+        public static string Layout_AccessTokens {
+            get {
+                return ResourceManager.GetString("Layout_AccessTokens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave the password fields empty to keep your current password..
+        /// </summary>
+        public static string Account_Edit_PasswordHint {
+            get {
+                return ResourceManager.GetString("Account_Edit_PasswordHint", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Included in {0}.
+        /// </summary>
+        public static string Tokens_ScopeIncluded {
+            get {
+                return ResourceManager.GetString("Tokens_ScopeIncluded", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Used by repositories whose Anonymous push is set to "Global": anonymous users ma.
+        /// </summary>
+        public static string Settings_Global_AllowAnonymousPush_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_AllowAnonymousPush_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a picture next to commit authors, from gravatar.com: each visitor's browse.
+        /// </summary>
+        public static string Settings_Global_IsCommitAuthorAvatarVisible_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_IsCommitAuthorAvatarVisible_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to change.
+        /// </summary>
+        public static string Repository_Commit_GoToChange {
+            get {
+                return ResourceManager.GetString("Repository_Commit_GoToChange", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to System administrator.
+        /// </summary>
+        public static string Role_SystemAdministrator {
+            get {
+                return ResourceManager.GetString("Role_SystemAdministrator", resourceCulture);
             }
         }
     }

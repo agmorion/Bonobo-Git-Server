@@ -35,7 +35,7 @@ Repositories can be organised in groups and subgroups, with roles that are inher
 - Users and teams can both be group members, each with a role.
 - A user's effective role on a repository is the **highest** of:
   - their role on the repository's group or any group above it, directly or through a team;
-  - the per-repository grants, which keep working unchanged: repository users and teams count as Developer, repository administrators as Maintainer.
+  - the per-repository grants, which keep working unchanged: repository users and teams count as Developer, repository administrators (called Owners on the pages since 7.3) as Maintainer.
 - A subgroup can raise a role but not lower one, as in GitLab.
 - System administrators are Owner everywhere.
 - A top-level group must keep at least one direct Owner; its creator becomes its Owner.
@@ -105,7 +105,7 @@ The repository layer is `EFRepositoryGroupRepository` and `EFRepositoryRedirectR
 - Permissions (as in GitLab; system administrators can always move):
   - Moving or changing the path of a **group** needs Owner on the group, and for a move also Owner on the new parent group (or permission to create top-level groups).  A group moved to the top level keeps the mover as Owner if it has no direct Owner.
   - Moving a **repository** needs Owner on its current group (for a top-level repository: the right to administer it) and Maintainer on the destination group (or permission to create top-level repositories), as GitLab's project transfer does.
-  - Renaming a repository stays with its administrators (Edit page).
+  - Renaming a repository stays with its Owners (Edit page).
 - A group can't be moved below itself.
 - The database changes first, so name clashes, depth, path length and cycles are checked before anything on disk is touched.  The folder is then moved; if that fails (for example, a file in it is open), the database change is undone.  A folder unknown to Bonobo in the way at the destination stops the move.
 - A group can be deleted only when it is empty.
@@ -127,7 +127,7 @@ Existing clones keep working after a move or rename, as in GitLab.
 - **Git requests:** when a `.git` path doesn't match an existing repository but matches a redirect, the server answers the first request (`info/refs`) with a 301 to the current path.  Git follows a redirect on that first request, sends the rest of the clone, fetch or push to the new URL and prints `warning: redirecting to <new url>`.  The user can update the remote with `git remote set-url` when convenient.
 - **Permissions:** the redirect is only revealed to users who may pull the repository (anonymous users too, for public repositories).  Everyone else gets the same answer as for a path that never existed, so a redirect never leaks a private repository's new location.
 - **Order of lookup:** an existing repository at that path, then a redirect, then push-to-create.  A push to an old path by someone who may see the repository goes into the moved repository.
-- **Reusing an old path:** push-to-create refuses old paths, with a git error that explains how to proceed (an administrator of the moved repository removes the old path, or push elsewhere); the repository isn't named.  The web Create and Clone pages refuse old paths too; system administrators get a warning naming the repository and may take the path over, which removes the redirect.
+- **Reusing an old path:** push-to-create refuses old paths, with a git error that explains how to proceed (an Owner of the moved repository removes the old path, or push elsewhere); the repository isn't named.  The web Create and Clone pages refuse old paths too; system administrators get a warning naming the repository and may take the path over, which removes the redirect.
 - **Web pages** address repositories by id and need no redirects.  A repository's Detail page lists its old paths; removing one needs the same permission as moving the repository.  Deleting a repository deletes its redirects.
 
 ## Converting the old "Group" label

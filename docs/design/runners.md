@@ -19,7 +19,7 @@ The scope is deliberately limited: the shell executor, and the commonly used par
 | Executors | **Shell**, tested with PowerShell 7 (`pwsh`) on Windows and `bash` on Linux.  `image` and `services` are passed through, so the Docker executor would probably work, but it isn't tested or promised. |
 | Where scripts run | Only on runners.  Bonobo never executes CI file content itself. |
 | Pipeline triggers | A push: one pipeline per branch or tag pushed.  Not for deletions, and not when the commit message contains `[skip ci]` or `[ci skip]`.  Retries and manual jobs are started on the pages.  There are no schedules or merge request pipelines (Bonobo has no merge requests). |
-| Runner scope | Instance runners (system administrators), group runners (group Owners) and repository runners (repository administrators), as in GitLab. |
+| Runner scope | Instance runners (system administrators), group runners (group Owners) and repository runners (repository Owners), as in GitLab. |
 | Data | Pipelines, jobs, runners, CI variables and artifact records in the database; job logs and artifact files in `App_Data\CI`. |
 | Keywords | Ignoring a keyword that would make the pipeline run something different from what the author wrote is an error (for example `trigger`, `include` from other repositories).  Keywords about GitLab features Bonobo doesn't have (`environment`, `release`, ...) are ignored with a warning. |
 | Active Directory mode | Instance and repository runners work; there are no groups in that mode, so no group runners or variables. |
@@ -110,7 +110,7 @@ The receive-pack hooks run for every push (push auditing is one hook among them,
 
 ## CI variables and their encryption
 
-- Set on repository pages (administrators) and group pages (Owners).  Names as GitLab allows them (letters, digits, `_`).  Masked values need at least 8 characters on one line (the runner can only hide what it finds in the log) and aren't shown again: saving a masked variable with an empty value keeps the value.  The page also lists, read-only, the variables of the groups above.
+- Set on repository pages (Owners) and group pages (Owners).  Names as GitLab allows them (letters, digits, `_`).  Masked values need at least 8 characters on one line (the runner can only hide what it finds in the log) and aren't shown again: saving a masked variable with an empty value keeps the value.  The page also lists, read-only, the variables of the groups above.
 - Jobs get the groups' variables from the top down, then the repository's, after the file's variables, so a name set lower down wins, as in GitLab.
 - Values are encrypted (`Ci/CiSecrets.cs`): AES-256-CBC with HMAC-SHA256 (encrypt then authenticate; .NET Framework 4.8.1 has no AES-GCM), keys derived from one random 32-byte key, stored as `v1:` + base64.  The key is created when the first variable is saved, in `App_Data\CI\ci-variables.key`, protected with DPAPI for the machine (works under ApplicationPoolIdentity), so a copy of the file alone is useless on another computer.
 - `Ci/Key` (system administrators, linked from Settings): export the key with the password asked again (logged as a warning), and import it (refused unless it decrypts every stored value).  `deploy/INSTALL.md` describes moving a server: export the key, copy the data, import the key.
@@ -130,8 +130,8 @@ The receive-pack hooks run for every push (push auditing is one hook among them,
 - `Ci/CiLog.cs` parses a log once (prefixes, continued lines, section markers, carriage returns, SGR colours: bold, italic, underline, 16 colours as classes, 256 colours and RGB inline); `ToText` (the plain-text link) and `ToHtml` (the page) are views of it.  Each line is a numbered row; each section is a `<details>` showing its duration, closed when the section asked for `collapsed=true`.  Logs over 1 MB are shown from about 1 MB before the end (the plain-text log has everything).  Section times too large for a number are read as 0.
 - While a job runs, the job page polls `Ci/JobLog/<id>?length=<known>` every 3 seconds and gets the new HTML only when the log grew; opened or closed sections stay that way, the view follows the end of the log if it was there, and a status change reloads the page.  The answer is written with Json.NET (MVC's serializer refuses answers over 2 MB).
 - The plain-text log and artifact downloads carry `X-Content-Type-Options: nosniff`, so content from a job is never treated as a page of the site.
-- Pages: CI/CD in the left pane (Pipelines, Validate CI file, Runners for administrators); a repository's Pipelines tab; a pipeline page (stage columns, Start, Retry and Cancel for people who may push, the file's errors and warnings); a job page (facts, attempts, buttons, the log, artifacts); status icons next to commits on the commit list and commit page, next to branches and tags in the branch switcher, and the default branch's latest pipeline on the repository's front page.
-- Runner pages: `Ci/Runners` (system administrators: instance runners, and every runner with what it belongs to), `Ci/Runners?groupId=` (group Owners) and `Ci/Runners?repositoryId=` (repository administrators, which includes Maintainers and Owners of its groups).  Creating a runner shows its token and the register commands once.  Group and repository pages also list, read-only, the runners that take their jobs from above.
+- Pages: CI/CD in the left pane (Pipelines, Validate CI file, Runners for system administrators); a repository's Pipelines tab; a pipeline page (stage columns, Start, Retry and Cancel for people who may push, the file's errors and warnings); a job page (facts, attempts, buttons, the log, artifacts); status icons next to commits on the commit list and commit page, next to branches and tags in the branch switcher, and the default branch's latest pipeline on the repository's front page.
+- Runner pages: `Ci/Runners` (system administrators: instance runners, and every runner with what it belongs to), `Ci/Runners?groupId=` (group Owners) and `Ci/Runners?repositoryId=` (repository Owners, which includes Maintainers and Owners of its groups).  Creating a runner shows its token and the register commands once.  Group and repository pages also list, read-only, the runners that take their jobs from above.
 
 ## Permissions
 
@@ -139,7 +139,7 @@ The receive-pack hooks run for every push (push auditing is one hook among them,
 |---|---|
 | See pipelines, jobs, logs and artifacts | Anyone who may pull the repository (anonymous visitors on public repositories too) |
 | Run, cancel, retry, start manual jobs | Anyone who may push (Developer and above) |
-| Repository CI variables and runners | Repository administrators (Maintainer and above) |
+| Repository CI variables and runners | Repository Owners (and group Maintainers and above) |
 | Group CI variables and runners | Group Owners |
 | Instance runners, CI settings, the CI variable key | System administrators |
 

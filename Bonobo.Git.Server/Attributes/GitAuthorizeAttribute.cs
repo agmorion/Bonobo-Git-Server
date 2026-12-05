@@ -18,6 +18,12 @@ namespace Bonobo.Git.Server
         /// <summary>Set for a CI job token: the id of the only repository it may pull.</summary>
         public const string CiJobRepositoryClaim = "bonobo:ci-job-repository";
 
+        /// <summary>Set when the password was a personal access token: the token's id.</summary>
+        public const string AccessTokenClaim = "bonobo:access-token";
+
+        /// <summary>HttpContext.Items key of the <see cref="Data.AccessToken"/> a request was made with.</summary>
+        public const string AccessTokenItem = "bonobo:access-token";
+
         [Dependency]
         public IMembershipService MembershipService { get; set; }
 
@@ -35,6 +41,9 @@ namespace Bonobo.Git.Server
 
         [Dependency]
         public Ci.CiService Ci { get; set; }
+
+        [Dependency]
+        public AccessTokenService AccessTokens { get; set; }
 
         /// <summary>
         /// Anonymous pull is allowed for the repository at the path, or for the repository an old
@@ -157,6 +166,13 @@ namespace Bonobo.Git.Server
                 return true;
             }
 
+            if (AccessTokenService.LooksLikeToken(password))
+            {
+                // A personal access token: it identifies its owner, whatever user name was typed.  Never
+                // tried as a password (no password can start with the prefix).
+                return AuthorizeAccessToken(password, httpContext);
+            }
+
             if (!String.IsNullOrEmpty(username) && !String.IsNullOrEmpty(password))
             {
                 if (AuthenticationProvider is WindowsAuthenticationProvider && MembershipService is EFMembershipService)
@@ -189,6 +205,28 @@ namespace Bonobo.Git.Server
             }
             Log.Warning("GitAuth: User {username} not authorized", username);
             return false;
+        }
+
+        private bool AuthorizeAccessToken(string secret, HttpContextBase httpContext)
+        {
+            var token = AccessTokens.Authenticate(secret, httpContext.Request.UserHostAddress);
+            if (token == null)
+            {
+                return false;
+            }
+            var owner = MembershipService.GetUserModel(token.UserId);
+            var claims = owner == null ? null : AuthenticationProvider.GetClaimsForUser(owner.Username);
+            if (claims == null)
+            {
+                Log.Warning("GitAuth: the owner {UserId} of access token {TokenId} no longer exists", token.UserId, token.Id);
+                return false;
+            }
+            var identity = new ClaimsIdentity(claims);
+            identity.AddClaim(new Claim(AccessTokenClaim, token.Id.ToString()));
+            httpContext.User = new ClaimsPrincipal(identity);
+            httpContext.Items[AccessTokenItem] = token;
+            Log.Verbose("GitAuth: User {username} authorised by access token {TokenId}", owner.Username, token.Id);
+            return true;
         }
     }
 }

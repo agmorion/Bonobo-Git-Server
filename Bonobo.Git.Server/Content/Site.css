@@ -435,4 +435,26 @@ h1 .ci-status { font-size: 0.45em; position: relative; top: -0.3em; }
 .ci-runner-actions { white-space: nowrap; }
 .ci-runner-form { max-width: 48em; margin-top: 0.5em; }
 .ci-created pre { user-select: all; }
+.ci-registration-actions { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.5em 0 1.5em; }
+.ci-inline-form { display: inline; margin: 0; }
 .ci-needs span { margin-left: 0.6em; }
+/* Access tokens form: one choice per line, the name on the left and what it allows on the right. */
+.tokens-form .tokens-choices > label { vertical-align: top; padding-top: 0.15em; }
+.tokens-options, .tokens-reaches { display: inline-grid; vertical-align: top; max-width: 46em; row-gap: 0.45em; }
+.tokens-options { grid-template-columns: max-content minmax(12em, 1fr); column-gap: 1.5em; }
+.pure-form-aligned .tokens-choices .tokens-option { display: contents; }
+.pure-form-aligned .tokens-choices .tokens-option-name { white-space: nowrap; cursor: pointer; text-align: left; }
+.tokens-option-help { color: var(--muted); cursor: pointer; text-align: left; }
+/* A scope another ticked scope includes: ticked, disabled and greyed. */
+.pure-form-aligned .tokens-choices .tokens-option-included .tokens-option-name { cursor: default; }
+.tokens-option-included .tokens-option-name code { opacity: 0.6; }
+.tokens-option-included .tokens-option-help { cursor: default; }
+.pure-form-aligned .tokens-choices .tokens-reach { display: block; width: auto; margin: 0; text-align: left; cursor: pointer; }
+.tokens-reaches .tokens-list { margin: 0 0 0.3em 1.6em; min-width: 22em; }
+.tokens-reaches .tokens-list-hint { display: block; margin-left: 1.6em; font-size: 0.9em; }
+.tokens-reaches [hidden] { display: none; }
+@media (max-width: 800px) {
+    .tokens-options { grid-template-columns: 1fr; row-gap: 0.1em; }
+    .tokens-option-help { margin: 0 0 0.5em 1.6em; font-size: 0.9em; }
+    .tokens-reaches .tokens-list { min-width: 0; width: calc(100% - 1.6em); }
+}

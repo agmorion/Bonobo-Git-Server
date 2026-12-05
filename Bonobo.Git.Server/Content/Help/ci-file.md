@@ -52,7 +52,7 @@ YAML anchors (`&name`), aliases (`*name`) and merge keys (`<<:`) work, and so do
 
 | Keyword | |
 |---|---|
-| `script`, `before_script`, `after_script` | The commands.  `after_script` runs even when the job failed or was cancelled. |
+| `script`, `before_script`, `after_script` | The commands.  `after_script` runs even when the job failed or was canceled. |
 | `stage` | |
 | `tags` | Only runners with all of these tags take the job.  A job without tags goes to runners that take untagged jobs. |
 | `variables` | The job's own variables. |
@@ -91,7 +91,7 @@ Jobs get, in this order (a later one wins over an earlier one of the same name):
 
 1. The predefined variables, as in GitLab: `CI`, `CI_PROJECT_PATH`, `CI_PROJECT_NAME`, `CI_PROJECT_URL`, `CI_REPOSITORY_URL`, `CI_DEFAULT_BRANCH`, `CI_COMMIT_SHA`, `CI_COMMIT_SHORT_SHA`, `CI_COMMIT_REF_NAME`, `CI_COMMIT_REF_SLUG`, `CI_COMMIT_BRANCH` or `CI_COMMIT_TAG`, `CI_COMMIT_MESSAGE`, `CI_COMMIT_TITLE`, `CI_COMMIT_AUTHOR`, `CI_PIPELINE_ID`, `CI_PIPELINE_SOURCE`, `CI_JOB_ID`, `CI_JOB_NAME`, `CI_JOB_STAGE`, `CI_JOB_TOKEN`, `CI_RUNNER_TAGS`, `GITLAB_USER_LOGIN`, and others.  `CI_PROJECT_ID` is a number made from the repository.
 2. The file's variables: the top-level ones, then the job's.
-3. The **CI variables** of the repository's groups, from the top group down, then the repository's own.  They are set on the CI variables pages (the repository's Pipelines tab, and the group page), by the repository's administrators and the group's Owners.
+3. The **CI variables** of the repository's groups, from the top group down, then the repository's own.  They are set on the CI variables pages (the repository's Pipelines tab, and the group page), by the repository's Owners and the group's Owners.
 
 A CI variable can be **masked**: the runner hides its value in job logs (it must be at least 8 characters, on one line).  Masking doesn't stop someone who can push from reading the value in other ways.  A **file** variable is written to a file by the runner; the variable then holds the file's path.  Rules see the CI variables too.
 
@@ -112,4 +112,4 @@ Each running job gets a token (`CI_JOB_TOKEN`).  With it, git can fetch that rep
 - CI files larger than 1 MB aren't read; at most 150 included files, 100 levels of includes and nesting.
 - At most 200 copies of a job through `parallel`.
 - `retry` up to 2.
-- A cancelled job stops when the runner next reports to Bonobo.  While a job prints nothing, the runner reports only every 30 seconds, so stopping it can take that long.
+- A canceled job stops when the runner next reports to Bonobo.  While a job prints nothing, the runner reports only every 30 seconds, so stopping it can take that long.

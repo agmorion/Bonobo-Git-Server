@@ -20,6 +20,9 @@ namespace Bonobo.Git.Server.Data
         public DbSet<CiJob> CiJobs { get; set; }
         public DbSet<CiVariable> CiVariables { get; set; }
         public DbSet<CiArtifact> CiArtifacts { get; set; }
+        public DbSet<AccessToken> AccessTokens { get; set; }
+        public DbSet<AccessTokenResource> AccessTokenResources { get; set; }
+        public DbSet<CiRegistrationToken> CiRegistrationTokens { get; set; }
 
 
         static BonoboGitServerContext()
@@ -58,6 +61,9 @@ namespace Bonobo.Git.Server.Data
             modelBuilder.Configurations.Add(new CiJobMap());
             modelBuilder.Configurations.Add(new CiVariableMap());
             modelBuilder.Configurations.Add(new CiArtifactMap());
+            modelBuilder.Configurations.Add(new AccessTokenMap());
+            modelBuilder.Configurations.Add(new AccessTokenResourceMap());
+            modelBuilder.Configurations.Add(new CiRegistrationTokenMap());
         }
     }
 }

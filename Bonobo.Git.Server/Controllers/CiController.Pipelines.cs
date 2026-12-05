@@ -253,6 +253,7 @@ namespace Bonobo.Git.Server.Controllers
                 model.Runners = all;
                 model.Inherited = new List<CiRunner>();
             }
+            model.Registration = Ci.RegistrationToken(model.Scope, groupId, repositoryId);
             foreach (var runner in model.Runners.Concat(model.Inherited))
             {
                 model.BelongsTo[runner.Id] = BelongsTo(runner);
@@ -300,6 +301,30 @@ namespace Bonobo.Git.Server.Controllers
             var model = RunnersPage(repositoryId, groupId);
             model.Created = created;
             return View("Runners", model);
+        }
+
+        /// <summary>Makes (or replaces) the page's runner registration token and shows it once.</summary>
+        [HttpPost, ValidateAntiForgeryToken]
+        [WebAuthorize]
+        public ActionResult ResetRegistrationToken(Guid? repositoryId = null, Guid? groupId = null)
+        {
+            var page = RunnersPage(repositoryId, groupId);
+            if (page == null) return NotAllowed();
+            var created = Ci.ResetRegistrationToken(page.Scope, groupId, repositoryId, User.Id());
+            var model = RunnersPage(repositoryId, groupId);
+            model.NewRegistration = created;
+            return View("Runners", model);
+        }
+
+        /// <summary>Removes the page's runner registration token; runners registered with it stay.</summary>
+        [HttpPost, ValidateAntiForgeryToken]
+        [WebAuthorize]
+        public ActionResult RemoveRegistrationToken(Guid? repositoryId = null, Guid? groupId = null)
+        {
+            var page = RunnersPage(repositoryId, groupId);
+            if (page == null) return NotAllowed();
+            Ci.RemoveRegistrationToken(page.Scope, groupId, repositoryId);
+            return Redirect(Url.Action("Runners", new { repositoryId, groupId }) + "#registration");
         }
 
         [HttpPost, ValidateAntiForgeryToken]
@@ -396,6 +421,10 @@ namespace Bonobo.Git.Server.Controllers
         public string ServerUrl { get; set; }
         /// <summary>Set right after a runner was created: its token is shown this once.</summary>
         public CiNewRunner Created { get; set; }
+        /// <summary>The page's runner registration token (without its secret), or null.</summary>
+        public CiRegistrationToken Registration { get; set; }
+        /// <summary>Set right after a registration token was made: its secret is shown this once.</summary>
+        public CiNewRegistrationToken NewRegistration { get; set; }
     }
 }
 

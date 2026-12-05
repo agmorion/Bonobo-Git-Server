@@ -150,10 +150,12 @@
     <Compile Include="EdgeTests\GitClientTests.cs" />
     <Compile Include="EdgeTests\GroupPageTests.cs" />
     <Compile Include="EdgeTests\AppearanceTests.cs" />
+    <Compile Include="EdgeTests\AccessTokenTests.cs" />
     <Compile Include="EdgeTests\PageTests.cs" />
     <Compile Include="EdgeTests\ReviewFixTests.cs" />
     <Compile Include="MembershipTests\EFTests\EFCiDataTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFCiServiceTest.cs" />
+    <Compile Include="MembershipTests\EFTests\EFAccessTokenTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFUserPreferenceTest.cs" />
     <Compile Include="Unit\DataFolderTest.cs" />
     <Compile Include="Unit\DefaultBranchTest.cs" />

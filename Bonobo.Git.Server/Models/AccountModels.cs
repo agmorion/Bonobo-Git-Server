@@ -82,6 +82,7 @@ namespace Bonobo.Git.Server.Models
         [Required(ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Required")]
         [DataType(DataType.Password)]
         [Display(ResourceType = typeof(Resources), Name = "Account_Edit_NewPassword")]
+        [NotAccessToken]
         [StringLength(50, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_StringLength")]
         public string NewPassword { get; set; }
 
@@ -121,6 +122,7 @@ namespace Bonobo.Git.Server.Models
 
         [DataType(DataType.Password)]
         [Display(ResourceType = typeof(Resources), Name = "Account_Edit_NewPassword")]
+        [NotAccessToken]
         [StringLength(50, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_StringLength")]
         public string NewPassword { get; set; }
 
@@ -190,6 +192,7 @@ namespace Bonobo.Git.Server.Models
         [StringLength(50, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_StringLength")]
         [DataType(DataType.Password)]
         [Display(ResourceType = typeof(Resources), Name = "Account_Create_Password")]
+        [NotAccessToken]
         public string Password { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Validation_Required")]

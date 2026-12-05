@@ -255,6 +255,13 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             }
         }
 
+        /// <summary>Presses a key on whatever has the focus, as a keyboard does (e.g. "Escape", 27).</summary>
+        public void Press(string key, int keyCode)
+        {
+            Call("Input.dispatchKeyEvent", new { type = "rawKeyDown", key, code = key, windowsVirtualKeyCode = keyCode });
+            Call("Input.dispatchKeyEvent", new { type = "keyUp", key, code = key, windowsVirtualKeyCode = keyCode });
+        }
+
         public void SetChecked(string selector, bool value)
         {
             Run("var e = " + Find(selector) + "; if (e.checked !== " + Js(value) + ") { e.click(); }");

@@ -92,7 +92,7 @@ namespace Bonobo.Git.Server.Ci.Config
             { "release", "Bonobo has no releases" },
             { "resource_group", "jobs aren't limited to one at a time per resource group" },
             { "coverage", "coverage isn't shown" },
-            { "interruptible", "pipelines aren't cancelled automatically by newer ones" },
+            { "interruptible", "pipelines aren't canceled automatically by newer ones" },
             { "pages", "Bonobo has no Pages sites" },
             { "manual_confirmation", "manual jobs start without a confirmation message" },
             { "hooks", "runner hooks aren't passed on" },
@@ -533,7 +533,7 @@ namespace Bonobo.Git.Server.Ci.Config
                             Warn(map.KeyNode(key), "workflow: name is ignored: pipelines aren't named");
                             break;
                         case "auto_cancel":
-                            Warn(map.KeyNode(key), "workflow: auto_cancel is ignored: pipelines aren't cancelled automatically");
+                            Warn(map.KeyNode(key), "workflow: auto_cancel is ignored: pipelines aren't canceled automatically");
                             break;
                         default:
                             throw Error(map.KeyNode(key), "unknown workflow keyword " + key);
