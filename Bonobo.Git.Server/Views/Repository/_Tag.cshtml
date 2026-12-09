@@ -45,7 +45,7 @@
         @if (UserConfiguration.Current.IsCommitAuthorAvatarVisible)
         {
             <div>
-                <img src="@Model.AuthorAvatar" alt="@Model.Author" class="avatar" />
+                @Html.AuthorAvatar(Model.Author, Model.AuthorEmail, Model.AuthorAvatar, "commit avatar")
             </div>
         }
         <div>

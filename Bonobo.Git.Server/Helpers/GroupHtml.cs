@@ -73,7 +73,7 @@ namespace Bonobo.Git.Server.Helpers
             return role.HasValue ? GroupRoleNames.Display(role.Value) : "";
         }
 
-        private static int ColorIndex(string name)
+        internal static int ColorIndex(string name)
         {
             // A stable hash (string.GetHashCode differs between processes).
             unchecked

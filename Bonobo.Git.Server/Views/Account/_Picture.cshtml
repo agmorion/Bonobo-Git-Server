@@ -1,0 +1,38 @@
+@model Bonobo.Git.Server.Controllers.PictureModel
+@using Bonobo.Git.Server.Helpers
+@* A user's picture with Upload and Remove (docs/design/avatars.md): for the user, and for system administrators. *@
+@{
+    var hasPicture = DependencyResolver.Current.GetService<Bonobo.Git.Server.Data.IUserAvatarRepository>().Version(Model.Id).HasValue;
+}
+<section class="picture" id="picture">
+    <h2>@Resources.Avatar_Title</h2>
+    @if (TempData["AvatarSaved"] != null)
+    {
+        <div class="summary-success" id="picture-saved"><p>@TempData["AvatarSaved"]</p></div>
+    }
+    @if (TempData["AvatarError"] != null)
+    {
+        <p class="validation-summary-errors" id="picture-error">@TempData["AvatarError"]</p>
+    }
+    <div class="picture-row">
+        @Html.UserAvatar(Model.Id, Model.Name, "large")
+        <div class="picture-forms">
+            @using (Html.BeginForm("UploadAvatar", "Account", new { id = Model.Id }, FormMethod.Post, new { enctype = "multipart/form-data", @class = "pure-form" }))
+            {
+                @Html.AntiForgeryToken()
+                <label for="picture-file">@Resources.Avatar_Choose</label>
+                <input type="file" id="picture-file" name="picture" accept="@LogoImage.AcceptedFileTypes" required />
+                <button type="submit" class="pure-button pure-button-primary" id="upload-picture"><i class="fa fa-upload"></i> @Resources.Avatar_Upload</button>
+                <p class="hint">@Resources.Avatar_Hint</p>
+            }
+            @if (hasPicture)
+            {
+                using (Html.BeginForm("RemoveAvatar", "Account", new { id = Model.Id }, FormMethod.Post, new { @class = "pure-form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="pure-button" id="remove-picture"><i class="fa fa-trash"></i> @Resources.Avatar_Remove</button>
+                }
+            }
+        </div>
+    </div>
+</section>

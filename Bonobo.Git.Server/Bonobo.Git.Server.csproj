@@ -309,6 +309,7 @@
     <Compile Include="Security\DefaultPassword.cs" />
     <Compile Include="Data\CiData.cs" />
     <Compile Include="Data\AccessTokenData.cs" />
+    <Compile Include="Data\UserAvatarData.cs" />
     <Compile Include="Data\Update\SqlServer\AddCi.cs" />
     <Compile Include="Data\Update\SqlServer\AddCiVariableType.cs" />
     <Compile Include="Data\Update\Sqlite\AddCi.cs" />
@@ -316,9 +317,11 @@
     <Compile Include="Data\Update\SqlServer\AddUserPreference.cs" />
     <Compile Include="Data\Update\SqlServer\AddAppearanceSettings.cs" />
     <Compile Include="Data\Update\SqlServer\AddAccessTokens.cs" />
+    <Compile Include="Data\Update\SqlServer\AddUserAvatars.cs" />
     <Compile Include="Data\Update\Sqlite\AddUserPreference.cs" />
     <Compile Include="Data\Update\Sqlite\AddAppearanceSettings.cs" />
     <Compile Include="Data\Update\Sqlite\AddAccessTokens.cs" />
+    <Compile Include="Data\Update\Sqlite\AddUserAvatars.cs" />
     <Compile Include="Data\UserPreference.cs" />
     <Compile Include="Git\BatchMoveService.cs" />
     <Compile Include="Data\Update\GroupLabelConverter.cs" />
@@ -332,6 +335,8 @@
     <Compile Include="Models\GroupPageModels.cs" />
     <Compile Include="Configuration\GroupFeature.cs" />
     <Compile Include="Helpers\GroupHtml.cs" />
+    <Compile Include="Helpers\AboutInfo.cs" />
+    <Compile Include="Helpers\AvatarHtml.cs" />
     <Compile Include="Helpers\LogoImage.cs" />
     <Compile Include="Data\Update\SqlServer\AddRepositoryGroupLogo.cs" />
     <Compile Include="Data\Update\Sqlite\AddRepositoryGroupLogo.cs" />
@@ -436,8 +441,10 @@
     <Compile Include="Attributes\GitAuthorizeAttribute.cs" />
     <Compile Include="Configuration\ConfigurationEntry.cs" />
     <Compile Include="Configuration\UserConfiguration.cs" />
+    <Compile Include="Configuration\SupportedLanguages.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AccountController.Tokens.cs" />
+    <Compile Include="Controllers\AccountController.Avatar.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\RepositoryController.cs" />
     <Compile Include="Controllers\SettingsController.cs" />
@@ -553,9 +560,6 @@
     <Content Include="Views\Group\_GroupForm.cshtml" />
     <Content Include="Views\Group\_GroupTree.cshtml" />
     <Content Include="App_Data\Repositories\note.txt" />
-    <EmbeddedResource Include="App_GlobalResources\Resources.af-ZA.resx">
-      <LastGenOutput>Resources.af-ZA.designer.cs</LastGenOutput>
-    </EmbeddedResource>
     <Content Include="Content\components\font-awesome\css\font-awesome.min.css" />
     <Content Include="Content\components\font-awesome\fonts\fontawesome-webfont.eot" />
     <Content Include="Content\components\font-awesome\fonts\fontawesome-webfont.svg" />
@@ -648,6 +652,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\LogOn.cshtml" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
@@ -660,6 +665,7 @@
     <Content Include="Views\Account\Edit.cshtml" />
     <Content Include="Views\Account\Appearance.cshtml" />
     <Content Include="Views\Account\Tokens.cshtml" />
+    <Content Include="Views\Account\_Picture.cshtml" />
     <Content Include="Views\Settings\Index.cshtml" />
     <Content Include="Views\Team\Detail.cshtml" />
     <Content Include="Views\Repository\Edit.cshtml" />
@@ -684,6 +690,14 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="..\license.md">
+      <Link>Notices\license.md</Link>
+      <LogicalName>Bonobo.license.md</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.md">
+      <Link>Notices\THIRD-PARTY-NOTICES.md</Link>
+      <LogicalName>Bonobo.THIRD-PARTY-NOTICES.md</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="App_GlobalResources\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -694,6 +708,7 @@
     <EmbeddedResource Include="App_GlobalResources\Resources.es-ES.resx" />
     <EmbeddedResource Include="App_GlobalResources\Resources.da-DK.resx" />
     <EmbeddedResource Include="App_GlobalResources\Resources.fr-FR.resx" />
+    <EmbeddedResource Include="App_GlobalResources\Resources.it-IT.resx" />
     <EmbeddedResource Include="App_GlobalResources\Resources.ja-JP.resx" />
     <EmbeddedResource Include="App_GlobalResources\Resources.pl-PL.resx" />
     <EmbeddedResource Include="App_GlobalResources\Resources.pt-BR.resx" />

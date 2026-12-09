@@ -6,13 +6,46 @@
     ViewBag.Title = job.Name + " \u00B7 " + Resources.Ci_Pipeline + " #" + job.PipelineId;
     var active = !CiStatus.IsFinished(job.Status) && job.Status != CiStatus.Manual;
 }
-<h1>@job.Name @Html.Partial("_Status", job.Status)</h1>
-<p class="ci-pipeline-summary">
-    <a href="@Url.Action("Pipeline", "Ci", new { id = job.PipelineId })">@Resources.Ci_Pipeline #@job.PipelineId</a>
-    &middot; <a href="@Url.Action("Pipelines", "Ci", new { repository = Model.RepositoryPath })">@Model.RepositoryPath</a>
-    &middot; <i class="fa @(Model.Pipeline.IsTag ? "fa-tag" : "fa-code-fork")"></i> @Model.Pipeline.Ref
-    &middot; <code>@Model.Pipeline.Sha.Substring(0, 8)</code>
-</p>
+<div class="ci-header" id="ci-header">
+    <div class="ci-header-title">
+        <h1>@job.Name @Html.Partial("_Status", job.Status)</h1>
+        @if (Model.MayAct)
+        {
+            <div class="ci-header-actions">
+                @if (job.Status == CiStatus.Manual)
+                {
+                    using (Html.BeginForm("PlayJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-play"></i> @Resources.Ci_Play</button>
+                    }
+                }
+                @if (CiStatus.IsFinished(job.Status) && job.Status != CiStatus.Skipped && !job.Retried)
+                {
+                    using (Html.BeginForm("RetryJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="pure-button"><i class="fa fa-refresh"></i> @Resources.Ci_Retry</button>
+                    }
+                }
+                @if (job.Status == CiStatus.Running || job.Status == CiStatus.Pending)
+                {
+                    using (Html.BeginForm("CancelJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="pure-button"><i class="fa fa-ban"></i> @(job.CancelRequested ? Resources.Ci_Canceling : Resources.Ci_Cancel)</button>
+                    }
+                }
+            </div>
+        }
+    </div>
+    <p class="ci-pipeline-summary">
+        <a href="@Url.Action("Pipeline", "Ci", new { id = job.PipelineId })">@Resources.Ci_Pipeline #@job.PipelineId</a>
+        &middot; <a href="@Url.Action("Pipelines", "Ci", new { repository = Model.RepositoryPath })">@Model.RepositoryPath</a>
+        &middot; <i class="fa @(Model.Pipeline.IsTag ? "fa-tag" : "fa-code-fork")"></i> @Model.Pipeline.Ref
+        &middot; <code>@Model.Pipeline.Sha.Substring(0, 8)</code>
+    </p>
+</div>
 
 <dl class="ci-job-facts">
     <dt>@Resources.Ci_Stage</dt><dd>@job.Stage</dd>
@@ -43,7 +76,7 @@
     }
     @if (job.UserName != null)
     {
-        <dt>@Resources.Ci_StartedBy</dt><dd>@job.UserName</dd>
+        <dt>@Resources.Ci_StartedBy</dt><dd>@if (job.UserId.HasValue) {@Html.UserAvatar(job.UserId.Value, job.UserName, "tiny")} @job.UserName</dd>
     }
     @if (Model.Attempts.Count > 1)
     {
@@ -59,35 +92,6 @@
     }
 </dl>
 
-@if (Model.MayAct)
-{
-    <div class="ci-actions">
-        @if (job.Status == CiStatus.Manual)
-        {
-            using (Html.BeginForm("PlayJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
-            {
-                @Html.AntiForgeryToken()
-                <button type="submit" class="pure-button pure-button-primary"><i class="fa fa-play"></i> @Resources.Ci_Play</button>
-            }
-        }
-        @if (CiStatus.IsFinished(job.Status) && job.Status != CiStatus.Skipped && !job.Retried)
-        {
-            using (Html.BeginForm("RetryJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
-            {
-                @Html.AntiForgeryToken()
-                <button type="submit" class="pure-button"><i class="fa fa-refresh"></i> @Resources.Ci_Retry</button>
-            }
-        }
-        @if (job.Status == CiStatus.Running || job.Status == CiStatus.Pending)
-        {
-            using (Html.BeginForm("CancelJob", "Ci", new { id = job.Id }, FormMethod.Post, new { @class = "ci-inline" }))
-            {
-                @Html.AntiForgeryToken()
-                <button type="submit" class="pure-button"><i class="fa fa-ban"></i> @(job.CancelRequested ? Resources.Ci_Canceling : Resources.Ci_Cancel)</button>
-            }
-        }
-    </div>
-}
 @if (job.CancelRequested && job.Status == CiStatus.Running)
 {
     <p class="ci-canceling-note" id="canceling-note"><i class="fa fa-info-circle"></i> @Resources.Ci_CancelingNote</p>

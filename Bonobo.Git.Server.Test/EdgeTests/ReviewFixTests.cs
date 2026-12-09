@@ -1,4 +1,5 @@
 using System;
+using Bonobo.Git.Server.App_GlobalResources;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Bonobo.Git.Server.Test.EdgeTests
@@ -63,6 +64,41 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             Assert.AreEqual(new Uri(Site).Host, Browser.Eval<string>("location.hostname"));
             Go("Home/ChangeCulture?lang=xx-nonsense-1&returnUrl=" + Uri.EscapeDataString(new Uri(Site).AbsolutePath + "/Repository/Index"));
             AssertOnPage("Repository/Index");
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void BrowserAndSwitchLanguagesFindTheirTranslation()
+        {
+            // A browser asking for Austrian German gets German (before 7.4.0 it was cut to "de", which
+            // matched no translation, so it got English).
+            var origin = new Uri(Site).GetLeftPart(UriPartial.Authority);
+            var userAgent = Browser.Eval<string>("navigator.userAgent");
+            SignInAsAdmin();
+            Go("Settings");
+            var setting = Browser.Property<string>("#DefaultLanguage", "value");
+            ChangeSettings(() => Browser.Select("#DefaultLanguage", ""));
+            try
+            {
+                Browser.Call("Emulation.setUserAgentOverride", new { userAgent, acceptLanguage = "de-AT,de;q=0.9,en;q=0.5" });
+                Browser.ClearSiteData(origin);
+                Go("Home/LogOn");
+                StringAssert.Contains(Browser.Text("h1"), "Anmelden", "de-AT finds the German translation");
+            }
+            finally
+            {
+                Browser.Call("Emulation.setUserAgentOverride", new { userAgent, acceptLanguage = "en-US,en;q=0.9" });
+                Browser.ClearSiteData(origin);
+                SignInAsAdmin();
+                ChangeSettings(() => Browser.Select("#DefaultLanguage", setting));
+            }
+
+            // The language switch takes a language alone too.
+            SignInAsAdmin();
+            var back = Uri.EscapeDataString(new Uri(Site).AbsolutePath + "/Repository/Index");
+            Go("Home/ChangeCulture?lang=fr&returnUrl=" + back);
+            StringAssert.Contains(Browser.Eval<string>("document.documentElement.innerHTML"), "Déconnexion", "fr finds the French translation");
+            Go("Home/ChangeCulture?lang=en-US&returnUrl=" + back);
+            StringAssert.Contains(Browser.Eval<string>("document.documentElement.innerHTML"), Resources.Layout_LogOff);
         }
 
         [TestMethod, TestCategory(TC.IntegrationTest)]

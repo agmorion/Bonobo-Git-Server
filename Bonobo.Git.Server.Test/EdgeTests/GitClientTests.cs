@@ -439,21 +439,36 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             {
                 var name = Unique("audit");
                 var id = CreateRepository(name);
-                Go("Repository/Edit/" + id);
-                Assert.IsTrue(Browser.Exists("#AuditPushUser"), "Push auditing is off (IsPushAuditEnabled): deploy/test-edge.sh switches it on");
-                EditRepository(id, () => Browser.SetChecked("#AuditPushUser", true));
-
                 git.Clone(AdminUrl(name), "audited").ExpectSuccess();
-                git.Commit("a.txt", "1", "First");
-                git.Commit("b.txt", "2", "Second");
-                git.Push().ExpectSuccess();
-                git.Push("copy").ExpectSuccess();   // no new commits
-                git.Commit("c.txt", "3", "Third");
-                git.Push().ExpectSuccess();
+
+                // Settings > Allow push auditing off: the repository's Audit Pushes says so, and nothing is recorded.
+                WithSetting("PushAuditEnabled", false, () =>
+                {
+                    EditRepository(id, () =>
+                    {
+                        Assert.IsTrue(Browser.Exists("#audit-push-off"), "the Edit page says push auditing is off");
+                        Browser.SetChecked("#AuditPushUser", true);
+                    });
+                    git.Commit("o.txt", "0", "Unaudited");
+                    git.Push().ExpectSuccess();
+                });
+
+                // On: the next pushes are recorded, without a restart.
+                WithSetting("PushAuditEnabled", true, () =>
+                {
+                    Go("Repository/Edit/" + id);
+                    Assert.IsFalse(Browser.Exists("#audit-push-off"));
+                    git.Commit("a.txt", "1", "First");
+                    git.Commit("b.txt", "2", "Second");
+                    git.Push().ExpectSuccess();
+                    git.Push("copy").ExpectSuccess();   // no new commits
+                    git.Commit("c.txt", "3", "Third");
+                    git.Push().ExpectSuccess();
+                });
 
                 git.Run("fetch origin refs/notes/*:refs/notes/*").ExpectSuccess();
                 var log = git.Run("log --notes=pusher --format=%s:%N master").ExpectSuccess().StdOut;
-                CollectionAssert.AreEqual(new[] { "Third:admin", "Second:admin", "First:admin" },
+                CollectionAssert.AreEqual(new[] { "Third:admin", "Second:admin", "First:admin", "Unaudited:" },
                     log.Split('\n').Select(l => l.Trim()).Where(l => l != "").ToList());
                 Assert.AreEqual(3, git.Run("notes --ref=pusher list").ExpectSuccess().StdOut.Trim().Split('\n').Length);
                 git.Leave();

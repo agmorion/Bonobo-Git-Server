@@ -4,6 +4,23 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.4.0
+
+### Compatibility issues
+
+* Afrikaans (af-ZA) is no longer offered: it was never a real translation but a test file of accented English.  Installations set to it show English.
+* "Show commit author avatar" in Settings now shows users' own pictures (matched by email address) and initials for other authors.  Pictures from gravatar.com have a setting of their own, "Use gravatar.com for other commit authors"; installations that showed gravatar.com pictures keep them.
+
+### New features
+
+* Translations: all 15 languages now have every string of the pages, including groups, CI/CD, appearance, access tokens and pictures, and strings whose English changed were translated again.  These translations were made with AI assistance; corrections from native speakers are welcome (docs/design/translations.md lists the terms used).  Italian, which was in the code but never built, is now included.
+* Settings has a new first language choice, "Each visitor's browser language" (the default for new installations): the browser's language finds its translation (de, de-AT and de-DE all get German).  Before, the browser's language was never matched, and saving Settings fixed the language for everyone; installations that saved Settings keep their language until it is changed.  Settings offers only the languages that exist, by their own names.
+* About page (the footer, or the menu on your name): the installed version and the commit it was built from, the credits, the MIT license, and the third-party components with their licenses (THIRD-PARTY-NOTICES.md), including the bundled git (GPL-2.0) and where its source is.  System administrators also see the .NET runtime, the database and the data folder.
+* Push auditing is a setting: Settings has "Allow push auditing", which used to be `IsPushAuditEnabled` in `web.config` only.  Repositories still choose it with Audit Pushes on their Edit page, which is now always shown and says when auditing is switched off.  Installations that set `IsPushAuditEnabled` keep auditing; once Settings are saved, the Settings page decides.
+* User pictures: users can upload a picture on their profile (Picture section); system administrators can set or remove anyone's.  It is shown as a circle in the top bar, on profiles, in the Users list, among group and team members and a repository's users and Owners, next to commits and tags made with the user's email address, and next to who started a pipeline.  Users without a picture get their initials.  Pictures follow the rules of group icons: at most 1 MiB, scaled down to 192×192.
+* Job and pipeline pages keep their title, status, buttons (Play, Retry, Cancel) and the links back to the pipeline and the repository's pipelines at the top of the window while a long log scrolls.  The footer stays at the bottom of the window on every page (both scroll normally on narrow screens).
+* The footer links to version 7 on GitHub (its releases) as well as to the original project, now labelled "Original on GitHub".
+
 ## Version 7.3.0
 
 ### Compatibility issues

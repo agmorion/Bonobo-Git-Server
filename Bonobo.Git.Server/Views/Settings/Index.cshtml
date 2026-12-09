@@ -54,13 +54,15 @@
         </div>
         <div class="pure-control-group">
             @Html.LabelFor(m => m.DefaultLanguage)
-            @Html.DropDownListFor(m => m.DefaultLanguage, 
-                CultureInfo.GetCultures(CultureTypes.SpecificCultures).Select(
+            @* First: each visitor's browser language; then the translations, by their own names. *@
+            @Html.DropDownListFor(m => m.DefaultLanguage,
+                new[] { new SelectListItem { Text = Resources.Settings_Global_DefaultLanguage_Browser, Value = "", Selected = !SupportedLanguages.IsSupported(Model.DefaultLanguage) } }.Concat(
+                SupportedLanguages.All().Select(
                     cultureInfo => new SelectListItem() {
-                        Text = String.Format("{0} - {1}", cultureInfo.Name, cultureInfo.DisplayName),
+                        Text = String.Format("{0} - {1}", cultureInfo.NativeName, cultureInfo.Name),
                         Value = cultureInfo.Name,
-                        Selected = Model.DefaultLanguage == null ? "en-US" == cultureInfo.Name : Model.DefaultLanguage == cultureInfo.Name }
-                    ).OrderBy(i => i.Text))
+                        Selected = Model.DefaultLanguage == cultureInfo.Name }
+                    ).OrderBy(i => i.Text, StringComparer.Ordinal)))
             <i class="fa fa-info-circle" title="@Resources.Settings_Global_DefaultLanguage_Hint"></i>
         </div>
         <div class="pure-controls">
@@ -72,7 +74,9 @@
             }
             <label for="AllowPushToCreate" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowPushToCreate) @Model.GetType().GetDisplayValue("AllowPushToCreate") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowPushToCreate_Hint"></i></label>
             <label for="AllowAnonymousPush" class="pure-checkbox">@Html.CheckBoxFor(m => m.AllowAnonymousPush) @Model.GetType().GetDisplayValue("AllowAnonymousPush") <i class="fa fa-info-circle" title="@Resources.Settings_Global_AllowAnonymousPush_Hint"></i></label>
+            <label for="PushAuditEnabled" class="pure-checkbox">@Html.CheckBoxFor(m => m.PushAuditEnabled) @Model.GetType().GetDisplayValue("PushAuditEnabled") <i class="fa fa-info-circle" title="@Resources.Settings_Global_PushAuditEnabled_Hint"></i></label>
             <label for="IsCommitAuthorAvatarVisible" class="pure-checkbox">@Html.CheckBoxFor(m => m.IsCommitAuthorAvatarVisible) @Model.GetType().GetDisplayValue("IsCommitAuthorAvatarVisible") <i class="fa fa-info-circle" title="@Resources.Settings_Global_IsCommitAuthorAvatarVisible_Hint"></i></label>
+            <label for="UseGravatar" class="pure-checkbox">@Html.CheckBoxFor(m => m.UseGravatar) @Model.GetType().GetDisplayValue("UseGravatar") <i class="fa fa-info-circle" title="@Resources.Settings_Global_UseGravatar_Hint"></i></label>
         </div>
         <div class="pure-control-group">
             @Html.LabelFor(m => m.LinksRegex)

@@ -53,16 +53,9 @@ namespace Bonobo.Git.Server
 
                 if (culture == null)
                 {
-                    string langName = "en";
-
-                    if (HttpContext.Current.Request.UserLanguages != null &&
-                        HttpContext.Current.Request.UserLanguages.Length != 0 &&
-                        HttpContext.Current.Request.UserLanguages[0].Length > 2)
-                    {
-                        langName = HttpContext.Current.Request.UserLanguages[0].Substring(0, 2);
-                    }
-
-                    culture = new CultureInfo(langName);
+                    // The browser's preferred languages, matched to a translation (de-AT and de get
+                    // de-DE); English when none matches.
+                    culture = new CultureInfo(SupportedLanguages.Match(HttpContext.Current.Request.UserLanguages) ?? SupportedLanguages.Default);
                     Session["Culture"] = culture;
                 }
             }
@@ -195,6 +188,7 @@ namespace Bonobo.Git.Server
             container.RegisterType<IRepositoryPathResolver, RepositoryPathResolver>();
             // In both membership modes: preferences are keyed by user id, not stored with the users.
             container.RegisterType<IUserPreferenceRepository, EFUserPreferenceRepository>();
+            container.RegisterType<IUserAvatarRepository, EFUserAvatarRepository>();
             container.RegisterFactory<IGitRepositoryLocator>((ctr, type, name) => new ConfigurationBasedRepositoryLocator(UserConfiguration.Current.Repositories));
 
             container.RegisterInstance(
@@ -220,8 +214,8 @@ namespace Bonobo.Git.Server
         }
 
         /// <summary>
-        /// The receive-pack hooks run around git for every push: CI pipelines, and push auditing when
-        /// IsPushAuditEnabled is set.  With RecoveryDataPath set, the "after" hooks of pushes that were
+        /// The receive-pack hooks run around git for every push: CI pipelines, and push auditing (which checks
+        /// Settings > Allow push auditing itself, on each push).  With RecoveryDataPath set, the "after" hooks of pushes that were
         /// interrupted run later.  Each wrapper is built here explicitly: Unity registrations of the same
         /// interface replace each other, they don't wrap each other.
         /// </summary>
@@ -238,10 +232,7 @@ namespace Bonobo.Git.Server
             Func<IUnityContainer, TimeSpan, IHookReceivePack> hooks = (c, wait) =>
             {
                 IHookReceivePack hook = new NullReceivePackHook();
-                if (AppSettings.IsPushAuditEnabled)
-                {
-                    hook = new AuditPusherToGitNotes(hook, c.Resolve<IGitRepositoryLocator>(), c.Resolve<IRepositoryRepository>(), c.Resolve<IMembershipService>());
-                }
+                hook = new AuditPusherToGitNotes(hook, c.Resolve<IGitRepositoryLocator>(), c.Resolve<IRepositoryRepository>(), c.Resolve<IMembershipService>());
                 // Before CI (the wrappers call the inner hook first), so pipelines see the new default branch.
                 hook = new DefaultBranchHook(hook, c.Resolve<IRepositoryRepository>(), c.Resolve<IRepositoryPathResolver>());
                 hook = new Ci.CiPushHook(hook,c.Resolve<IRepositoryRepository>(), c.Resolve<IRepositoryPathResolver>(), c.Resolve<IMembershipService>(), c.Resolve<Ci.CiService>(),

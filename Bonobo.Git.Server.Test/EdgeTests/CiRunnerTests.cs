@@ -645,6 +645,66 @@ namespace Bonobo.Git.Server.Test.EdgeTests
         }
 
         [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void TheHeaderStaysInViewWhileTheLogScrolls()
+        {
+            using (var git = GitClient.Bundled())
+            {
+                var name = Unique("header");
+                var tag = "e2e-" + name;
+                var runner = CreateRunner(Unique("fake"), tag, untagged: false);
+                var id = PushCiFile(git, name, "long:\n  tags: [" + tag + "]\n  script: [x]\n");
+                var job = RequestJob(runner);
+                var token = (string)job["token"];
+                var jobId = (long)job["id"];
+
+                // While the pipeline runs, its page has Cancel in the header.
+                Go("Ci/Pipeline/" + id);
+                Assert.IsTrue(Browser.Exists("#ci-header form[action*=\"CancelPipeline\"] button"), "Cancel pipeline in the header");
+                Assert.IsTrue(Browser.Exists("#ci-header .ci-pipeline-summary a[href*=\"Ci/Pipelines?repository=\"]"));
+
+                var lines = new StringBuilder();
+                for (var i = 0; i < 300; i++) lines.Append("2026-12-08T09:00:00.000000Z 00O line " + i + "\n");
+                var log = Encoding.UTF8.GetBytes(lines.ToString());
+                Assert.AreEqual(202, Call("PATCH", "jobs/" + jobId + "/trace", jobToken: token, raw: log, contentRange: "0-" + (log.Length - 1)).Status);
+                Call("PUT", "jobs/" + jobId, new { token, state = "failed", exit_code = 1, failure_reason = "script_failure" }, token);
+
+                Go("Ci/Job/" + jobId);
+                Assert.IsTrue(Browser.Exists("#ci-header h1 .ci-status-failed"));
+                Assert.IsTrue(Browser.Exists("#ci-header form[action*=\"RetryJob\"] button"), "Retry in the header");
+                Assert.IsTrue(Browser.Exists("#ci-header a[href*=\"/Ci/Pipeline/" + id + "\"]"), "the pipeline link");
+                Assert.IsTrue(Browser.Exists("#ci-header a[href*=\"Ci/Pipelines?repository=\"]"), "the repository's pipelines");
+
+                // Scrolled to the end of the log, the header sits just below the top bar, the rest has gone.
+                Browser.Run("window.scrollTo(0, document.body.scrollHeight);");
+                Assert.IsTrue(Browser.Eval<bool>("window.scrollY > 1000"), "the page scrolled");
+                Assert.IsTrue(Browser.Eval<bool>(
+                    "Math.abs(document.getElementById('ci-header').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom) < 2"),
+                    "the header is right below the top bar");
+                Assert.IsTrue(Browser.Eval<bool>("document.querySelector('#ci-header form[action*=\"RetryJob\"] button').getBoundingClientRect().bottom > 0"), "Retry is in view");
+                Assert.IsTrue(Browser.Eval<bool>("document.querySelector('.ci-job-facts').getBoundingClientRect().bottom < 0"), "the facts scrolled away");
+
+                // Halfway down, the footer is at the bottom of the window (on every page, not only this one).
+                Browser.Run("window.scrollTo(0, document.body.scrollHeight / 2);");
+                Assert.IsTrue(Browser.Eval<bool>("Math.abs(document.querySelector('.footer').getBoundingClientRect().bottom - window.innerHeight) < 2"),
+                    "the footer stays at the bottom of the window");
+                StringAssert.EndsWith(Browser.Property<string>("#footer-version7", "href"), "/agmorion/Bonobo-Git-Server/releases", "the footer links to version 7");
+
+                // On a phone-sized screen the header scrolls with the page.
+                try
+                {
+                    Browser.SetViewport(420, 800);
+                    Go("Ci/Job/" + jobId);
+                    Browser.Run("window.scrollTo(0, document.body.scrollHeight);");
+                    Assert.IsTrue(Browser.Eval<bool>("document.getElementById('ci-header').getBoundingClientRect().bottom < 0"), "the header scrolled away");
+                }
+                finally
+                {
+                    Browser.SetViewport(1400, 1000);
+                }
+            }
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
         public void PipelinesNeedPullPermission()
         {
             using (var git = GitClient.Bundled())

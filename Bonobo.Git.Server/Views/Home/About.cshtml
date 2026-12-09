@@ -1,0 +1,43 @@
+﻿@using Bonobo.Git.Server.Helpers
+@{
+    ViewBag.Title = Resources.About_Title;
+    var commit = AboutInfo.Commit;
+    // The notices' relative link to license.md points at the license on this page.
+    Func<string, Bonobo.Git.Server.Helpers.MarkdownLinkTarget, string> link =
+        (path, target) => path.EndsWith("license.md", StringComparison.OrdinalIgnoreCase) ? "#license" : path;
+    Func<string, string> encode = HttpUtility.HtmlEncode;
+}
+
+<h1>@Resources.About_Title</h1>
+
+<div class="about">
+    <p class="about-version" id="about-version">
+        <strong>Bonobo Git Server @AboutInfo.Version</strong>
+        @if (commit != null)
+        {
+            <span class="ci-muted">(@string.Format(Resources.About_Commit, commit))</span>
+        }
+    </p>
+
+    <p id="about-created">@Html.Raw(string.Format(encode(Resources.About_Created),
+        "<a href=\"https://www.chodounsky.net\">Jakub Chodounsk&yacute;</a>",
+        "<a href=\"https://github.com/jakubgarfield/Bonobo-Git-Server\">jakubgarfield/Bonobo-Git-Server</a>"))</p>
+    <p id="about-version7">@Html.Raw(string.Format(encode(Resources.About_Version7),
+        "<a href=\"https://github.com/agmorion/Bonobo-Git-Server/tree/bonobo-plus\">agmorion/Bonobo-Git-Server</a>"))</p>
+
+    @if (User.IsInRole(Definitions.Roles.Administrator))
+    {
+        <h2 class="settings-section">@Resources.About_Server</h2>
+        <table class="pure-table about-server" id="about-server">
+            <tr><th>@Resources.About_Runtime</th><td>@AboutInfo.Runtime</td></tr>
+            <tr><th>@Resources.About_Database</th><td>@AboutInfo.Database</td></tr>
+            <tr><th>@Resources.Settings_Global_DataFolder</th><td><code>@Bonobo.Git.Server.Configuration.DataFolder.Chosen</code></td></tr>
+        </table>
+    }
+
+    <h2 class="settings-section" id="license">@Resources.About_License</h2>
+    <div class="markdown about-license">@Html.Raw(MarkdownRenderer.Render(AboutInfo.License, "", link))</div>
+
+    <h2 class="settings-section" id="third-party">@Resources.About_ThirdParty</h2>
+    <div class="markdown about-notices">@Html.Raw(MarkdownRenderer.Render(AboutInfo.NoticesBody, "", link))</div>
+</div>

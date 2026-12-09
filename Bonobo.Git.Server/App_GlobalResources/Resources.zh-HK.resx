@@ -157,7 +157,7 @@
     <value>取消</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>不能把你自己從管理群組中移除。</value>
+    <value>您不能取消自己的系統管理員角色。</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>確認密碼</value>
@@ -178,13 +178,13 @@
     <value>舊密碼不能為空白</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>舊密碼不正確</value>
+    <value>這不是您目前的密碼。</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>角色</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>管理成員可以瀏覽所有儲存庫，並可以對儲存庫、用戶及團隊進行任何操作。</value>
+    <value>系統管理員可以存取所有儲存庫和群組，並管理團隊、使用者和設定。</value>
   </data>
   <data name="Account_Edit_Submit" xml:space="preserve">
     <value>儲存</value>
@@ -213,9 +213,6 @@
   <data name="Home_About_Thanks" xml:space="preserve">
     <value>感謝你！</value>
   </data>
-  <data name="Home_About_Thanks_p" xml:space="preserve">
-    <value>Bonobo Git Server 使用了一些免費項目和開放原始碼的專案。感謝所有的作者和貢獻者，感謝他們的努力和付出。</value>
-  </data>
   <data name="Home_About_Title" xml:space="preserve">
     <value>關於</value>
   </data>
@@ -229,7 +226,7 @@
     <value>帳戶資訊</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>登入失敗，請更正錯誤並重試。</value>
+    <value>登入失敗，請檢查錯誤並重試。</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>登入</value>
@@ -316,10 +313,10 @@
     <value>根目錄</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>管理員擁有所有儲存庫的所有權限，可以對資料做出任何修改。</value>
+    <value>擁有者對儲存庫擁有完全控制權：除了拉取和推送，還可以變更其設定、使用者和團隊，或刪除它。儲存庫所在群組的維護者和擁有者擁有相同的權限。</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>如果允許匿名存取，則未登入的使用者可以檢出或複製儲存庫及其中繼資料。提交則需要在系統設定中特別允許匿名提交才可操作。</value>
+    <value>如果允許匿名存取，任何人無需登入即可檢視、拉取或複製該儲存庫。是否還能推送由「匿名推送」決定。</value>
   </data>
   <data name="Repository_Commits_Title" xml:space="preserve">
     <value>提交資訊</value>
@@ -379,7 +376,7 @@
     <value>建立儲存庫失敗，請檢查錯誤並重試。</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>同名的儲存庫已經存在</value>
+    <value>已存在同名的儲存庫。</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>儲存庫資訊</value>
@@ -400,7 +397,7 @@
     <value>已成功刪除儲存庫。</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>管理員</value>
+    <value>擁有者</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>匿名</value>
@@ -421,7 +418,7 @@
     <value>編輯</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>管理權限</value>
+    <value>擁有者</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>儲存庫網址</value>
@@ -448,7 +445,7 @@
     <value>返回</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>你不能將自己從管理群組中移除。</value>
+    <value>您不能把自己從擁有者中移除。</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>儲存庫更新失敗，請更正錯誤並重試。</value>
@@ -463,7 +460,7 @@
     <value>儲存庫資訊更新成功。</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>管理的儲存庫</value>
+    <value>您擁有的儲存庫</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>所有儲存庫</value>
@@ -535,7 +532,7 @@
     <value>指定的路徑不存在，請先建立該目錄或更改路徑。</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>系統沒有足夠權限寫入指定的路徑，請選擇不同的路徑。</value>
+    <value>Bonobo 無權使用此資料夾：它的應用程式集區需要此資料夾的「修改」權限。請授予該權限，或選擇其他資料夾。</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>返回</value>
@@ -544,7 +541,7 @@
     <value>團隊建立失敗，請更正錯誤並重試。</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>同名團隊已存在，操作尚未執行。</value>
+    <value>已存在同名的團隊。</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>儲存</value>
@@ -592,7 +589,7 @@
     <value>團隊更新失敗，請更正錯誤並重試</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>更新</value>
+    <value>儲存</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
     <value>編輯團隊</value>
@@ -622,16 +619,16 @@
     <value>重設</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>指定所有儲存庫資料的存放目錄</value>
+    <value>所有儲存庫都存放在此目錄中。  不是完整路徑的路徑位於資料資料夾中；以 ~ 開頭的路徑位於應用程式資料夾中。</value>
   </data>
   <data name="Validation_FileName" xml:space="preserve">
     <value>"{0}" 包含不能用於檔案路徑的字元。</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" 長度不得超過 {1} 字元。</value>
+    <value>"{0}" 最多 {1} 個字元。</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>帳戶名稱已被其他人使用。</value>
+    <value>已存在使用此使用者名稱的使用者。</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>帳戶資訊</value>
@@ -682,13 +679,13 @@
     <value>允許匿名註冊</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>如果沒有選取，將禁止匿名註冊並只有管理員可以新增用戶。</value>
+    <value>允許訪客自行建立帳號（右上角的「註冊」）。關閉後，只有系統管理員可以新增使用者。</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>允許使用者建立儲存庫</value>
+    <value>允許使用者建立頂層儲存庫</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>如果沒有選取，只有管理員可以建立儲存庫</value>
+    <value>關閉後，只有系統管理員可以在群組之外建立儲存庫。群組的維護者和擁有者一律可以在該群組中建立儲存庫。</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>返回</value>
@@ -706,7 +703,7 @@
     <value>語言</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>系統預設的語言</value>
+    <value>頁面的語言。「每位訪客的瀏覽器語言」使用每位訪客的瀏覽器所要求的語言；如果 Bonobo 沒有該語言的翻譯，則使用英語。</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>狀態</value>
@@ -730,7 +727,10 @@
     <value>官方主頁</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>Github</value>
+    <value>GitHub 上的原版</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>GitHub 上的第 7 版</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>複製</value>
@@ -751,7 +751,7 @@
     <value>網站頁尾信息</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>顯示在網站頁尾區域的文字</value>
+    <value>顯示在每個頁面底部的文字。</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>網站標誌圖片網址</value>
@@ -763,19 +763,19 @@
     <value>網站標題</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>這個 Git 網站的名稱</value>
+    <value>顯示在每個頁面頂端和瀏覽器分頁上的名稱。</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>沒有信息</value>
+    <value>（無提交訊息）</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
-    <value>推送審核</value>
+    <value>記錄推送者</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>記錄推送提交至伺服器的用戶</value>
+    <value>以 git 註記 (refs/notes/pusher) 記錄每個提交是由誰推送的。</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>"{0}" 只允許英文字母，數字，減號和底線</value>
+    <value>"{0}" 只能包含字母、數字、點 (.)、連字號 (-) 和底線 (_)，並且必須以字母、數字或底線結尾。</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>歷史</value>
@@ -787,7 +787,7 @@
     <value>頭像</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>顯示提交者頭像</value>
+    <value>顯示提交作者的大頭貼</value>
   </data>
   <data name="Repository_Blame_Title" xml:space="preserve">
     <value>議論</value>
@@ -807,7 +807,7 @@
     <value>Bonobo - 密碼重設要求</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>無法傳送電子郵件。請確認 SMTP 設定。</value>
+    <value>無法傳送電子郵件。請讓系統管理員檢查伺服器的郵件 (SMTP) 設定。</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>郵件已傳送</value>
@@ -825,7 +825,7 @@
     <value>帳戶名稱</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>找不到帳戶</value>
+    <value>沒有使用此使用者名稱的使用者。</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>忘記密碼？</value>
@@ -852,7 +852,7 @@
     <value>帳戶名稱</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>群組</value>
+    <value>標記</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
     <value>排序群組</value>
@@ -865,10 +865,10 @@
     <value>允許透過推送以建立新儲存庫</value>
   </data>
   <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
-    <value>如果選取，則管理員可以透過推送來建立新的儲存庫。</value>
+    <value>推送到不存在儲存庫的路徑時，會在那裡建立儲存庫以及路徑上缺少的群組，前提是推送者有權建立它們：在頂層，是可以建立頂層儲存庫（或群組）的使用者；在群組中，是該群組的維護者（新子群組則為擁有者）。推送者將成為儲存庫的擁有者。</value>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>標誌 (36x36 px)</value>
+    <value>標誌</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>刪除標誌</value>
@@ -877,15 +877,10 @@
     <value>鏈結規則運算式</value>
   </data>
   <data name="Settings_Global_LinksUrl" xml:space="preserve">
-    <value>鏈結網址</value>
+    <value>連結 URL</value>
   </data>
   <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
-    <value>這將使用 C# 內建程式庫來解析所提供的規則運算式。支援擷取群組。
-
-樣式 {0} 為整個規則運算式的相符文字。
-從 {1} 開始為後續的擷取群組。
-
-註：需使用 C# 的字串格式規則，例如 "{}" 需寫成 "{{}}"。</value>
+    <value>根據連結規則運算式（.NET 規則運算式）的每個相符項目產生的連結。{0} 是整個相符項目；{1}、{2} 等是其擷取群組。要在連結中使用 { 或 }，請寫成 {{ 或 }}。</value>
   </data>
   <data name="Account_Edit_Username" xml:space="preserve">
     <value>帳戶名稱</value>
@@ -894,7 +889,7 @@
     <value>跳到 "{0}"</value>
   </data>
   <data name="Repository_Needs_Administrator" xml:space="preserve">
-    <value>儲存庫需要至少一個管理員。</value>
+    <value>儲存庫至少需要一位擁有者。</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>複製</value>
@@ -924,7 +919,7 @@
     <value>匿名推送</value>
   </data>
   <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
-    <value>允許匿名使用者推送到此儲存庫。若選擇全域設定，則使用系統設定中設置的選項。</value>
+    <value>如果此儲存庫允許匿名存取，則允許匿名使用者推送到它。「全域」使用設定頁上的設定。</value>
   </data>
   <data name="Global" xml:space="preserve">
     <value>全域設定</value>
@@ -952,5 +947,1415 @@
   </data>
   <data name="Repository_Create_Back" xml:space="preserve">
     <value>返回</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>預設分支</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>儲存庫瀏覽器和新複製最先使用的分支。  推送到預設分支尚不存在的儲存庫時，會把推送的某個分支設為預設分支（若推送了 main 或 master 則用它們，否則用第一個）。</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>預設分支未變更：該分支（已）不存在，或儲存庫正忙。  請重試。</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>資料資料夾</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>此安裝保存資料庫、設定、儲存庫、記錄和 CI 檔案的位置：web.config 設定 DataFolder。  資料位於其 bonobo-data 子資料夾中；空白表示照原樣使用 App_Data。  請在伺服器上使用 Move-BonoboData.ps1 移動它 (deploy/INSTALL.md)。</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>目前：{0}</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>網站 CSS URL</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>網站使用的 CSS 檔案的 URL。  支援網站相對路徑 (~)。</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>群組</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>新增群組</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>還沒有您能看到的群組。</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>新增群組</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>新增子群組</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>群組已建立。</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>編輯群組</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>群組已儲存。</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>群組已刪除。</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>只能刪除空的群組。請先移動或刪除其子群組和儲存庫。</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>子群組和儲存庫</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>此群組沒有您能看到的子群組或儲存庫。</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>新增儲存庫</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>新增子群組</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>成員</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>上層群組的成員在這裡也擁有他們的角色。</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>建立群組</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>無法儲存群組。</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>路徑</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>移除圖示</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>群組中所有內容的 git URL 和資料夾名稱的一部分。可使用字母、數字、'_'、'-' 和 '.'；必須以字母、數字或 '_' 結尾，且不能以 '.git' 結尾。</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>只能使用字母、數字、'_'、'-' 和 '.'。路徑必須以字母、數字或 '_' 結尾，且不能以 '.git' 結尾。</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>此處已存在使用該路徑的群組或儲存庫。</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>群組最多可巢狀 20 層。</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>該群組已不存在。</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>成員</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>報告者可以拉取，開發者還可以推送，維護者還可以建立儲存庫並對其擁有擁有者的權限，擁有者還可以管理群組、其成員和子群組。角色適用於此群組下的所有子群組和儲存庫。</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>團隊</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>沒有使用者在此群組本身中擁有角色。</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>沒有團隊在此群組本身中擁有角色。</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>新增到群組</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>新增到群組</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>變更</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>成員已儲存。</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>該使用者或團隊已不存在。</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>頂層群組至少需要一位擁有者。請先將其他人設為擁有者。</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>來自上層群組</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>繼承自</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>報告者</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>開發者</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>維護者</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>擁有者</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>群組</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>（無群組）</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>儲存庫的 git URL 以群組的路徑開頭。您可以選擇您是維護者或擁有者的群組。</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>顯示或隱藏內容</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>全部展開</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>全部摺疊</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>您能看到的子群組和儲存庫</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>儲存庫</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG、JPG、GIF、BMP、TIFF 或 ICO，最大 1 MiB。較大的圖片會縮小到 192x192 像素以內。</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>圖片大於 1 MiB。</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>該檔案不是支援的圖片。請使用 PNG、JPG、GIF、BMP、TIFF 或 ICO。</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>允許使用者建立頂層群組</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>建立頂層群組的使用者將成為其擁有者。系統管理員一律可以建立群組。</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>移動儲存庫</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>移動到</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>儲存庫已移動。其舊的 git URL 會重新導向到新的 URL。</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>移動會變更儲存庫的 git URL。現有複製仍可使用：git 會從舊 URL 重新導向並顯示警告，方便時可用 'git remote set-url' 更新遠端。</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>沒有可以移動到的位置。您需要在目標位置擁有維護者角色（群組則需要擁有者）。</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>名稱包含無效字元。</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>目標位置已存在同名的儲存庫或群組。</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>群組不能移動到其自身或其子群組中。</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>儲存庫資料夾中已存在同名的資料夾。請先刪除或重新命名它。</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>無法移動該資料夾。  其中的檔案可能正在使用（請稍後重試），或者 Bonobo 無權變更它（其應用程式集區需要儲存庫資料夾的「修改」權限）。  沒有進行任何變更。</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>該儲存庫或群組已不存在。</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>舊路徑</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>此儲存庫過去使用過的 git URL。它們會重新導向到這裡，因此現有複製仍可使用。</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>仍在使用此 URL 的複製將無法再使用。</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>移動群組</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>（頂層）</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>移動群組會變更其中所有內容的 git URL。現有複製仍可使用：git 會從舊 URL 重新導向。您需要在新的上層群組中擁有擁有者角色。</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>群組已移動。舊的 git URL 會重新導向到新的 URL。</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>變更路徑會變更此群組中所有內容的 git URL。現有複製仍可使用：git 會從舊 URL 重新導向。</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>產生的資料夾路徑對 Windows 來說太長。請使用較短的名稱或路徑，或減少群組巢狀。</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>此群組的成員</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>沒有使用者或團隊在此群組本身中擁有角色。</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>新增成員</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>選擇現有的使用者或團隊，以及其在此群組中的角色。  新團隊在「團隊」頁面上建立。</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>團隊</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>沒有其他可新增的使用者。</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>沒有其他可新增的團隊。</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>這些角色來自上層群組，在這裡同樣適用。  請在它們所來自的群組中變更。</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>角色：</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>未選擇任何內容。</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>目標群組不存在，或者您無法看到它。</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>您無權移動此項目。</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>您無權把儲存庫放在那裡（需要是該群組的維護者，頂層則需要建立儲存庫的權限）。</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>您無權把群組放在那裡（需要是該群組的擁有者，頂層則需要建立頂層群組的權限）。</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>另一個選取的項目同名，兩者會落到同一位置。</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>選取的所有內容都已在那裡。</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>選取 {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>已選取 {0} 項</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>移動選取項目...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>清除選取</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>要移動儲存庫和群組，請用核取方塊（或 Ctrl+按一下和 Shift+按一下）選取它們，然後拖曳到某個群組上，或使用「移動選取項目」。</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>移動選取的項目</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>移動到</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>沒有可以移動這些項目的位置。</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>移動到 {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>git URL 會依顯示的方式變更。  舊 URL 仍可使用：git 會重新導向到新的 URL。</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>舊 URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>新 URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>內含 {0} 個儲存庫</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>這些選取的項目位於選取的群組中，會隨它一起移動：</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>這些選取的項目已在那裡，保持不變：</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>由於以下問題，無法移動任何內容：</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>正在移動...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>已移動 {1} 項中的 {0} 項。</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>以下項目無法移動：</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>拖放到此處以移動到頂層</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>發生錯誤。  請重新載入頁面查看已移動的內容。</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>群組</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>內含 1 個儲存庫</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>已移動 {0} 項。</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>已移動 1 項。</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>沒有移動任何內容</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>以下項目已移動：</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>無法建立 {0}：這是一個已移動或重新命名的儲存庫的舊位址，對它的 git 要求仍會被送到那裡。要將此位址用於新儲存庫，請讓有權移動該儲存庫的人（其群組的擁有者或系統管理員）在該儲存庫的頁面上從其舊路徑中移除 {0}。或者推送到其他位址。</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>顯示或隱藏選單</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>帳號</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>個人資料</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>主選單</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>色彩主題</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>與作業系統相同</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>「與作業系統相同」會跟隨您所用電腦或手機的淺色或深色模式，並隨之變化。  您的選擇會儲存在帳號中，因此在任何地方登入都適用。</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>儲存外觀</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>您的外觀設定已儲存。</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} 是一個已移動或重新命名的儲存庫的舊位址，對它的 git 要求仍會被送到那裡。請選擇其他名稱或群組，或者先讓有權移動該儲存庫的人（其群組的擁有者或系統管理員）從其舊路徑中移除 {0}。</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} 是 {1} 的舊位址，對它的 git 要求會被送到那裡。在此處建立儲存庫會移除該重新導向：仍使用舊位址的複製將改為存取新儲存庫。若要繼續，請勾選下面的核取方塊並再次建立。</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>接管此舊位址（移除其重新導向）</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>變更預設密碼</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>此帳號仍在使用安裝時的密碼 (admin)，任何人都能猜到。請在使用網站前選擇新密碼。</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>變更密碼</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>請選擇不同於預設密碼的密碼。</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>admin 帳號仍在使用預設密碼。請登入 Bonobo 網站變更密碼後重試。</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>驗證 CI 檔案</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>驗證 CI 檔案</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>檢查 .bonobo-ci.yml 或 .gitlab-ci.yml 檔案，並查看它會為分支或標籤建立的管線，無需推送任何內容。Bonobo 從不執行檔案中的任何內容；只有 Runner 會執行。</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>儲存庫</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>（無：只檢查貼上的文字）</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>分支或標籤</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>這是一個標籤</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>CI 檔案</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>留空以檢查該分支或標籤上已提交的檔案。貼上的檔案會依已提交在那裡的方式檢查，因此「include: local」會從該分支或標籤讀取其他檔案。</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>驗證</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>檔案有效。</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>檔案有錯誤</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>會建立管線，但會立即失敗</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>不會建立管線：{0}。</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>{0} {1} 的管線</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>分支</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>標籤</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>檢視已變更檔案的規則 (changes:) 視為相符，與 GitLab 對新分支的處理相同。</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>已從 {1} 的提交 {2} 檢查 {0}。</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>已將貼上的檔案當作 {0} 檢查。</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>讀取的檔案</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} 在 {1} 上沒有 .bonobo-ci.yml 或 .gitlab-ci.yml。</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} 沒有名為 {1} 的分支或標籤。</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>找不到儲存庫。</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>儲存庫是空的。</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>請選擇儲存庫或貼上 CI 檔案。</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>允許失敗</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>立即開始 (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>指令碼</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>前置指令碼</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>後置指令碼</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>變數</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Runner 標籤</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>無（任何接受無標籤作業的 Runner）</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>相依</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>產物來自</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>產物</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>逾時</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>映像檔</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>定義於</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}，第 {1} 行</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{1} 個階段中有 {0} 個作業。</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>檔案大於 1 MB。</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>管線</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>管線</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>還沒有管線。推送一個其提交包含 .bonobo-ci.yml 或 .gitlab-ci.yml 檔案的分支或標籤即可啟動管線。</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>管線</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>啟動者</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>建立時間</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>持續時間</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>取消管線</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>嘗試次數</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>啟動</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>正在取消...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>階段</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>之後已移除</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>開始時間</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>（等待範圍和標籤與此作業相符的 Runner）</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>結束代碼</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>失敗原因</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>記錄</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>純文字</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>還沒有記錄。</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>已建立</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>執行中</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>已通過</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>已失敗</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>已略過</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>手動</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>這些執行個體 Runner 接受所有儲存庫的作業。Runner 是另一台電腦上的 gitlab-runner 程式，使用在此建立的權杖註冊；Bonobo 本身從不執行 CI 檔案中的任何內容。</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>任何能推送到儲存庫的人都可以修改其 CI 檔案，從而在接受其作業的 Runner 上執行任意命令。請只在您願意託付給所有擁有推送權限者的電腦和帳號上執行 Runner。</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>已建立 Runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>它的權杖只在此時顯示，請用它註冊 Runner：</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>在 Windows (PowerShell 7) 上，在 Runner 的資料夾中：</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>在 Linux 上，以執行 Runner 的帳號：</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>如果 Runner 所在電腦不信任此伺服器的憑證，請加上 --tls-ca-file 並指定簽發該憑證的機構的憑證。</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>還沒有 Runner。</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>最後連絡</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>版本和電腦</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>已暫停</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>（以及無標籤的作業）</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>從未</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>暫停</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>刪除此 Runner？它的權杖會立即失效；它執行過的作業保留其記錄。</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>新增 Runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>作業最長時間（分鐘）</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>也執行無標籤的作業</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>建立 Runner</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>正在取消。Runner 會在下次向 Bonobo 回報時停止作業。作業沒有輸出時，Runner 每 30 秒才回報一次，因此停止可能需要這麼久。</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>記錄很長，因此這裡只顯示最後一部分。純文字記錄包含全部內容。</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>最新管線</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>{0} 的 Runner</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>執行個體 Runner 接受所有儲存庫的作業。群組和儲存庫的 Runner 也列在這裡，並註明其所屬。</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>這些 Runner 接受此群組及其子群組中儲存庫的作業。</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>這些 Runner 只接受此儲存庫的作業。</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>Runner 是另一台電腦上的 gitlab-runner 程式，使用在此建立的權杖註冊；Bonobo 本身從不執行 CI 檔案中的任何內容。</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>所屬</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>執行個體</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>群組 {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>儲存庫 {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>也在此處接受作業</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>執行個體 Runner 以及其所屬群組的 Runner 也會接受它的作業。它們在各自的頁面上管理。</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>執行管線</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>關閉後，推送不會啟動管線，Runner 不會取得作業，儲存庫頁面也不顯示管線。管線和 Runner 會保留，系統管理員仍能看到 CI/CD 頁面。</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD 已在 web.config 中關閉 (CiEnabled)，它優先於此設定。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>最長作業（分鐘）</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>作業最多可執行這麼久，這也是 CI 檔案未設定逾時的作業的逾時時間。Runner 本身的限制可能使其更短。適用於變更後啟動的管線。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>介於 1 到 10080 分鐘（一週）之間。</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>變數名稱只能包含字母、數字和 _（最多 255 個字元）。</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>該變數已不存在。</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>這裡已有名為 {0} 的變數。</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>請輸入值。</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>已儲存的值無法用此伺服器的 CI 金鑰讀取，因此無法保留。請輸入新值。</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>遮罩的值必須至少 8 個字元，以便 Runner 能在記錄中找到它。</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>遮罩的值必須是單行。</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>無法讀取 CI 變數 {0}：{1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>CI 變數</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>{0} 的 CI 變數</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>此儲存庫的作業會在其群組的變數之後取得這些變數（此處設定的名稱優先）。</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>此群組及其子群組中儲存庫的作業會取得這些變數。子群組或儲存庫中的同名變數優先。</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>值以加密方式儲存。但能推送的人仍可透過修改 CI 檔案讀取它們，包括遮罩的值：遮罩只是在作業記錄中隱藏值。</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>變數 {0} 已儲存。</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>這裡還沒有變數。</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>選項</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>無法用此伺服器的 CI 金鑰讀取</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>隱藏</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>遮罩</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>變更</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>刪除變數 {0}？</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>來自上層群組</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>這裡的作業也會取得這些變數，除非此處設定了同名變數。它們在各自群組的頁面上變更。</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>新增變數</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>變更變數</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>留空以保留已儲存的值。</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>遮罩：Runner 在作業記錄中隱藏該值（至少 8 個字元，單行）</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>檔案：Runner 把值寫入一個檔案，變數中保存該檔案的路徑</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>改為新增變數</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>CI 變數金鑰</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>CI 變數的值以儲存在此伺服器上的金鑰加密（資料資料夾中的 CI\ci-variables.key，由 Windows 為此電腦保護）。要把 Bonobo 移轉到其他伺服器，請在此匯出金鑰、移動資料，然後在新伺服器上匯入金鑰。沒有金鑰就無法讀取變數。</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>還沒有金鑰：儲存第一個 CI 變數時會建立它。</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>金鑰可以讀取全部 {0} 個已儲存的變數。</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>已儲存的 {1} 個變數中有 {0} 個無法用此金鑰讀取。請匯入它們來源伺服器的金鑰，或重新設定它們。</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>這不是您的密碼。</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>該檔案不是匯出的 CI 變數金鑰。</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>此金鑰無法讀取已儲存變數中的 {0} 個，因此未匯入。</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>金鑰已匯入。</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>匯出金鑰</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>以小檔案的形式下載金鑰。請妥善保密：有了它，任何擁有資料庫副本的人都能讀取所有 CI 變數。匯出會被記錄。</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>匯出</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>匯入金鑰</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>安裝從其他伺服器匯出的金鑰。如果它無法讀取此處已儲存的變數，則會被拒絕。</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>匯入</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>金鑰檔案</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>您的密碼</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>產物</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} 個檔案</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>保留到刪除為止 (expire_in: never)。</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>已保留：這些是 {0} 最新的成功管線的產物。</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>{0} 後刪除，除非屆時它仍是其分支最新的成功管線。</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>還有 {0} 個（下載封存檔以查看）。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>最大產物（MB）</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>作業可以上傳的最大產物封存檔；更大的會被拒絕，Runner 會在作業記錄中說明。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>介於 1 到 2047 MB 之間。</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>保留產物（天）</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>作業未指定時產物的保留時間 (artifacts: expire_in)。每個分支最新的成功管線會更長時間地保留其產物，直到被更新的管線取代。</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>介於 1 到 3650 天之間。</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>CI 檔案</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>CI 檔案可以包含什麼</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>無法開啟此伺服器的 CI 變數金鑰，因此無法儲存值。系統管理員可以在「設定 &gt; CI 變數金鑰」中匯入金鑰。</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>無法匯出金鑰：{0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>頁面文字大小</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>選單、清單和頁面：除程式碼外的所有內容。</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>程式碼文字大小</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>檔案內容、變更、blame、CI 作業記錄和 CI 檔案編輯器。</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>定位字元寬度</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>{0} 個空格</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>在用定位字元縮排的檔案中，定位字元顯示的寬度。</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>在檔案檢視中自動換行（而不是橫向捲動）</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>預覽</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>最小</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>較大</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>行號跟隨檔案的行；按一下行號可連結到該行。</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>這一行以定位字元開頭</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>一個長行，用來試試換行：</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>存取權杖</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>個人存取權杖是透過 HTTPS 使用 git 的密碼，它能做的比您自己的密碼少：只能做其範圍允許的事，只能在您選擇的群組或儲存庫中，並且只到到期為止。請將它用於指令碼、建置電腦和其他電腦。它從不登入這些頁面，也永遠不能做比您更多的事。</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>此伺服器已關閉個人存取權杖：現有權杖無法使用，也不能建立新權杖。</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>您的新權杖「{0}」</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>請立即複製：它只顯示這一次。Bonobo 只保存它的指紋。</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>當 git 要求輸入密碼時，把它當作密碼使用（使用者名稱可以任意），例如：</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>在 Windows 上，git 的認證管理員會像記住密碼一樣記住它。不要把權杖本身放進 URL：git 會把它儲存在儲存庫的 .git/config 中。</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>沒有存取權杖。</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>範圍</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>可存取</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>建立時間</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>到期時間</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>最後使用</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>我的所有儲存庫</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>選定的群組（含子群組）</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>選定的儲存庫</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>按住 Ctrl 可選擇多個。群組和儲存庫依其識別碼記住，因此移動或重新命名它們不會改變權杖可存取的內容。</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0}（及其下層）</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>無：選定的群組或儲存庫已被刪除</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>已到期</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>剩餘 {0} 天</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>撤銷</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>全部撤銷</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>變更密碼不會撤銷權杖。</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>新增存取權杖</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>權杖在當天結束時 (UTC) 到期；最多 {0} 天之後。</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>複製、擷取和拉取</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>推送（包含讀取）</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>在權杖可存取的範圍內，透過推送到新路徑建立儲存庫（包含寫入）</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>建立權杖</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>返回您的個人資料</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>返回使用者</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>限於選定儲存庫和操作、並會到期的 git 密碼。</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>管理存取權杖</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>請為權杖取一個不超過 {0} 個字元的名稱。</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>請至少選擇一個範圍。</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>請選擇從今天起最多 {0} 天之後的到期日期。</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>請至少選擇一個群組。</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>請至少選擇一個儲存庫。</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>密碼不能以 bnpat_ 開頭（存取權杖以此開頭）。</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>所用的存取權杖在此不允許這樣做：它需要 {0} 範圍，並且必須能存取此儲存庫。</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>所用的存取權杖無法建立儲存庫：它需要 create_repository 範圍。</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>所用的存取權杖無法在此路徑建立儲存庫：它只能在其可存取的群組內建立，而且您需要在那裡擁有建立權限。</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>註冊權杖</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>用於自行註冊的 Runner (gitlab-runner register --registration-token)，例如舊版本的 gitlab-runner。用它註冊的 Runner 會在此處建立，就像您用下面的表單建立一樣。</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>新的註冊權杖</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>用它註冊 Runner，例如：</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>註冊權杖建立於 {0}。它只在當時顯示過；如果再次需要，請建立新的（舊的將失效）。</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>沒有註冊權杖：Runner 無法在此自行註冊。</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>建立註冊權杖</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>建立新的註冊權杖</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>移除註冊權杖</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>使用者可以使用個人存取權杖</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>關閉：權杖對 git 失效，也不能建立新權杖；權杖會保留，重新開啟後可以再次使用。</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>權杖最長有效期（天）</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>新的個人存取權杖最晚可以在多久之後到期。  已建立的權杖保留其日期。</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>介於 1 到 3650 天之間。</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>您的帳號</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>存取權杖</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>若要保留目前的密碼，請將密碼欄位留空。</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>已包含在 {0} 中</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>用於匿名推送設為「全域」的儲存庫：如果它們允許匿名存取，匿名使用者就可以推送到它們。</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>在每個提交的作者旁顯示大頭貼：使用該電子郵件地址的使用者的大頭貼，或其姓名縮寫。</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>前往變更</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>系統管理員</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>大頭貼</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>選擇大頭貼</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>上傳大頭貼</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>移除大頭貼</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG、JPG、GIF、BMP、TIFF 或 ICO，最大 1 MiB；較大的圖片會縮小。大頭貼以圓形顯示在名稱旁，以及使用相同電子郵件地址的提交旁。沒有大頭貼時顯示姓名縮寫。</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>請先選擇圖片檔案。</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>大頭貼已儲存。</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>大頭貼已移除。</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>為其他提交作者使用 gravatar.com</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>用於不是有大頭貼的使用者的提交作者。每位訪客的瀏覽器會根據作者電子郵件地址的雜湊向 gravatar.com 要求大頭貼。關閉時顯示其姓名縮寫。</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>每位訪客的瀏覽器語言</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>允許記錄推送者</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>開啟了「記錄推送者」的儲存庫 (在其編輯頁面中設定) 會以 git 註記 (refs/notes/pusher) 記錄每個新提交是由誰推送的。可用 git fetch origin refs/notes/*:refs/notes/* 和 git log --notes=pusher 查看。</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>記錄推送者已在設定中關閉，因此不會記錄任何內容。</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>關於 Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>建置自提交 {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server 由 {0} 與原專案 {1} 的貢獻者建立，並以 MIT 授權條款發布。Bonobo 本身的全部功勞歸於他們。</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>版本 7 在 Bonobo 6.5 的基礎上增加了群組、透過 GitLab Runner 的 CI/CD、存取權杖、使用者圖片等功能。它由 Anthropic 的 AI 助理 Claude（使用 Claude Code）與 Jesse Beach 共同開發，發布於 {0}。它不是原專案的正式版本。</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>本伺服器</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET 執行階段</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>資料庫</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>授權條款</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>第三方元件</value>
   </data>
 </root>

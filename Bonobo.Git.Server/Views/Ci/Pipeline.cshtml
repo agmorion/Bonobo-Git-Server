@@ -9,25 +9,30 @@
     var stages = current.GroupBy(j => j.StageIndex).OrderBy(g => g.Key).ToList();
     var active = !CiStatus.IsFinished(p.Status) && p.Status != CiStatus.Manual;
 }
-<h1>@Resources.Ci_Pipeline #@p.Id @Html.Partial("_Status", p.Status)</h1>
-<p class="ci-pipeline-summary">
-    <a href="@Url.Action("Pipelines", "Ci", new { repository = Model.RepositoryPath })">@Model.RepositoryPath</a>
-    &middot; <i class="fa @(p.IsTag ? "fa-tag" : "fa-code-fork")"></i> @p.Ref
-    &middot; <code>@p.Sha.Substring(0, 8)</code> @CiFormat.Title(p.CommitMessage)
-    @if (p.UserName != null) {<text> &middot; @Resources.Ci_StartedBy: @p.UserName</text>}
-    &middot; @CiFormat.Time(p.Created)
-    @if (p.Started.HasValue) {<text> &middot; @Resources.Ci_Duration: @CiFormat.Duration(p.Started, p.Finished)</text>}
-    @if (p.CiFile != null) {<text> &middot; @p.CiFile</text>}
-</p>
-
-@if (Model.MayAct && active)
-{
-    using (Html.BeginForm("CancelPipeline", "Ci", new { id = p.Id }, FormMethod.Post, new { @class = "ci-actions" }))
-    {
-        @Html.AntiForgeryToken()
-        <button type="submit" class="pure-button"><i class="fa fa-ban"></i> @Resources.Ci_CancelPipeline</button>
-    }
-}
+<div class="ci-header" id="ci-header">
+    <div class="ci-header-title">
+        <h1>@Resources.Ci_Pipeline #@p.Id @Html.Partial("_Status", p.Status)</h1>
+        @if (Model.MayAct && active)
+        {
+            <div class="ci-header-actions">
+                @using (Html.BeginForm("CancelPipeline", "Ci", new { id = p.Id }, FormMethod.Post, new { @class = "ci-inline" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="pure-button"><i class="fa fa-ban"></i> @Resources.Ci_CancelPipeline</button>
+                }
+            </div>
+        }
+    </div>
+    <p class="ci-pipeline-summary">
+        <a href="@Url.Action("Pipelines", "Ci", new { repository = Model.RepositoryPath })">@Model.RepositoryPath</a>
+        &middot; <i class="fa @(p.IsTag ? "fa-tag" : "fa-code-fork")"></i> @p.Ref
+        &middot; <code>@p.Sha.Substring(0, 8)</code> @CiFormat.Title(p.CommitMessage)
+        @if (p.UserName != null) {<text> &middot; @Resources.Ci_StartedBy: @if (p.UserId.HasValue) {@Html.UserAvatar(p.UserId.Value, p.UserName, "tiny")} @p.UserName</text>}
+        &middot; @CiFormat.Time(p.Created)
+        @if (p.Started.HasValue) {<text> &middot; @Resources.Ci_Duration: @CiFormat.Duration(p.Started, p.Finished)</text>}
+        @if (p.CiFile != null) {<text> &middot; @p.CiFile</text>}
+    </p>
+</div>
 
 @if (p.Error != null)
 {

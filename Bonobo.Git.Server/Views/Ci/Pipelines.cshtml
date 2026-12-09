@@ -40,7 +40,7 @@ else
                     @if (Model.Repository == null) { <td><a href="@Url.Action("Pipelines", "Ci", new { repository = row.RepositoryPath })">@row.RepositoryPath</a></td> }
                     <td><i class="fa @(p.IsTag ? "fa-tag" : "fa-code-fork")"></i> @p.Ref</td>
                     <td><code>@p.Sha.Substring(0, 8)</code> @Bonobo.Git.Server.Controllers.CiFormat.Title(p.CommitMessage)</td>
-                    <td>@p.UserName</td>
+                    <td>@if (p.UserId.HasValue) {<span class="user-name">@Html.UserAvatar(p.UserId.Value, p.UserName, "tiny") @p.UserName</span>} else {@p.UserName}</td>
                     <td>@Bonobo.Git.Server.Controllers.CiFormat.Time(p.Created)</td>
                     <td>@Bonobo.Git.Server.Controllers.CiFormat.Duration(p.Started, p.Finished)</td>
                 </tr>

@@ -8,7 +8,11 @@
 }
 else
 {  
-    <h1>@Model.Username</h1>
+    var pictureName = AvatarHtml.DisplayName(Model.Username, Model.Name, Model.Surname);
+    <div class="user-header">
+        @Html.UserAvatar(Model.Id, pictureName, "medium")
+        <h1>@Model.Username</h1>
+    </div>
 
     <div class="pure-form pure-form-aligned detail">
         <fieldset>
@@ -55,6 +59,11 @@ else
             }
         </div>
     </div>
+    if (Model.IsReadOnly && (Model.Id == User.Id() || User.IsInRole(Definitions.Roles.Administrator)))
+    {
+        @* Active Directory: the profile can't be edited, but the picture can be changed here. *@
+        @Html.Partial("_Picture", new Bonobo.Git.Server.Controllers.PictureModel { Id = Model.Id, Name = pictureName })
+    }
     if (Model.Id != User.Id() && User.IsInRole(Definitions.Roles.Administrator))
     {
         @* Your own Appearance and Access tokens are in the menu on your name. *@

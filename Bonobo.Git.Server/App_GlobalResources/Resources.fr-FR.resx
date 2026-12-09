@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>Un compte avec ce nom d'utilisateur existe déjà.</value>
+    <value>Un utilisateur portant ce nom d'utilisateur existe déjà.</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>Informations du compte</value>
@@ -193,7 +193,7 @@
     <value>Annuler</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Vous ne pouvez pas vous retirer des administrateurs.</value>
+    <value>Vous ne pouvez pas vous retirer votre propre rôle d'administrateur système.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Confirmer le mot de passe</value>
@@ -214,13 +214,13 @@
     <value>Le mot de passe actuel ne doit pas être vide.</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Le mot de passe ne correspond pas au mot de passe actuel.</value>
+    <value>Ce n'est pas votre mot de passe actuel.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Rôles</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Les administrateurs ont accès à tous les dépôts et sont autorisés à faire toutes les opérations avec les dépôts, les équipes et les utilisateurs.</value>
+    <value>Les administrateurs système accèdent à tous les dépôts et groupes, et gèrent les équipes, les utilisateurs et les paramètres.</value>
   </data>
   <data name="Account_Edit_Submit" xml:space="preserve">
     <value>Sauvegarder</value>
@@ -274,7 +274,7 @@
     <value>Informations du compte</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>La connexion a échoué. Veuillez corriger les erreurs et essayer à nouveau.</value>
+    <value>La connexion a échoué. Veuillez corriger les erreurs et réessayer.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Connexion</value>
@@ -361,10 +361,10 @@
     <value>Accueil</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Les administrateurs ont accès au référentiel. Ils peuvent modifier les métadonnées ou supprimer le référentiel.</value>
+    <value>Les propriétaires ont le contrôle total du dépôt : en plus du pull et du push, ils peuvent modifier ses paramètres, ses utilisateurs et ses équipes, ou le supprimer. Les mainteneurs et propriétaires du groupe du dépôt ont les mêmes droits.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>Si l'accès anonyme est autorisé, tout le monde peut récupérer (pull) ou cloner le dépôt et consulter les métadonnées du référentiel. L'action Push est disponible uniquement si elle est définie dans les paramètres globaux.</value>
+    <value>Si l'accès anonyme est autorisé, tout le monde peut voir le dépôt, le puller ou le cloner sans se connecter. Le push anonyme est réglé par « Push anonyme ».</value>
   </data>
   <data name="Repository_Commits_Title" xml:space="preserve">
     <value>Commits</value>
@@ -421,7 +421,7 @@
     <value>La création du dépôt a échoué. S'il vous plaît corriger les erreurs et d'essayer à nouveau.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Un dépôt avec le nom sélectionné existe déjà.</value>
+    <value>Un dépôt portant ce nom existe déjà.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Information sur le dépôt</value>
@@ -442,7 +442,7 @@
     <value>Le dépôt a été supprimé.</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Administrateurs</value>
+    <value>Propriétaires</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Anonyme</value>
@@ -463,7 +463,7 @@
     <value>Editer</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Admin</value>
+    <value>Propriétaire</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Emplacement du dépôt Git</value>
@@ -493,7 +493,7 @@
     <value>Retour à la liste</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>Vous ne pouvez pas vous retirer des administrateurs.</value>
+    <value>Vous ne pouvez pas vous retirer vous-même des propriétaires.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>La mise à jour du dépôt a échoué. S'il vous plaît corriger les erreurs et d'essayer à nouveau.</value>
@@ -508,7 +508,7 @@
     <value>Le dépôt a été mis à jour.</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Dépôts administrés</value>
+    <value>Vos dépôts</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>Tous les dépôts</value>
@@ -577,22 +577,22 @@
     <value>Permettre l'enregistrement anonyme</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>Si la case n'est pas cochée, seuls les administrateurs peuvent ajouter de nouveaux utilisateurs et l'enregistrement des utilisateurs anonymes est désactivé.</value>
+    <value>Permet aux visiteurs de créer leur propre compte (S'inscrire, en haut à droite). Désactivé, seuls les administrateurs système peuvent ajouter des utilisateurs.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Permettre la création de dépôt par l'utilisateur</value>
+    <value>Autoriser les utilisateurs à créer des dépôts de premier niveau</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>Si la case n'est pas cochée, seuls les administrateurs peuvent créer des dépôts.</value>
+    <value>Désactivé, seuls les administrateurs système peuvent créer des dépôts hors des groupes. Les mainteneurs et propriétaires d'un groupe peuvent toujours y créer des dépôts.</value>
   </data>
   <data name="Settings_Global_DefaultLanguage" xml:space="preserve">
     <value>Langue</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>Langue défini par défaut dans l'application.</value>
+    <value>La langue des pages. « Langue du navigateur de chaque visiteur » utilise la langue demandée par le navigateur de chaque visiteur, ou l'anglais quand Bonobo n'a pas de traduction pour elle.</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>Tous les dépôts sont stockés dans ce répertoire.</value>
+    <value>Tous les dépôts sont stockés dans ce répertoire.  Un chemin qui n'est pas complet se trouve dans le dossier de données ; un chemin commençant par ~ se trouve dans le dossier de l'application.</value>
   </data>
   <data name="Settings_Global_RepositoryPath" xml:space="preserve">
     <value>Dossier des dépôts</value>
@@ -613,7 +613,7 @@
     <value>Le chemin sélectionné n'existe pas. S'il vous plaît créer le dossier ou choisir un chemin différent.</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>Vous n'avez pas de privilèges pour écrire dans le dossier sélectionné. S'il vous plaît choisir un chemin différent.</value>
+    <value>Bonobo n'a pas le droit d'utiliser ce dossier : son pool d'applications a besoin de l'autorisation Modification sur celui-ci. Accordez-la ou choisissez un autre dossier.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Retour à la liste</value>
@@ -622,7 +622,7 @@
     <value>La création de le nouvelle équipe a échoué. S'il vous plaît corriger les erreurs et d'essayer à nouveau.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>Une équipe avec le nom choisi existe déjà. L'équipe n'a pas été créée.</value>
+    <value>Une équipe portant ce nom existe déjà.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Sauvegarder</value>
@@ -670,7 +670,7 @@
     <value>La mise à jour de l'équipe a échoué. S'il vous plaît corriger les erreurs et d'essayer à nouveau.</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>Mettre à jour</value>
+    <value>Enregistrer</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
     <value>Édition de l'équipe</value>
@@ -700,7 +700,7 @@
     <value>"{0}" est obligatoire.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" doit être inférieur à {1} caractères.</value>
+    <value>« {0} » peut comporter au plus {1} caractères.</value>
   </data>
   <data name="Repository_Back" xml:space="preserve">
     <value>Retour</value>
@@ -721,7 +721,10 @@
     <value>Page officielle</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>Github</value>
+    <value>Original sur GitHub</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Version 7 sur GitHub</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Cloner</value>
@@ -739,10 +742,10 @@
     <value>Cloner</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>Seulement les caractères alphanumériques, points, moins et soulignés sont autorisés pour "{0}".</value>
+    <value>« {0} » ne peut contenir que des lettres, des chiffres, des points (.), des tirets (-) et des tirets bas (_), et doit se terminer par une lettre, un chiffre ou un tiret bas.</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>Impossible d'envoyer l'email. Vérifier les paramètres SMTP.</value>
+    <value>L'e-mail n'a pas pu être envoyé. Demandez à un administrateur système de vérifier les paramètres de messagerie (SMTP) du serveur.</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>Email envoyé</value>
@@ -760,19 +763,19 @@
     <value>Nom d'utilisateur</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>Nom d'utilisateur inconnu</value>
+    <value>Aucun utilisateur ne porte ce nom d'utilisateur.</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>Mot de passe oublié ?</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>Afficher l'avatar de l'auteur du commit</value>
+    <value>Afficher les images des auteurs des commits</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage" xml:space="preserve">
     <value>Message de pied de page du site</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>Message affiché dans la zone de pied de page des pages du site.</value>
+    <value>Texte affiché en bas de chaque page.</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>URL du logo</value>
@@ -784,16 +787,16 @@
     <value>Titre du site</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>Titre pour ce site git</value>
+    <value>Le nom affiché en haut de chaque page et dans l'onglet du navigateur.</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>Non déclaré</value>
+    <value>(pas de message)</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
     <value>Auditer les push</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>Enregistrer l'utilisateur qui envoi des commits sur le serveur</value>
+    <value>Enregistrer qui a poussé chaque commit, sous forme de notes git (refs/notes/pusher).</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>Historique</value>
@@ -843,7 +846,7 @@
     <value>Nom d'utilisateur</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>Groupe</value>
+    <value>Étiquette</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
     <value>Trier les groupes</value>
@@ -853,7 +856,7 @@
     <comment>Example: http://admin@localhost/Bonobo.Git.Server/test.git</comment>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>Logo (36x36)</value>
+    <value>Logo</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>Supprimer le logo</value>
@@ -865,7 +868,7 @@
     <value>Non</value>
   </data>
   <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
-    <value>Autorise les utilisateurs anonymes de pousser dans ce dépôt si l'accès anonyme est autorisé. Si "Global" est sélectionné, l'option définie dans les paramètres globaux est utilisée.</value>
+    <value>Permet aux utilisateurs anonymes de pousser dans ce dépôt, s'il autorise l'accès anonyme. « Global » utilise le réglage de la page Paramètres.</value>
   </data>
   <data name="Repository_Detail_AllowAnonymousPush" xml:space="preserve">
     <value>Push anonyme</value>
@@ -892,23 +895,1467 @@
     <value>Autoriser le push pour la création de dépôt</value>
   </data>
   <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
-    <value>Si la case est cochée, les administrateurs peuvent pousser un nouveau dépôt</value>
+    <value>Un push vers un chemin où aucun dépôt n'existe y crée le dépôt, ainsi que les groupes manquants en chemin, si l'auteur du push peut les créer : au premier niveau, les utilisateurs autorisés à créer des dépôts (ou des groupes) de premier niveau ; dans un groupe, ses mainteneurs (propriétaires, pour les nouveaux sous-groupes). L'auteur du push devient propriétaire du dépôt.</value>
   </data>
   <data name="Settings_Global_LinksRegex" xml:space="preserve">
     <value>Regex du lien</value>
   </data>
   <data name="Settings_Global_LinksUrl" xml:space="preserve">
-    <value>Url du lien</value>
+    <value>URL du lien</value>
   </data>
   <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
-    <value>This uses the C# regex library to parse the provided regex. Capturing groups are supported.
-
-The pattern is {0} for the whole regex match.
-{1} onwards is each capturing group.
-
-The regular C# string formatting rules apply: To get {} in your link you need to write {{}}.</value>
+    <value>Le lien créé à partir de chaque correspondance de l'expression régulière du lien (une expression régulière .NET). {0} est la correspondance entière ; {1}, {2} et ainsi de suite sont ses groupes de capture. Pour mettre un { ou un } dans le lien lui-même, écrivez {{ ou }}.</value>
   </data>
   <data name="Yes" xml:space="preserve">
     <value>Oui</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Branche par défaut</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>La branche sur laquelle s'ouvrent le navigateur de dépôt et les nouveaux clones.  Un push dans un dépôt dont la branche par défaut n'existe pas encore fait d'une branche poussée la branche par défaut (main ou master si elle est poussée, sinon la première).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>La branche par défaut n'a pas été modifiée : cette branche n'existe pas (ou plus), ou le dépôt était occupé.  Réessayez.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Dossier de données</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Où cette installation conserve sa base de données, ses paramètres, ses dépôts, ses journaux et ses fichiers CI : le paramètre DataFolder du web.config.  Les données sont dans son sous-dossier bonobo-data ; vide signifie App_Data, utilisé tel quel.  Déplacez-le avec Move-BonoboData.ps1 sur le serveur (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Actuellement : {0}</value>
+  </data>
+  <data name="Account_Edit_Username" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
+  </data>
+  <data name="Repository_Create_Success_Go_To" xml:space="preserve">
+    <value>Aller à « {0} »</value>
+  </data>
+  <data name="Repository_Needs_Administrator" xml:space="preserve">
+    <value>Un dépôt a besoin d'au moins un propriétaire.</value>
+  </data>
+  <data name="Repository_No_Group" xml:space="preserve">
+    <value>Aucune étiquette</value>
+  </data>
+  <data name="Validation_Duplicate_Name" xml:space="preserve">
+    <value>Ce nom est déjà pris.</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Validation_Invalid_Regex" xml:space="preserve">
+    <value>L'expression régulière fournie contient une erreur. {0}</value>
+  </data>
+  <data name="Repository_Edit_InvalidAnonymousPushMode" xml:space="preserve">
+    <value>Valeur non valide.</value>
+  </data>
+  <data name="Repository_Tags_Title" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Repository_Layout_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Home_About_Thanks" xml:space="preserve">
+    <value>Merci !</value>
+  </data>
+  <data name="Repository_Create_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Home_About_Title" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>URL CSS du site</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>URL d'un fichier CSS à utiliser pour le site.  Les chemins relatifs au site (~) sont pris en charge.</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Groupes</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>Nouveau groupe</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>Il n'y a encore aucun groupe que vous puissiez voir.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>Nouveau groupe</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>Nouveau sous-groupe</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>Le groupe a été créé.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Modifier le groupe</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>Le groupe a été enregistré.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>Le groupe a été supprimé.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Seul un groupe vide peut être supprimé. Déplacez ou supprimez d'abord ses sous-groupes et ses dépôts.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Sous-groupes et dépôts</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>Ce groupe n'a aucun sous-groupe ni dépôt que vous puissiez voir.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>Nouveau dépôt</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>Nouveau sous-groupe</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Membres</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Les membres des groupes parents ont aussi leurs rôles ici.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Créer le groupe</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>Le groupe n'a pas pu être enregistré.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Chemin</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Icône</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Supprimer l'icône</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Fait partie des URL git et des noms de dossier de tout ce que contient le groupe. Lettres, chiffres, '_', '-' et '.' ; il doit se terminer par une lettre, un chiffre ou '_', et pas par '.git'.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Utilisez uniquement des lettres, des chiffres, '_', '-' et '.'. Le chemin doit se terminer par une lettre, un chiffre ou '_', et pas par '.git'.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>Un groupe ou un dépôt avec ce chemin existe déjà ici.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Les groupes peuvent être imbriqués sur 20 niveaux au plus.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>Le groupe n'existe plus.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Membres</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Les rapporteurs peuvent puller, les développeurs aussi pousser, les mainteneurs aussi créer des dépôts et ont sur eux les droits d'un propriétaire, et les propriétaires gèrent en plus le groupe, ses membres et ses sous-groupes. Les rôles s'appliquent à tous les sous-groupes et dépôts sous ce groupe.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Équipes</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>Aucun utilisateur n'a de rôle dans ce groupe lui-même.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>Aucune équipe n'a de rôle dans ce groupe lui-même.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Ajouter au groupe</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Ajouter au groupe</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Rôle</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>Les membres ont été enregistrés.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>Cet utilisateur ou cette équipe n'existe plus.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>Un groupe de premier niveau a besoin d'au moins un propriétaire. Faites d'abord de quelqu'un d'autre un propriétaire.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>Des groupes parents</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Hérité de</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Rapporteur</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Développeur</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Mainteneur</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Propriétaire</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Groupe</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(aucun groupe)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>L'URL git du dépôt commence par le chemin du groupe. Vous pouvez choisir les groupes où vous êtes mainteneur ou propriétaire.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>Afficher ou masquer le contenu</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Tout déplier</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Tout replier</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Sous-groupes et dépôts que vous pouvez voir</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Dépôt</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF ou ICO, jusqu'à 1 Mio. Les images plus grandes sont réduites pour tenir dans 192x192 pixels.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>L'image dépasse 1 Mio.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>Le fichier n'est pas une image prise en charge. Utilisez PNG, JPG, GIF, BMP, TIFF ou ICO.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Autoriser les utilisateurs à créer des groupes de premier niveau</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Les utilisateurs qui créent un groupe de premier niveau en deviennent propriétaires. Les administrateurs système peuvent toujours créer des groupes.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Déplacer le dépôt</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Déplacer</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Déplacer vers</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Déplacer</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>Le dépôt a été déplacé. Son ancienne URL git redirige vers la nouvelle.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Le déplacement change l'URL git du dépôt. Les clones existants continuent de fonctionner : git est redirigé depuis l'ancienne URL et affiche un avertissement, et le remote peut être mis à jour avec 'git remote set-url' quand cela vous convient.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>Vous ne pouvez déplacer ceci nulle part. Il vous faut le rôle de mainteneur (propriétaire pour les groupes) à la destination.</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>Le nom contient des caractères non valides.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>Un dépôt ou un groupe portant ce nom existe déjà à cet endroit.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>Un groupe ne peut pas être déplacé dans lui-même ni dans l'un de ses sous-groupes.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>Un dossier portant ce nom existe déjà dans le dossier des dépôts. Supprimez-le ou renommez-le d'abord.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>Le dossier n'a pas pu être déplacé.  Un fichier qu'il contient est peut-être en cours d'utilisation (réessayez plus tard), ou Bonobo n'a peut-être pas le droit de le modifier (son pool d'applications a besoin de l'autorisation Modification sur le dossier des dépôts).  Rien n'a été modifié.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>Le dépôt ou le groupe n'existe plus.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Anciens chemins</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>URL git que ce dépôt avait auparavant. Elles redirigent ici, donc les clones existants continuent de fonctionner.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Les clones qui utilisent encore cette URL cesseront de fonctionner.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Déplacer</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Déplacer le groupe</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(premier niveau)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Déplacer un groupe change les URL git de tout ce qu'il contient. Les clones existants continuent de fonctionner : git est redirigé depuis les anciennes URL. Il vous faut le rôle de propriétaire dans le nouveau groupe parent.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>Le groupe a été déplacé. Les anciennes URL git redirigent vers les nouvelles.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>Changer le chemin change les URL git de tout ce que contient ce groupe. Les clones existants continuent de fonctionner : git est redirigé depuis les anciennes URL.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>Le chemin de dossier obtenu serait trop long pour Windows. Utilisez un nom ou un chemin plus court, ou moins de groupes imbriqués.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Membres de ce groupe</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>Aucun utilisateur ni aucune équipe n'a de rôle dans ce groupe lui-même.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Ajouter des membres</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Choisissez un utilisateur ou une équipe existants et le rôle à lui donner dans ce groupe.  Les nouvelles équipes se créent sur la page Équipes.</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>Utilisateur</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>Aucun autre utilisateur à ajouter.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>Aucune autre équipe à ajouter.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>Ces rôles viennent des groupes parents et s'appliquent aussi ici.  Modifiez-les dans le groupe dont ils viennent.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>en tant que</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Rien n'est sélectionné.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>Le groupe de destination n'existe pas, ou vous ne pouvez pas le voir.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>Vous n'avez pas le droit de déplacer ceci.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>Vous n'avez pas le droit d'y placer des dépôts (il faut être mainteneur du groupe, ou pour le premier niveau avoir le droit de créer des dépôts).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>Vous n'avez pas le droit d'y placer des groupes (il faut être propriétaire du groupe, ou pour le premier niveau avoir le droit de créer des groupes de premier niveau).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Un autre élément sélectionné porte le même nom, et les deux se retrouveraient au même endroit.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Tout ce qui est sélectionné s'y trouve déjà.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>Sélectionner {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>{0} sélectionné(s)</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Déplacer la sélection...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Effacer la sélection</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>Pour déplacer des dépôts et des groupes, sélectionnez-les avec les cases à cocher (ou Ctrl+clic et Maj+clic), puis faites-les glisser sur un groupe ou utilisez « Déplacer la sélection ».</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Déplacer les éléments sélectionnés</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Déplacer vers</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>Il n'y a aucun endroit où vous avez le droit de déplacer ces éléments.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>Déplacer vers {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>Les URL git changent comme indiqué.  Les anciennes URL continuent de fonctionner : git est redirigé vers les nouvelles.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Élément</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Ancienne URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>Nouvelle URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>contenant {0} dépôts</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>Ces éléments sélectionnés se trouvent dans un groupe sélectionné et sont déplacés avec lui :</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>Ces éléments sélectionnés s'y trouvent déjà et restent tels quels :</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Rien ne peut être déplacé, à cause de ces problèmes :</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Déplacer</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Déplacement...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>{0} éléments sur {1} déplacés.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>Ces éléments n'ont pas pu être déplacés :</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Déposez ici pour déplacer au premier niveau</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Une erreur s'est produite.  Rechargez la page pour voir ce qui a été déplacé.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Groupe</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>contenant 1 dépôt</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>{0} éléments déplacés.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>1 élément déplacé.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Rien n'a été déplacé</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>Ces éléments ont été déplacés :</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} ne peut pas être créé : c'est l'ancienne adresse d'un dépôt qui a été déplacé ou renommé, et les requêtes git pour elle y sont encore envoyées. Pour utiliser cette adresse pour un nouveau dépôt, demandez à quelqu'un qui peut déplacer ce dépôt (un propriétaire de son groupe ou un administrateur système) de retirer {0} des anciens chemins du dépôt, sur la page du dépôt. Ou poussez vers une autre adresse.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Afficher ou masquer le menu</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Menu principal</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Thème de couleurs</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>Comme mon système d'exploitation</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>« Comme mon système d'exploitation » suit le mode clair ou sombre de l'ordinateur ou du téléphone que vous utilisez, et change avec lui.  Votre choix est enregistré avec votre compte, il s'applique donc partout où vous vous connectez.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Enregistrer l'apparence</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Votre apparence a été enregistrée.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} est l'ancienne adresse d'un dépôt qui a été déplacé ou renommé, et les requêtes git pour elle y sont encore envoyées. Choisissez un autre nom ou un autre groupe, ou demandez à quelqu'un qui peut déplacer ce dépôt (un propriétaire de son groupe ou un administrateur système) de retirer d'abord {0} de ses anciens chemins.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} est l'ancienne adresse de {1}, et les requêtes git pour elle y sont envoyées. Créer un dépôt ici supprime cette redirection : les clones qui utilisent encore l'ancienne adresse atteindront le nouveau dépôt à la place. Pour continuer, cochez la case ci-dessous et créez à nouveau.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Reprendre cette ancienne adresse (supprime sa redirection)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Changer le mot de passe par défaut</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>Ce compte a toujours le mot de passe de l'installation (admin), que tout le monde peut deviner. Choisissez un nouveau mot de passe avant d'utiliser le site.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Changer le mot de passe</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Choisissez un mot de passe différent de celui par défaut.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>Le compte admin a toujours son mot de passe par défaut. Connectez-vous au site web de Bonobo, changez-le, puis réessayez.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>Valider un fichier CI</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Valider un fichier CI</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Vérifiez un fichier .bonobo-ci.yml ou .gitlab-ci.yml et voyez le pipeline qu'il créerait pour une branche ou un tag, sans rien pousser. Bonobo n'exécute jamais rien du fichier ; seuls les runners le font.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Dépôt</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(aucun : vérifier seulement le texte collé)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Branche ou tag</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>C'est un tag</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>Fichier CI</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>Laissez vide pour vérifier le fichier commité sur cette branche ou ce tag. Un fichier collé est vérifié comme s'il y était commité, donc « include: local » lit les autres fichiers de cette branche ou de ce tag.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Valider</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>Le fichier est valide.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>Le fichier contient des erreurs</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>Un pipeline serait créé, mais il échouerait aussitôt</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Avertissements</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>Aucun pipeline ne serait créé : {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>Pipeline pour {0} {1}</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>branche</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>tag</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Les règles qui examinent les fichiers modifiés (changes:) sont considérées comme satisfaites, comme le fait GitLab pour une nouvelle branche.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>{0} vérifié depuis {1} au commit {2}.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Fichier collé vérifié en tant que {0}.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Fichiers lus</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} n'a pas de .bonobo-ci.yml ni de .gitlab-ci.yml sur {1}.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} n'a pas de branche ni de tag nommé {1}.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Dépôt introuvable.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>Le dépôt est vide.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Choisissez un dépôt ou collez un fichier CI.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>peut échouer</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>démarre aussitôt (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Script</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Script avant</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>Script après</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Tags de runner</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>aucun (tout runner qui accepte les jobs sans tag)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Dépend de</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Artefacts de</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Artefacts</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Délai</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Nouvelles tentatives</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Défini dans</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, ligne {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{0} jobs en {1} étapes.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>Le fichier dépasse 1 Mo.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runners</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>Aucun pipeline pour l'instant. Pousser une branche ou un tag dont le commit contient un fichier .bonobo-ci.yml ou .gitlab-ci.yml en démarre un.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Démarré par</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Créé</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Annuler le pipeline</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Tentatives</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Relancer</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>Annulation...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Étape</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>supprimé depuis</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Démarré</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>d'un runner dont la portée et les tags correspondent à ce job</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Code de sortie</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Raison de l'échec</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Journal</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>texte brut</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>Pas encore de journal.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>créé</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>en attente</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>en cours</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>réussi</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>échoué</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>annulé</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>ignoré</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>manuel</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runners</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>Ces runners d'instance prennent les jobs de tous les dépôts. Un runner est le programme gitlab-runner sur une autre machine, enregistré avec un jeton créé ici ; Bonobo lui-même n'exécute jamais rien d'un fichier CI.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Toute personne pouvant pousser dans un dépôt peut modifier son fichier CI, et donc exécuter n'importe quelle commande sur les runners qui prennent ses jobs. N'exécutez des runners que sur des machines, et sous des comptes, que vous confieriez à toute personne ayant le droit de pousser.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner n°{0} créé</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Son jeton n'est affiché que maintenant ; enregistrez donc le runner avec :</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>Sous Windows (PowerShell 7), dans le dossier du runner :</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>Sous Linux, avec le compte sous lequel le runner s'exécute :</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Si la machine du runner ne fait pas confiance au certificat de ce serveur, ajoutez --tls-ca-file avec le certificat de l'autorité qui l'a émis.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Pas encore de runners.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Dernier contact</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Version et machine</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>en pause</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(et jobs sans tag)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>jamais</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Mettre en pause</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Reprendre</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Supprimer ce runner ? Son jeton cesse aussitôt de fonctionner ; les jobs qu'il a exécutés gardent leurs journaux.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>Nouveau runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>Durée maximale d'un job (minutes)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Exécuter aussi les jobs sans tag</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Créer le runner</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>Annulation en cours. Le runner arrête le job lors de son prochain contact avec Bonobo. Tant qu'un job n'affiche rien, le runner ne se manifeste que toutes les 30 secondes, l'arrêt peut donc prendre ce temps.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>Le journal est long, seule sa dernière partie est affichée ici. Le journal en texte brut contient tout.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>Dernier pipeline</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>Runners de {0}</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Les runners d'instance prennent les jobs de tous les dépôts. Les runners de groupe et de dépôt sont aussi listés ici, avec ce à quoi ils appartiennent.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>Ces runners prennent les jobs des dépôts de ce groupe et de ses sous-groupes.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>Ces runners prennent uniquement les jobs de ce dépôt.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>Un runner est le programme gitlab-runner sur une autre machine, enregistré avec un jeton créé ici ; Bonobo lui-même n'exécute jamais rien d'un fichier CI.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Appartient à</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Instance</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Groupe {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Dépôt {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Prennent aussi des jobs ici</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Les runners d'instance, et ceux des groupes dont ceci fait partie, prennent aussi ses jobs. Ils se gèrent sur leurs propres pages.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Exécuter les pipelines</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>Désactivé, les push ne démarrent aucun pipeline, les runners ne reçoivent aucun job et les pages des dépôts n'affichent pas de pipelines. Les pipelines et runners sont conservés, et les administrateurs système voient toujours les pages CI/CD.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>La CI/CD est désactivée dans le web.config (CiEnabled), ce qui l'emporte sur ce réglage.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>Job le plus long (minutes)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>Un job peut s'exécuter au plus aussi longtemps, et c'est le délai des jobs dont le fichier CI n'en fixe pas. La limite propre d'un runner peut le raccourcir. S'applique aux pipelines démarrés après le changement.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>Entre 1 et 10080 minutes (une semaine).</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>Un nom de variable ne peut contenir que des lettres, des chiffres et _ (255 caractères au plus).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>Cette variable n'existe plus.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>Il existe déjà ici une variable nommée {0}.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Saisissez une valeur.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>La valeur enregistrée ne peut pas être lue avec la clé CI de ce serveur, elle ne peut donc pas être conservée. Saisissez une nouvelle valeur.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>Une valeur masquée doit comporter au moins 8 caractères, pour que le runner puisse la retrouver dans le journal.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>Une valeur masquée doit tenir sur une seule ligne.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>La variable CI {0} ne peut pas être lue : {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>Variables CI</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>Variables CI de {0}</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Les jobs de ce dépôt reçoivent ces variables, après celles de ses groupes (un nom défini ici l'emporte).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Les jobs des dépôts de ce groupe et de ses sous-groupes reçoivent ces variables. Une variable de même nom dans un sous-groupe ou un dépôt l'emporte.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Les valeurs sont stockées chiffrées. Toute personne pouvant pousser peut néanmoins les lire en modifiant le fichier CI, même les masquées : le masquage ne cache les valeurs que dans les journaux des jobs.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>La variable {0} a été enregistrée.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>Pas encore de variables ici.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Illisible avec la clé CI de ce serveur</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Cachée</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Masquée</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>Supprimer la variable {0} ?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>Des groupes au-dessus</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Les jobs d'ici reçoivent aussi ces variables, sauf si une variable de même nom est définie ici. Elles se modifient sur les pages de leurs groupes.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Ajouter une variable</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Modifier la variable</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Laissez la valeur vide pour conserver celle enregistrée.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Masquée : le runner cache la valeur dans les journaux des jobs (au moins 8 caractères, une ligne)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>Fichier : le runner écrit la valeur dans un fichier, et la variable contient le chemin du fichier</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>Plutôt une nouvelle variable</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>Clé des variables CI</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>Les valeurs des variables CI sont chiffrées avec une clé conservée sur ce serveur (CI\ci-variables.key dans le dossier de données, protégée par Windows pour cet ordinateur). Pour déplacer Bonobo vers un autre serveur, exportez la clé ici, déplacez les données et importez la clé là-bas. Sans elle, les variables ne peuvent pas être lues.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>Il n'y a pas encore de clé : elle est créée lors de l'enregistrement de la première variable CI.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>La clé lit les {0} variables enregistrées.</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>{0} des {1} variables enregistrées ne peuvent pas être lues avec cette clé. Importez la clé du serveur d'où elles viennent, ou redéfinissez-les.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>Ce n'est pas votre mot de passe.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>Ce fichier n'est pas une clé de variables CI exportée.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>Cette clé ne peut pas lire {0} des variables enregistrées, elle n'a donc pas été importée.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>La clé a été importée.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Exporter la clé</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Télécharge la clé sous forme d'un petit fichier. Gardez-la secrète : avec elle, toute personne possédant une copie de la base de données peut lire chaque variable CI. Les exportations sont journalisées.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Exporter</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Importer une clé</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Installe une clé exportée d'un autre serveur. Elle est refusée si elle ne peut pas lire les variables déjà enregistrées ici.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Fichier de clé</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Votre mot de passe</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Artefacts</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>Télécharger</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} fichiers</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Conservés jusqu'à leur suppression (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Conservés : ce sont les artefacts du dernier pipeline réussi de {0}.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>Supprimés après {0}, sauf si c'est encore à ce moment-là le dernier pipeline réussi de sa branche.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Fichiers</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>et {0} de plus (téléchargez l'archive pour les voir).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>Artefacts les plus gros (Mo)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>La plus grande archive d'artefacts qu'un job peut téléverser ; les plus grandes sont refusées et le runner l'indique dans le journal du job.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>Entre 1 et 2047 Mo.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Conserver les artefacts (jours)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>Durée de conservation des artefacts quand le job ne la précise pas (artifacts: expire_in). Le dernier pipeline réussi de chaque branche garde ses artefacts plus longtemps, jusqu'à ce qu'un plus récent le remplace.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>Entre 1 et 3650 jours.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>Le fichier CI</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>Ce qu'un fichier CI peut contenir</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>La clé des variables CI de ce serveur ne peut pas être ouverte, les valeurs ne peuvent donc pas être enregistrées. Un administrateur système peut importer la clé dans Paramètres &gt; Clé des variables CI.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>La clé ne peut pas être exportée : {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Texte</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Taille du texte des pages</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Menus, listes et pages : tout sauf le code.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Taille du texte du code</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>Contenu des fichiers, modifications, blame, journaux des jobs CI et éditeur de fichier CI.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Largeur des tabulations</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>{0} espaces</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>Largeur d'affichage d'une tabulation, dans les fichiers indentés avec des tabulations.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Retour à la ligne des lignes longues dans la vue des fichiers (au lieu du défilement horizontal)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>Très petite</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Petite</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Plus grande</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>Très grande</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Les numéros de ligne restent avec les lignes du fichier ; cliquez sur l'un d'eux pour créer un lien vers lui.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>cette ligne commence par une tabulation</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>une longue ligne, pour essayer le retour à la ligne :</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Jetons d'accès</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>Un jeton d'accès personnel est un mot de passe pour git via HTTPS qui en fait moins que votre propre mot de passe : seulement ce que ses portées autorisent, seulement dans les groupes ou dépôts que vous choisissez, et seulement jusqu'à son expiration. Utilisez-le pour les scripts, les machines de build et les autres ordinateurs. Il ne se connecte jamais à ces pages et ne peut jamais faire plus que vous.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Les jetons d'accès personnels sont désactivés sur ce serveur : les jetons existants ne fonctionnent pas et aucun nouveau ne peut être créé.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Votre nouveau jeton « {0} »</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Copiez-le maintenant : il n'est affiché que cette fois. Bonobo n'en garde qu'une empreinte.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Utilisez-le comme mot de passe quand git en demande un (le nom d'utilisateur peut être quelconque), par exemple :</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>Sous Windows, le gestionnaire d'identifiants de git le retient comme un mot de passe. Ne mettez pas le jeton lui-même dans une URL : git le conserverait dans le .git/config du dépôt.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>Aucun jeton d'accès.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Portées</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Atteint</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Créé</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Expire</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Dernière utilisation</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>Tous mes dépôts</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Groupes choisis (avec leurs sous-groupes)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Dépôts choisis</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Maintenez Ctrl pour en choisir plusieurs. Les groupes et dépôts sont retenus par leur identité, donc les déplacer ou les renommer ne change pas ce qu'un jeton atteint.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (et en dessous)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>rien : les groupes ou dépôts choisis ont été supprimés</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>expiré</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>{0} jours restants</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>Révoquer</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Tout révoquer</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Changer de mot de passe ne révoque pas les jetons.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>Nouveau jeton d'accès</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>Le jeton fonctionne jusqu'à la fin de ce jour (UTC) ; au plus {0} jours à l'avance.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>cloner, fetch et pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (inclut la lecture)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>créer des dépôts en poussant vers un nouveau chemin, dans ce que le jeton atteint (inclut l'écriture)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Créer le jeton</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Retour à votre profil</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Retour à l'utilisateur</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Des mots de passe pour git limités à des dépôts et des opérations choisis, et qui expirent.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Gérer les jetons d'accès</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Donnez au jeton un nom de {0} caractères au plus.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>Choisissez au moins une portée.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Choisissez une date d'expiration entre aujourd'hui et {0} jours au plus.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>Choisissez au moins un groupe.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>Choisissez au moins un dépôt.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>Un mot de passe ne peut pas commencer par bnpat_ (c'est ainsi que commencent les jetons d'accès).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>Le jeton d'accès utilisé ne permet pas ceci ici : il lui faut la portée {0} et il doit atteindre ce dépôt.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>Le jeton d'accès utilisé ne peut pas créer de dépôts : il lui faut la portée create_repository.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>Le jeton d'accès utilisé ne peut pas créer de dépôt à ce chemin : il ne crée que dans les groupes qu'il atteint, et il vous faut l'autorisation de créer à cet endroit.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Jeton d'enregistrement</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>Pour les runners qui s'enregistrent eux-mêmes (gitlab-runner register --registration-token), comme les anciennes versions de gitlab-runner. Un runner qui s'enregistre avec est créé ici, comme si vous l'aviez créé avec le formulaire ci-dessous.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>Nouveau jeton d'enregistrement</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Enregistrez un runner avec, par exemple :</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>Un jeton d'enregistrement a été créé le {0}. Il n'a été affiché qu'à ce moment-là ; créez-en un nouveau si vous en avez de nouveau besoin (l'ancien cesse alors de fonctionner).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>Il n'y a pas de jeton d'enregistrement : les runners ne peuvent pas s'enregistrer eux-mêmes ici.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Créer un jeton d'enregistrement</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Créer un nouveau jeton d'enregistrement</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Supprimer le jeton d'enregistrement</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Les utilisateurs peuvent utiliser des jetons d'accès personnels</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Désactivé : les jetons cessent de fonctionner pour git et aucun nouveau ne peut être créé ; ils sont conservés et fonctionnent de nouveau quand ce réglage est réactivé.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>Durée de vie maximale d'un jeton (jours)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>Jusqu'à quand un nouveau jeton d'accès personnel peut expirer.  Les jetons déjà créés gardent leur date.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>Entre 1 et 3650 jours.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Votre compte</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Jetons d'accès</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Laissez les champs de mot de passe vides pour garder votre mot de passe actuel.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>Inclus dans {0}</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Utilisé par les dépôts dont le push anonyme est réglé sur « Global » : les utilisateurs anonymes peuvent alors y pousser, s'ils autorisent l'accès anonyme.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Affiche une image à côté de l'auteur de chaque commit : l'image de l'utilisateur ayant cette adresse e-mail, ou ses initiales.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Aller à la modification</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>Administrateur système</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Choisir une image</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Téléverser l'image</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Supprimer l'image</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF ou ICO, jusqu'à 1 Mio ; les images plus grandes sont réduites. Elle s'affiche dans un cercle à côté du nom, et à côté des commits faits avec la même adresse e-mail. Sans image, les initiales sont affichées.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Choisissez d'abord un fichier image.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>L'image a été enregistrée.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>L'image a été supprimée.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Utiliser gravatar.com pour les autres auteurs de commits</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>Pour les auteurs de commits qui ne sont pas des utilisateurs avec une image. Le navigateur de chaque visiteur demande alors l'image à gravatar.com, d'après une empreinte de l'adresse e-mail de l'auteur. Désactivé, leurs initiales sont affichées.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Langue du navigateur de chaque visiteur</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Autoriser l'audit des push</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>Les dépôts où « Auditer les push » est activé (sur leur page de modification) enregistrent qui a poussé chaque nouveau commit, sous forme de notes git (refs/notes/pusher). Consultez-les avec git fetch origin refs/notes/*:refs/notes/* et git log --notes=pusher.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>L'audit des push est désactivé dans les Paramètres, donc rien n'est enregistré.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>À propos de Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>construit à partir du commit {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server a été créé par {0} et les contributeurs du projet d'origine, {1}, et est publié sous la licence MIT. Tout le mérite de Bonobo lui-même leur revient.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>La version 7 étend Bonobo 6.5 avec les groupes, la CI/CD avec GitLab Runner, les jetons d'accès, les images des utilisateurs et plus encore. Elle a été développée par Claude, l'assistant IA d'Anthropic (avec Claude Code), avec Jesse Beach, et est publiée sur {0}. Ce n'est pas une version officielle du projet d'origine.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>Ce serveur</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>Environnement d'exécution .NET</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>Base de données</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Composants tiers</value>
   </data>
 </root>

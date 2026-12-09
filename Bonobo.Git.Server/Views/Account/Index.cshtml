@@ -45,7 +45,7 @@
     @grid.GetHtml(
         tableStyle: "pure-table users",
         columns: grid.Columns(
-        grid.Column("Username", header: typeof(UserDetailModel).GetDisplayValue("Username"), format: (item) => Html.ActionLink((string)item.Username, "Detail", new { id = item.Id }, new { @class = "detail" })),
+        grid.Column("Username", header: typeof(UserDetailModel).GetDisplayValue("Username"), format: (item) => new HtmlString("<span class=\"user-name\">" + Html.UserAvatar((Guid)item.Id, AvatarHtml.DisplayName((string)item.Username, (string)item.Name, (string)item.Surname), "small") + Html.ActionLink((string)item.Username, "Detail", new { id = item.Id }, new { @class = "detail" }) + "</span>")),
         grid.Column("Name", typeof(UserDetailModel).GetDisplayValue("Name")),
             grid.Column("Surname", typeof(UserDetailModel).GetDisplayValue("Surname")),
             grid.Column("Email", typeof(UserDetailModel).GetDisplayValue("Email")),

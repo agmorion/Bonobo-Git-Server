@@ -108,7 +108,8 @@ else
 fi
 echo "==> Emptying $APP_NAME (data folder $APP_DATA)"
 pool_stop
-# Push auditing is off by default; the tests check it, and every push then goes through its hooks.
+# web.config's old push-audit switch: the default of Settings > Allow push auditing until Settings are saved,
+# as on installations upgraded from before 7.4.0.  PushesAreAudited sets the setting itself.
 remote "grep -q IsPushAuditEnabled $APP_CONFIG ||
         sed -i 's#<appSettings>#<appSettings>\r\n    <add key=\"IsPushAuditEnabled\" value=\"true\" />#' $APP_CONFIG"
 remote "[ -d '$APP_DATA' ] && cd '$APP_DATA' && rm -rf Bonobo.Git.Server.db config.xml Recovery CI && rm -rf Repositories/* Logs/* && mkdir -p Repositories"

@@ -157,7 +157,7 @@
     <value>Zrušit</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Nemůžete odebrat sám sebe z administrátorů.</value>
+    <value>Nemůžete si odebrat vlastní roli správce systému.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Potvrdit heslo</value>
@@ -178,13 +178,13 @@
     <value>Nove heslo nemůže být prázdné.</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Staré heslo je neplatné.</value>
+    <value>To není vaše současné heslo.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Role</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Skupina administrátorů má přístup k všem repozitářům a má přístup ke všem operacím s uživateli, týmy a repozitáři.</value>
+    <value>Správci systému mají přístup ke všem repozitářům a skupinám a spravují týmy, uživatele a nastavení.</value>
   </data>
   <data name="Account_Edit_Submit" xml:space="preserve">
     <value>Uložit</value>
@@ -213,9 +213,6 @@
   <data name="Home_About_Thanks" xml:space="preserve">
     <value>Děkuji!</value>
   </data>
-  <data name="Home_About_Thanks_p" xml:space="preserve">
-    <value>Bonobo Git Server využívá několik opensourcových a freewarových projektů. Děkuji všem jejich autorům za skvělou práci při jejich tvorbě.</value>
-  </data>
   <data name="Home_About_Title" xml:space="preserve">
     <value>O projektu</value>
   </data>
@@ -229,7 +226,7 @@
     <value>Informace o uživateli</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>Přihlášení se nezdařilo. Opravte chyby a zkuste znovu.</value>
+    <value>Přihlášení se nezdařilo. Opravte chyby a zkuste to znovu.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Přihlásit</value>
@@ -316,10 +313,10 @@
     <value>Domů</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Administrátoři mají plný přístup k repozitářům. Mohou také upravovat jejich metadata nebo repozitář smazat.</value>
+    <value>Vlastníci mají nad repozitářem plnou kontrolu: kromě pull a push mohou měnit jeho nastavení, uživatele a týmy nebo ho smazat. Správci a vlastníci skupiny repozitáře mají stejná práva.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>Jestliže je umožněn anonymní přístup k repozitáři, mohou všichni provádět akce pull a clone. Push je možný pouze pokud je nastaven v nastavení serveru.</value>
+    <value>Je-li povolen anonymní přístup, kdokoli může repozitář vidět, dělat pull nebo ho klonovat bez přihlášení. Zda může také dělat push, určuje „Anonymní push“.</value>
   </data>
   <data name="Repository_Commits_Title" xml:space="preserve">
     <value>Commity</value>
@@ -379,7 +376,7 @@
     <value>Vytvoření repozitáře se nezdařilo. Opravte chyby a zkuste znovu.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Repozitář s tímto jménem již existuje.</value>
+    <value>Repozitář s tímto názvem už existuje.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Informace o repozitáři</value>
@@ -400,7 +397,7 @@
     <value>Repozitář byl úspěšně smazán.</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Administrátoři</value>
+    <value>Vlastníci</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Anonymní</value>
@@ -421,7 +418,7 @@
     <value>Upravit</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Admin</value>
+    <value>Vlastník</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Git adresa </value>
@@ -448,7 +445,7 @@
     <value>Zpět na seznam</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>Nemůžete se odebrat z administrátorů.</value>
+    <value>Nemůžete sami sebe odebrat z vlastníků.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>Upráva repozitáře se nezdařila. Opravte chyby a zkuste znovu.</value>
@@ -463,7 +460,7 @@
     <value>Úprava repozitáře proběhla úspěšně.</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Administrované repozitáře</value>
+    <value>Vaše repozitáře</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>Všechny repozitáře</value>
@@ -538,7 +535,7 @@
     <value>Vybraná cesta neexistuje. Vytvořte adresář nebo vyberte jinou cestu.</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>Nemáte právo zápisu na daný adresář. Vyberte jinou cestu.</value>
+    <value>Bonobo nesmí tuto složku používat: jeho fond aplikací k ní potřebuje oprávnění Změnit. Udělte ho, nebo zvolte jinou složku.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Zpět na seznam</value>
@@ -547,7 +544,7 @@
     <value>Vytvoření nového týmu se nezdařilo. Opravte chyby a zkuste znovu.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>Tým s tímto jménem již existuje.</value>
+    <value>Tým s tímto názvem už existuje.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Uložit</value>
@@ -625,19 +622,19 @@
     <value>"{0}" je povinné.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" musí obsahove méně než {1} znaků.</value>
+    <value>„{0}“ může mít nejvýše {1} znaků.</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>Adresář, kde jsou uloženy gitové repozitáře.</value>
+    <value>Všechny repozitáře se ukládají do této složky.  Cesta, která není úplná, je ve složce dat; cesta začínající ~ je ve složce aplikace.</value>
   </data>
   <data name="Delete_ConfirmationText" xml:space="preserve">
     <value>Opravdu chcete smazat {0}?</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>Pokud není zaškrtnuto, pouze administrátor může přidávat nové uživatele a možnost registrace anonymních uživatelů je zakázána.</value>
+    <value>Umožní návštěvníkům založit si vlastní účet (Registrovat, vpravo nahoře). Když je vypnuto, uživatele mohou přidávat jen správci systému.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>Pokud není zaškrtnuto, pouze administrátor může vytvářet nové repozitáře.</value>
+    <value>Když je vypnuto, repozitáře mimo skupiny mohou vytvářet jen správci systému. Správci a vlastníci skupiny v ní mohou repozitáře vytvářet vždy.</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>Zpět</value>
@@ -694,12 +691,1669 @@
     <value>Povolit registraci anonymních uživatelů</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Povolit tvorbu repozitářů uživatelům</value>
+    <value>Povolit uživatelům vytvářet repozitáře nejvyšší úrovně</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>Uživatel s tímto uživatelským jménem již existuje.</value>
+    <value>Uživatel s tímto uživatelským jménem už existuje.</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>Only characters, numbers, minus and underscore are allowed for "{0}".</value>
+    <value>„{0}“ smí obsahovat jen písmena, číslice, tečky (.), pomlčky (-) a podtržítka (_) a musí končit písmenem, číslicí nebo podtržítkem.</value>
+  </data>
+  <data name="Repository_Back" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Výchozí větev</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>Větev, ve které začíná prohlížeč repozitáře a nové klony.  Push do repozitáře, jehož výchozí větev ještě neexistuje, udělá z odeslané větve výchozí (main nebo master, pokud byly odeslány, jinak první).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>Výchozí větev nebyla změněna: tato větev (už) neexistuje, nebo byl repozitář zaneprázdněn.  Zkuste to znovu.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Složka dat</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Kde tato instalace uchovává databázi, nastavení, repozitáře, protokoly a soubory CI: nastavení DataFolder ve web.config.  Data jsou v její podsložce bonobo-data; prázdné znamená App_Data tak, jak je.  Přesuňte ji skriptem Move-BonoboData.ps1 na serveru (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Nyní: {0}</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate" xml:space="preserve">
+    <value>Povolit vytváření repozitářů pomocí push</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
+    <value>Push na cestu, kde žádný repozitář neexistuje, tam repozitář vytvoří, a také chybějící skupiny po cestě, pokud je odesílatel smí vytvořit: na nejvyšší úrovni uživatelé, kteří smějí vytvářet repozitáře (nebo skupiny) nejvyšší úrovně; ve skupině její správci (u nových podskupin vlastníci). Odesílatel se stane vlastníkem repozitáře.</value>
+  </data>
+  <data name="Repository_Tree_PreviewNotSupported" xml:space="preserve">
+    <value>Náhled tohoto souboru není podporován.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
+    <value>Jazyk stránek. „Jazyk prohlížeče každého návštěvníka“ použije jazyk, který žádá prohlížeč návštěvníka, nebo angličtinu, pokud pro něj Bonobo nemá překlad.</value>
+  </data>
+  <data name="Repository_Detail_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="Repository_Tree_RawDisplay" xml:space="preserve">
+    <value>Surový</value>
+  </data>
+  <data name="Repository_Tree_Zip" xml:space="preserve">
+    <value>Stáhnout</value>
+  </data>
+  <data name="Repository_Commit_Details" xml:space="preserve">
+    <value>Podrobnosti</value>
+  </data>
+  <data name="Item_NotFound_Text" xml:space="preserve">
+    <value>Hledaná položka nebyla nalezena.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Potvrdit</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Oficiální stránka</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Originál na GitHubu</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Verze 7 na GitHubu</value>
+  </data>
+  <data name="Repository_Layout_Clone" xml:space="preserve">
+    <value>Klonovat</value>
+  </data>
+  <data name="Repository_Clone_Success" xml:space="preserve">
+    <value>Repozitář byl naklonován.</value>
+  </data>
+  <data name="Repository_Clone_Title" xml:space="preserve">
+    <value>Klonovat repozitář</value>
+  </data>
+  <data name="Repository_Clone_Fail" xml:space="preserve">
+    <value>Klonování repozitáře se nezdařilo. Opravte chyby a zkuste to znovu.</value>
+  </data>
+  <data name="Repository_Clone_Submit" xml:space="preserve">
+    <value>Klonovat</value>
+  </data>
+  <data name="Settings_Global_SiteFooterMessage" xml:space="preserve">
+    <value>Text zápatí webu</value>
+  </data>
+  <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
+    <value>Text zobrazený dole na každé stránce.</value>
+  </data>
+  <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
+    <value>URL loga webu</value>
+  </data>
+  <data name="Settings_Global_SiteLogoUrl_Hint" xml:space="preserve">
+    <value>URL loga pro web.  Podporovány jsou cesty relativní k webu (~).</value>
+  </data>
+  <data name="Settings_Global_SiteTitle" xml:space="preserve">
+    <value>Název webu</value>
+  </data>
+  <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
+    <value>Název zobrazený nahoře na každé stránce a na kartě prohlížeče.</value>
+  </data>
+  <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
+    <value>(bez zprávy)</value>
+  </data>
+  <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
+    <value>Zaznamenávat push</value>
+  </data>
+  <data name="Repository_AuditPushUserHint" xml:space="preserve">
+    <value>Zaznamenávat, kdo odeslal každý commit, jako poznámky git (refs/notes/pusher).</value>
+  </data>
+  <data name="Repository_History_Title" xml:space="preserve">
+    <value>Historie</value>
+  </data>
+  <data name="Repository_Tree_History" xml:space="preserve">
+    <value>Historie</value>
+  </data>
+  <data name="Repository_Commit_AuthorAvatar" xml:space="preserve">
+    <value>Obrázek</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
+    <value>Zobrazovat obrázky autorů commitů</value>
+  </data>
+  <data name="Repository_Blame_Title" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repository_Tree_Blame" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repository_Tree_Blob" xml:space="preserve">
+    <value>Blob</value>
+  </data>
+  <data name="Email_PasswordReset_Body" xml:space="preserve">
+    <value>&lt;p&gt;Obdrželi jsme žádost o obnovení vašeho hesla. Pokud jste ji nepodali vy, tento e-mail ignorujte.&lt;/p&gt;
+&lt;p&gt;Heslo obnovíte kliknutím na následující odkaz:&lt;/p&gt;</value>
+  </data>
+  <data name="Email_PasswordReset_Title" xml:space="preserve">
+    <value>Bonobo - žádost o obnovení hesla</value>
+  </data>
+  <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
+    <value>E-mail se nepodařilo odeslat. Požádejte správce systému, aby zkontroloval nastavení pošty (SMTP) serveru.</value>
+  </data>
+  <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
+    <value>E-mail odeslán</value>
+  </data>
+  <data name="Home_ForgotPassword_Failed" xml:space="preserve">
+    <value>Obnovení hesla se nezdařilo. Opravte chyby a zkuste to znovu.</value>
+  </data>
+  <data name="Home_ForgotPassword_ForgotPassword" xml:space="preserve">
+    <value>Zapomenuté heslo</value>
+  </data>
+  <data name="Home_ForgotPassword_Title" xml:space="preserve">
+    <value>Zapomenuté heslo</value>
+  </data>
+  <data name="Home_ForgotPassword_Username" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
+    <value>Uživatel s tímto uživatelským jménem neexistuje.</value>
+  </data>
+  <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
+    <value>Zapomněli jste heslo?</value>
+  </data>
+  <data name="Home_ResetPassword_ConfirmPassword" xml:space="preserve">
+    <value>Potvrzení hesla</value>
+  </data>
+  <data name="Home_ResetPassword_Failed" xml:space="preserve">
+    <value>Heslo se nepodařilo obnovit</value>
+  </data>
+  <data name="Home_ResetPassword_Password" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="Home_ResetPassword_ResetPassword" xml:space="preserve">
+    <value>Obnovit heslo</value>
+  </data>
+  <data name="Home_ResetPassword_Success" xml:space="preserve">
+    <value>Heslo obnoveno</value>
+  </data>
+  <data name="Home_ResetPassword_Title" xml:space="preserve">
+    <value>Obnovit heslo</value>
+  </data>
+  <data name="Home_ResetPassword_Username" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="Repository_Detail_Group" xml:space="preserve">
+    <value>Štítek</value>
+  </data>
+  <data name="Repository_Index_SortGroup" xml:space="preserve">
+    <value>Řadit podle štítku</value>
+  </data>
+  <data name="Repository_Detail_Location_Personal" xml:space="preserve">
+    <value>Osobní URL</value>
+  </data>
+  <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
+    <value>Odebrat logo</value>
+  </data>
+  <data name="Settings_Global_LinksRegex" xml:space="preserve">
+    <value>Regulární výraz odkazu</value>
+  </data>
+  <data name="Settings_Global_LinksUrl" xml:space="preserve">
+    <value>URL odkazu</value>
+  </data>
+  <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
+    <value>Odkaz vytvořený z každé shody regulárního výrazu odkazu (regulární výraz .NET). {0} je celá shoda; {1}, {2} atd. jsou její zachycující skupiny. Chcete-li do samotného odkazu dát { nebo }, napište {{ nebo }}.</value>
+  </data>
+  <data name="Account_Edit_Username" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="Repository_Create_Success_Go_To" xml:space="preserve">
+    <value>Přejít na „{0}“</value>
+  </data>
+  <data name="Repository_Needs_Administrator" xml:space="preserve">
+    <value>Repozitář potřebuje alespoň jednoho vlastníka.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopírovat</value>
+  </data>
+  <data name="Repository_Git_Url_Copy" xml:space="preserve">
+    <value>Kopírovat URL repozitáře</value>
+  </data>
+  <data name="Repository_No_Group" xml:space="preserve">
+    <value>Bez štítku</value>
+  </data>
+  <data name="Repository_Personal_Git_Url_Copy" xml:space="preserve">
+    <value>Kopírovat osobní URL repozitáře</value>
+  </data>
+  <data name="Repository_Rescan_Directory" xml:space="preserve">
+    <value>Znovu prohledat složku</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="Repository_Go_To_Dropdown" xml:space="preserve">
+    <value>Přejít na repozitář</value>
+  </data>
+  <data name="Validation_Duplicate_Name" xml:space="preserve">
+    <value>Tento název je už obsazený.</value>
+  </data>
+  <data name="Repository_Detail_AllowAnonymousPush" xml:space="preserve">
+    <value>Anonymní push</value>
+  </data>
+  <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
+    <value>Umožní anonymním uživatelům dělat push do tohoto repozitáře, pokud povoluje anonymní přístup. „Globální“ použije nastavení ze stránky Nastavení.</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Globální</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="Repository_Detail_LinksUseGlobal" xml:space="preserve">
+    <value>Používat globální nastavení odkazů</value>
+  </data>
+  <data name="Validation_Invalid_Regex" xml:space="preserve">
+    <value>Zadaný regulární výraz obsahuje chybu. {0}</value>
+  </data>
+  <data name="Repository_Edit_InvalidAnonymousPushMode" xml:space="preserve">
+    <value>Neplatná hodnota.</value>
+  </data>
+  <data name="Repository_Tags_Title" xml:space="preserve">
+    <value>Tagy</value>
+  </data>
+  <data name="Repository_Layout_Tags" xml:space="preserve">
+    <value>Tagy</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>URL CSS webu</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>URL souboru CSS pro web.  Podporovány jsou cesty relativní k webu (~).</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Skupiny</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>Nová skupina</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>Zatím tu nejsou žádné skupiny, které můžete vidět.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>Nová skupina</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>Nová podskupina</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>Skupina byla vytvořena.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Upravit skupinu</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>Skupina byla uložena.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>Skupina byla smazána.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Smazat lze jen prázdnou skupinu. Nejprve přesuňte nebo smažte její podskupiny a repozitáře.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Podskupiny a repozitáře</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>Tato skupina nemá žádné podskupiny ani repozitáře, které můžete vidět.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>Nový repozitář</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>Nová podskupina</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Členové</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Upravit</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Smazat</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Členové nadřazených skupin tu mají své role také.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Vytvořit skupinu</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>Skupinu se nepodařilo uložit.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Popis</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Ikona</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Odebrat ikonu</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Část adres URL git a názvů složek všeho ve skupině. Písmena, číslice, '_', '-' a '.'; musí končit písmenem, číslicí nebo '_', a ne '.git'.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Použijte jen písmena, číslice, '_', '-' a '.'. Cesta musí končit písmenem, číslicí nebo '_', a ne '.git'.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>Skupina nebo repozitář s touto cestou tu už existuje.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Skupiny lze vnořovat nejvýše do 20 úrovní.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>Skupina už neexistuje.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Členové</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Reportéři mohou dělat pull, vývojáři i push, správci navíc vytvářet repozitáře a mají k nim práva vlastníka, a vlastníci navíc spravují skupinu, její členy a podskupiny. Role platí pro všechny podskupiny a repozitáře pod touto skupinou.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Uživatelé</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Týmy</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>Žádný uživatel nemá roli přímo v této skupině.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>Žádný tým nemá roli přímo v této skupině.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Přidat do skupiny</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Přidat do skupiny</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Změnit</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>Členové byli uloženi.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>Tento uživatel nebo tým už neexistuje.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>Skupina nejvyšší úrovně potřebuje alespoň jednoho vlastníka. Nejprve udělejte vlastníkem někoho jiného.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>Z nadřazených skupin</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Zděděno od</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Reportér</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Vývojář</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Správce</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Vlastník</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Skupina</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(bez skupiny)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>Adresa URL git repozitáře začíná cestou skupiny. Můžete zvolit skupiny, ve kterých jste správce nebo vlastník.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>Zobrazit nebo skrýt obsah</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Rozbalit vše</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Sbalit vše</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Podskupiny a repozitáře, které můžete vidět</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Repozitář</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF nebo ICO, do 1 MiB. Větší obrázky se zmenší na 192x192 pixelů.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>Obrázek je větší než 1 MiB.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>Soubor není podporovaný obrázek. Použijte PNG, JPG, GIF, BMP, TIFF nebo ICO.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Povolit uživatelům vytvářet skupiny nejvyšší úrovně</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Kdo vytvoří skupinu nejvyšší úrovně, stane se jejím vlastníkem. Správci systému mohou skupiny vytvářet vždy.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Přesunout repozitář</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Přesunout</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Přesunout do</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Přesunout</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>Repozitář byl přesunut. Jeho stará adresa URL git přesměrovává na novou.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Přesunutí změní adresu URL git repozitáře. Existující klony dál fungují: git je ze staré adresy přesměrován a vypíše upozornění, a remote lze aktualizovat příkazem 'git remote set-url', až se to bude hodit.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>Není kam to přesunout. V cíli potřebujete roli správce (u skupin vlastníka).</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>Název obsahuje neplatné znaky.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>Repozitář nebo skupina s tímto názvem tam už existuje.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>Skupinu nelze přesunout do ní samé ani do žádné z jejích podskupin.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>Ve složce repozitářů už existuje složka s tímto názvem. Nejprve ji odstraňte nebo přejmenujte.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>Složku se nepodařilo přesunout.  Některý soubor v ní se možná používá (zkuste to později), nebo ji Bonobo nesmí měnit (jeho fond aplikací potřebuje oprávnění Změnit ke složce repozitářů).  Nic nebylo změněno.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>Repozitář nebo skupina už neexistuje.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Staré cesty</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>Adresy URL git, které tento repozitář dříve měl. Přesměrovávají sem, takže existující klony dál fungují.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Klony, které tuto adresu ještě používají, přestanou fungovat.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Přesunout</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Přesunout skupinu</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(nejvyšší úroveň)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Přesunutí skupiny změní adresy URL git všeho, co obsahuje. Existující klony dál fungují: git je ze starých adres přesměrován. V nové nadřazené skupině potřebujete roli vlastníka.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>Skupina byla přesunuta. Staré adresy URL git přesměrovávají na nové.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>Změna cesty změní adresy URL git všeho v této skupině. Existující klony dál fungují: git je ze starých adres přesměrován.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>Výsledná cesta ke složce by byla pro Windows příliš dlouhá. Použijte kratší název nebo cestu, nebo méně vnořených skupin.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Členové této skupiny</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>Žádný uživatel ani tým nemá roli přímo v této skupině.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Jméno</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Přidat členy</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Zvolte existujícího uživatele nebo tým a roli, kterou má v této skupině mít.  Nové týmy se vytvářejí na stránce Týmy.</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>Uživatel</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Tým</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>Žádní další uživatelé k přidání.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>Žádné další týmy k přidání.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>Tyto role pocházejí z nadřazených skupin a platí i zde.  Měňte je ve skupině, ze které pocházejí.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>jako</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Nic není vybráno.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>Cílová skupina neexistuje, nebo ji nemůžete vidět.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>Toto nesmíte přesunout.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>Repozitáře tam umístit nesmíte (je potřeba role správce ve skupině, nebo pro nejvyšší úroveň právo vytvářet repozitáře).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>Skupiny tam umístit nesmíte (je potřeba role vlastníka ve skupině, nebo pro nejvyšší úroveň právo vytvářet skupiny nejvyšší úrovně).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Jiná vybraná položka má stejný název a obě by skončily na stejném místě.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Vše vybrané už tam je.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>Vybrat {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>Vybráno: {0}</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Přesunout vybrané...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Zrušit výběr</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>Chcete-li přesunout repozitáře a skupiny, vyberte je zaškrtávacími políčky (nebo Ctrl+klik a Shift+klik) a pak je přetáhněte na skupinu nebo použijte „Přesunout vybrané“.</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Přesunout vybrané položky</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Přesunout do</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>Není kam tyto položky přesunout.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>Přesunout do {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>Adresy URL git se změní, jak je ukázáno.  Staré adresy dál fungují: git je přesměrován na nové.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Položka</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Stará URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>Nová URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>s repozitáři uvnitř: {0}</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>Tyto vybrané položky jsou uvnitř vybrané skupiny a přesouvají se s ní:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>Tyto vybrané položky už tam jsou a zůstávají beze změny:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Nic nelze přesunout kvůli těmto problémům:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Přesunout</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Přesouvání...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>Přesunuto {0} z {1} položek.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>Tyto položky se nepodařilo přesunout:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Pusťte sem pro přesun na nejvyšší úroveň</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Něco se pokazilo.  Načtěte stránku znovu, abyste viděli, co bylo přesunuto.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Skupina</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>s 1 repozitářem uvnitř</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>Přesunuto položek: {0}.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>Přesunuta 1 položka.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Nic nebylo přesunuto</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>Tyto položky byly přesunuty:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} nelze vytvořit: je to stará adresa repozitáře, který byl přesunut nebo přejmenován, a požadavky git na ni se tam stále posílají. Chcete-li tuto adresu použít pro nový repozitář, požádejte někoho, kdo smí ten repozitář přesouvat (vlastníka jeho skupiny nebo správce systému), aby odebral {0} ze starých cest repozitáře na stránce repozitáře. Nebo udělejte push na jinou adresu.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Zobrazit nebo skrýt nabídku</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Účet</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Hlavní nabídka</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Barevný motiv</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>Podle mého operačního systému</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>„Podle mého operačního systému“ sleduje světlý nebo tmavý režim počítače či telefonu, který používáte, a mění se s ním.  Vaše volba se ukládá k účtu, takže platí všude, kde se přihlásíte.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Uložit vzhled</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Váš vzhled byl uložen.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} je stará adresa repozitáře, který byl přesunut nebo přejmenován, a požadavky git na ni se tam stále posílají. Zvolte jiný název nebo skupinu, nebo požádejte někoho, kdo smí ten repozitář přesouvat (vlastníka jeho skupiny nebo správce systému), aby nejprve odebral {0} z jeho starých cest.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} je stará adresa {1} a požadavky git na ni se posílají tam. Vytvoření repozitáře zde toto přesměrování odstraní: klony, které ještě používají starou adresu, se dostanou do nového repozitáře. Chcete-li pokračovat, zaškrtněte políčko níže a vytvořte znovu.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Převzít tuto starou adresu (odstraní její přesměrování)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Změňte výchozí heslo</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>Tento účet má stále heslo z instalace (admin), které může kdokoli uhodnout. Před používáním webu zvolte nové heslo.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Změnit heslo</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Zvolte jiné heslo než výchozí.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>Účet admin má stále výchozí heslo. Přihlaste se na web Bonobo, změňte ho a zkuste to znovu.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>Ověřit soubor CI</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Ověřit soubor CI</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Zkontrolujte soubor .bonobo-ci.yml nebo .gitlab-ci.yml a podívejte se, jakou pipeline by vytvořil pro větev nebo tag, aniž byste cokoli odesílali. Bonobo ze souboru nikdy nic nespouští; to dělají jen runnery.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Repozitář</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(žádný: zkontrolovat jen vložený text)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Větev nebo tag</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>Je to tag</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>Soubor CI</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>Nechte prázdné pro kontrolu souboru commitnutého v této větvi nebo tagu. Vložený soubor se kontroluje, jako by tam byl commitnutý, takže „include: local“ čte ostatní soubory z této větve nebo tagu.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Ověřit</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>Soubor je platný.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>Soubor obsahuje chyby</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>Pipeline by se vytvořila, ale hned by selhala</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Upozornění</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>Nevytvořila by se žádná pipeline: {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>Pipeline pro {0} {1}</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>větev</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>tag</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Pravidla, která sledují změněné soubory (changes:), se považují za splněná, jako to dělá GitLab u nové větve.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>Zkontrolován {0} z {1} v commitu {2}.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Vložený soubor zkontrolován jako {0}.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Přečtené soubory</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} nemá v {1} soubor .bonobo-ci.yml ani .gitlab-ci.yml.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} nemá žádnou větev ani tag s názvem {1}.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Repozitář nebyl nalezen.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>Repozitář je prázdný.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Zvolte repozitář nebo vložte soubor CI.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>smí selhat</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>začíná hned (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Skript</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Skript před</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>Skript po</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Proměnné</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Tagy runneru</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>žádné (jakýkoli runner, který přijímá úlohy bez tagů)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Potřebuje</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Artefakty z</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Artefakty</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Časový limit</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Opakování</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Definováno v</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, řádek {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>Úlohy: {0}, fáze: {1}.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>Soubor je větší než 1 MB.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runnery</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>Zatím žádné pipeline. Push větve nebo tagu, jejichž commit obsahuje soubor .bonobo-ci.yml nebo .gitlab-ci.yml, jednu spustí.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Spustil</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Vytvořeno</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Trvání</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Zrušit pipeline</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Pokusy</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Spustit</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Zopakovat</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>Ruší se...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Fáze</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>mezitím odebrán</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Spuštěno</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>Čeká</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>na runner, jehož rozsah a tagy odpovídají této úloze</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Návratový kód</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Důvod selhání</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>prostý text</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>Zatím žádný protokol.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>vytvořeno</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>čeká</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>běží</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>úspěch</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>selhalo</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>zrušeno</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>přeskočeno</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>ručně</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runnery</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>Tyto runnery instance přijímají úlohy všech repozitářů. Runner je program gitlab-runner na jiném počítači, registrovaný tokenem vytvořeným zde; samotné Bonobo ze souboru CI nikdy nic nespouští.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Kdokoli, kdo může do repozitáře dělat push, může změnit jeho soubor CI, a tím spustit libovolný příkaz na runnerech, které přijímají jeho úlohy. Runnery provozujte jen na počítačích a pod účty, které byste svěřili každému s přístupem k push.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner č. {0} vytvořen</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Jeho token se zobrazuje jen teď, proto s ním runner zaregistrujte:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>Ve Windows (PowerShell 7), ve složce runneru:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>V Linuxu, pod účtem, pod kterým runner běží:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Pokud počítač runneru nedůvěřuje certifikátu tohoto serveru, přidejte --tls-ca-file s certifikátem autority, která ho vydala.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Zatím žádné runnery.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Popis</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Poslední kontakt</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Verze a počítač</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>pozastaven</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(a úlohy bez tagů)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>nikdy</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Pozastavit</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Smazat</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Smazat tento runner? Jeho token okamžitě přestane fungovat; úlohy, které spustil, si ponechají protokoly.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>Nový runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>Nejdelší doba úlohy (minuty)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Spouštět i úlohy bez tagů</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Vytvořit runner</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>Ruší se. Runner úlohu zastaví, až se příště ohlásí Bonobu. Dokud úloha nic nevypisuje, runner se hlásí jen každých 30 sekund, takže zastavení může tak dlouho trvat.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>Protokol je dlouhý, proto se tu zobrazuje jen jeho poslední část. Protokol v prostém textu obsahuje vše.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>Nejnovější pipeline</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>Runnery: {0}</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Runnery instance přijímají úlohy všech repozitářů. Runnery skupin a repozitářů jsou tu uvedeny také, s tím, k čemu patří.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>Tyto runnery přijímají úlohy repozitářů této skupiny a jejích podskupin.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>Tyto runnery přijímají úlohy jen tohoto repozitáře.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>Runner je program gitlab-runner na jiném počítači, registrovaný tokenem vytvořeným zde; samotné Bonobo ze souboru CI nikdy nic nespouští.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Patří k</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Instance</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Skupina {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Repozitář {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Přijímají úlohy i zde</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Runnery instance a runnery skupin, ke kterým toto patří, přijímají jeho úlohy také. Spravují se na svých vlastních stránkách.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Spouštět pipeline</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>Když je vypnuto, push nespouští pipeline, runnery nedostávají úlohy a stránky repozitářů pipeline nezobrazují. Pipeline a runnery zůstanou zachovány a správci systému stále vidí stránky CI/CD.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD je vypnuto ve web.config (CiEnabled), což má přednost před tímto nastavením.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>Nejdelší úloha (minuty)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>Úloha smí běžet nejvýše takto dlouho a je to časový limit úloh, jejichž soubor CI žádný nenastavuje. Vlastní limit runneru ho může zkrátit. Platí pro pipeline spuštěné po změně.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>Od 1 do 10080 minut (týden).</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>Název proměnné smí obsahovat jen písmena, číslice a _ (nejvýše 255 znaků).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>Tato proměnná už neexistuje.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>Proměnná s názvem {0} tu už je.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Zadejte hodnotu.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>Uloženou hodnotu nelze přečíst klíčem CI tohoto serveru, takže ji nelze ponechat. Zadejte novou hodnotu.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>Maskovaná hodnota musí mít alespoň 8 znaků, aby ji runner v protokolu našel.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>Maskovaná hodnota musí být na jednom řádku.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>Proměnnou CI {0} nelze přečíst: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>Proměnné CI</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>Proměnné CI: {0}</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Úlohy tohoto repozitáře dostávají tyto proměnné, po proměnných jeho skupin (název nastavený zde má přednost).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Úlohy repozitářů této skupiny a jejích podskupin dostávají tyto proměnné. Proměnná stejného názvu v podskupině nebo repozitáři má přednost.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Hodnoty se ukládají šifrovaně. Kdokoli, kdo může dělat push, je přesto může přečíst změnou souboru CI, i ty maskované: maskování skrývá hodnoty jen v protokolech úloh.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>Proměnná {0} byla uložena.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>Zatím tu nejsou žádné proměnné.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Hodnota</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Nelze přečíst klíčem CI tohoto serveru</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Skrytá</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Maskovaná</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Změnit</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>Smazat proměnnou {0}?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>Z nadřazených skupin</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Úlohy zde dostávají i tyto proměnné, pokud tu není nastavena proměnná stejného názvu. Mění se na stránkách jejich skupin.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Přidat proměnnou</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Změnit proměnnou</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Nechte hodnotu prázdnou, chcete-li ponechat uloženou.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Maskovaná: runner hodnotu skryje v protokolech úloh (alespoň 8 znaků, jeden řádek)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>Soubor: runner zapíše hodnotu do souboru a proměnná obsahuje cestu k souboru</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>Místo toho nová proměnná</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>Klíč proměnných CI</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>Hodnoty proměnných CI se šifrují klíčem uloženým na tomto serveru (CI\ci-variables.key ve složce dat, chráněno Windows pro tento počítač). Chcete-li Bonobo přesunout na jiný server, exportujte zde klíč, přesuňte data a klíč tam importujte. Bez něj proměnné nelze přečíst.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>Klíč zatím není: vytvoří se při uložení první proměnné CI.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>Klíč přečte všechny uložené proměnné ({0}).</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>{0} z {1} uložených proměnných nelze tímto klíčem přečíst. Importujte klíč serveru, odkud pocházejí, nebo je nastavte znovu.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>To není vaše heslo.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>Tento soubor není exportovaný klíč proměnných CI.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>Tento klíč nedokáže přečíst {0} z uložených proměnných, proto nebyl importován.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>Klíč byl importován.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Exportovat klíč</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Stáhne klíč jako malý soubor. Uchovejte ho v tajnosti: s ním může kdokoli, kdo má kopii databáze, přečíst každou proměnnou CI. Exporty se zaznamenávají.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Exportovat</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Importovat klíč</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Nainstaluje klíč exportovaný z jiného serveru. Je odmítnut, pokud nedokáže přečíst proměnné už uložené zde.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>Importovat</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Soubor s klíčem</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Vaše heslo</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Artefakty</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>Stáhnout</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>Soubory: {0}</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Uchovávány do smazání (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Uchovány: jsou to artefakty nejnovější úspěšné pipeline {0}.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>Smazány po {0}, pokud to tehdy už nebude nejnovější úspěšná pipeline své větve.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Soubory</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>a dalších {0} (stáhněte archiv, abyste je viděli).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>Největší artefakty (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>Největší archiv artefaktů, který smí úloha nahrát; větší se odmítnou a runner to oznámí v protokolu úlohy.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>Od 1 do 2047 MB.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Uchovávat artefakty (dny)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>Jak dlouho se artefakty uchovávají, když to úloha neurčuje (artifacts: expire_in). Nejnovější úspěšná pipeline každé větve si artefakty ponechá déle, dokud ji nenahradí novější.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>Od 1 do 3650 dnů.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>Soubor CI</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>Co smí soubor CI obsahovat</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>Klíč proměnných CI tohoto serveru nelze otevřít, takže hodnoty nelze ukládat. Správce systému může klíč importovat v části Nastavení &gt; Klíč proměnných CI.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>Klíč nelze exportovat: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Velikost textu stránek</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Nabídky, seznamy a stránky: vše kromě kódu.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Velikost textu kódu</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>Obsah souborů, změny, blame, protokoly úloh CI a editor souboru CI.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Šířka tabulátoru</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>Mezery: {0}</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>Jak široký je tabulátor v souborech odsazených tabulátory.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Zalamovat dlouhé řádky v zobrazení souboru (místo posouvání do strany)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Náhled</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>Nejmenší</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Malé</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Normální</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Velké</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Větší</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>Největší</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Čísla řádků zůstávají u řádků souboru; kliknutím na číslo získáte odkaz na řádek.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>tento řádek začíná tabulátorem</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>dlouhý řádek na vyzkoušení zalamování:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Přístupové tokeny</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>Osobní přístupový token je heslo pro git přes HTTPS, které umí méně než vaše vlastní heslo: jen to, co povolují jeho rozsahy, jen ve skupinách nebo repozitářích, které zvolíte, a jen do vypršení. Použijte ho pro skripty, sestavovací počítače a jiné počítače. Nikdy se nepřihlašuje na tyto stránky a nikdy nemůže víc než vy.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Osobní přístupové tokeny jsou na tomto serveru vypnuté: existující tokeny nefungují a nové nelze vytvořit.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Váš nový token „{0}“</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Zkopírujte si ho teď: zobrazuje se jen tentokrát. Bonobo si uchovává jen jeho otisk.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Použijte ho jako heslo, když se git zeptá (uživatelské jméno může být libovolné), například:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>Ve Windows si ho správce přihlašovacích údajů gitu zapamatuje jako heslo. Nevkládejte samotný token do adresy URL: git by ho uložil do .git/config repozitáře.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>Žádné přístupové tokeny.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Rozsahy</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Přístup k</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Vytvořeno</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Vyprší</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Naposledy použit</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>Všechny mé repozitáře</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Zvolené skupiny (s podskupinami)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Zvolené repozitáře</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Podržením Ctrl zvolíte víc položek. Skupiny a repozitáře se pamatují podle identity, takže jejich přesun nebo přejmenování nezmění, kam token dosáhne.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (a níže)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>nic: zvolené skupiny nebo repozitáře byly smazány</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>vypršel</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>zbývá dní: {0}</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>Odvolat</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Odvolat vše</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Změna hesla tokeny neodvolá.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>Nový přístupový token</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>Token funguje do konce tohoto dne (UTC); nejvýše {0} dní dopředu.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone, fetch a pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (zahrnuje čtení)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>vytvářet repozitáře pomocí push na novou cestu, v rámci toho, kam token dosáhne (zahrnuje zápis)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Vytvořit token</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Zpět na váš profil</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Zpět na uživatele</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Hesla pro git omezená na zvolené repozitáře a operace, s vypršením platnosti.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Spravovat přístupové tokeny</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Pojmenujte token nejvýše {0} znaky.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>Zvolte alespoň jeden rozsah.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Zvolte datum vypršení od dneška do nejvýše {0} dní dopředu.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>Zvolte alespoň jednu skupinu.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>Zvolte alespoň jeden repozitář.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>Heslo nesmí začínat bnpat_ (tak začínají přístupové tokeny).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>Použitý přístupový token tu toto nepovoluje: potřebuje rozsah {0} a musí dosahovat na tento repozitář.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>Použitý přístupový token nemůže vytvářet repozitáře: potřebuje rozsah create_repository.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>Použitý přístupový token nemůže na této cestě vytvořit repozitář: vytváří jen uvnitř skupin, kam dosáhne, a vy tam potřebujete oprávnění vytvářet.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Registrační token</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>Pro runnery, které se registrují samy (gitlab-runner register --registration-token), například starší verze gitlab-runner. Runner, který se s ním zaregistruje, se vytvoří zde, jako byste ho vytvořili formulářem níže.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>Nový registrační token</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Zaregistrujte s ním runner, například:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>Registrační token byl vytvořen {0}. Zobrazil se jen tehdy; pokud ho znovu potřebujete, vytvořte nový (starý přestane fungovat).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>Žádný registrační token není: runnery se tu nemohou registrovat samy.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Vytvořit registrační token</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Vytvořit nový registrační token</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Odebrat registrační token</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Uživatelé mohou používat osobní přístupové tokeny</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Vypnuto: tokeny přestanou fungovat pro git a nové nelze vytvořit; zůstanou zachovány a znovu fungují po opětovném zapnutí.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>Nejdelší platnost tokenu (dny)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>Jak daleko dopředu může nový osobní přístupový token vypršet.  Již vytvořené tokeny si datum ponechají.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>Od 1 do 3650 dnů.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Váš účet</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Vzhled</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Přístupové tokeny</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Nechte pole hesla prázdná, chcete-li ponechat současné heslo.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>Zahrnuto v {0}</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Používají repozitáře, jejichž anonymní push je nastaven na „Globální“: anonymní uživatelé pak do nich mohou dělat push, pokud povolují anonymní přístup.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Zobrazí u autora každého commitu obrázek: obrázek uživatele s touto e-mailovou adresou, nebo jeho iniciály.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Přejít na změnu</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>Správce systému</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Obrázek</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Zvolte obrázek</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Nahrát obrázek</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Odebrat obrázek</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF nebo ICO, do 1 MiB; větší obrázky se zmenší. Zobrazuje se v kruhu vedle jména a vedle commitů se stejnou e-mailovou adresou. Bez obrázku se zobrazí iniciály.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Nejprve zvolte soubor s obrázkem.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>Obrázek byl uložen.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>Obrázek byl odebrán.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Používat gravatar.com pro ostatní autory commitů</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>Pro autory commitů, kteří nejsou uživateli s obrázkem. Prohlížeč každého návštěvníka si pak obrázek vyžádá z gravatar.com podle hashe e-mailové adresy autora. Když je vypnuto, zobrazí se jejich iniciály.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Jazyk prohlížeče každého návštěvníka</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Povolit zaznamenávání push</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>Repozitáře se zapnutou volbou „Zaznamenávat push“ (na jejich stránce úprav) zaznamenávají, kdo odeslal každý nový commit, jako poznámky git (refs/notes/pusher). Zobrazíte je pomocí git fetch origin refs/notes/*:refs/notes/* a git log --notes=pusher.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>Zaznamenávání push je vypnuto v Nastavení, takže se nic nezaznamenává.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>O Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>sestaveno z commitu {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server vytvořil {0} spolu s přispěvateli původního projektu {1} a je vydán pod licencí MIT. Veškeré zásluhy za samotné Bonobo patří jim.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>Verze 7 rozšiřuje Bonobo 6.5 o skupiny, CI/CD s GitLab Runnerem, přístupové tokeny, obrázky uživatelů a další. Vyvinul ji Claude, AI asistent společnosti Anthropic (pomocí Claude Code), s Jessem Beachem a je zveřejněna na {0}. Nejde o oficiální vydání původního projektu.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>Tento server</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>Běhové prostředí .NET</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>Databáze</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Komponenty třetích stran</value>
   </data>
 </root>

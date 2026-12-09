@@ -81,6 +81,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Xml" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
@@ -151,16 +152,22 @@
     <Compile Include="EdgeTests\GroupPageTests.cs" />
     <Compile Include="EdgeTests\AppearanceTests.cs" />
     <Compile Include="EdgeTests\AccessTokenTests.cs" />
+    <Compile Include="EdgeTests\AboutTests.cs" />
+    <Compile Include="EdgeTests\AvatarTests.cs" />
     <Compile Include="EdgeTests\PageTests.cs" />
     <Compile Include="EdgeTests\ReviewFixTests.cs" />
     <Compile Include="MembershipTests\EFTests\EFCiDataTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFCiServiceTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFAccessTokenTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFUserPreferenceTest.cs" />
+    <Compile Include="MembershipTests\EFTests\EFUserAvatarTest.cs" />
     <Compile Include="Unit\DataFolderTest.cs" />
     <Compile Include="Unit\DefaultBranchTest.cs" />
     <Compile Include="Unit\RepositoryBrowserTest.cs" />
+    <Compile Include="Unit\TranslationTest.cs" />
     <Compile Include="Unit\LogoImageTest.cs" />
+    <Compile Include="Unit\AboutTest.cs" />
+    <Compile Include="Unit\PushAuditSettingTest.cs" />
     <Compile Include="Unit\ReceivePackTest.cs" />
     <Compile Include="MembershipTests\ADTests\ADBackendStoreTest.cs" />
     <Compile Include="MembershipTests\ADTests\ADMembershipServiceTest.cs" />

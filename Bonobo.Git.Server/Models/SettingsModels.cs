@@ -48,6 +48,12 @@ namespace Bonobo.Git.Server.Models
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_IsCommitAuthorAvatarVisible")]
         public bool IsCommitAuthorAvatarVisible { get; set; }
 
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_UseGravatar")]
+        public bool UseGravatar { get; set; }
+
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_PushAuditEnabled")]
+        public bool PushAuditEnabled { get; set; }
+
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_LinksUrl")]
         public string LinksUrl { get; set; }
 

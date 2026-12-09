@@ -157,7 +157,7 @@
     <value>Annuller</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Du kan ikke fjerne dine egne administratorrettigheder</value>
+    <value>Du kan ikke fjerne din egen rolle som systemadministrator.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Bekræft koderord</value>
@@ -178,7 +178,7 @@
     <value>Nuværende kodeord må ikke være tomt.</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Nuværende kodeord er forkert.</value>
+    <value>Det er ikke din nuværende adgangskode.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Rettigheder</value>
@@ -217,7 +217,7 @@
     <value>Konto information</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>Login was unsuccessful. Please correct the errors and try again.</value>
+    <value>Log ind mislykkedes. Ret fejlene og prøv igen.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Log ind</value>
@@ -274,7 +274,7 @@
     <value>Arkiver</value>
   </data>
   <data name="Layout_AdministrationTeams" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Teams</value>
   </data>
   <data name="Layout_AdministrationUsers" xml:space="preserve">
     <value>Brugere</value>
@@ -361,7 +361,7 @@
     <value>Arkivet kunne ikke oprettes. Ret fejlene og prøv igen.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Arkiv med det valgte navn eksistere allerede.</value>
+    <value>Der findes allerede et arkiv med dette navn.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Arkivinformation</value>
@@ -379,7 +379,7 @@
     <value>Arkivet blev slettet.</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Administratorer</value>
+    <value>Ejere</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Anonyme</value>
@@ -400,7 +400,7 @@
     <value>Ændre</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Administrator</value>
+    <value>Ejer</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Standard Url</value>
@@ -413,7 +413,7 @@
     <value>Nej</value>
   </data>
   <data name="Repository_Detail_Teams" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Teams</value>
   </data>
   <data name="Repository_Detail_Title" xml:space="preserve">
     <value>Arkivdetaljer</value>
@@ -428,7 +428,7 @@
     <value>Tilbage</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>Du kan ikke fjerne dig selv fra administratorer.</value>
+    <value>Du kan ikke fjerne dig selv fra ejerne.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>Arkivet kunne ikke ændres. Ret fejlene og prøv igen.</value>
@@ -443,7 +443,7 @@
     <value>Arkivet blev ændret.</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Administeret arkiver</value>
+    <value>Dine arkiver</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>Alle arkiver</value>
@@ -506,31 +506,31 @@
     <value>Den valgte sti eksistere ikke. Opret venligst mappen eller vælg en anden.</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>Du har ikke de nødvendige retigheder til at skrive til denne mappe.</value>
+    <value>Bonobo må ikke bruge denne mappe: dens programpulje skal have tilladelsen Rediger til den. Giv den, eller vælg en anden mappe.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Tilbage</value>
   </data>
   <data name="Team_Create_Fail" xml:space="preserve">
-    <value>Gruppen blev ikke oprettet. Ret fejlene og prøv igen.</value>
+    <value>Teamet blev ikke oprettet. Ret fejlene og prøv igen.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>Der eksistere allerede en gruppe med det valgte navn.</value>
+    <value>Der findes allerede et team med dette navn.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Gem</value>
   </data>
   <data name="Team_Create_Success" xml:space="preserve">
-    <value>Gruppen blev oprettet.</value>
+    <value>Teamet blev oprettet.</value>
   </data>
   <data name="Team_Create_TeamInformations" xml:space="preserve">
-    <value>Gruppeinformationer</value>
+    <value>Teaminformationer</value>
   </data>
   <data name="Team_Create_Title" xml:space="preserve">
-    <value>Opret ny gruppe</value>
+    <value>Opret nyt team</value>
   </data>
   <data name="Team_Delete_Success" xml:space="preserve">
-    <value>Gruppen blev slettet.</value>
+    <value>Teamet blev slettet.</value>
   </data>
   <data name="Team_Detail_Back" xml:space="preserve">
     <value>Tilbage</value>
@@ -554,28 +554,28 @@
     <value>Arkiver</value>
   </data>
   <data name="Team_Detail_Title" xml:space="preserve">
-    <value>Gruppedetaljer</value>
+    <value>Teamdetaljer</value>
   </data>
   <data name="Team_Edit_Back" xml:space="preserve">
     <value>Tilbage</value>
   </data>
   <data name="Team_Edit_Failure" xml:space="preserve">
-    <value>Gruppen blev ikke ændret. Ret fejlene og prøv igen.</value>
+    <value>Teamet blev ikke ændret. Ret fejlene og prøv igen.</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
     <value>Gem</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
-    <value>Ændre gruppe</value>
+    <value>Ændr team</value>
   </data>
   <data name="Team_Edit_UpdateSuccess" xml:space="preserve">
-    <value>Gruppen blev ændret.</value>
+    <value>Teamet blev ændret.</value>
   </data>
   <data name="Team_Index_CreateNew" xml:space="preserve">
-    <value>Opret ny gruppe</value>
+    <value>Opret nyt team</value>
   </data>
   <data name="Team_Index_Title" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Teams</value>
   </data>
   <data name="Validation_Compare" xml:space="preserve">
     <value>"{0}" og"{1}" skal have samme værdi.</value>
@@ -593,25 +593,25 @@
     <value>Indstillingerne blev ikke gemt. Ret fejl og prøv igen.</value>
   </data>
   <data name="Team_Index_Teams" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Teams</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Administratorer har adgang til alle arkiver og har retighed til ændre alt på arkiver, grupper og brugere.</value>
+    <value>Systemadministratorer har adgang til alle arkiver og grupper og administrerer teams, brugere og indstillinger.</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>Alle arkiverne er gemt i denne mappe.</value>
+    <value>Alle arkiver gemmes i denne mappe.  En sti, der ikke er fuld, ligger i datamappen; en, der starter med ~, ligger i programmappen.</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Administratorer har fuld adgang til arkivet. De kan ændre arkivets meta-data og slette det.</value>
+    <value>Ejere har fuld kontrol over arkivet: ud over pull og push kan de ændre dets indstillinger, brugere og teams eller slette det. Vedligeholdere og ejere af arkivets gruppe har de samme rettigheder.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>Hvis anonyme gives adgang, kan alle klone og trække arkivet, samt se meta-information. Skubbe til arkivet er kun tilgængelig hvis det sættes i globale indstillinger.</value>
+    <value>Hvis anonym adgang er tilladt, kan alle se arkivet og pulle eller klone det uden at logge ind. Om de også kan pushe, bestemmes af "Anonym push".</value>
   </data>
   <data name="Repository_Create_NameFailure" xml:space="preserve">
     <value>"Navn" må ikke kun være blankt.</value>
   </data>
   <data name="Repository_TeamsHint" xml:space="preserve">
-    <value>Grupper har adgang til arkivet. De kan klone, trække og skubbe, samt se arkiv meta-information</value>
+    <value>Teams har adgang til arkivet. De kan klone, pushe og pulle samt se arkivets metadata. Alle brugere i teamet har adgang til arkivet.</value>
   </data>
   <data name="Repository_UsersHint" xml:space="preserve">
     <value>Bruger har adngag til arkivet. De kan klone, skubbe og trække, samt se arkivets meta-information.</value>
@@ -620,10 +620,10 @@
     <value>"{0}" indeholder tekst der ikke kan være i en mappe eller filnavn.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" skal være kortere end {1} karaktere.</value>
+    <value>"{0}" må højst være {1} tegn lang.</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>En konto med dette brugernavn eksistere allerede.</value>
+    <value>Der findes allerede en bruger med dette brugernavn.</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>Konto information</value>
@@ -674,13 +674,13 @@
     <value>Tillad anonyme at registere sig.</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>Hvis denne ikke er krydset af, er det kun administratorer der kan oprette nye bruger.</value>
+    <value>Lader besøgende oprette deres egen konto (Registrer, øverst til højre). Når dette er slået fra, kan kun systemadministratorer tilføje brugere.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Tillad brugere at oprette arkiver.</value>
+    <value>Tillad brugere at oprette arkiver på øverste niveau</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>Hvis denne ikke er krydset af, er det kun administratorer der kan oprette arkiver.</value>
+    <value>Når dette er slået fra, kan kun systemadministratorer oprette arkiver uden for grupper. En gruppes vedligeholdere og ejere kan altid oprette arkiver i den.</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>Tilbage</value>
@@ -698,7 +698,7 @@
     <value>Sprog</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>Standard sprog.</value>
+    <value>Sidernes sprog. "Hver besøgendes browsersprog" bruger det sprog, den besøgendes browser beder om, eller engelsk, når Bonobo ikke har en oversættelse til det.</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>Status</value>
@@ -722,7 +722,10 @@
     <value>Officiel side</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>Github</value>
+    <value>Originalen på GitHub</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Version 7 på GitHub</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Klon</value>
@@ -743,7 +746,7 @@
     <value>Sidenfodens tekst.</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>Teksten vises i sidefoden.</value>
+    <value>Tekst, der vises nederst på hver side.</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>Webadresse til sidens logo</value>
@@ -755,19 +758,19 @@
     <value>Sidens titel</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>Titlen for git siden.</value>
+    <value>Navnet, der vises øverst på hver side og på browserens fane.</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>Ikke defineret</value>
+    <value>(ingen besked)</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
-    <value>Tillad Skubbe.</value>
+    <value>Registrér pushes</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>Gem bruger der skubbede en ændring til serveren.</value>
+    <value>Registrér, hvem der pushede hvert commit, som git-noter (refs/notes/pusher).</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>Kun bogstaver, tal, punktum, minus og bundstreg er tillladt for "{0}".</value>
+    <value>"{0}" må kun indeholde bogstaver, cifre, punktummer (.), bindestreger (-) og understreger (_) og skal slutte med et bogstav, et ciffer eller en understreg.</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>Historie</value>
@@ -779,7 +782,7 @@
     <value>Avatar</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>Vis ændringsavatar ved ændringer.</value>
+    <value>Vis billeder af commit-forfattere</value>
   </data>
   <data name="Repository_Blame_Title" xml:space="preserve">
     <value>Beskylde</value>
@@ -798,7 +801,7 @@
     <value>Bonobo - Nulstilling af kodeord</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>Kan ikke sende email. Kontroller SMTP indstillinger.</value>
+    <value>E-mailen kunne ikke sendes. Bed en systemadministrator om at kontrollere serverens mailindstillinger (SMTP).</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>Email sendt</value>
@@ -816,7 +819,7 @@
     <value>Brugernavn</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>Kunne ikke finde en bruger med det brugernavn.</value>
+    <value>Der findes ingen bruger med dette brugernavn.</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>Glemt kodeord?</value>
@@ -843,19 +846,1516 @@
     <value>Brugernavn</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>Gruppe</value>
+    <value>Etiket</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
-    <value>Sortere gruppe</value>
+    <value>Sortér efter etiket</value>
   </data>
   <data name="Repository_Detail_Location_Personal" xml:space="preserve">
     <value>Personlig URL</value>
     <comment>Eksempel: http://admin@localhost/Bonobo.Git.Server/test.git</comment>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>Logo (36x36)</value>
+    <value>Logo</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>Fjern logo</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Standardgren</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>Den gren, som arkivbrowseren og nye kloner starter på.  En push til et arkiv, hvis standardgren ikke findes endnu, gør en pushet gren til standard (main eller master, hvis de er pushet, ellers den første).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>Standardgrenen blev ikke ændret: den gren findes ikke (længere), eller arkivet var optaget.  Prøv igen.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Datamappe</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Hvor denne installation gemmer sin database, indstillinger, arkiver, logfiler og CI-filer: web.config-indstillingen DataFolder.  Dataene ligger i dens undermappe bonobo-data; tom betyder App_Data, brugt som den er.  Flyt den med Move-BonoboData.ps1 på serveren (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Nu: {0}</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate" xml:space="preserve">
+    <value>Tillad oprettelse af arkiver med push</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
+    <value>En push til en sti, hvor der ikke findes et arkiv, opretter arkivet dér og eventuelle manglende grupper på vejen, hvis den, der pusher, må oprette dem: på øverste niveau brugere, der må oprette arkiver (eller grupper) på øverste niveau; i en gruppe dens vedligeholdere (ejere, for nye undergrupper). Den, der pusher, bliver ejer af arkivet.</value>
+  </data>
+  <data name="Settings_Global_LinksRegex" xml:space="preserve">
+    <value>Link-regex</value>
+  </data>
+  <data name="Settings_Global_LinksUrl" xml:space="preserve">
+    <value>Link-URL</value>
+  </data>
+  <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
+    <value>Linket, der laves ud fra hvert match af link-regex'en (et .NET regulært udtryk). {0} er hele matchet; {1}, {2} og så videre er dets indfangningsgrupper. For at sætte { eller } i selve linket skriver du {{ eller }}.</value>
+  </data>
+  <data name="Account_Edit_Username" xml:space="preserve">
+    <value>Brugernavn</value>
+  </data>
+  <data name="Repository_Create_Success_Go_To" xml:space="preserve">
+    <value>Gå til "{0}"</value>
+  </data>
+  <data name="Repository_Needs_Administrator" xml:space="preserve">
+    <value>Et arkiv skal have mindst én ejer.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Repository_Git_Url_Copy" xml:space="preserve">
+    <value>Kopiér arkivets URL</value>
+  </data>
+  <data name="Repository_No_Group" xml:space="preserve">
+    <value>Ingen etiket</value>
+  </data>
+  <data name="Repository_Personal_Git_Url_Copy" xml:space="preserve">
+    <value>Kopiér arkivets personlige URL</value>
+  </data>
+  <data name="Repository_Rescan_Directory" xml:space="preserve">
+    <value>Genscan mappe</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Søg</value>
+  </data>
+  <data name="Repository_Go_To_Dropdown" xml:space="preserve">
+    <value>Gå til arkiv</value>
+  </data>
+  <data name="Validation_Duplicate_Name" xml:space="preserve">
+    <value>Dette navn er allerede taget.</value>
+  </data>
+  <data name="Repository_Detail_AllowAnonymousPush" xml:space="preserve">
+    <value>Anonym push</value>
+  </data>
+  <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
+    <value>Lader anonyme brugere pushe til dette arkiv, hvis det tillader anonym adgang. "Global" bruger indstillingen på siden Indstillinger.</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Repository_Detail_LinksUseGlobal" xml:space="preserve">
+    <value>Brug globale link-indstillinger</value>
+  </data>
+  <data name="Validation_Invalid_Regex" xml:space="preserve">
+    <value>Det angivne regulære udtryk indeholder en fejl. {0}</value>
+  </data>
+  <data name="Repository_Edit_InvalidAnonymousPushMode" xml:space="preserve">
+    <value>Ugyldig værdi.</value>
+  </data>
+  <data name="Repository_Tags_Title" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Repository_Layout_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Home_About_Thanks" xml:space="preserve">
+    <value>Tak!</value>
+  </data>
+  <data name="Repository_Create_Back" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="Home_About_Title" xml:space="preserve">
+    <value>Om</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>Sitets CSS-URL</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>URL til en CSS-fil til sitet.  Stier relative til sitet (~) understøttes.</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Grupper</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>Ny gruppe</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>Der er endnu ingen grupper, du kan se.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>Ny gruppe</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>Ny undergruppe</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>Gruppen blev oprettet.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Redigér gruppe</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>Gruppen blev gemt.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>Gruppen blev slettet.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Kun en tom gruppe kan slettes. Flyt eller slet først dens undergrupper og arkiver.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Undergrupper og arkiver</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>Denne gruppe har ingen undergrupper eller arkiver, du kan se.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>Nyt arkiv</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>Ny undergruppe</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Medlemmer</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Redigér</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Slet</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Medlemmer af de overordnede grupper har også deres roller her.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Opret gruppe</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>Gruppen kunne ikke gemmes.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Sti</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Beskrivelse</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Ikon</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Fjern ikon</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Del af git-URL'erne og mappenavnene for alt i gruppen. Bogstaver, cifre, '_', '-' og '.'; den skal slutte med et bogstav, et ciffer eller '_' og ikke med '.git'.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Brug kun bogstaver, cifre, '_', '-' og '.'. Stien skal slutte med et bogstav, et ciffer eller '_' og ikke med '.git'.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>Der findes allerede en gruppe eller et arkiv med den sti her.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Grupper kan højst indlejres 20 niveauer.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>Gruppen findes ikke længere.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Medlemmer</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Reportere kan pulle, udviklere kan også pushe, vedligeholdere kan desuden oprette arkiver og har en ejers rettigheder over dem, og ejere administrerer desuden gruppen, dens medlemmer og dens undergrupper. Roller gælder for alle undergrupper og arkiver under denne gruppe.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Brugere</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>Ingen brugere har en rolle i selve denne gruppe.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>Ingen teams har en rolle i selve denne gruppe.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Føj til gruppe</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Føj til gruppe</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Skift</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>Medlemmerne blev gemt.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>Den bruger eller det team findes ikke længere.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>En gruppe på øverste niveau skal have mindst én ejer. Gør først en anden til ejer.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>Fra overordnede grupper</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Arvet fra</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Reporter</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Udvikler</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Vedligeholder</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Ejer</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(ingen gruppe)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>Arkivets git-URL starter med gruppens sti. Du kan vælge grupper, hvor du er vedligeholder eller ejer.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>Vis eller skjul indhold</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Udvid alle</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Skjul alle</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Undergrupper og arkiver, du kan se</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Arkiv</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF eller ICO, op til 1 MiB. Større billeder skaleres ned til 192x192 pixels.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>Billedet er større end 1 MiB.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>Filen er ikke et understøttet billede. Brug PNG, JPG, GIF, BMP, TIFF eller ICO.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Tillad brugere at oprette grupper på øverste niveau</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Den, der opretter en gruppe på øverste niveau, bliver dens ejer. Systemadministratorer kan altid oprette grupper.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Flyt arkiv</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Flyt</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Flyt til</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Flyt</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>Arkivet blev flyttet. Dets gamle git-URL viderestiller til den nye.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Flytning ændrer arkivets git-URL. Eksisterende kloner virker fortsat: git viderestilles fra den gamle URL og viser en advarsel, og remote kan opdateres med 'git remote set-url', når det passer.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>Der er ingen steder, du kan flytte dette hen. Du skal have rollen vedligeholder (ejer for grupper) på destinationen.</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>Navnet indeholder ugyldige tegn.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>Der findes allerede et arkiv eller en gruppe med det navn dér.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>En gruppe kan ikke flyttes ind i sig selv eller en af sine undergrupper.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>Der findes allerede en mappe med det navn i arkivmappen. Fjern eller omdøb den først.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>Mappen kunne ikke flyttes.  En fil i den er måske i brug (prøv igen senere), eller Bonobo må måske ikke ændre den (dens programpulje skal have tilladelsen Rediger til arkivmappen).  Intet blev ændret.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>Arkivet eller gruppen findes ikke længere.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Gamle stier</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>Git-URL'er, som dette arkiv tidligere havde. De viderestiller hertil, så eksisterende kloner virker fortsat.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Kloner, der stadig bruger denne URL, holder op med at virke.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Flyt</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Flyt gruppe</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(øverste niveau)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Flytning af en gruppe ændrer git-URL'erne for alt i den. Eksisterende kloner virker fortsat: git viderestilles fra de gamle URL'er. Du skal have rollen ejer i den nye overordnede gruppe.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>Gruppen blev flyttet. Gamle git-URL'er viderestiller til de nye.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>En ændring af stien ændrer git-URL'erne for alt i denne gruppe. Eksisterende kloner virker fortsat: git viderestilles fra de gamle URL'er.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>Den resulterende mappesti ville blive for lang til Windows. Brug et kortere navn eller en kortere sti, eller færre indlejrede grupper.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Medlemmer af denne gruppe</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>Ingen brugere eller teams har en rolle i selve denne gruppe.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Tilføj medlemmer</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Vælg en eksisterende bruger eller et team og den rolle, de skal have i denne gruppe.  Nye teams oprettes på siden Teams.</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>Bruger</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>Ingen flere brugere at tilføje.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>Ingen flere teams at tilføje.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>Disse roller kommer fra overordnede grupper og gælder også her.  Skift dem i den gruppe, de kommer fra.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>som</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Intet er valgt.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>Destinationsgruppen findes ikke, eller du kan ikke se den.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>Du må ikke flytte dette.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>Du må ikke placere arkiver dér (det kræver vedligeholder i gruppen, eller på øverste niveau retten til at oprette arkiver).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>Du må ikke placere grupper dér (det kræver ejer i gruppen, eller på øverste niveau retten til at oprette grupper på øverste niveau).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Et andet valgt element har samme navn, og begge ville ende samme sted.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Alt det valgte er der allerede.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>Vælg {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>{0} valgt</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Flyt valgte...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Ryd valg</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>For at flytte arkiver og grupper vælger du dem med afkrydsningsfelterne (eller Ctrl+klik og Skift+klik) og trækker dem derefter hen på en gruppe eller bruger "Flyt valgte".</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Flyt valgte elementer</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Flyt til</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>Der er ingen steder, du må flytte disse elementer hen.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Fortsæt</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>Annullér</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>Flyt til {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>Git-URL'erne ændres som vist.  De gamle URL'er virker fortsat: git viderestilles til de nye.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Gammel URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>Ny URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>med {0} arkiver i</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>Disse valgte elementer ligger i en valgt gruppe og flyttes med den:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>Disse valgte elementer er der allerede og forbliver, som de er:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Intet kan flyttes på grund af disse problemer:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Flyt</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Flytter...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>Flyttede {0} af {1} elementer.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>Disse elementer kunne ikke flyttes:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Slip her for at flytte til øverste niveau</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Noget gik galt.  Genindlæs siden for at se, hvad der blev flyttet.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>med 1 arkiv i</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>Flyttede {0} elementer.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>Flyttede 1 element.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Intet blev flyttet</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>Disse elementer blev flyttet:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} kan ikke oprettes: det er den gamle adresse på et arkiv, der er flyttet eller omdøbt, og git-forespørgsler til den sendes stadig dertil. For at bruge adressen til et nyt arkiv skal du bede nogen, der må flytte det arkiv (en ejer af dets gruppe eller en systemadministrator), om at fjerne {0} fra arkivets gamle stier på arkivets side. Eller push til en anden adresse.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Vis eller skjul menuen</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Hovedmenu</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Udseende</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Farvetema</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>Samme som mit operativsystem</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Lyst</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Mørkt</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>"Samme som mit operativsystem" følger lys eller mørk tilstand på den computer eller telefon, du bruger, og skifter sammen med den.  Dit valg gemmes på din konto, så det gælder, uanset hvor du logger ind.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Gem udseende</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Dit udseende blev gemt.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} er den gamle adresse på et arkiv, der er flyttet eller omdøbt, og git-forespørgsler til den sendes stadig dertil. Vælg et andet navn eller en anden gruppe, eller bed nogen, der må flytte det arkiv (en ejer af dets gruppe eller en systemadministrator), om først at fjerne {0} fra dets gamle stier.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} er den gamle adresse på {1}, og git-forespørgsler til den sendes dertil. Oprettes et arkiv her, fjernes den viderestilling: kloner, der stadig bruger den gamle adresse, når i stedet det nye arkiv. Sæt flueben i feltet nedenfor, og opret igen for at fortsætte.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Overtag denne gamle adresse (fjerner dens viderestilling)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Skift standardadgangskoden</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>Denne konto har stadig den adgangskode, den blev installeret med (admin), som alle kan gætte. Vælg en ny adgangskode, før du bruger sitet.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Skift adgangskode</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Vælg en anden adgangskode end standardadgangskoden.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>Kontoen admin har stadig sin standardadgangskode. Log ind på Bonobo-webstedet, skift den, og prøv igen.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>Validér CI-fil</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Validér en CI-fil</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Kontrollér en .bonobo-ci.yml- eller .gitlab-ci.yml-fil, og se den pipeline, den ville oprette for en gren eller et tag, uden at pushe noget. Bonobo kører aldrig noget fra filen; det gør kun runnere.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Arkiv</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(intet: kontrollér kun den indsatte tekst)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Gren eller tag</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>Det er et tag</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>CI-fil</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>Lad dette være tomt for at kontrollere filen, der er committet på den gren eller det tag. En indsat fil kontrolleres, som om den var committet dér, så "include: local" læser de andre filer fra den gren eller det tag.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Validér</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>Filen er gyldig.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>Filen indeholder fejl</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>En pipeline ville blive oprettet, men fejle med det samme</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Advarsler</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>Der ville ikke blive oprettet nogen pipeline: {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>Pipeline for {0} {1}</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>gren</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>tag</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Regler, der ser på ændrede filer (changes:), regnes som opfyldt, sådan som GitLab gør for en ny gren.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>Kontrollerede {0} fra {1} ved commit {2}.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Kontrollerede den indsatte fil som {0}.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Læste filer</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} har ingen .bonobo-ci.yml eller .gitlab-ci.yml på {1}.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} har ingen gren eller tag ved navn {1}.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Arkivet blev ikke fundet.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>Arkivet er tomt.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Vælg et arkiv, eller indsæt en CI-fil.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>må fejle</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>starter med det samme (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Script</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Script før</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>Script efter</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Variabler</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Runner-tags</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>ingen (enhver runner, der tager jobs uden tags)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Kræver</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Artefakter fra</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Artefakter</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Timeout</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Gentagelser</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Defineret i</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, linje {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{0} jobs i {1} stadier.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>Filen er større end 1 MB.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runnere</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>Ingen pipelines endnu. En push af en gren eller et tag, hvis commit har en .bonobo-ci.yml- eller .gitlab-ci.yml-fil, starter en.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Startet af</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Oprettet</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Varighed</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Annullér pipeline</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Forsøg</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>Annullér</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>Annullerer...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Stadie</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>fjernet siden</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Startet</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>Venter</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>på en runner, hvis omfang og tags passer til dette job</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Afslutningskode</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Fejlårsag</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>ren tekst</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>Ingen log endnu.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>oprettet</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>afventer</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>kører</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>bestået</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>fejlet</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>annulleret</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>sprunget over</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>manuel</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runnere</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>Disse instans-runnere tager jobs fra alle arkiver. En runner er programmet gitlab-runner på en anden maskine, registreret med et token, der er oprettet her; Bonobo selv kører aldrig noget fra en CI-fil.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Alle, der kan pushe til et arkiv, kan ændre dets CI-fil og dermed køre en hvilken som helst kommando på de runnere, der tager dets jobs. Kør kun runnere på maskiner og under konti, som du ville betro alle med push-adgang.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner #{0} oprettet</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Dens token vises kun nu, så registrér runneren med det:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>På Windows (PowerShell 7), i runnerens mappe:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>På Linux, som den konto, runneren kører som:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Hvis runnerens maskine ikke har tillid til denne servers certifikat, så tilføj --tls-ca-file med certifikatet fra den myndighed, der udstedte det.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Ingen runnere endnu.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Beskrivelse</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Sidste kontakt</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Version og maskine</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>sat på pause</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(og jobs uden tags)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>aldrig</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Sæt på pause</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Genoptag</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Slet</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Slet denne runner? Dens token holder straks op med at virke; de jobs, den har kørt, beholder deres logfiler.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>Ny runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>Længste jobtid (minutter)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Kør også jobs uden tags</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Opret runner</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>Annullerer. Runneren stopper jobbet, næste gang den melder sig til Bonobo. Så længe et job ikke udskriver noget, melder runneren sig kun hvert 30. sekund, så det kan tage så lang tid at stoppe.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>Loggen er lang, så kun dens sidste del vises her. Loggen i ren tekst indeholder det hele.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>Seneste pipeline</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>Runnere for {0}</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Instans-runnere tager jobs fra alle arkiver. Gruppe- og arkiv-runnere vises også her, sammen med hvad de hører til.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>Disse runnere tager jobs fra arkiverne i denne gruppe og dens undergrupper.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>Disse runnere tager kun jobs fra dette arkiv.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>En runner er programmet gitlab-runner på en anden maskine, registreret med et token, der er oprettet her; Bonobo selv kører aldrig noget fra en CI-fil.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Hører til</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Instans</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Gruppe {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Arkiv {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Tager også jobs her</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Instans-runnere og runnerne for de grupper, dette hører til, tager også dets jobs. De administreres på deres egne sider.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Kør pipelines</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>Når dette er slået fra, starter push ingen pipelines, runnere får ingen jobs, og arkivsiderne viser ingen pipelines. Pipelines og runnere bevares, og systemadministratorer ser stadig CI/CD-siderne.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD er slået fra i web.config (CiEnabled), hvilket tilsidesætter denne indstilling.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>Længste job (minutter)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>Et job må højst køre så længe, og det er timeout for jobs, hvis CI-fil ikke angiver en. En runners egen grænse kan gøre den kortere. Gælder for pipelines, der startes efter ændringen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>Mellem 1 og 10080 minutter (en uge).</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>Et variabelnavn må kun indeholde bogstaver, cifre og _ (højst 255 tegn).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>Den variabel findes ikke længere.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>Der findes allerede en variabel ved navn {0} her.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Indtast en værdi.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>Den gemte værdi kan ikke læses med denne servers CI-nøgle, så den kan ikke beholdes. Indtast en ny værdi.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>En maskeret værdi skal være mindst 8 tegn lang, så runneren kan finde den i loggen.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>En maskeret værdi skal være på én linje.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>CI-variablen {0} kan ikke læses: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>CI-variabler</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>CI-variabler for {0}</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Jobs i dette arkiv får disse variabler efter dem fra dets grupper (et navn, der er sat her, vinder).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Jobs i arkiverne i denne gruppe og dens undergrupper får disse variabler. En variabel med samme navn i en undergruppe eller et arkiv vinder.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Værdierne gemmes krypteret. Alle, der kan pushe, kan alligevel læse dem ved at ændre CI-filen, også maskerede: maskering skjuler kun værdier i joblogfiler.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>Variablen {0} blev gemt.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>Ingen variabler her endnu.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Værdi</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Kan ikke læses med denne servers CI-nøgle</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Skjult</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Maskeret</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Skift</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>Slet variablen {0}?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>Fra grupperne ovenover</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Jobs her får også disse variabler, medmindre en variabel med samme navn er sat her. De ændres på deres gruppers sider.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Tilføj en variabel</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Skift variablen</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Lad værdien være tom for at beholde den gemte.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Maskeret: runneren skjuler værdien i joblogfiler (mindst 8 tegn, én linje)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>Fil: runneren skriver værdien til en fil, og variablen indeholder filens sti</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>Ny variabel i stedet</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>Nøgle til CI-variabler</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>CI-variablernes værdier krypteres med en nøgle, der opbevares på denne server (CI\ci-variables.key i datamappen, beskyttet af Windows for denne computer). For at flytte Bonobo til en anden server eksporterer du nøglen her, flytter dataene og importerer nøglen dér. Uden den kan variablerne ikke læses.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>Der er endnu ingen nøgle: den oprettes, når den første CI-variabel gemmes.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>Nøglen læser alle {0} gemte variabler.</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>{0} af de {1} gemte variabler kan ikke læses med denne nøgle. Importér nøglen fra den server, de kom fra, eller sæt dem igen.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>Det er ikke din adgangskode.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>Den fil er ikke en eksporteret nøgle til CI-variabler.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>Denne nøgle kan ikke læse {0} af de gemte variabler, så den blev ikke importeret.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>Nøglen blev importeret.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Eksportér nøglen</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Henter nøglen som en lille fil. Hold den hemmelig: med den kan alle, der har en kopi af databasen, læse alle CI-variabler. Eksporter logges.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Eksportér</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Importér en nøgle</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Installerer en nøgle, der er eksporteret fra en anden server. Den afvises, hvis den ikke kan læse de variabler, der allerede er gemt her.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>Importér</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Nøglefil</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Din adgangskode</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Artefakter</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>Hent</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} filer</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Gemmes, indtil de slettes (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Gemt: dette er artefakterne fra den seneste vellykkede pipeline for {0}.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>Slettes efter {0}, medmindre dette til den tid stadig er den seneste vellykkede pipeline for dens gren.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Filer</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>og {0} mere (hent arkivfilen for at se dem).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>Største artefakter (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>Det største artefaktarkiv, et job må uploade; større afvises, og runneren skriver det i jobloggen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>Mellem 1 og 2047 MB.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Gem artefakter (dage)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>Hvor længe artefakter gemmes, når jobbet ikke angiver det (artifacts: expire_in). Den seneste vellykkede pipeline for hver gren beholder sine artefakter længere, indtil en nyere afløser den.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>Mellem 1 og 3650 dage.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>CI-filen</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>Hvad en CI-fil må indeholde</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>Denne servers nøgle til CI-variabler kan ikke åbnes, så værdier kan ikke gemmes. En systemadministrator kan importere nøglen under Indstillinger &gt; Nøgle til CI-variabler.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>Nøglen kan ikke eksporteres: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Tekststørrelse på sider</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Menuer, lister og sider: alt undtagen kode.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Tekststørrelse for kode</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>Filindhold, ændringer, blame, CI-joblogfiler og CI-fileditoren.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Tabulatorbredde</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>{0} mellemrum</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>Hvor bred en tabulator vises i filer, der er indrykket med tabulatorer.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Ombryd lange linjer i filvisningen (i stedet for at rulle sidelæns)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Eksempel</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>Mindst</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Lille</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Stor</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Større</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>Størst</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Linjenumre følger filens linjer; klik på et for at linke til det.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>denne linje starter med en tabulator</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>en lang linje til at prøve ombrydning:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Adgangstokens</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>Et personligt adgangstoken er en adgangskode til git over HTTPS, der kan mindre end din egen adgangskode: kun det, dets omfang tillader, kun i de grupper eller arkiver, du vælger, og kun indtil det udløber. Brug det til scripts, buildmaskiner og andre computere. Det logger aldrig ind på disse sider og kan aldrig mere end dig.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Personlige adgangstokens er slået fra på denne server: eksisterende tokens virker ikke, og der kan ikke oprettes nye.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Dit nye token "{0}"</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Kopiér det nu: det vises kun denne ene gang. Bonobo gemmer kun et fingeraftryk af det.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Brug det som adgangskode, når git beder om en (brugernavnet kan være hvad som helst), for eksempel:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>På Windows husker gits credential manager det som en adgangskode. Sæt ikke selve tokenet ind i en URL: git ville gemme det i arkivets .git/config.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>Ingen adgangstokens.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Omfang</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Når</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Oprettet</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Udløber</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Sidst brugt</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>Alle mine arkiver</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Valgte grupper (med deres undergrupper)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Valgte arkiver</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Hold Ctrl nede for at vælge flere. Grupper og arkiver huskes på deres identitet, så det ændrer ikke, hvad et token når, at de flyttes eller omdøbes.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (og nedenunder)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>intet: de valgte grupper eller arkiver blev slettet</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>udløbet</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>{0} dage tilbage</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>Tilbagekald</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Tilbagekald alle</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Skift af adgangskode tilbagekalder ikke tokens.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>Nyt adgangstoken</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>Tokenet virker til udgangen af denne dag (UTC); højst {0} dage frem.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone, fetch og pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (omfatter læsning)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>opret arkiver ved at pushe til en ny sti, inden for det tokenet når (omfatter skrivning)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Opret token</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Tilbage til din profil</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Tilbage til brugeren</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Adgangskoder til git, der er begrænset til valgte arkiver og handlinger, og som udløber.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Administrér adgangstokens</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Giv tokenet et navn på højst {0} tegn.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>Vælg mindst ét omfang.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Vælg en udløbsdato fra i dag til højst {0} dage frem.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>Vælg mindst én gruppe.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>Vælg mindst ét arkiv.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>En adgangskode må ikke starte med bnpat_ (sådan starter adgangstokens).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>Det anvendte adgangstoken tillader ikke dette her: det skal have omfanget {0} og nå dette arkiv.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>Det anvendte adgangstoken kan ikke oprette arkiver: det skal have omfanget create_repository.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>Det anvendte adgangstoken kan ikke oprette et arkiv på denne sti: det opretter kun i de grupper, det når, og du skal have tilladelse til at oprette dér.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>Til runnere, der registrerer sig selv (gitlab-runner register --registration-token), såsom ældre versioner af gitlab-runner. En runner, der registrerer sig med det, oprettes her, som om du havde oprettet den med formularen nedenfor.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>Nyt registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Registrér en runner med det, for eksempel:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>Et registreringstoken blev oprettet den {0}. Det blev kun vist dengang; opret et nyt, hvis du får brug for det igen (det gamle holder op med at virke).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>Der er intet registreringstoken: runnere kan ikke registrere sig selv her.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Opret et registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Opret et nyt registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Fjern registreringstokenet</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Brugere må bruge personlige adgangstokens</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Slået fra: tokens holder op med at virke for git, og der kan ikke oprettes nye; de bevares og virker igen, når dette slås til igen.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>Længste levetid for tokens (dage)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>Hvor langt frem et nyt personligt adgangstoken må udløbe.  Tokens, der allerede er oprettet, beholder deres dato.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>Mellem 1 og 3650 dage.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Din konto</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Udseende</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Adgangstokens</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Lad adgangskodefelterne være tomme for at beholde din nuværende adgangskode.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>Indeholdt i {0}</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Bruges af arkiver, hvis anonyme push er sat til "Global": anonyme brugere må så pushe til dem, hvis de tillader anonym adgang.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Viser et billede ved hvert commits forfatter: billedet af brugeren med den e-mailadresse eller vedkommendes initialer.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Gå til ændring</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>Systemadministrator</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Billede</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Vælg et billede</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Upload billede</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Fjern billede</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF eller ICO, op til 1 MiB; større billeder skaleres ned. Det vises som en cirkel ved navnet og ved commits med samme e-mailadresse. Uden billede vises initialerne.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Vælg først en billedfil.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>Billedet blev gemt.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>Billedet blev fjernet.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Brug gravatar.com til andre commit-forfattere</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>Til commit-forfattere, der ikke er brugere med et billede. Hver besøgendes browser beder så gravatar.com om billedet ud fra en hash af forfatterens e-mailadresse. Når dette er slået fra, vises deres initialer.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Hver besøgendes browsersprog</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Tillad registrering af pushes</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>Arkiver med "Registrér pushes" slået til (på deres redigeringsside) registrerer, hvem der pushede hvert nyt commit, som git-noter (refs/notes/pusher). Se dem med git fetch origin refs/notes/*:refs/notes/* og git log --notes=pusher.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>Registrering af pushes er slået fra i Indstillinger, så intet bliver registreret.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Om Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>bygget fra commit {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server blev skabt af {0} og bidragyderne til det oprindelige projekt, {1}, og udgives under MIT-licensen. Al ære for selve Bonobo tilfalder dem.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>Version 7 udvider Bonobo 6.5 med grupper, CI/CD med GitLab Runner, adgangstokens, brugerbilleder og mere. Den er udviklet af Claude, Anthropics AI-assistent (med Claude Code), sammen med Jesse Beach og udgives på {0}. Den er ikke en officiel udgivelse af det oprindelige projekt.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>Denne server</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET-runtime</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licens</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Tredjepartskomponenter</value>
   </data>
 </root>

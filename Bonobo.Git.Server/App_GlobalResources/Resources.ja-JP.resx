@@ -157,7 +157,7 @@
     <value>キャンセル</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>管理権限は現行ユーザからは削除出来ません。</value>
+    <value>自分自身のシステム管理者ロールは外せません。</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>パスワード(念の為にもう一度)</value>
@@ -178,7 +178,7 @@
     <value>現在のパスワードを入力して下さい。</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>パスワードが違います。</value>
+    <value>現在のパスワードではありません。</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>権限</value>
@@ -217,7 +217,7 @@
     <value>アカウント情報</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>ログインに失敗しました。誤り訂正して再実行して下さい。</value>
+    <value>サインインに失敗しました。誤りを訂正して再実行してください。</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>ログイン</value>
@@ -361,7 +361,7 @@
     <value>リポジトリの作成に失敗しました。誤りを訂正して再実行して下さい。</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>選択された名前のリポジトリは既に存在します。</value>
+    <value>この名前のリポジトリは既に存在します。</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>リポジトリの情報</value>
@@ -379,7 +379,7 @@
     <value>リポジトリを削除しました。</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>管理者一覧</value>
+    <value>オーナー</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>匿名</value>
@@ -400,7 +400,7 @@
     <value>編集</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>管理者</value>
+    <value>オーナー</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Git リポジトリの場所</value>
@@ -427,7 +427,7 @@
     <value>戻る</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>管理者一覧から現行ユーザは削除出来ません。</value>
+    <value>自分自身をオーナーから外すことはできません。</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>リポジトリの更新に失敗しました。誤りを訂正して再実行して下さい。</value>
@@ -442,7 +442,7 @@
     <value>リポジトリを更新しました。</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>管理者権限のリポジトリ一覧</value>
+    <value>あなたがオーナーのリポジトリ</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>全てのリポジトリ</value>
@@ -505,7 +505,7 @@
     <value>選択されたパスは存在しません。フォルダを作成するか別のパスを選択して下さい。</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>選択されたフォルダへ書きこむ権限がありません。別のパスを選択して下さい。</value>
+    <value>Bonobo はこのフォルダーを使用できません。アプリケーションプールにこのフォルダーの「変更」権限が必要です。権限を付与するか、別のフォルダーを選択してください。</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>戻る</value>
@@ -514,7 +514,7 @@
     <value>新しいチームの作成に失敗しました。誤りを訂正して再実行して下さい。</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>選択された名前のチームは既に存在します。チームを作成出来ませんでした。</value>
+    <value>この名前のチームは既に存在します。</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>保存</value>
@@ -562,7 +562,7 @@
     <value>チームの更新に失敗しました。誤りを訂正して再度実行して下さい。</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>更新</value>
+    <value>保存</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
     <value>チームを編集</value>
@@ -595,22 +595,19 @@
     <value>チーム一覧</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>管理者は全てのリポジトリへのアクセスが可能で、あらゆる操作をリポジトリ、チーム、使用者へ適用出来ます。</value>
+    <value>システム管理者はすべてのリポジトリとグループにアクセスでき、チーム、ユーザー、設定を管理します。</value>
   </data>
   <data name="Home_About_Thanks" xml:space="preserve">
     <value>ありがとう！</value>
-  </data>
-  <data name="Home_About_Thanks_p" xml:space="preserve">
-    <value>Bonobo Git Server は、複数のオープンソースおよびフリーウェアを使用しています。全ての作者やコントリビュータへ感謝します。</value>
   </data>
   <data name="Home_About_Title" xml:space="preserve">
     <value>このソフトウェアについて</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>管理者はリポジトリのメタデータの変更や削除が可能です。</value>
+    <value>オーナーはリポジトリを完全に管理できます。pull と push に加え、設定、ユーザー、チームの変更や削除ができます。リポジトリのグループのメンテナーとオーナーも同じ権限を持ちます。</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>匿名アカウントを許可にすると誰でも pull や clone、リポジトリのメタデータを閲覧出来る様になります。 push については全体の設定に従います。</value>
+    <value>匿名アクセスを許可すると、誰でもサインインせずにリポジトリを表示し、pull や clone ができます。push もできるかどうかは「匿名 push」で決まります。</value>
   </data>
   <data name="Repository_Create_NameFailure" xml:space="preserve">
     <value>名前に空白を含む事は出来ません。</value>
@@ -625,13 +622,13 @@
     <value>"{0}" にはディレクトリに使用できない文字が含まれています。</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" は少なくとも {1} 文字必要です。</value>
+    <value>"{0}" は {1} 文字以内にしてください。</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>このディレクトリに全てのGitリポジトリが格納されます。</value>
+    <value>すべてのリポジトリはこのディレクトリに保存されます。  完全なパスでないパスはデータフォルダー内、~ で始まるパスはアプリケーションフォルダー内を指します。</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>このアカウント名は既に使用されています。</value>
+    <value>このユーザー名のユーザーは既に存在します。</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>アカウント情報</value>
@@ -682,13 +679,13 @@
     <value>匿名の登録を許可する</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>チェックボックスがオフになっている場合は管理者だけが新しいユーザを追加したり匿名ユーザの登録を無効に出来ます。</value>
+    <value>訪問者が自分でアカウントを作成できるようにします (右上の「登録」)。オフの場合、ユーザーを追加できるのはシステム管理者だけです。</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>ユーザリポジトリの作成を許可する</value>
+    <value>ユーザーにトップレベルのリポジトリの作成を許可する</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>チェックボックスがオフになっている場合は管理者だけがリポジトリを作成出来ます。</value>
+    <value>オフの場合、グループ外にリポジトリを作成できるのはシステム管理者だけです。グループのメンテナーとオーナーは、常にそのグループ内にリポジトリを作成できます。</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>戻る</value>
@@ -700,7 +697,7 @@
     <value>確認を行わない</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>{0} には文字、数字、マイナス記号、アンダースコアが許可されています。</value>
+    <value>"{0}" には英字、数字、ドット (.)、ハイフン (-)、アンダースコア (_) のみ使用でき、英字、数字、アンダースコアで終わる必要があります。</value>
   </data>
   <data name="Repository_Back" xml:space="preserve">
     <value>戻る</value>
@@ -712,7 +709,7 @@
     <value>言語</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>アプリケーションのデフォルトの言語を設定します。</value>
+    <value>ページの言語です。「各訪問者のブラウザーの言語」は、各訪問者のブラウザーが求める言語を使います。Bonobo にその翻訳がない場合は英語になります。</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>ステータス</value>
@@ -730,7 +727,10 @@
     <value>参照しているアイテムは存在しません。</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>GitHub</value>
+    <value>GitHub のオリジナル版</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>GitHub のバージョン 7</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Clone</value>
@@ -751,7 +751,7 @@
     <value>サイトのフッタメッセージ</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>メッセージはサイトのフッタ部分に表示されます。</value>
+    <value>すべてのページの下部に表示されるテキストです。</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>サイトロゴのURL</value>
@@ -763,16 +763,16 @@
     <value>サイトタイトル</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>この git サイトのタイトル。</value>
+    <value>すべてのページの上部とブラウザーのタブに表示される名前です。</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>定義されていません。</value>
+    <value>(メッセージなし)</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
     <value>push の監査</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>サーバへ push したユーザを記録する</value>
+    <value>各コミットを誰が push したかを git notes (refs/notes/pusher) として記録します。</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>履歴</value>
@@ -784,7 +784,7 @@
     <value>アバター</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>コミットユーザのアバターを表示する</value>
+    <value>コミット作成者の画像を表示する</value>
   </data>
   <data name="Repository_Blame_Title" xml:space="preserve">
     <value>Blame</value>
@@ -804,7 +804,7 @@
     <value>Bonobo - パスワードリセット要求</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>メールを送信出来ません。SMTP の設定を確認して下さい。</value>
+    <value>メールを送信できませんでした。サーバーのメール (SMTP) 設定の確認をシステム管理者に依頼してください。</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>メールを送信しました</value>
@@ -822,7 +822,7 @@
     <value>ユーザ名</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>ユーザが見つかりません</value>
+    <value>このユーザー名のユーザーは存在しません。</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>パスワードを忘れた？</value>
@@ -849,7 +849,7 @@
     <value>ユーザ名</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>グループ</value>
+    <value>ラベル</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
     <value>グループをソート</value>
@@ -859,7 +859,7 @@
     <comment>例: http://admin@localhost/Bonobo.Git.Server/test.git</comment>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>ロゴ (36x36)</value>
+    <value>ロゴ</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>ロゴを削除</value>
@@ -868,6 +868,1494 @@
     <value>リンクの正規表現</value>
   </data>
   <data name="Settings_Global_LinksUrl" xml:space="preserve">
-    <value>リンクURL</value>
+    <value>リンク URL</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>デフォルトブランチ</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>リポジトリブラウザーと新しいクローンが最初に使うブランチです。  デフォルトブランチがまだ存在しないリポジトリへの push では、push されたブランチがデフォルトになります (push されていれば main または master、それ以外は最初のもの)。</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>デフォルトブランチは変更されませんでした。そのブランチが (もう) 存在しないか、リポジトリが使用中でした。  再実行してください。</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>データフォルダー</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>このインストールがデータベース、設定、リポジトリ、ログ、CI ファイルを保存する場所です (web.config の DataFolder 設定)。  データはその bonobo-data サブフォルダーにあります。空の場合は App_Data をそのまま使用します。  サーバー上で Move-BonoboData.ps1 を使って移動します (deploy/INSTALL.md)。</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>現在: {0}</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate" xml:space="preserve">
+    <value>push によるリポジトリの作成を許可する</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
+    <value>リポジトリが存在しないパスへの push で、そこにリポジトリと途中の不足しているグループが作成されます (push した人がそれらを作成できる場合)。トップレベルではトップレベルのリポジトリ (またはグループ) の作成を許可されたユーザー、グループ内ではそのメンテナー (新しいサブグループはオーナー) です。push した人がリポジトリのオーナーになります。</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>公式ページ</value>
+  </data>
+  <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
+    <value>リンクの正規表現 (.NET の正規表現) の各一致から作られるリンクです。{0} は一致全体、{1}、{2} などはキャプチャグループです。リンク自体に { や } を含めるには {{ や }} と書きます。</value>
+  </data>
+  <data name="Account_Edit_Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Repository_Create_Success_Go_To" xml:space="preserve">
+    <value>「{0}」へ移動</value>
+  </data>
+  <data name="Repository_Needs_Administrator" xml:space="preserve">
+    <value>リポジトリには少なくとも 1 人のオーナーが必要です。</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Repository_Git_Url_Copy" xml:space="preserve">
+    <value>リポジトリの URL をコピー</value>
+  </data>
+  <data name="Repository_No_Group" xml:space="preserve">
+    <value>ラベルなし</value>
+  </data>
+  <data name="Repository_Personal_Git_Url_Copy" xml:space="preserve">
+    <value>リポジトリの個人用 URL をコピー</value>
+  </data>
+  <data name="Repository_Rescan_Directory" xml:space="preserve">
+    <value>ディレクトリを再スキャン</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Repository_Go_To_Dropdown" xml:space="preserve">
+    <value>リポジトリへ移動</value>
+  </data>
+  <data name="Validation_Duplicate_Name" xml:space="preserve">
+    <value>この名前は既に使われています。</value>
+  </data>
+  <data name="Repository_Detail_AllowAnonymousPush" xml:space="preserve">
+    <value>匿名 push</value>
+  </data>
+  <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
+    <value>このリポジトリが匿名アクセスを許可している場合に、匿名ユーザーの push を許可します。「全体」は設定ページの設定を使用します。</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>全体</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Repository_Detail_LinksUseGlobal" xml:space="preserve">
+    <value>全体のリンク設定を使用する</value>
+  </data>
+  <data name="Validation_Invalid_Regex" xml:space="preserve">
+    <value>指定された正規表現にエラーがあります。{0}</value>
+  </data>
+  <data name="Repository_Edit_InvalidAnonymousPushMode" xml:space="preserve">
+    <value>無効な値です。</value>
+  </data>
+  <data name="Repository_Tags_Title" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="Repository_Layout_Tags" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>サイトの CSS URL</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>サイトで使用する CSS ファイルの URL です。  サイト相対 (~) のパスに対応しています。</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>新しいグループ</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>表示できるグループはまだありません。</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>新しいグループ</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>新しいサブグループ</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>グループを作成しました。</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>グループの編集</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>グループを保存しました。</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>グループを削除しました。</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>削除できるのは空のグループだけです。先にサブグループとリポジトリを移動または削除してください。</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>サブグループとリポジトリ</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>このグループには表示できるサブグループやリポジトリがありません。</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>新しいリポジトリ</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>新しいサブグループ</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>親グループのメンバーもここでそれぞれのロールを持ちます。</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>グループを作成</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>グループを保存できませんでした。</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>パス</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>アイコンを削除</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>グループ内のすべての git URL とフォルダー名の一部になります。英字、数字、'_'、'-'、'.' が使え、英字、数字、'_' で終わる必要があり、'.git' で終わることはできません。</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>英字、数字、'_'、'-'、'.' のみを使用してください。パスは英字、数字、'_' で終わる必要があり、'.git' で終わることはできません。</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>このパスのグループまたはリポジトリはここに既に存在します。</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>グループの入れ子は最大 20 階層までです。</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>グループはもう存在しません。</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>レポーターは pull、デベロッパーは push も、メンテナーはさらにリポジトリを作成でき、それらに対してオーナーの権限を持ち、オーナーはさらにグループ、メンバー、サブグループを管理します。ロールはこのグループ以下のすべてのサブグループとリポジトリに適用されます。</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>チーム</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>このグループ自体にロールを持つユーザーはいません。</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>このグループ自体にロールを持つチームはありません。</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>グループに追加</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>グループに追加</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>ロール</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>メンバーを保存しました。</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>そのユーザーまたはチームはもう存在しません。</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>トップレベルのグループには少なくとも 1 人のオーナーが必要です。先に他の人をオーナーにしてください。</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>親グループから</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>継承元</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>レポーター</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>デベロッパー</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>メンテナー</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>オーナー</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(グループなし)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>リポジトリの git URL はグループのパスで始まります。メンテナーまたはオーナーであるグループを選択できます。</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>内容の表示/非表示</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>すべて展開</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>すべて折りたたむ</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>表示できるサブグループとリポジトリ</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG、JPG、GIF、BMP、TIFF、ICO、1 MiB まで。大きい画像は 192x192 ピクセルに収まるよう縮小されます。</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>画像が 1 MiB を超えています。</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>このファイルは対応している画像ではありません。PNG、JPG、GIF、BMP、TIFF、ICO を使用してください。</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>ユーザーにトップレベルのグループの作成を許可する</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>トップレベルのグループを作成したユーザーがそのオーナーになります。システム管理者はいつでもグループを作成できます。</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>リポジトリの移動</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>移動先</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>リポジトリを移動しました。古い git URL は新しい URL にリダイレクトされます。</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>移動するとリポジトリの git URL が変わります。既存のクローンは引き続き動作します。git は古い URL からリダイレクトされて警告を表示し、remote は都合のよいときに 'git remote set-url' で更新できます。</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>これを移動できる場所はありません。移動先でメンテナー (グループの場合はオーナー) のロールが必要です。</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>名前に無効な文字が含まれています。</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>その名前のリポジトリまたはグループは移動先に既に存在します。</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>グループをそれ自身やそのサブグループの中に移動することはできません。</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>その名前のフォルダーはリポジトリフォルダーに既に存在します。先に削除するか名前を変更してください。</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>フォルダーを移動できませんでした。  中のファイルが使用中か (後で再実行してください)、Bonobo に変更の権限がない可能性があります (アプリケーションプールにリポジトリフォルダーの「変更」権限が必要です)。  何も変更されていません。</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>リポジトリまたはグループはもう存在しません。</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>古いパス</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>このリポジトリが以前使っていた git URL です。ここへリダイレクトされるため、既存のクローンは引き続き動作します。</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>この URL をまだ使っているクローンは動作しなくなります。</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>グループの移動</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(トップレベル)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>グループを移動すると、その中のすべての git URL が変わります。既存のクローンは引き続き動作します (git は古い URL からリダイレクトされます)。新しい親グループでオーナーのロールが必要です。</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>グループを移動しました。古い git URL は新しい URL にリダイレクトされます。</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>パスを変更すると、このグループ内のすべての git URL が変わります。既存のクローンは引き続き動作します (git は古い URL からリダイレクトされます)。</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>結果のフォルダーパスが Windows には長すぎます。より短い名前やパスを使うか、入れ子のグループを減らしてください。</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>このグループのメンバー</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>このグループ自体にロールを持つユーザーやチームはありません。</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>メンバーの追加</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>既存のユーザーまたはチームと、このグループでのロールを選択してください。  新しいチームは「チーム」ページで作成します。</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>チーム</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>追加できるユーザーは他にいません。</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>追加できるチームは他にありません。</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>これらのロールは親グループから来ており、ここにも適用されます。  ロールの元のグループで変更してください。</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>ロール:</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>何も選択されていません。</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>移動先のグループが存在しないか、表示できません。</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>これを移動する権限がありません。</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>そこにリポジトリを置く権限がありません (グループのメンテナー、またはトップレベルにはリポジトリの作成権限が必要です)。</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>そこにグループを置く権限がありません (グループのオーナー、またはトップレベルにはトップレベルのグループの作成権限が必要です)。</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>選択した別の項目が同じ名前で、両方が同じ場所に移動することになります。</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>選択したものはすべて既にそこにあります。</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>{0} を選択</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>{0} 件選択</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>選択項目を移動...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>選択を解除</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>リポジトリとグループを移動するには、チェックボックス (または Ctrl+クリックと Shift+クリック) で選択し、グループにドラッグするか「選択項目を移動」を使います。</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>選択した項目の移動</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>移動先</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>これらの項目を移動できる場所はありません。</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>続行</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>{0} へ移動</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>git URL は表示のとおり変わります。  古い URL は引き続き動作します (git は新しい URL にリダイレクトされます)。</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>古い URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>新しい URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>リポジトリ {0} 件を含む</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>選択したこれらの項目は選択したグループ内にあり、一緒に移動します:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>選択したこれらの項目は既にそこにあり、そのままです:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>次の問題のため、何も移動できません:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>移動中...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>{1} 件中 {0} 件を移動しました。</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>次の項目は移動できませんでした:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>ここにドロップしてトップレベルへ移動</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>問題が発生しました。  ページを再読み込みして、何が移動されたか確認してください。</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>リポジトリ 1 件を含む</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>{0} 件を移動しました。</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>1 件を移動しました。</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>何も移動されませんでした</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>次の項目を移動しました:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} は作成できません。移動または名前変更されたリポジトリの古いアドレスで、その git リクエストはまだそちらに送られています。このアドレスを新しいリポジトリに使うには、そのリポジトリを移動できる人 (グループのオーナーまたはシステム管理者) に、リポジトリのページで古いパスから {0} を削除するよう依頼してください。または別のアドレスに push してください。</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>メニューの表示/非表示</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>メインメニュー</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>配色テーマ</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>OS と同じ</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>「OS と同じ」は、使用中のコンピューターや電話のライト/ダークモードに従い、その変更に合わせて切り替わります。  選択はアカウントに保存されるため、どこでサインインしても適用されます。</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>表示設定を保存</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>表示設定を保存しました。</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} は移動または名前変更されたリポジトリの古いアドレスで、その git リクエストはまだそちらに送られています。別の名前かグループを選ぶか、そのリポジトリを移動できる人 (グループのオーナーまたはシステム管理者) に、先に古いパスから {0} を削除するよう依頼してください。</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} は {1} の古いアドレスで、その git リクエストはそちらに送られています。ここにリポジトリを作成するとそのリダイレクトは削除され、古いアドレスをまだ使っているクローンは代わりに新しいリポジトリに届きます。続行するには、下のチェックボックスをオンにしてもう一度作成してください。</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>この古いアドレスを引き継ぐ (リダイレクトを削除します)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>既定のパスワードを変更してください</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>このアカウントにはまだインストール時のパスワード (admin) が設定されており、誰でも推測できます。サイトを使う前に新しいパスワードを選んでください。</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>パスワードを変更</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>既定とは異なるパスワードを選んでください。</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>admin アカウントにはまだ既定のパスワードが設定されています。Bonobo の Web サイトにサインインして変更してから、再実行してください。</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>CI ファイルの検証</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>CI ファイルの検証</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>.bonobo-ci.yml または .gitlab-ci.yml ファイルを確認し、何も push せずに、ブランチやタグに対して作成されるパイプラインを確認します。Bonobo がファイルの内容を実行することはありません。実行するのは Runner だけです。</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(なし: 貼り付けたテキストだけを確認)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>ブランチまたはタグ</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>タグです</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>CI ファイル</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>そのブランチやタグにコミットされたファイルを確認するには空のままにします。貼り付けたファイルはそこにコミットされているものとして確認されるため、「include: local」はそのブランチやタグから他のファイルを読みます。</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>検証</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>ファイルは有効です。</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>ファイルにエラーがあります</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>パイプラインは作成されますが、すぐに失敗します</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>パイプラインは作成されません: {0}。</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>{0} {1} のパイプライン</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>ブランチ</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>タグ</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>変更されたファイルを見るルール (changes:) は、GitLab が新しいブランチに対して行うのと同様に一致するものとして扱われます。</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>{1} のコミット {2} から {0} を確認しました。</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>貼り付けたファイルを {0} として確認しました。</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>読み込んだファイル</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} の {1} には .bonobo-ci.yml も .gitlab-ci.yml もありません。</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} に {1} という名前のブランチやタグはありません。</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>リポジトリが見つかりません。</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>リポジトリは空です。</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>リポジトリを選ぶか、CI ファイルを貼り付けてください。</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>失敗を許容</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>すぐに開始 (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>スクリプト</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>事前スクリプト</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>事後スクリプト</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>変数</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Runner のタグ</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>なし (タグなしのジョブを受け付ける任意の Runner)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>依存先</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>アーティファクトの取得元</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>アーティファクト</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>タイムアウト</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>リトライ</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>イメージ</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>定義場所</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}、{1} 行目</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{1} ステージに {0} ジョブ。</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>ファイルが 1 MB を超えています。</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>パイプライン</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>パイプライン</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>パイプラインはまだありません。コミットに .bonobo-ci.yml または .gitlab-ci.yml ファイルがあるブランチやタグを push すると開始されます。</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>パイプライン</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>コミット</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>開始者</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>所要時間</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>パイプラインをキャンセル</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>試行</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>リトライ</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>キャンセル中...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>ステージ</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>その後削除</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>(このジョブにスコープとタグが合う Runner を待っています)</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>終了コード</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>失敗の理由</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>プレーンテキスト</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>ログはまだありません。</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>作成済み</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>保留中</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>手動</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>これらのインスタンス Runner はすべてのリポジトリのジョブを受け付けます。Runner は別のマシン上の gitlab-runner プログラムで、ここで作成したトークンで登録します。Bonobo 自身が CI ファイルの内容を実行することはありません。</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>リポジトリに push できる人は誰でもその CI ファイルを変更でき、そのジョブを受け付ける Runner で任意のコマンドを実行できます。Runner は、push 権限を持つ全員に任せられるマシンとアカウントでのみ実行してください。</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner #{0} を作成しました</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>トークンは今だけ表示されます。このトークンで Runner を登録してください:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>Windows (PowerShell 7) では、Runner のフォルダーで:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>Linux では、Runner を実行するアカウントで:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Runner のマシンがこのサーバーの証明書を信頼していない場合は、発行した認証局の証明書を --tls-ca-file で指定してください。</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Runner はまだありません。</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>最終接続</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>バージョンとマシン</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>一時停止中</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(タグなしのジョブも)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>この Runner を削除しますか？トークンはすぐに使えなくなります。実行したジョブのログは残ります。</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>新しい Runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>ジョブの最大時間 (分)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>タグなしのジョブも実行する</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Runner を作成</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>キャンセル中です。Runner は次に Bonobo へ報告するときにジョブを停止します。ジョブが何も出力しない間、Runner は 30 秒ごとにしか報告しないため、停止までそのくらいかかることがあります。</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>ログが長いため、ここには最後の部分だけを表示しています。プレーンテキストのログにはすべて含まれます。</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>最新のパイプライン</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>{0} の Runner</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>インスタンス Runner はすべてのリポジトリのジョブを受け付けます。グループとリポジトリの Runner も、所属先とともにここに表示されます。</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>これらの Runner は、このグループとそのサブグループ内のリポジトリのジョブを受け付けます。</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>これらの Runner はこのリポジトリのジョブだけを受け付けます。</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>Runner は別のマシン上の gitlab-runner プログラムで、ここで作成したトークンで登録します。Bonobo 自身が CI ファイルの内容を実行することはありません。</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>所属先</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>インスタンス</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>グループ {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>リポジトリ {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>ここでもジョブを受け付ける Runner</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>インスタンス Runner と、これが属するグループの Runner も、ここのジョブを受け付けます。それぞれのページで管理します。</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>パイプラインを実行する</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>オフにすると、push してもパイプラインは開始されず、Runner にジョブは渡されず、リポジトリのページにパイプラインは表示されません。パイプラインと Runner は残り、システム管理者は引き続き CI/CD ページを表示できます。</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD は web.config (CiEnabled) でオフになっており、この設定より優先されます。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>最長のジョブ (分)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>ジョブはこの時間まで実行でき、CI ファイルで指定のないジョブのタイムアウトにもなります。Runner 自身の上限でさらに短くなることがあります。変更後に開始されたパイプラインに適用されます。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>1 ～ 10080 分 (1 週間)。</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>変数名には英字、数字、_ のみ使用できます (最大 255 文字)。</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>その変数はもう存在しません。</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>{0} という名前の変数は既にここにあります。</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>値を入力してください。</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>保存されている値はこのサーバーの CI キーで読めないため、保持できません。新しい値を入力してください。</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>マスクする値は、Runner がログ内で見つけられるよう 8 文字以上にしてください。</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>マスクする値は 1 行にしてください。</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>CI 変数 {0} を読めません: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>CI 変数</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>{0} の CI 変数</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>このリポジトリのジョブは、グループの変数の後にこれらの変数を受け取ります (ここで設定した名前が優先されます)。</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>このグループとそのサブグループ内のリポジトリのジョブはこれらの変数を受け取ります。サブグループやリポジトリの同名の変数が優先されます。</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>値は暗号化して保存されます。それでも push できる人は CI ファイルを変更して読むことができます (マスクした値も同様)。マスクはジョブのログで値を隠すだけです。</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>変数 {0} を保存しました。</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>ここにはまだ変数がありません。</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>このサーバーの CI キーで読めません</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>マスク</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>変数 {0} を削除しますか？</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>上位のグループから</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>ここのジョブもこれらの変数を受け取ります (ここで同名の変数を設定した場合を除く)。変更はそれぞれのグループのページで行います。</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>変数の追加</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>変数の変更</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>保存されている値を残すには、値を空のままにします。</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>マスク: Runner がジョブのログで値を隠します (8 文字以上、1 行)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>ファイル: Runner が値をファイルに書き出し、変数にはそのファイルのパスが入ります</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>代わりに新しい変数</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>CI 変数のキー</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>CI 変数の値は、このサーバーに保存されたキー (データフォルダーの CI\ci-variables.key、このコンピューター用に Windows で保護) で暗号化されます。Bonobo を別のサーバーへ移すには、ここでキーをエクスポートし、データを移動して、移動先でキーをインポートします。キーがないと変数は読めません。</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>キーはまだありません。最初の CI 変数を保存したときに作成されます。</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>キーは保存されている {0} 個の変数すべてを読めます。</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>保存されている {1} 個の変数のうち {0} 個はこのキーで読めません。変数の元のサーバーのキーをインポートするか、変数を設定し直してください。</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>あなたのパスワードではありません。</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>そのファイルはエクスポートされた CI 変数のキーではありません。</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>このキーは保存されている変数のうち {0} 個を読めないため、インポートしませんでした。</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>キーをインポートしました。</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>キーのエクスポート</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>キーを小さなファイルとしてダウンロードします。秘密にしてください。これがあれば、データベースのコピーを持つ人は誰でもすべての CI 変数を読めます。エクスポートは記録されます。</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>キーのインポート</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>別のサーバーからエクスポートしたキーをインストールします。ここに保存済みの変数を読めないキーは拒否されます。</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>キーファイル</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>あなたのパスワード</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>アーティファクト</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} ファイル</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>削除されるまで保持 (expire_in: never)。</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>保持中: {0} の最新の成功したパイプラインのアーティファクトです。</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>{0} 後に削除されます (その時点でまだそのブランチの最新の成功したパイプラインである場合を除く)。</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>ほか {0} 件 (アーカイブをダウンロードして確認してください)。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>アーティファクトの最大サイズ (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>ジョブがアップロードできるアーティファクトアーカイブの最大サイズです。これより大きいものは拒否され、Runner がジョブのログでそれを伝えます。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>1 ～ 2047 MB。</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>アーティファクトの保持 (日)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>ジョブで指定がない場合 (artifacts: expire_in) にアーティファクトを保持する期間です。各ブランチの最新の成功したパイプラインは、より新しいものに置き換わるまでアーティファクトを長く保持します。</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>1 ～ 3650 日。</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>CI ファイル</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>CI ファイルに書ける内容</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>このサーバーの CI 変数のキーを開けないため、値を保存できません。システム管理者が「設定 &gt; CI 変数のキー」でキーをインポートできます。</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>キーをエクスポートできません: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>ページの文字サイズ</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>メニュー、一覧、ページなど、コード以外のすべて。</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>コードの文字サイズ</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>ファイルの内容、変更、blame、CI ジョブのログ、CI ファイルエディター。</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>タブ幅</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>スペース {0} 個</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>タブでインデントされたファイルで、タブを表示する幅です。</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>ファイル表示で長い行を折り返す (横スクロールの代わりに)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>最小</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>特大</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>行番号はファイルの行と一緒に表示されます。番号をクリックするとその行へのリンクになります。</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>この行はタブで始まります</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>折り返しを試すための長い行:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>パーソナルアクセストークンは HTTPS 経由の git 用のパスワードで、あなた自身のパスワードよりできることが限られます。スコープが許すことだけを、選んだグループやリポジトリでだけ、有効期限まで行えます。スクリプト、ビルドマシン、他のコンピューターで使用してください。このサイトのページにサインインすることはなく、あなた以上のことは決してできません。</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>このサーバーではパーソナルアクセストークンが無効です。既存のトークンは使えず、新しいトークンも作成できません。</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>新しいトークン「{0}」</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>今すぐコピーしてください。表示されるのはこの一度だけです。Bonobo はトークンのフィンガープリントだけを保存します。</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>git がパスワードを求めたら、これをパスワードとして使います (ユーザー名は何でも構いません)。例:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>Windows では、git の資格情報マネージャーがパスワードと同様に記憶します。トークン自体を URL に含めないでください。git がリポジトリの .git/config に保存してしまいます。</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>アクセストークンはありません。</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>スコープ</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>アクセス先</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>有効期限</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>最終使用</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>自分のすべてのリポジトリ</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>選択したグループ (サブグループを含む)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>選択したリポジトリ</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>複数選ぶには Ctrl キーを押しながら選択します。グループとリポジトリは ID で記憶されるため、移動や名前変更をしてもトークンのアクセス先は変わりません。</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (以下を含む)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>なし: 選択したグループやリポジトリは削除されました</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>期限切れ</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>残り {0} 日</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>取り消す</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>すべて取り消す</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>パスワードを変更してもトークンは取り消されません。</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>新しいアクセストークン</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>トークンはこの日の終わり (UTC) まで有効です。最長 {0} 日後まで指定できます。</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone、fetch、pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (読み取りを含む)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>トークンのアクセス先の範囲内で、新しいパスへの push によるリポジトリの作成 (書き込みを含む)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>トークンを作成</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>プロフィールに戻る</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>ユーザーに戻る</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>選択したリポジトリと操作に限定され、有効期限のある git 用のパスワードです。</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>アクセストークンの管理</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>トークンには {0} 文字以内の名前を付けてください。</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>スコープを 1 つ以上選んでください。</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>有効期限は今日から最長 {0} 日後までで選んでください。</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>グループを 1 つ以上選んでください。</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>リポジトリを 1 つ以上選んでください。</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>パスワードを bnpat_ で始めることはできません (アクセストークンはこれで始まります)。</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>使用したアクセストークンでは、ここでこの操作はできません。{0} スコープと、このリポジトリへのアクセスが必要です。</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>使用したアクセストークンではリポジトリを作成できません。create_repository スコープが必要です。</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>使用したアクセストークンでは、このパスにリポジトリを作成できません。トークンはアクセス先のグループ内でのみ作成でき、さらにあなたにそこでの作成権限が必要です。</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>登録トークン</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>自分で登録する Runner (gitlab-runner register --registration-token)、たとえば古いバージョンの gitlab-runner 向けです。これで登録した Runner は、下のフォームで作成したのと同じようにここに作成されます。</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>新しい登録トークン</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>これで Runner を登録します。例:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>登録トークンは {0} に作成されました。表示されたのはそのときだけです。再び必要な場合は新しく作成してください (古いトークンは使えなくなります)。</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>登録トークンはありません。Runner はここで自分で登録できません。</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>登録トークンを作成</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>新しい登録トークンを作成</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>登録トークンを削除</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>ユーザーにパーソナルアクセストークンの使用を許可する</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>オフ: トークンは git で使えなくなり、新しいトークンも作成できません。トークンは残り、再びオンにすると使えるようになります。</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>トークンの最長有効期間 (日)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>新しいパーソナルアクセストークンに設定できる有効期限の上限です。  作成済みのトークンの期限は変わりません。</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>1 ～ 3650 日。</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>あなたのアカウント</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>現在のパスワードのままにするには、パスワード欄を空のままにします。</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>{0} に含まれます</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>匿名 push が「全体」に設定されたリポジトリで使われます。そのリポジトリが匿名アクセスを許可していれば、匿名ユーザーが push できます。</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>各コミットの作成者の横に画像を表示します。そのメールアドレスのユーザーの画像、またはイニシャルです。</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>変更箇所へ移動</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>システム管理者</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>画像を選択</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>画像をアップロード</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>画像を削除</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG、JPG、GIF、BMP、TIFF、ICO、1 MiB まで。大きい画像は縮小されます。名前の横と、同じメールアドレスで作成したコミットの横に円形で表示されます。画像がない場合はイニシャルが表示されます。</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>先に画像ファイルを選択してください。</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>画像を保存しました。</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>画像を削除しました。</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>他のコミット作成者に gravatar.com を使用する</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>画像を持つユーザーではないコミット作成者向けです。各訪問者のブラウザーが、作成者のメールアドレスのハッシュを使って gravatar.com に画像を要求します。オフの場合はイニシャルが表示されます。</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>各訪問者のブラウザーの言語</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>push の監査を許可する</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>「push の監査」をオンにしたリポジトリ (編集ページで設定) は、新しい各コミットを誰が push したかを git notes (refs/notes/pusher) として記録します。git fetch origin refs/notes/*:refs/notes/* と git log --notes=pusher で確認できます。</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>push の監査は設定でオフになっているため、何も記録されません。</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Bonobo Git Server について</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>コミット {0} からビルド</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server は {0} と元のプロジェクト {1} の貢献者によって作成され、MIT ライセンスで公開されています。Bonobo そのものの功績はすべて彼らにあります。</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>バージョン 7 は Bonobo 6.5 にグループ、GitLab Runner による CI/CD、アクセストークン、ユーザーの画像などを加えたものです。Anthropic の AI アシスタント Claude (Claude Code を使用) が Jesse Beach と共に開発し、{0} で公開しています。元のプロジェクトの公式リリースではありません。</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>このサーバー</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET ランタイム</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>データベース</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>ライセンス</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>サードパーティ コンポーネント</value>
   </data>
 </root>

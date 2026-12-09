@@ -238,13 +238,32 @@ img.repo-logo { width: 36px; height: 36px; object-fit: contain; vertical-align: 
 .group-avatar.letter.medium { line-height: 64px; font-size: 30px; }
 .group-avatar.letter.large { line-height: 96px; font-size: 44px; }
 .group-avatar.letter.repository { border-radius: 50%; }
-.group-avatar.color-0 { background: #6666cc; }
-.group-avatar.color-1 { background: #cc6666; }
-.group-avatar.color-2 { background: #4a9b6f; }
-.group-avatar.color-3 { background: #c08a2c; }
-.group-avatar.color-4 { background: #3d8fb8; }
-.group-avatar.color-5 { background: #9b59a8; }
-.group-avatar.color-6 { background: #6c7a89; }
+.group-avatar.color-0, .user-avatar.color-0 { background: #6666cc; }
+.group-avatar.color-1, .user-avatar.color-1 { background: #cc6666; }
+.group-avatar.color-2, .user-avatar.color-2 { background: #4a9b6f; }
+.group-avatar.color-3, .user-avatar.color-3 { background: #c08a2c; }
+.group-avatar.color-4, .user-avatar.color-4 { background: #3d8fb8; }
+.group-avatar.color-5, .user-avatar.color-5 { background: #9b59a8; }
+.group-avatar.color-6, .user-avatar.color-6 { background: #6c7a89; }
+
+/* User pictures (Helpers/AvatarHtml.cs): circles, so they don't look like group icons; initials when there is no picture. */
+.user-avatar { display: inline-block; vertical-align: middle; border-radius: 50%; flex: none; object-fit: cover; overflow: hidden; }
+.user-avatar.letter { text-align: center; font-weight: bold; color: #fff; font-family: sans-serif; letter-spacing: 0.02em; }
+.user-avatar.tiny { width: 20px; height: 20px; line-height: 20px; font-size: 9px; }
+.user-avatar.small { width: 32px; height: 32px; line-height: 32px; font-size: 13px; }
+.user-avatar.medium { width: 64px; height: 64px; line-height: 64px; font-size: 24px; }
+.user-avatar.large { width: 128px; height: 128px; line-height: 128px; font-size: 48px; }
+.user-avatar.commit { width: 65px; height: 65px; line-height: 65px; font-size: 24px; }
+.user-header { display: flex; align-items: center; gap: 0.8em; margin: 0.3em 0 1em; }
+.user-header h1 { margin: 0; }
+.user-name { display: inline-flex; align-items: center; gap: 0.5em; vertical-align: middle; }
+/* Lists of users (repository users and Owners, team members): a little room between a picture and its name, more between people. */
+.user-list { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 0.9em; row-gap: 0.3em; vertical-align: middle; }
+.user-list .user-name { gap: 0.3em; }
+.picture-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5em; }
+.picture-forms form { margin: 0 0 0.8em; }
+.picture-forms label { display: block; margin-bottom: 0.3em; }
+.picture-forms input[type=file] { margin-right: 0.5em; }
 
 .group-header { display: flex; align-items: center; gap: 1em; margin: 0.5em 0 1em; }
 .group-header h1 { margin: 0; }
@@ -383,6 +402,16 @@ h1 .ci-status { font-size: 0.45em; position: relative; top: -0.3em; }
 .ci-pipelines { width: 100%; }
 .ci-pipelines td { vertical-align: middle; }
 .ci-pipeline-summary { color: var(--text-soft); }
+/* Job and pipeline pages: the title, its buttons and the links back stay below the top bar while the page scrolls. */
+.ci-header { position: sticky; top: var(--topbar-height); z-index: 20; margin: -1em -2em 0.8em; padding: 0.8em 2em 0.1em; background: var(--bg); border-bottom: 1px solid var(--border-light); }
+.ci-header-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 1.2em; }
+.ci-header h1 { margin: 0.2em 0; }
+.ci-header-actions { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.ci-header-actions .ci-inline { margin: 0; }
+.ci-header .ci-pipeline-summary { margin: 0.4em 0 0.6em; }
+@media (max-width: 800px) {
+    .ci-header { position: static; margin: 0 0 0.8em; padding: 0; border-bottom: none; }
+}
 .ci-actions { margin: 0.8em 0; }
 .ci-inline { display: inline; margin-right: 0.3em; }
 .ci-job-row { padding: 0.4em 0.6em; }
@@ -458,3 +487,9 @@ h1 .ci-status { font-size: 0.45em; position: relative; top: -0.3em; }
     .tokens-option-help { margin: 0 0 0.5em 1.6em; font-size: 0.9em; }
     .tokens-reaches .tokens-list { min-width: 0; width: calc(100% - 1.6em); }
 }
+
+/* About page (Home/About) */
+.about { max-width: 72em; }
+.about .markdown { padding: 0; }
+.about-version { font-size: 1.15em; }
+.about-server th { text-align: left; }

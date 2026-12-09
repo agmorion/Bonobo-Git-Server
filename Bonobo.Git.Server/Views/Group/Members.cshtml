@@ -62,7 +62,14 @@
                 {
                     <tr>
                         <td>
-                            <i class="fa @row.Icon" title="@row.Type"></i>
+                            @if (row.Kind == "user")
+                            {
+                                @Html.UserAvatar(row.Member.MemberId, row.Member.Name, "tiny")
+                            }
+                            else
+                            {
+                                <i class="fa @row.Icon" title="@row.Type"></i>
+                            }
                             @Html.ActionLink(row.Member.Name, "Detail", row.Controller, new { id = row.Member.MemberId }, null)
                             <span class="group-member-type">@row.Type</span>
                         </td>

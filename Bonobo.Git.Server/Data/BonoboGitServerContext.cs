@@ -23,6 +23,7 @@ namespace Bonobo.Git.Server.Data
         public DbSet<AccessToken> AccessTokens { get; set; }
         public DbSet<AccessTokenResource> AccessTokenResources { get; set; }
         public DbSet<CiRegistrationToken> CiRegistrationTokens { get; set; }
+        public DbSet<UserAvatar> UserAvatars { get; set; }
 
 
         static BonoboGitServerContext()
@@ -64,6 +65,7 @@ namespace Bonobo.Git.Server.Data
             modelBuilder.Configurations.Add(new AccessTokenMap());
             modelBuilder.Configurations.Add(new AccessTokenResourceMap());
             modelBuilder.Configurations.Add(new CiRegistrationTokenMap());
+            modelBuilder.Configurations.Add(new UserAvatarMap());
         }
     }
 }

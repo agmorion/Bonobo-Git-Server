@@ -34,6 +34,15 @@ namespace Bonobo.Git.Server.Controllers
             return RedirectToAction("Index", "Repository");
         }
 
+        /// <summary>
+        /// The version, credits, MIT license and third-party notices; open to everyone, like the version in the
+        /// footer.  System administrators also see the runtime, database and data folder.
+        /// </summary>
+        public ActionResult About()
+        {
+            return View();
+        }
+
         public ActionResult PageNotFound()
         {
             return View();
@@ -211,13 +220,11 @@ namespace Bonobo.Git.Server.Controllers
 
         public ActionResult ChangeCulture(string lang, string returnUrl)
         {
-            try
+            // An unknown language leaves the current one in place.
+            var supported = SupportedLanguages.Match(new[] { lang });
+            if (supported != null)
             {
-                Session["Culture"] = new CultureInfo(lang);
-            }
-            catch (Exception ex) when (ex is CultureNotFoundException || ex is ArgumentNullException)
-            {
-                // An unknown language leaves the current one in place.
+                Session["Culture"] = new CultureInfo(supported);
             }
             return Redirect(LocalUrl(returnUrl));
         }

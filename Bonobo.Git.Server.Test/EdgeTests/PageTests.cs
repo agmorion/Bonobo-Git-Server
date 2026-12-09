@@ -170,9 +170,11 @@ namespace Bonobo.Git.Server.Test.EdgeTests
         [TestMethod, TestCategory(TC.IntegrationTest)]
         public void SelectedLanguageIsSaved()
         {
+            string before = null;
             ChangeSettings(() =>
             {
-                Assert.AreNotEqual("de-DE", Browser.Property<string>("#DefaultLanguage", "value"));
+                before = Browser.Property<string>("#DefaultLanguage", "value");
+                Assert.AreNotEqual("de-DE", before);
                 Browser.Select("#DefaultLanguage", "de-DE");
             });
             try
@@ -182,7 +184,7 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             }
             finally
             {
-                ChangeSettings(() => Browser.Select("#DefaultLanguage", "en-US"));
+                ChangeSettings(() => Browser.Select("#DefaultLanguage", before));
             }
         }
 
@@ -485,7 +487,7 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             Browser.Click("#account-button");
             Assert.IsTrue(Browser.Eval<bool>(open));
             Assert.AreEqual("true", Browser.Eval<string>("document.getElementById('account-button').getAttribute('aria-expanded')"));
-            CollectionAssert.AreEqual(new[] { Resources.Layout_Profile, Resources.Layout_Appearance, Resources.Layout_AccessTokens, Resources.Layout_LogOff },
+            CollectionAssert.AreEqual(new[] { Resources.Layout_Profile, Resources.Layout_Appearance, Resources.Layout_AccessTokens, Resources.Layout_About, Resources.Layout_LogOff },
                 Browser.Texts("#account-items a").Select(t => t.Trim()).ToArray());
             StringAssert.EndsWith(Browser.Property<string>("#menu-profile", "href"), "/Account/Edit/" + id);
 

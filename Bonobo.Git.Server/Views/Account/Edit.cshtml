@@ -10,7 +10,13 @@
 else
 {
     <text>
-    <h1>@Model.Username</h1>
+    @{
+        var pictureName = AvatarHtml.DisplayName(Model.Username, Model.Name, Model.Surname);
+    }
+    <div class="user-header">
+        @Html.UserAvatar(Model.Id, pictureName, "medium")
+        <h1>@Model.Username</h1>
+    </div>
 
     @if (ViewBag.UpdateSuccess != null && ViewBag.UpdateSuccess)
     {
@@ -89,6 +95,7 @@ else
             </div>
         </fieldset>
     }
+    @Html.Partial("_Picture", new Bonobo.Git.Server.Controllers.PictureModel { Id = Model.Id, Name = pictureName })
     @* Your own Appearance and Access tokens are in the menu on your name; an administrator reaches
        another user's tokens from here. *@
     @if (Model.Id != User.Id() && User.IsInRole(Definitions.Roles.Administrator))

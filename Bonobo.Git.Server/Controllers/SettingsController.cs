@@ -32,6 +32,8 @@ namespace Bonobo.Git.Server.Controllers
                 SiteFooterMessage = UserConfiguration.Current.SiteFooterMessage,
                 SiteCssUrl = UserConfiguration.Current.SiteCssUrl,
                 IsCommitAuthorAvatarVisible = UserConfiguration.Current.IsCommitAuthorAvatarVisible,
+                UseGravatar = UserConfiguration.Current.UsesGravatar,
+                PushAuditEnabled = UserConfiguration.Current.AuditsPushes,
                 LinksRegex = UserConfiguration.Current.LinksRegex,
                 LinksUrl = UserConfiguration.Current.LinksUrl,
                 CiEnabled = !UserConfiguration.Current.CiDisabled,
@@ -68,12 +70,14 @@ namespace Bonobo.Git.Server.Controllers
                         UserConfiguration.Current.AllowUserRepositoryCreation = model.AllowUserRepositoryCreation;
                         UserConfiguration.Current.AllowUserGroupCreation = model.AllowUserGroupCreation;
                         UserConfiguration.Current.AllowPushToCreate = model.AllowPushToCreate;
-                        UserConfiguration.Current.DefaultLanguage = model.DefaultLanguage;
+                        UserConfiguration.Current.DefaultLanguage = SupportedLanguages.IsSupported(model.DefaultLanguage) ? model.DefaultLanguage : null;
                         UserConfiguration.Current.SiteTitle = model.SiteTitle;
                         UserConfiguration.Current.SiteLogoUrl = model.SiteLogoUrl;
                         UserConfiguration.Current.SiteFooterMessage = model.SiteFooterMessage;
                         UserConfiguration.Current.SiteCssUrl = model.SiteCssUrl;
                         UserConfiguration.Current.IsCommitAuthorAvatarVisible = model.IsCommitAuthorAvatarVisible;
+                        UserConfiguration.Current.UseGravatar = model.UseGravatar;
+                        UserConfiguration.Current.PushAuditEnabled = model.PushAuditEnabled;
                         UserConfiguration.Current.LinksRegex = model.LinksRegex;
                         UserConfiguration.Current.LinksUrl = model.LinksUrl;
                         UserConfiguration.Current.CiDisabled = !model.CiEnabled;
@@ -85,7 +89,15 @@ namespace Bonobo.Git.Server.Controllers
                         UserConfiguration.Current.Save();
                         Ci.CiSettings.Load(UserConfiguration.Current);
 
-                        this.Session["Culture"] = new CultureInfo(model.DefaultLanguage);
+                        // Empty: each visitor's browser language (Global.asax); otherwise that language.
+                        if (SupportedLanguages.IsSupported(model.DefaultLanguage))
+                        {
+                            this.Session["Culture"] = new CultureInfo(model.DefaultLanguage);
+                        }
+                        else
+                        {
+                            this.Session.Remove("Culture");
+                        }
 
                         TempData["UpdateSuccess"] = true;
                         return RedirectToAction("Index");

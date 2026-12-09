@@ -157,7 +157,7 @@
     <value>Avbryt</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Kan inte ta bort dig själv från administratörer.</value>
+    <value>Du kan inte ta bort din egen roll som systemadministratör.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Bekräfta lösenord</value>
@@ -178,7 +178,7 @@
     <value>Du måste fylla i ditt nuvarande lösenord</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Lösenordet stämmer inte överens med det nuvarande.</value>
+    <value>Det är inte ditt nuvarande lösenord.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Roller</value>
@@ -217,7 +217,7 @@
     <value>Kontoinformation</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>Kunde inte logga in. Vänligen rätta till felen och försök igen.</value>
+    <value>Inloggningen misslyckades. Rätta till felen och försök igen.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Logga in</value>
@@ -274,7 +274,7 @@
     <value>Repositorier</value>
   </data>
   <data name="Layout_AdministrationTeams" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Team</value>
   </data>
   <data name="Layout_AdministrationUsers" xml:space="preserve">
     <value>Användare</value>
@@ -361,7 +361,7 @@
     <value>Kunde inte skapa repositorium. Vänligen rätta till felen och försök igen.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Ett repositorium med det namnet finns redan.</value>
+    <value>Det finns redan ett repositorium med det här namnet.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Uppgiter för repositorium</value>
@@ -379,7 +379,7 @@
     <value>Repositoriet har tagits bort.</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Administratörer</value>
+    <value>Ägare</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Anonym åtkomst</value>
@@ -400,7 +400,7 @@
     <value>Redigera</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Administratör</value>
+    <value>Ägare</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Plats för gitrepositorium</value>
@@ -412,7 +412,7 @@
     <value>Nej</value>
   </data>
   <data name="Repository_Detail_Teams" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Team</value>
   </data>
   <data name="Repository_Detail_Title" xml:space="preserve">
     <value>Detaljer för repositorium</value>
@@ -427,7 +427,7 @@
     <value>Tillbaka till listan</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>Du kan inte ta bort dig själv från administratörer.</value>
+    <value>Du kan inte ta bort dig själv från ägarna.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>Kunde inte uppdatera repositorium. Vänligen rätta till felen och försök igen.</value>
@@ -442,7 +442,7 @@
     <value>Repositoriet har uppdaterats.</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Administrerade repositorier</value>
+    <value>Dina repositorier</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>Alla repositorier</value>
@@ -505,31 +505,31 @@
     <value>Angiven sökväg finns inte. Vänligen skapa mappen eller välj en annan sökväg.</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>Du saknar behörighet att skriva till den mappen. Vänligen välj en annan sökväg.</value>
+    <value>Bonobo får inte använda den här mappen: dess programpool behöver behörigheten Ändra för den. Ge den behörigheten eller välj en annan mapp.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Tillbaka till listan</value>
   </data>
   <data name="Team_Create_Fail" xml:space="preserve">
-    <value>Kunde inte skapa grupp. Vänliga rätta till felen och försök igen.</value>
+    <value>Kunde inte skapa teamet. Rätta till felen och försök igen.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>En grupp med samma namn finns redan. Gruppen skapades därför inte.</value>
+    <value>Det finns redan ett team med det här namnet.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Spara</value>
   </data>
   <data name="Team_Create_Success" xml:space="preserve">
-    <value>Gruppen har skapats.</value>
+    <value>Teamet har skapats.</value>
   </data>
   <data name="Team_Create_TeamInformations" xml:space="preserve">
-    <value>Gruppinställningar</value>
+    <value>Teaminställningar</value>
   </data>
   <data name="Team_Create_Title" xml:space="preserve">
-    <value>Skapa ny grupp</value>
+    <value>Skapa nytt team</value>
   </data>
   <data name="Team_Delete_Success" xml:space="preserve">
-    <value>Gruppen har tagits bort.</value>
+    <value>Teamet har tagits bort.</value>
   </data>
   <data name="Team_Detail_Back" xml:space="preserve">
     <value>Tillbaka till listan</value>
@@ -553,28 +553,28 @@
     <value>Repositorier</value>
   </data>
   <data name="Team_Detail_Title" xml:space="preserve">
-    <value>Gruppinformation</value>
+    <value>Teaminformation</value>
   </data>
   <data name="Team_Edit_Back" xml:space="preserve">
     <value>Tillbaka till listan</value>
   </data>
   <data name="Team_Edit_Failure" xml:space="preserve">
-    <value>Kunde inte uppdatera grupp. Vänligen rätta till felen och försök igen.</value>
+    <value>Kunde inte uppdatera teamet. Rätta till felen och försök igen.</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>Uppdatera</value>
+    <value>Spara</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
-    <value>Redigera grupp</value>
+    <value>Redigera team</value>
   </data>
   <data name="Team_Edit_UpdateSuccess" xml:space="preserve">
-    <value>Gruppen har uppdaterats.</value>
+    <value>Teamet har uppdaterats.</value>
   </data>
   <data name="Team_Index_CreateNew" xml:space="preserve">
-    <value>Skapa ny grupp</value>
+    <value>Skapa nytt team</value>
   </data>
   <data name="Team_Index_Title" xml:space="preserve">
-    <value>Grupphantering</value>
+    <value>Team</value>
   </data>
   <data name="Validation_Compare" xml:space="preserve">
     <value>"{0}" och "{1}" måste vara lika.</value>
@@ -592,34 +592,31 @@
     <value>Kunde inte uppdatera inställningar. Vänligen rätta till felen och försök igen.</value>
   </data>
   <data name="Team_Index_Teams" xml:space="preserve">
-    <value>Grupper</value>
+    <value>Team</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Administratörer har tillgång till alla repositorier och kan hantera alla repositorier, grupper och användare.</value>
+    <value>Systemadministratörer når alla repositorier och grupper och hanterar team, användare och inställningar.</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>Alla Gitrepositorierer sparas i den här mappen.</value>
+    <value>Alla repositorier lagras i den här katalogen.  En sökväg som inte är fullständig ligger i datamappen; en som börjar med ~ ligger i programmappen.</value>
   </data>
   <data name="Home_About_Thanks" xml:space="preserve">
     <value>Tack!</value>
-  </data>
-  <data name="Home_About_Thanks_p" xml:space="preserve">
-    <value>Bonobo Gitserver använder sig av några projekt baserade på öppen källkod och några gratisprojekt. Stort tack till alla upphovsmän och bidragsgivare för deras utmärkta arbete.</value>
   </data>
   <data name="Home_About_Title" xml:space="preserve">
     <value>Om</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Administratörer har full tillgång till repositoriet. De kan också ändra dess metadata eller ta bort det helt.</value>
+    <value>Ägare har full kontroll över repositoriet: förutom pull och push kan de ändra dess inställningar, användare och team eller ta bort det. Underhållare och ägare av repositoriets grupp har samma rättigheter.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>Om anonym åtkomst är aktiverad kan ej inloggade användare se och klona repositoriet samt se dess metadata. De kan bara pusha om det är tillåtet under globala inställningar.</value>
+    <value>Om anonym åtkomst är tillåten kan vem som helst se repositoriet och hämta eller klona det utan att logga in. Om de också får pusha avgörs av "Anonym push".</value>
   </data>
   <data name="Repository_Create_NameFailure" xml:space="preserve">
     <value>Namnet kan inte endast innehålla blanksteg.</value>
   </data>
   <data name="Repository_TeamsHint" xml:space="preserve">
-    <value>Grupper som har tillgång till repositoriet. De kan klona, pusha eller hämta repositoriet och se dess metadata. Alla användare i gruppen får tillgång till repositoriet.</value>
+    <value>Team som har tillgång till repositoriet. De kan klona, pusha eller hämta repositoriet och se dess metadata. Alla användare i teamet har tillgång till repositoriet.</value>
   </data>
   <data name="Repository_UsersHint" xml:space="preserve">
     <value>Användare som har tillgång till repositoriet. De kan klona, pusha eller hämta repositoriet och se dess metadata.</value>
@@ -628,10 +625,10 @@
     <value>"{0}" innehåller tecken som inte är tillåtna i fil- och mappnamn.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" ska vara kortare än {1} tecken.</value>
+    <value>"{0}" får vara högst {1} tecken långt.</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>Ett konto med det användarnamnet finns redan.</value>
+    <value>Det finns redan en användare med det här användarnamnet.</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>Kontoinformation</value>
@@ -682,13 +679,13 @@
     <value>Tillåt användarregistrering</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>Om kryssrutan är urbockad kan bara administratörer skapa nya användarkonton, och användare kan därmed inte registrera sig själva.</value>
+    <value>Låter besökare skapa ett eget konto (Registrera, längst upp till höger). När detta är avstängt kan bara systemadministratörer lägga till användare.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Tillåt användare att skapa repositorier</value>
+    <value>Låt användare skapa repositorier på översta nivån</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>Om kryssrutan är urbockad kan bara administratörer skapa nya repositorier.</value>
+    <value>När detta är avstängt kan bara systemadministratörer skapa repositorier utanför grupper. En grupps underhållare och ägare kan alltid skapa repositorier i den.</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>Tillbaka</value>
@@ -703,6 +700,1660 @@
     <value>Förhandsgranskning av den här filen stöds inte.</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>Enbart bokstäver, siffror, bindestreck och understreck är tillåtet för "{0}".</value>
+    <value>"{0}" får bara innehålla bokstäver, siffror, punkter (.), bindestreck (-) och understreck (_) och måste sluta med en bokstav, en siffra eller ett understreck.</value>
+  </data>
+  <data name="Repository_Back" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Standardgren</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>Grenen som repositoriets bläddrare och nya kloner börjar på.  En push till ett repositorium vars standardgren inte finns ännu gör en pushad gren till standard (main eller master om de pushas, annars den första).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>Standardgrenen ändrades inte: grenen finns inte (längre), eller så var repositoriet upptaget.  Försök igen.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Datamapp</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Där den här installationen sparar sin databas, sina inställningar, repositorier, loggar och CI-filer: web.config-inställningen DataFolder.  Data ligger i dess undermapp bonobo-data; tomt betyder App_Data, som den är.  Flytta den med Move-BonoboData.ps1 på servern (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Nu: {0}</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate" xml:space="preserve">
+    <value>Tillåt att repositorier skapas med push</value>
+  </data>
+  <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
+    <value>En push till en sökväg där inget repositorium finns skapar repositoriet där, och eventuella saknade grupper på vägen, om den som pushar får skapa dem: på översta nivån användare som får skapa repositorier (eller grupper) på översta nivån; i en grupp dess underhållare (ägare, för nya undergrupper). Den som pushar blir ägare till repositoriet.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
+    <value>Sidornas språk. "Varje besökares webbläsarspråk" använder språket som varje besökares webbläsare ber om, eller engelska när Bonobo saknar översättning till det.</value>
+  </data>
+  <data name="Repository_Detail_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Repository_Tree_RawDisplay" xml:space="preserve">
+    <value>Rå</value>
+  </data>
+  <data name="Repository_Tree_Zip" xml:space="preserve">
+    <value>Ladda ned</value>
+  </data>
+  <data name="Repository_Commit_Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="Item_NotFound_Text" xml:space="preserve">
+    <value>Objektet du letade efter hittades inte.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Bekräfta</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Officiell sida</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Originalet på GitHub</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Version 7 på GitHub</value>
+  </data>
+  <data name="Repository_Layout_Clone" xml:space="preserve">
+    <value>Klona</value>
+  </data>
+  <data name="Repository_Clone_Success" xml:space="preserve">
+    <value>Repositoriet har klonats.</value>
+  </data>
+  <data name="Repository_Clone_Title" xml:space="preserve">
+    <value>Klona repositorium</value>
+  </data>
+  <data name="Repository_Clone_Fail" xml:space="preserve">
+    <value>Kunde inte klona repositoriet. Rätta till felen och försök igen.</value>
+  </data>
+  <data name="Repository_Clone_Submit" xml:space="preserve">
+    <value>Klona</value>
+  </data>
+  <data name="Settings_Global_SiteFooterMessage" xml:space="preserve">
+    <value>Webbplatsens sidfotstext</value>
+  </data>
+  <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
+    <value>Text som visas längst ned på varje sida.</value>
+  </data>
+  <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
+    <value>Webbplatsens logotyp-URL</value>
+  </data>
+  <data name="Settings_Global_SiteLogoUrl_Hint" xml:space="preserve">
+    <value>URL till en logotyp för webbplatsen.  Sökvägar relativa till webbplatsen (~) stöds.</value>
+  </data>
+  <data name="Settings_Global_SiteTitle" xml:space="preserve">
+    <value>Webbplatsens titel</value>
+  </data>
+  <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
+    <value>Namnet som visas överst på varje sida och på webbläsarens flik.</value>
+  </data>
+  <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
+    <value>(inget meddelande)</value>
+  </data>
+  <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
+    <value>Registrera pushar</value>
+  </data>
+  <data name="Repository_AuditPushUserHint" xml:space="preserve">
+    <value>Registrera vem som pushade varje incheckning, som git-anteckningar (refs/notes/pusher).</value>
+  </data>
+  <data name="Repository_History_Title" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="Repository_Tree_History" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="Repository_Commit_AuthorAvatar" xml:space="preserve">
+    <value>Bild</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
+    <value>Visa bilder på incheckningarnas författare</value>
+  </data>
+  <data name="Repository_Blame_Title" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repository_Tree_Blame" xml:space="preserve">
+    <value>Blame</value>
+  </data>
+  <data name="Repository_Tree_Blob" xml:space="preserve">
+    <value>Blob</value>
+  </data>
+  <data name="Email_PasswordReset_Body" xml:space="preserve">
+    <value>&lt;p&gt;Vi har fått en begäran om att återställa ditt lösenord. Om du inte gjorde begäran kan du ignorera det här e-postmeddelandet.&lt;/p&gt;
+&lt;p&gt;Klicka på följande länk för att återställa ditt lösenord:&lt;/p&gt;</value>
+  </data>
+  <data name="Email_PasswordReset_Title" xml:space="preserve">
+    <value>Bonobo - begäran om återställning av lösenord</value>
+  </data>
+  <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
+    <value>E-postmeddelandet kunde inte skickas. Be en systemadministratör kontrollera serverns e-postinställningar (SMTP).</value>
+  </data>
+  <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
+    <value>E-post skickad</value>
+  </data>
+  <data name="Home_ForgotPassword_Failed" xml:space="preserve">
+    <value>Återställningen av lösenordet misslyckades. Rätta till felen och försök igen.</value>
+  </data>
+  <data name="Home_ForgotPassword_ForgotPassword" xml:space="preserve">
+    <value>Glömt lösenord</value>
+  </data>
+  <data name="Home_ForgotPassword_Title" xml:space="preserve">
+    <value>Glömt lösenord</value>
+  </data>
+  <data name="Home_ForgotPassword_Username" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
+    <value>Det finns ingen användare med det här användarnamnet.</value>
+  </data>
+  <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
+    <value>Glömt lösenordet?</value>
+  </data>
+  <data name="Home_ResetPassword_ConfirmPassword" xml:space="preserve">
+    <value>Bekräfta lösenord</value>
+  </data>
+  <data name="Home_ResetPassword_Failed" xml:space="preserve">
+    <value>Lösenordet kunde inte återställas</value>
+  </data>
+  <data name="Home_ResetPassword_Password" xml:space="preserve">
+    <value>Lösenord</value>
+  </data>
+  <data name="Home_ResetPassword_ResetPassword" xml:space="preserve">
+    <value>Återställ lösenord</value>
+  </data>
+  <data name="Home_ResetPassword_Success" xml:space="preserve">
+    <value>Lösenordet har återställts</value>
+  </data>
+  <data name="Home_ResetPassword_Title" xml:space="preserve">
+    <value>Återställ lösenord</value>
+  </data>
+  <data name="Home_ResetPassword_Username" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="Repository_Detail_Group" xml:space="preserve">
+    <value>Etikett</value>
+  </data>
+  <data name="Repository_Index_SortGroup" xml:space="preserve">
+    <value>Sortera efter etikett</value>
+  </data>
+  <data name="Repository_Detail_Location_Personal" xml:space="preserve">
+    <value>Personlig URL</value>
+  </data>
+  <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
+    <value>Logotyp</value>
+  </data>
+  <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
+    <value>Ta bort logotyp</value>
+  </data>
+  <data name="Settings_Global_LinksRegex" xml:space="preserve">
+    <value>Länkens reguljära uttryck</value>
+  </data>
+  <data name="Settings_Global_LinksUrl" xml:space="preserve">
+    <value>Länk-URL</value>
+  </data>
+  <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
+    <value>Länken som skapas av varje träff för länkens reguljära uttryck (ett reguljärt .NET-uttryck). {0} är hela träffen; {1}, {2} och så vidare är dess grupper. Skriv {{ eller }} för att få ett { eller } i själva länken.</value>
+  </data>
+  <data name="Account_Edit_Username" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="Repository_Create_Success_Go_To" xml:space="preserve">
+    <value>Gå till "{0}"</value>
+  </data>
+  <data name="Repository_Needs_Administrator" xml:space="preserve">
+    <value>Ett repositorium måste ha minst en ägare.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="Repository_Git_Url_Copy" xml:space="preserve">
+    <value>Kopiera repositoriets URL</value>
+  </data>
+  <data name="Repository_No_Group" xml:space="preserve">
+    <value>Ingen etikett</value>
+  </data>
+  <data name="Repository_Personal_Git_Url_Copy" xml:space="preserve">
+    <value>Kopiera repositoriets personliga URL</value>
+  </data>
+  <data name="Repository_Rescan_Directory" xml:space="preserve">
+    <value>Sök igenom katalogen igen</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="Repository_Go_To_Dropdown" xml:space="preserve">
+    <value>Gå till repositorium</value>
+  </data>
+  <data name="Validation_Duplicate_Name" xml:space="preserve">
+    <value>Det här namnet är redan upptaget.</value>
+  </data>
+  <data name="Repository_Detail_AllowAnonymousPush" xml:space="preserve">
+    <value>Anonym push</value>
+  </data>
+  <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
+    <value>Låter anonyma användare pusha till det här repositoriet, om det tillåter anonym åtkomst. "Global" använder inställningen på sidan Inställningar.</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Repository_Detail_LinksUseGlobal" xml:space="preserve">
+    <value>Använd globala länkinställningar</value>
+  </data>
+  <data name="Validation_Invalid_Regex" xml:space="preserve">
+    <value>Det angivna reguljära uttrycket innehåller ett fel. {0}</value>
+  </data>
+  <data name="Repository_Edit_InvalidAnonymousPushMode" xml:space="preserve">
+    <value>Ogiltigt värde.</value>
+  </data>
+  <data name="Repository_Tags_Title" xml:space="preserve">
+    <value>Taggar</value>
+  </data>
+  <data name="Repository_Layout_Tags" xml:space="preserve">
+    <value>Taggar</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>Webbplatsens CSS-URL</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>URL till en CSS-fil för webbplatsen.  Sökvägar relativa till webbplatsen (~) stöds.</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Grupper</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>Ny grupp</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>Det finns ännu inga grupper som du kan se.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>Ny grupp</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>Ny undergrupp</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>Gruppen har skapats.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Redigera grupp</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>Gruppen har sparats.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>Gruppen har tagits bort.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Bara en tom grupp kan tas bort. Flytta eller ta bort dess undergrupper och repositorier först.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Undergrupper och repositorier</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>Den här gruppen har inga undergrupper eller repositorier som du kan se.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>Nytt repositorium</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>Ny undergrupp</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Medlemmar</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Redigera</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Medlemmar i överordnade grupper har också sina roller här.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Skapa grupp</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>Gruppen kunde inte sparas.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Sökväg</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Beskrivning</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Ikon</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Ta bort ikon</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Del av git-URL:erna och mappnamnen för allt i gruppen. Bokstäver, siffror, '_', '-' och '.'; den måste sluta med en bokstav, en siffra eller '_', och inte med '.git'.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Använd bara bokstäver, siffror, '_', '-' och '.'. Sökvägen måste sluta med en bokstav, en siffra eller '_', och inte med '.git'.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>Det finns redan en grupp eller ett repositorium med den sökvägen här.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Grupper kan nästlas högst 20 nivåer djupt.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>Gruppen finns inte längre.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Medlemmar</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Rapportörer kan hämta, utvecklare kan också pusha, underhållare kan dessutom skapa repositorier och har en ägares rättigheter över dem, och ägare hanterar dessutom gruppen, dess medlemmar och dess undergrupper. Roller gäller för alla undergrupper och repositorier under den här gruppen.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Användare</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>Inga användare har en roll i själva den här gruppen.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>Inga team har en roll i själva den här gruppen.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Lägg till i gruppen</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Lägg till i gruppen</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Roll</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Ändra</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>Medlemmarna har sparats.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>Den användaren eller det teamet finns inte längre.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>En grupp på översta nivån måste ha minst en ägare. Gör någon annan till ägare först.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>Från överordnade grupper</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Ärvd från</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Rapportör</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Utvecklare</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Underhållare</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Ägare</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Grupp</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(ingen grupp)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>Repositoriets git-URL börjar med gruppens sökväg. Du kan välja grupper där du är underhållare eller ägare.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>Visa eller dölj innehåll</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Expandera alla</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Fäll ihop alla</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Undergrupper och repositorier som du kan se</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Repositorium</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF eller ICO, upp till 1 MiB. Större bilder skalas ned till 192x192 pixlar.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>Bilden är större än 1 MiB.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>Filen är inte en bild som stöds. Använd PNG, JPG, GIF, BMP, TIFF eller ICO.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Låt användare skapa grupper på översta nivån</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Den som skapar en grupp på översta nivån blir dess ägare. Systemadministratörer kan alltid skapa grupper.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Flytta repositorium</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Flytta</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Flytta till</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Flytta</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>Repositoriet har flyttats. Dess gamla git-URL omdirigerar till den nya.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Att flytta ändrar repositoriets git-URL. Befintliga kloner fortsätter att fungera: git omdirigeras från den gamla URL:en och visar en varning, och remote kan uppdateras med 'git remote set-url' när det passar.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>Det finns ingenstans du kan flytta detta. Du behöver rollen underhållare (ägare för grupper) vid målet.</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>Namnet innehåller ogiltiga tecken.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>Det finns redan ett repositorium eller en grupp med det namnet där.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>En grupp kan inte flyttas in i sig själv eller någon av sina undergrupper.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>Det finns redan en mapp med det namnet i repositoriemappen. Ta bort eller byt namn på den först.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>Mappen kunde inte flyttas.  En fil i den kanske används (försök igen senare), eller så får Bonobo inte ändra den (dess programpool behöver behörigheten Ändra för repositoriemappen).  Inget ändrades.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>Repositoriet eller gruppen finns inte längre.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Gamla sökvägar</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>Git-URL:er som det här repositoriet tidigare hade. De omdirigerar hit, så befintliga kloner fortsätter att fungera.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Kloner som fortfarande använder den här URL:en slutar fungera.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Flytta</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Flytta grupp</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(översta nivån)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Att flytta en grupp ändrar git-URL:erna för allt i den. Befintliga kloner fortsätter att fungera: git omdirigeras från de gamla URL:erna. Du behöver rollen ägare i den nya överordnade gruppen.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>Gruppen har flyttats. Gamla git-URL:er omdirigerar till de nya.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>Att ändra sökvägen ändrar git-URL:erna för allt i den här gruppen. Befintliga kloner fortsätter att fungera: git omdirigeras från de gamla URL:erna.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>Den resulterande mappsökvägen skulle bli för lång för Windows. Använd ett kortare namn eller en kortare sökväg, eller färre nästlade grupper.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Medlemmar i den här gruppen</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>Inga användare eller team har en roll i själva den här gruppen.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Lägg till medlemmar</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Välj en befintlig användare eller ett befintligt team och den roll de ska ha i den här gruppen.  Nya team skapas på sidan Team.</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>Användare</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>Inga fler användare att lägga till.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>Inga fler team att lägga till.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>De här rollerna kommer från överordnade grupper och gäller även här.  Ändra dem i gruppen de kommer från.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>som</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Inget är markerat.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>Målgruppen finns inte, eller så kan du inte se den.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>Du får inte flytta detta.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>Du får inte placera repositorier där (det kräver underhållare i gruppen, eller för översta nivån rätten att skapa repositorier).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>Du får inte placera grupper där (det kräver ägare i gruppen, eller för översta nivån rätten att skapa grupper på översta nivån).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Ett annat markerat objekt har samma namn, och båda skulle hamna på samma ställe.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Allt markerat finns redan där.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>Markera {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>{0} markerade</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Flytta markerade...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Rensa markering</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>För att flytta repositorier och grupper markerar du dem med kryssrutorna (eller Ctrl+klick och Skift+klick) och drar dem sedan till en grupp eller använder "Flytta markerade".</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Flytta markerade objekt</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Flytta till</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>Det finns ingenstans du får flytta de här objekten.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Fortsätt</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>Flytta till {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>Git-URL:erna ändras enligt bilden.  De gamla URL:erna fortsätter att fungera: git omdirigeras till de nya.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Objekt</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Gammal URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>Ny URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>med {0} repositorier i</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>De här markerade objekten ligger i en markerad grupp och flyttas med den:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>De här markerade objekten finns redan där och förblir som de är:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Inget kan flyttas på grund av de här problemen:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Flytta</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Flyttar...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>Flyttade {0} av {1} objekt.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>De här objekten kunde inte flyttas:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Släpp här för att flytta till översta nivån</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Något gick fel.  Ladda om sidan för att se vad som flyttades.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Grupp</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>med 1 repositorium i</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>Flyttade {0} objekt.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>Flyttade 1 objekt.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Inget flyttades</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>De här objekten flyttades:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} kan inte skapas: det är den gamla adressen till ett repositorium som har flyttats eller bytt namn, och git-förfrågningar till den skickas fortfarande dit. För att använda adressen för ett nytt repositorium ber du någon som får flytta det repositoriet (en ägare av dess grupp eller en systemadministratör) att ta bort {0} från repositoriets gamla sökvägar på repositoriets sida. Eller pusha till en annan adress.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Visa eller dölj menyn</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Huvudmeny</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Färgtema</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>Samma som mitt operativsystem</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Ljust</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Mörkt</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>"Samma som mitt operativsystem" följer ljust eller mörkt läge på datorn eller telefonen du använder och ändras när den gör det.  Ditt val sparas med ditt konto, så det gäller var du än loggar in.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Spara utseende</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Ditt utseende har sparats.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} är den gamla adressen till ett repositorium som har flyttats eller bytt namn, och git-förfrågningar till den skickas fortfarande dit. Välj ett annat namn eller en annan grupp, eller be någon som får flytta det repositoriet (en ägare av dess grupp eller en systemadministratör) att först ta bort {0} från dess gamla sökvägar.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} är den gamla adressen till {1}, och git-förfrågningar till den skickas dit. Att skapa ett repositorium här tar bort den omdirigeringen: kloner som fortfarande använder den gamla adressen når i stället det nya repositoriet. Kryssa i rutan nedan och skapa igen för att fortsätta.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Ta över den här gamla adressen (tar bort dess omdirigering)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Byt standardlösenordet</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>Det här kontot har fortfarande lösenordet det installerades med (admin), som vem som helst kan gissa. Välj ett nytt lösenord innan du använder webbplatsen.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Byt lösenord</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Välj ett annat lösenord än standardlösenordet.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>Kontot admin har fortfarande sitt standardlösenord. Logga in på Bonobos webbplats, byt det och försök igen.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>Validera CI-fil</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Validera en CI-fil</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Kontrollera en .bonobo-ci.yml- eller .gitlab-ci.yml-fil och se den pipeline den skulle skapa för en gren eller tagg, utan att pusha något. Bonobo kör aldrig något från filen; det gör bara runners.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Repositorium</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(inget: kontrollera bara den inklistrade texten)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Gren eller tagg</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>Det är en tagg</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>CI-fil</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>Lämna tomt för att kontrollera filen som är incheckad på den grenen eller taggen. En inklistrad fil kontrolleras som om den vore incheckad där, så "include: local" läser de andra filerna från den grenen eller taggen.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Validera</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>Filen är giltig.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>Filen innehåller fel</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>En pipeline skulle skapas, men misslyckas direkt</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Varningar</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>Ingen pipeline skulle skapas: {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>Pipeline för {0} {1}</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>gren</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>tagg</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Regler som tittar på ändrade filer (changes:) räknas som uppfyllda, så som GitLab gör för en ny gren.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>Kontrollerade {0} från {1} vid incheckning {2}.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Kontrollerade den inklistrade filen som {0}.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Lästa filer</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} har ingen .bonobo-ci.yml eller .gitlab-ci.yml på {1}.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} har ingen gren eller tagg med namnet {1}.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Repositoriet hittades inte.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>Repositoriet är tomt.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Välj ett repositorium eller klistra in en CI-fil.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>får misslyckas</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>startar direkt (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Skript</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Skript före</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>Skript efter</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Variabler</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Runner-taggar</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>inga (vilken runner som helst som tar jobb utan taggar)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Behöver</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Artefakter från</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Artefakter</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Tidsgräns</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Nya försök</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>Avbild</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Definierad i</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, rad {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{0} jobb i {1} steg.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>Filen är större än 1 MB.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runners</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Pipelines</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>Inga pipelines ännu. En push av en gren eller tagg vars incheckning har en .bonobo-ci.yml- eller .gitlab-ci.yml-fil startar en.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Incheckning</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Startad av</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Skapad</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Varaktighet</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Avbryt pipeline</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Försök</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Starta</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>Avbryter...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Steg</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>borttagen sedan dess</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Startad</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>Väntar</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>på en runner vars omfång och taggar passar det här jobbet</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Slutkod</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Orsak till fel</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Logg</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>ren text</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>Ingen logg ännu.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>skapad</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>väntande</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>körs</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>lyckades</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>misslyckades</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>avbruten</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>överhoppad</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>manuell</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runners</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>De här instans-runnerna tar jobb från alla repositorier. En runner är programmet gitlab-runner på en annan dator, registrerat med en token som skapats här; Bonobo själv kör aldrig något från en CI-fil.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Den som kan pusha till ett repositorium kan ändra dess CI-fil och därmed köra vilket kommando som helst på de runners som tar dess jobb. Kör bara runners på datorer, och under konton, som du skulle anförtro alla med push-åtkomst.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner nr {0} har skapats</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Dess token visas bara nu, så registrera runnern med den:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>På Windows (PowerShell 7), i runnerns mapp:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>På Linux, som kontot runnern körs som:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Om runnerns dator inte litar på den här serverns certifikat, lägg till --tls-ca-file med certifikatet för utfärdaren.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Inga runners ännu.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Beskrivning</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Senaste kontakt</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Version och dator</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>pausad</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(och jobb utan taggar)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>aldrig</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Återuppta</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Ta bort den här runnern? Dess token slutar fungera direkt; jobben den har kört behåller sina loggar.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>Ny runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>Längsta jobbtid (minuter)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Kör även jobb utan taggar</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Skapa runner</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>Avbryter. Runnern stoppar jobbet nästa gång den rapporterar till Bonobo. Så länge ett jobb inte skriver ut något rapporterar runnern bara var 30:e sekund, så det kan ta så lång tid att stoppa.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>Loggen är lång, så bara dess sista del visas här. Loggen i ren text innehåller allt.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>Senaste pipeline</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>Runners för {0}</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Instans-runners tar jobb från alla repositorier. Grupp- och repositorie-runners listas också här, tillsammans med vad de tillhör.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>De här runnerna tar jobb från repositorierna i den här gruppen och dess undergrupper.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>De här runnerna tar bara jobb från det här repositoriet.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>En runner är programmet gitlab-runner på en annan dator, registrerat med en token som skapats här; Bonobo själv kör aldrig något från en CI-fil.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Tillhör</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Instans</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Grupp {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Repositorium {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Tar också jobb här</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Instans-runners och runners för de grupper som detta tillhör tar också dess jobb. De hanteras på sina egna sidor.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Kör pipelines</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>När detta är avstängt startar push inga pipelines, runners får inga jobb och repositoriesidorna visar inga pipelines. Pipelines och runners behålls, och systemadministratörer ser fortfarande CI/CD-sidorna.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD är avstängt i web.config (CiEnabled), vilket går före den här inställningen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>Längsta jobb (minuter)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>Ett jobb får köra högst så här länge, och det är tidsgränsen för jobb vars CI-fil inte anger någon. En runners egen gräns kan göra den kortare. Gäller pipelines som startas efter ändringen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>Mellan 1 och 10080 minuter (en vecka).</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>Ett variabelnamn får bara innehålla bokstäver, siffror och _ (högst 255 tecken).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>Den variabeln finns inte längre.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>Det finns redan en variabel med namnet {0} här.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Ange ett värde.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>Det sparade värdet kan inte läsas med den här serverns CI-nyckel, så det kan inte behållas. Ange ett nytt värde.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>Ett maskerat värde måste vara minst 8 tecken långt så att runnern kan hitta det i loggen.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>Ett maskerat värde måste vara en enda rad.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>CI-variabeln {0} kan inte läsas: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>CI-variabler</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>CI-variabler för {0}</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Jobb i det här repositoriet får de här variablerna, efter dem från dess grupper (ett namn som anges här vinner).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Jobb i repositorierna i den här gruppen och dess undergrupper får de här variablerna. En variabel med samma namn i en undergrupp eller ett repositorium vinner.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Värdena lagras krypterade. Den som kan pusha kan ändå läsa dem genom att ändra CI-filen, även maskerade: maskering döljer bara värden i jobbloggar.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>Variabeln {0} har sparats.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>Inga variabler här ännu.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Värde</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Alternativ</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Kan inte läsas med den här serverns CI-nyckel</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Dold</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Maskerad</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Ändra</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>Ta bort variabeln {0}?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>Från grupperna ovanför</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Jobb här får också de här variablerna, om inte en variabel med samma namn anges här. De ändras på sina gruppers sidor.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Lägg till en variabel</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Ändra variabeln</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Lämna värdet tomt för att behålla det sparade.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Maskerad: runnern döljer värdet i jobbloggar (minst 8 tecken, en rad)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>Fil: runnern skriver värdet till en fil, och variabeln innehåller filens sökväg</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>Ny variabel i stället</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>Nyckel för CI-variabler</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>CI-variablernas värden krypteras med en nyckel som finns på den här servern (CI\ci-variables.key i datamappen, skyddad av Windows för den här datorn). För att flytta Bonobo till en annan server exporterar du nyckeln här, flyttar data och importerar nyckeln där. Utan den kan variablerna inte läsas.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>Det finns ingen nyckel ännu: den skapas när den första CI-variabeln sparas.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>Nyckeln läser alla {0} sparade variabler.</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>{0} av de {1} sparade variablerna kan inte läsas med den här nyckeln. Importera nyckeln från servern de kom från, eller ange dem igen.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>Det är inte ditt lösenord.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>Den filen är inte en exporterad nyckel för CI-variabler.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>Den här nyckeln kan inte läsa {0} av de sparade variablerna, så den importerades inte.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>Nyckeln har importerats.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Exportera nyckeln</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Laddar ned nyckeln som en liten fil. Håll den hemlig: med den kan vem som helst med en kopia av databasen läsa alla CI-variabler. Exporter loggas.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Exportera</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Importera en nyckel</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Installerar en nyckel som exporterats från en annan server. Den avvisas om den inte kan läsa variablerna som redan finns sparade här.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>Importera</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Nyckelfil</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Ditt lösenord</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Artefakter</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>Ladda ned</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} filer</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Sparas tills de tas bort (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Sparade: det här är artefakterna från den senaste lyckade pipelinen för {0}.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>Tas bort efter {0}, om inte detta fortfarande är den senaste lyckade pipelinen för sin gren då.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Filer</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>och {0} till (ladda ned arkivet för att se dem).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>Största artefakter (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>Det största artefaktarkiv ett jobb får ladda upp; större avvisas och runnern säger det i jobbloggen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>Mellan 1 och 2047 MB.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Spara artefakter (dagar)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>Hur länge artefakter sparas när jobbet inte anger det (artifacts: expire_in). Den senaste lyckade pipelinen för varje gren behåller sina artefakter längre, tills en nyare ersätter den.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>Mellan 1 och 3650 dagar.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>CI-filen</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>Vad en CI-fil får innehålla</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>Den här serverns nyckel för CI-variabler kan inte öppnas, så värden kan inte sparas. En systemadministratör kan importera nyckeln under Inställningar &gt; Nyckel för CI-variabler.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>Nyckeln kan inte exporteras: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Textstorlek på sidor</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Menyer, listor och sidor: allt utom kod.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Textstorlek för kod</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>Filinnehåll, ändringar, blame, CI-jobbloggar och CI-filredigeraren.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Tabbbredd</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>{0} blanksteg</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>Hur bred en tabb visas i filer som är indragna med tabbar.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Radbryt långa rader i filvyn (i stället för att rulla i sidled)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Förhandsgranskning</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>Minst</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Liten</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Stor</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Större</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>Störst</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Radnumren följer filens rader; klicka på ett för att länka till det.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>den här raden börjar med en tabb</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>en lång rad för att prova radbrytning:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Åtkomsttokens</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>En personlig åtkomsttoken är ett lösenord för git över HTTPS som kan mindre än ditt eget lösenord: bara det dess omfång tillåter, bara i de grupper eller repositorier du väljer och bara tills den går ut. Använd den för skript, byggdatorer och andra datorer. Den loggar aldrig in på de här sidorna och kan aldrig mer än du.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Personliga åtkomsttokens är avstängda på den här servern: befintliga tokens fungerar inte och inga nya kan skapas.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Din nya token "{0}"</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Kopiera den nu: den visas bara den här gången. Bonobo sparar bara ett fingeravtryck av den.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Använd den som lösenord när git frågar efter ett (användarnamnet kan vara vad som helst), till exempel:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>På Windows kommer gits autentiseringshanterare ihåg den som ett lösenord. Lägg inte själva token i en URL: git skulle spara den i repositoriets .git/config.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>Inga åtkomsttokens.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Omfång</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Når</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Skapad</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Går ut</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Senast använd</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>Alla mina repositorier</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Valda grupper (med deras undergrupper)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Valda repositorier</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Håll ned Ctrl för att välja flera. Grupper och repositorier kommer ihåg via sin identitet, så att flytta eller byta namn på dem ändrar inte vad en token når.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (och nedåt)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>inget: de valda grupperna eller repositorierna har tagits bort</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>har gått ut</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>{0} dagar kvar</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>Återkalla</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Återkalla alla</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Att byta lösenord återkallar inte tokens.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>Ny åtkomsttoken</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>Token fungerar till slutet av den här dagen (UTC); högst {0} dagar framåt.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone, fetch och pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (inklusive läsning)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>skapa repositorier genom att pusha till en ny sökväg, inom det token når (inklusive skrivning)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Skapa token</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Tillbaka till din profil</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Tillbaka till användaren</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Lösenord för git som är begränsade till valda repositorier och åtgärder och som går ut.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Hantera åtkomsttokens</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Ge token ett namn på högst {0} tecken.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>Välj minst ett omfång.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Välj ett utgångsdatum från i dag till högst {0} dagar framåt.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>Välj minst en grupp.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>Välj minst ett repositorium.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>Ett lösenord får inte börja med bnpat_ (så börjar åtkomsttokens).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>Åtkomsttoken som användes tillåter inte detta här: den behöver omfånget {0} och måste nå det här repositoriet.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>Åtkomsttoken som användes kan inte skapa repositorier: den behöver omfånget create_repository.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>Åtkomsttoken som användes kan inte skapa ett repositorium på den här sökvägen: den skapar bara i de grupper den når, och du behöver behörighet att skapa där.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>För runners som registrerar sig själva (gitlab-runner register --registration-token), till exempel äldre versioner av gitlab-runner. En runner som registrerar sig med den skapas här, som om du hade skapat den med formuläret nedan.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>Ny registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Registrera en runner med den, till exempel:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>En registreringstoken skapades {0}. Den visades bara då; skapa en ny om du behöver den igen (den gamla slutar fungera).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>Det finns ingen registreringstoken: runners kan inte registrera sig själva här.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Skapa en registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Skapa en ny registreringstoken</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Ta bort registreringstoken</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Användare får använda personliga åtkomsttokens</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Avstängt: tokens slutar fungera för git och inga nya kan skapas; de behålls och fungerar igen när detta slås på igen.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>Längsta livslängd för tokens (dagar)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>Hur långt fram en ny personlig åtkomsttoken får gå ut.  Tokens som redan har skapats behåller sitt datum.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>Mellan 1 och 3650 dagar.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Ditt konto</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Åtkomsttokens</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Lämna lösenordsfälten tomma för att behålla ditt nuvarande lösenord.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>Ingår i {0}</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Används av repositorier vars anonyma push är inställd på "Global": anonyma användare får då pusha till dem, om de tillåter anonym åtkomst.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Visar en bild bredvid varje incheckningsförfattare: bilden på användaren med den e-postadressen, eller personens initialer.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Gå till ändringen</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>Systemadministratör</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Bild</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Välj en bild</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Ladda upp bild</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Ta bort bild</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF eller ICO, upp till 1 MiB; större bilder skalas ned. Den visas som en cirkel bredvid namnet och bredvid incheckningar gjorda med samma e-postadress. Utan bild visas initialerna.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Välj en bildfil först.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>Bilden har sparats.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>Bilden har tagits bort.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Använd gravatar.com för andra incheckningsförfattare</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>För incheckningsförfattare som inte är användare med en bild. Varje besökares webbläsare ber då gravatar.com om bilden, utifrån en hash av författarens e-postadress. När detta är avstängt visas deras initialer.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Varje besökares webbläsarspråk</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Tillåt registrering av pushar</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>Repositorier med "Registrera pushar" påslaget (på deras redigeringssida) registrerar vem som pushade varje ny incheckning, som git-anteckningar (refs/notes/pusher). Visa dem med git fetch origin refs/notes/*:refs/notes/* och git log --notes=pusher.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>Registrering av pushar är avstängd i Inställningar, så inget registreras.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Om Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>byggd från incheckning {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server skapades av {0} och bidragsgivarna till det ursprungliga projektet, {1}, och ges ut under MIT-licensen. All ära för själva Bonobo tillfaller dem.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>Version 7 bygger ut Bonobo 6.5 med grupper, CI/CD med GitLab Runner, åtkomsttoken, användarbilder och mer. Den har utvecklats av Claude, Anthropics AI-assistent (med Claude Code), tillsammans med Jesse Beach och ges ut på {0}. Den är inte en officiell version av det ursprungliga projektet.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>Den här servern</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET-körmiljö</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>Databas</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licens</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Komponenter från tredje part</value>
   </data>
 </root>

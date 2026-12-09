@@ -2309,11 +2309,20 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Github.
+        ///   Looks up a localized string similar to Original on GitHub.
         /// </summary>
         public static string Source {
             get {
                 return ResourceManager.GetString("Source", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version 7 on GitHub.
+        /// </summary>
+        public static string Source_Version7 {
+            get {
+                return ResourceManager.GetString("Source_Version7", resourceCulture);
             }
         }
         
@@ -2863,15 +2872,6 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         public static string Group_Path_Hint {
             get {
                 return ResourceManager.GetString("Group_Path_Hint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Changing the path changes git URLs; it will come with moving and renaming groups.
-        /// </summary>
-        public static string Group_Path_ChangeLater {
-            get {
-                return ResourceManager.GetString("Group_Path_ChangeLater", resourceCulture);
             }
         }
         
@@ -6557,6 +6557,209 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         public static string Role_SystemAdministrator {
             get {
                 return ResourceManager.GetString("Role_SystemAdministrator", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Picture.
+        /// </summary>
+        public static string Avatar_Title {
+            get {
+                return ResourceManager.GetString("Avatar_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a picture.
+        /// </summary>
+        public static string Avatar_Choose {
+            get {
+                return ResourceManager.GetString("Avatar_Choose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upload picture.
+        /// </summary>
+        public static string Avatar_Upload {
+            get {
+                return ResourceManager.GetString("Avatar_Upload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove picture.
+        /// </summary>
+        public static string Avatar_Remove {
+            get {
+                return ResourceManager.GetString("Avatar_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG, JPG, GIF, BMP, TIFF or ICO, up to 1 MiB; larger pictures are scaled down. I.
+        /// </summary>
+        public static string Avatar_Hint {
+            get {
+                return ResourceManager.GetString("Avatar_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a picture file first..
+        /// </summary>
+        public static string Avatar_NoFile {
+            get {
+                return ResourceManager.GetString("Avatar_NoFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The picture was saved..
+        /// </summary>
+        public static string Avatar_Saved {
+            get {
+                return ResourceManager.GetString("Avatar_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The picture was removed..
+        /// </summary>
+        public static string Avatar_Removed {
+            get {
+                return ResourceManager.GetString("Avatar_Removed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use gravatar.com for other commit authors.
+        /// </summary>
+        public static string Settings_Global_UseGravatar {
+            get {
+                return ResourceManager.GetString("Settings_Global_UseGravatar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For commit authors who aren't users with a picture. Each visitor's browser then .
+        /// </summary>
+        public static string Settings_Global_UseGravatar_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_UseGravatar_Hint", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Each visitor's browser language.
+        /// </summary>
+        public static string Settings_Global_DefaultLanguage_Browser {
+            get {
+                return ResourceManager.GetString("Settings_Global_DefaultLanguage_Browser", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Allow push auditing.
+        /// </summary>
+        public static string Settings_Global_PushAuditEnabled {
+            get {
+                return ResourceManager.GetString("Settings_Global_PushAuditEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repositories with Audit Pushes switched on (on their Edit page) record who pushe.
+        /// </summary>
+        public static string Settings_Global_PushAuditEnabled_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_PushAuditEnabled_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Push auditing is switched off in Settings, so nothing is recorded..
+        /// </summary>
+        public static string Repository_AuditPushOff {
+            get {
+                return ResourceManager.GetString("Repository_AuditPushOff", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to About Bonobo Git Server.
+        /// </summary>
+        public static string About_Title {
+            get {
+                return ResourceManager.GetString("About_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to built from commit {0}.
+        /// </summary>
+        public static string About_Commit {
+            get {
+                return ResourceManager.GetString("About_Commit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bonobo Git Server was created by {0} and the contributors of the original projec.
+        /// </summary>
+        public static string About_Created {
+            get {
+                return ResourceManager.GetString("About_Created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version 7 extends Bonobo 6.5 with groups, CI/CD with GitLab Runner, access token.
+        /// </summary>
+        public static string About_Version7 {
+            get {
+                return ResourceManager.GetString("About_Version7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This server.
+        /// </summary>
+        public static string About_Server {
+            get {
+                return ResourceManager.GetString("About_Server", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .NET runtime.
+        /// </summary>
+        public static string About_Runtime {
+            get {
+                return ResourceManager.GetString("About_Runtime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Database.
+        /// </summary>
+        public static string About_Database {
+            get {
+                return ResourceManager.GetString("About_Database", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to License.
+        /// </summary>
+        public static string About_License {
+            get {
+                return ResourceManager.GetString("About_License", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Third-party components.
+        /// </summary>
+        public static string About_ThirdParty {
+            get {
+                return ResourceManager.GetString("About_ThirdParty", resourceCulture);
             }
         }
     }

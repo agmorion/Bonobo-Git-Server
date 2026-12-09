@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>Kullanıcı zaten sistemde kayıtlı.</value>
+    <value>Bu kullanıcı adına sahip bir kullanıcı zaten var.</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>Hesap Bilgeleri</value>
@@ -193,7 +193,7 @@
     <value>Vazgeç</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Yöneticiler kendini silemez.</value>
+    <value>Kendi sistem yöneticisi rolünüzü kaldıramazsınız.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Şifreyi Onayla</value>
@@ -214,13 +214,13 @@
     <value>Şifre boş olamaz</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Şifreniz eşleşmiyor</value>
+    <value>Bu, geçerli şifreniz değil.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Roller</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Yöneticilerin bütün kullanıcı, takım ve depolar üzerinde bütün operasyonları gerçekleştirecek yetkileri vardır.</value>
+    <value>Sistem yöneticileri tüm depolara ve gruplara erişebilir; takımları, kullanıcıları ve ayarları yönetir.</value>
   </data>
   <data name="Account_Edit_Submit" xml:space="preserve">
     <value>Kaydet</value>
@@ -267,10 +267,6 @@
   <data name="Home_About_Thanks" xml:space="preserve">
     <value>Teşekkürler!</value>
   </data>
-  <data name="Home_About_Thanks_p" xml:space="preserve">
-    <value>
-Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır. Bu projelerin sahiplerine ve yardımcılarna çıkardıkları harika iş için teşekkürler.</value>
-  </data>
   <data name="Home_About_Title" xml:space="preserve">
     <value>Hakkında</value>
   </data>
@@ -284,7 +280,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Giriş Bilgileri</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>Giriş başarısız oldu.Hataları düzeltin ve tekrar deneyin.</value>
+    <value>Giriş başarısız oldu. Hataları düzeltin ve tekrar deneyin.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Giriş</value>
@@ -371,10 +367,10 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Home</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Yöneticilerin depoya tam erişimi vardır. Depo meta bilgisini düzenleyebilir ya da depoyuı silebilirler.</value>
+    <value>Sahipler depo üzerinde tam denetime sahiptir: pull ve push'un yanı sıra ayarlarını, kullanıcılarını ve takımlarını değiştirebilir veya depoyu silebilirler. Deponun grubunun bakımcıları ve sahipleri de aynı haklara sahiptir.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>Eğer anonim erişime izin verilirse herkes depoyu indirebilir, kopyalayabilir ve meta bilgisini görüntüleyebilir. Push yöntemi sadece Global Ayarlar üzerinden ayarlandığında mevcut olur.</value>
+    <value>Anonim erişime izin verilirse, herkes depoyu görebilir, giriş yapmadan pull yapabilir veya klonlayabilir. Push yapıp yapamayacakları "Anonim push" ile belirlenir.</value>
   </data>
   <data name="Repository_Commits_Title" xml:space="preserve">
     <value>İşlemler</value>
@@ -434,7 +430,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Depo oluşturma başarısız oldu. Hataları düzeltin ve tekrar deneyin.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Seçilen isimde bir depo zaten var.</value>
+    <value>Bu adda bir depo zaten var.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Depo bilgileri</value>
@@ -455,7 +451,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Depo başarıyla silindi.</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Yöneticiler</value>
+    <value>Sahipler</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Anonim</value>
@@ -476,7 +472,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Düzenle</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Yönetici</value>
+    <value>Sahip</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Git Depo Adresi</value>
@@ -503,7 +499,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Listeye dön</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>Yöneticiler grubundan kendinizi kaldıramazsınız.</value>
+    <value>Kendinizi sahiplerden çıkaramazsınız.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>Depo güncelleme başarısız oldu.Hataları düzeltin ve tekrar deneyin.</value>
@@ -518,7 +514,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Depo başarıyla güncellendi.</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Yönetilen Depolar</value>
+    <value>Sahibi olduğunuz depolar</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>Tüm Depolar</value>
@@ -581,16 +577,16 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Anonim kayda izin ver</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>Eğer seçim kutusu seçili değilse sadece sadece yöenticiler yeni kullanıcı ekleyebilirler ve anonim kullanıcı kayıtları devre dışı bırakılır.</value>
+    <value>Ziyaretçilerin kendi hesaplarını oluşturmasına izin verir (Kayıt ol, sağ üstte). Kapalıyken yalnızca sistem yöneticileri kullanıcı ekleyebilir.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Kullanıcıların depo oluşturmasına izin ver</value>
+    <value>Kullanıcıların üst düzey depo oluşturmasına izin ver</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>Eğer seçim kutusu seçili değilse sadece sadece yöenticiler yeni depo yaratabilirler.</value>
+    <value>Kapalıyken grupların dışında yalnızca sistem yöneticileri depo oluşturabilir. Bir grubun bakımcıları ve sahipleri o grupta her zaman depo oluşturabilir.</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>Bu klasörde saklanan bütün git depoları.</value>
+    <value>Tüm depolar bu dizinde saklanır.  Tam yol olmayan bir yol veri klasöründedir; ~ ile başlayan bir yol uygulama klasöründedir.</value>
   </data>
   <data name="Settings_Global_RepositoryPath" xml:space="preserve">
     <value>Depo Klasörü</value>
@@ -611,7 +607,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Seçilen adres mevcut değil. Yeni bir klasör oluşturun veya farklı bir adres seçin.</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>Seçili klasöre yazmak için yeterli yetkiye sahip değilsiniz. Lütfen başka bir yol seçiniz.</value>
+    <value>Bonobo bu klasörü kullanamaz: uygulama havuzunun bu klasörde Değiştirme iznine ihtiyacı var. Bu izni verin veya başka bir klasör seçin.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Listeye dön</value>
@@ -620,7 +616,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Yeni takım yaratma işlemi başarısız. Lütfen hataları düzeltip tekrar deneyin.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>Seçilen adla sahip bir takım zaten mevcut. Takım yaratılamadı.</value>
+    <value>Bu adda bir takım zaten var.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Kaydet</value>
@@ -665,7 +661,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Listeye dön</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>Güncelle</value>
+    <value>Kaydet</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
     <value>Takımı Düzenle</value>
@@ -695,10 +691,10 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>"{0}" zorunludur.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" {1} karakterden daha az olmalıdır.</value>
+    <value>"{0}" en fazla {1} karakter uzunluğunda olabilir.</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>"{0}" için sadece karakterler, sayılar, eksi işareti ve alt çizgi işareti geçerlidir.</value>
+    <value>"{0}" yalnızca harf, rakam, nokta (.), kısa çizgi (-) ve alt çizgi (_) içerebilir ve bir harf, rakam veya alt çizgiyle bitmelidir.</value>
   </data>
   <data name="Team_Edit_Failure" xml:space="preserve">
     <value>Takım güncelleme işlemi başarısız. Lütfen hataları düzeltip tekrar deneyin.</value>
@@ -710,7 +706,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Push işlemi ile depo yaratmaya izin ver</value>
   </data>
   <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
-    <value>Eğer seçim kutusu seçili ise Yöneticiler push işlemi ile yeni depo yaratabilirler.</value>
+    <value>Depo bulunmayan bir yola yapılan push, depoyu ve yoldaki eksik grupları orada oluşturur; tabii push yapan bunları oluşturabiliyorsa: üst düzeyde, üst düzey depo (veya grup) oluşturmasına izin verilen kullanıcılar; bir grupta ise o grubun bakımcıları (yeni alt gruplar için sahipleri). Push yapan kişi deponun sahibi olur.</value>
   </data>
   <data name="Repository_Tree_PreviewNotSupported" xml:space="preserve">
     <value>Bu dosya için önizleme desteklenmiyor.</value>
@@ -719,7 +715,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Dil</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>Varsayılan dil.</value>
+    <value>Sayfaların dili. "Her ziyaretçinin tarayıcı dili", her ziyaretçinin tarayıcısının istediği dili kullanır; Bonobo'da o dil için çeviri yoksa İngilizce kullanılır.</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>Durum</value>
@@ -743,7 +739,10 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Resmi Sayfa</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>Github</value>
+    <value>Orijinal sürüm GitHub'da</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Sürüm 7 GitHub'da</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Klonla</value>
@@ -764,7 +763,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Site Footer Mesajı</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>Site footer alanında görüntülenecek mesaj.</value>
+    <value>Her sayfanın altında gösterilen metin.</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>Site logo yolu</value>
@@ -776,16 +775,16 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Site başlığı</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>Bu git sunucusu için başlık.</value>
+    <value>Her sayfanın üstünde ve tarayıcı sekmesinde gösterilen ad.</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>Belirtilmemiş.</value>
+    <value>(mesaj yok)</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
-    <value>Push işlemlerini değerlendir.</value>
+    <value>Push işlemlerini kaydet</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>Suncuya bu işlemeleri göndermiş kullanıcıyı kaydet.</value>
+    <value>Her commit'i kimin gönderdiğini git notları olarak kaydet (refs/notes/pusher).</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>Geçmiş</value>
@@ -797,7 +796,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Avatar</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>İşlemede bulunan kullanıcının avatarını göster.</value>
+    <value>Commit yazarlarının resimlerini göster</value>
   </data>
   <data name="Repository_Blame_Title" xml:space="preserve">
     <value>Suçla</value>
@@ -817,13 +816,10 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Parola Sıfırlama İsteği</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>E-posta gönderilemedi. SMTP Ayarlarınızı kontrol ediniz.</value>
+    <value>E-posta gönderilemedi. Bir sistem yöneticisinden sunucunun e-posta (SMTP) ayarlarını kontrol etmesini isteyin.</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>E-posta gönderildi.</value>
-  </data>
-  <data name="VarBG" xml:space="preserve">
-    <value>Bu kullanıcı adıyla bir hesap mevcut.</value>
   </data>
   <data name="Repository_Layout_Tags" xml:space="preserve">
     <value>Etiketler</value>
@@ -844,7 +840,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Kullanıcı Adı</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>Kullanıcı adını bulamıyorum</value>
+    <value>Bu kullanıcı adına sahip bir kullanıcı yok.</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>Şifremi Unuttum</value>
@@ -871,7 +867,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Kullanıcı Adı</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>Grup</value>
+    <value>Etiket</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
     <value>Grupları Sırala</value>
@@ -880,7 +876,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Kişisel Adres</value>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>Logo (36x36)</value>
+    <value>Logo</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>Logoyu kaldır</value>
@@ -889,12 +885,10 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Bağlantı Regex</value>
   </data>
   <data name="Settings_Global_LinksUrl" xml:space="preserve">
-    <value>Bağlantı Adresi</value>
+    <value>Bağlantı URL'si</value>
   </data>
   <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
-    <value>Regex sağlamak için C# regex kütüphanesini kullanır.
-
-{0} ile bütün yakalama ardından {1} ile her yakalama grubunu seçer.</value>
+    <value>Bağlantı düzenli ifadesinin (bir .NET düzenli ifadesi) her eşleşmesinden oluşturulan bağlantı. {0} eşleşmenin tamamıdır; {1}, {2} vb. yakalama gruplarıdır. Bağlantının kendisine { veya } koymak için {{ veya }} yazın.</value>
   </data>
   <data name="Account_Edit_Username" xml:space="preserve">
     <value>Kullanıcı Adı</value>
@@ -903,7 +897,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Git "{0}"</value>
   </data>
   <data name="Repository_Needs_Administrator" xml:space="preserve">
-    <value>Depo en az 1 yöneticiye ihtiyaç duyuyor.</value>
+    <value>Bir deponun en az bir sahibi olmalıdır.</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Kopyala</value>
@@ -933,7 +927,7 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
     <value>Anonim gönderme</value>
   </data>
   <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
-    <value>Eğer izin verilirse anonim kullanıcıların bu depoya göndermesine olanak sağlar. Eğer "Genel" seçili ise genel ayarlarınız kullanılır.</value>
+    <value>Anonim erişime izin veriyorsa, anonim kullanıcıların bu depoya push yapmasına izin verir. "Genel", Ayarlar sayfasındaki ayarı kullanır.</value>
   </data>
   <data name="Global" xml:space="preserve">
     <value>Genel</value>
@@ -952,5 +946,1415 @@ Bonobo Git Sunucusu bir kaç açık kaynak ve ücretsiz projeyi kullanmaktadır.
   </data>
   <data name="Repository_Edit_InvalidAnonymousPushMode" xml:space="preserve">
     <value>Geçersiz değer sağlandı.</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Varsayılan dal</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>Depo tarayıcısının ve yeni klonların başladığı dal.  Varsayılan dalı henüz olmayan bir depoya yapılan push, gönderilen bir dalı varsayılan yapar (gönderildiyse main veya master, aksi halde ilki).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>Varsayılan dal değiştirilmedi: o dal (artık) yok veya depo meşguldü.  Tekrar deneyin.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Veri klasörü</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Bu kurulumun veritabanını, ayarlarını, depolarını, günlüklerini ve CI dosyalarını tuttuğu yer: web.config'deki DataFolder ayarı.  Veriler bunun bonobo-data alt klasöründedir; boş olması App_Data'nın olduğu gibi kullanılması demektir.  Sunucuda Move-BonoboData.ps1 ile taşıyın (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Şu an: {0}</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>Site CSS URL'si</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>Site için kullanılacak bir CSS dosyasının URL'si.  Siteye göreli (~) yollar desteklenir.</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Gruplar</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>Yeni grup</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>Henüz görebileceğiniz bir grup yok.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>Yeni grup</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>Yeni alt grup</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>Grup oluşturuldu.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Grubu düzenle</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>Grup kaydedildi.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>Grup silindi.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Yalnızca boş bir grup silinebilir. Önce alt gruplarını ve depolarını taşıyın veya silin.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Alt gruplar ve depolar</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>Bu grubun görebileceğiniz alt grubu veya deposu yok.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>Yeni depo</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>Yeni alt grup</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Üyeler</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Üst grupların üyeleri de burada kendi rollerine sahiptir.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Grup oluştur</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>Grup kaydedilemedi.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Yol</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Simge</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Simgeyi kaldır</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Gruptaki her şeyin git URL'lerinin ve klasör adlarının bir parçası. Harfler, rakamlar, '_', '-' ve '.'; bir harf, rakam veya '_' ile bitmeli, '.git' ile bitmemelidir.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Yalnızca harf, rakam, '_', '-' ve '.' kullanın. Yol bir harf, rakam veya '_' ile bitmeli, '.git' ile bitmemelidir.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>Burada bu yola sahip bir grup veya depo zaten var.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Gruplar en fazla 20 düzey iç içe olabilir.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>Grup artık yok.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Üyeler</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Raporlayıcılar pull yapabilir, geliştiriciler push da yapabilir, bakımcılar ayrıca depo oluşturabilir ve bunlar üzerinde sahip haklarına sahiptir, sahipler de ek olarak grubu, üyelerini ve alt gruplarını yönetir. Roller bu grubun altındaki tüm alt gruplar ve depolar için geçerlidir.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Takımlar</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>Bu grubun kendisinde rolü olan kullanıcı yok.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>Bu grubun kendisinde rolü olan takım yok.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Gruba ekle</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Gruba ekle</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>Üyeler kaydedildi.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>Bu kullanıcı veya takım artık yok.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>Üst düzey bir grubun en az bir sahibi olmalıdır. Önce başka birini sahip yapın.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>Üst gruplardan</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Devralındığı yer</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Raporlayıcı</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Geliştirici</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Bakımcı</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Sahip</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(grup yok)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>Deponun git URL'si grubun yoluyla başlar. Bakımcı veya sahibi olduğunuz grupları seçebilirsiniz.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>İçeriği göster veya gizle</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Tümünü genişlet</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Tümünü daralt</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Görebileceğiniz alt gruplar ve depolar</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Depo</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF veya ICO, en fazla 1 MiB. Daha büyük resimler 192x192 piksele sığacak şekilde küçültülür.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>Resim 1 MiB'den büyük.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>Dosya desteklenen bir resim değil. PNG, JPG, GIF, BMP, TIFF veya ICO kullanın.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Kullanıcıların üst düzey grup oluşturmasına izin ver</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Üst düzey bir grup oluşturan kullanıcı onun sahibi olur. Sistem yöneticileri her zaman grup oluşturabilir.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Depoyu taşı</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Taşı</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Taşınacak yer</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Taşı</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>Depo taşındı. Eski git URL'si yenisine yönlendirir.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Taşıma, deponun git URL'sini değiştirir. Mevcut klonlar çalışmaya devam eder: git eski URL'den yönlendirilir ve bir uyarı gösterir; uzak depo uygun olduğunda 'git remote set-url' ile güncellenebilir.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>Bunu taşıyabileceğiniz bir yer yok. Hedefte bakımcı rolüne (gruplar için sahip rolüne) ihtiyacınız var.</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>Ad geçersiz karakterler içeriyor.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>Orada bu adda bir depo veya grup zaten var.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>Bir grup kendi içine veya alt gruplarından birine taşınamaz.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>Depolar klasöründe bu adda bir klasör zaten var. Önce onu kaldırın veya yeniden adlandırın.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>Klasör taşınamadı.  İçindeki bir dosya kullanımda olabilir (daha sonra tekrar deneyin) ya da Bonobo'nun onu değiştirme izni olmayabilir (uygulama havuzunun depolar klasöründe Değiştirme iznine ihtiyacı var).  Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>Depo veya grup artık yok.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Eski yollar</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>Bu deponun eskiden sahip olduğu git URL'leri. Buraya yönlendirirler, böylece mevcut klonlar çalışmaya devam eder.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Bu URL'yi hâlâ kullanan klonlar çalışmayı durduracak.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Taşı</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Grubu taşı</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(üst düzey)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Bir grubu taşımak, içindeki her şeyin git URL'lerini değiştirir. Mevcut klonlar çalışmaya devam eder: git eski URL'lerden yönlendirilir. Yeni üst grupta sahip rolüne ihtiyacınız var.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>Grup taşındı. Eski git URL'leri yenilerine yönlendirir.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>Yolu değiştirmek, bu gruptaki her şeyin git URL'lerini değiştirir. Mevcut klonlar çalışmaya devam eder: git eski URL'lerden yönlendirilir.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>Ortaya çıkan klasör yolu Windows için fazla uzun olur. Daha kısa bir ad veya yol ya da daha az iç içe grup kullanın.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Bu grubun üyeleri</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>Bu grubun kendisinde rolü olan kullanıcı veya takım yok.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Üye ekle</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Mevcut bir kullanıcı veya takım ve bu grupta sahip olacağı rolü seçin.  Yeni takımlar Takımlar sayfasında oluşturulur.</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>Kullanıcı</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Takım</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>Eklenecek başka kullanıcı yok.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>Eklenecek başka takım yok.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>Bu roller üst gruplardan gelir ve burada da geçerlidir.  Onları geldikleri grupta değiştirin.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>olarak</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Hiçbir şey seçilmedi.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>Hedef grup yok veya onu göremiyorsunuz.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>Bunu taşıma izniniz yok.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>Oraya depo koyma izniniz yok (grupta bakımcı olmak ya da üst düzey için depo oluşturma hakkı gerekir).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>Oraya grup koyma izniniz yok (grupta sahip olmak ya da üst düzey için üst düzey grup oluşturma hakkı gerekir).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Seçili başka bir öğe aynı ada sahip ve ikisi de aynı yere gidecek.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Seçilen her şey zaten orada.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>{0} öğesini seç</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>{0} seçildi</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Seçilenleri taşı...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Seçimi temizle</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>Depoları ve grupları taşımak için onları onay kutularıyla (veya Ctrl+tıklama ve Shift+tıklama ile) seçin, ardından bir grubun üzerine sürükleyin veya "Seçilenleri taşı"yı kullanın.</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Seçili öğeleri taşı</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Taşınacak yer</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>Bu öğeleri taşıyabileceğiniz bir yer yok.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Devam</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>{0} konumuna taşı</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>Git URL'leri gösterildiği gibi değişir.  Eski URL'ler çalışmaya devam eder: git yenilerine yönlendirilir.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Öğe</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Eski URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>Yeni URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>içinde {0} depo ile</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>Bu seçili öğeler seçili bir grubun içinde ve onunla birlikte taşınır:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>Bu seçili öğeler zaten orada ve oldukları gibi kalır:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Şu sorunlar nedeniyle hiçbir şey taşınamaz:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Taşı</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Taşınıyor...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>{1} öğeden {0} tanesi taşındı.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>Bu öğeler taşınamadı:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Üst düzeye taşımak için buraya bırakın</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Bir şeyler ters gitti.  Neyin taşındığını görmek için sayfayı yenileyin.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>içinde 1 depo ile</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>{0} öğe taşındı.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>1 öğe taşındı.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Hiçbir şey taşınmadı</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>Bu öğeler taşındı:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} oluşturulamaz: taşınmış veya yeniden adlandırılmış bir deponun eski adresidir ve buna yönelik git istekleri hâlâ oraya gönderilir. Bu adresi yeni bir depo için kullanmak üzere, o depoyu taşıyabilecek birinden (grubunun bir sahibi veya bir sistem yöneticisi) deponun sayfasında {0} yolunu deponun eski yollarından kaldırmasını isteyin. Ya da başka bir adrese push yapın.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Menüyü göster veya gizle</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Hesap</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Ana menü</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Renk teması</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>İşletim sistemimle aynı</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>"İşletim sistemimle aynı", kullandığınız bilgisayarın veya telefonun açık ya da koyu modunu izler ve o değiştiğinde değişir.  Seçiminiz hesabınızla kaydedilir, bu yüzden nerede giriş yaparsanız yapın geçerlidir.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Görünümü kaydet</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Görünüm ayarınız kaydedildi.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0}, taşınmış veya yeniden adlandırılmış bir deponun eski adresidir ve buna yönelik git istekleri hâlâ oraya gönderilir. Başka bir ad veya grup seçin ya da o depoyu taşıyabilecek birinden (grubunun bir sahibi veya bir sistem yöneticisi) önce {0} yolunu eski yollarından kaldırmasını isteyin.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0}, {1} deposunun eski adresidir ve buna yönelik git istekleri oraya gönderilir. Burada bir depo oluşturmak bu yönlendirmeyi kaldırır: eski adresi hâlâ kullanan klonlar bunun yerine yeni depoya ulaşır. Devam etmek için aşağıdaki kutuyu işaretleyip yeniden oluşturun.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Bu eski adresi devral (yönlendirmesini kaldırır)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Varsayılan şifreyi değiştirin</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>Bu hesap hâlâ kurulumdaki şifreye (admin) sahip ve bunu herkes tahmin edebilir. Siteyi kullanmadan önce yeni bir şifre seçin.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Şifreyi değiştir</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Varsayılandan farklı bir şifre seçin.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>admin hesabı hâlâ varsayılan şifresine sahip. Bonobo web sitesinde oturum açın, şifreyi değiştirin ve tekrar deneyin.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>CI dosyasını doğrula</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Bir CI dosyasını doğrula</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Bir .bonobo-ci.yml veya .gitlab-ci.yml dosyasını kontrol edin ve hiçbir şey göndermeden bir dal veya etiket için oluşturacağı pipeline'ı görün. Bonobo dosyadaki hiçbir şeyi asla çalıştırmaz; bunu yalnızca runner'lar yapar.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Depo</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(yok: yalnızca yapıştırılan metni kontrol et)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Dal veya etiket</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>Bu bir etiket</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>CI dosyası</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>O dal veya etikette commit edilmiş dosyayı kontrol etmek için boş bırakın. Yapıştırılan dosya orada commit edilmiş gibi kontrol edilir; bu yüzden "include: local" diğer dosyaları o dal veya etiketten okur.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Doğrula</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>Dosya geçerli.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>Dosyada hatalar var</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>Bir pipeline oluşturulurdu, ancak hemen başarısız olurdu</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Uyarılar</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>Hiçbir pipeline oluşturulmazdı: {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>{0} {1} için pipeline</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>dal</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>etiket</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Değişen dosyalara bakan kurallar (changes:), GitLab'ın yeni bir dal için yaptığı gibi karşılanmış sayılır.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>{0}, {1} kaynağından {2} commit'inde kontrol edildi.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Yapıştırılan dosya {0} olarak kontrol edildi.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Okunan dosyalar</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>{0} deposunun {1} üzerinde .bonobo-ci.yml veya .gitlab-ci.yml dosyası yok.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>{0} deposunda {1} adlı dal veya etiket yok.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Depo bulunamadı.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>Depo boş.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Bir depo seçin veya bir CI dosyası yapıştırın.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>başarısız olabilir</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>hemen başlar (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Betik</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Önceki betik</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>Sonraki betik</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Değişkenler</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Runner etiketleri</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>yok (etiketsiz işleri alan herhangi bir runner)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Gerektirir</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Yapıtların kaynağı</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Yapıtlar</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Zaman aşımı</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Yeniden denemeler</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>İmaj</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Tanımlandığı yer</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, satır {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>{1} aşamada {0} iş.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>Dosya 1 MB'den büyük.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Pipeline'lar</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Runner'lar</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Pipeline'lar</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>Henüz pipeline yok. Commit'inde .bonobo-ci.yml veya .gitlab-ci.yml dosyası bulunan bir dalın veya etiketin push edilmesi bir tane başlatır.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Başlatan</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Pipeline'ı iptal et</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Denemeler</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Başlat</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>İptal ediliyor...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Aşama</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Runner</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>o zamandan beri kaldırıldı</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Başladı</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>kapsamı ve etiketleri bu işe uyan bir runner için</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Çıkış kodu</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Başarısızlık nedeni</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>düz metin</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>Henüz günlük yok.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>oluşturuldu</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>bekliyor</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>çalışıyor</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>başarılı</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>başarısız</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>iptal edildi</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>atlandı</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>elle</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Runner'lar</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>Bu örnek runner'ları tüm depoların işlerini alır. Runner, başka bir makinedeki gitlab-runner programıdır ve burada oluşturulan bir belirteçle kaydedilir; Bonobo'nun kendisi bir CI dosyasındaki hiçbir şeyi asla çalıştırmaz.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Bir depoya push yapabilen herkes onun CI dosyasını değiştirebilir ve böylece işlerini alan runner'larda herhangi bir komutu çalıştırabilir. Runner'ları yalnızca push erişimi olan herkese emanet edeceğiniz makinelerde ve hesaplarla çalıştırın.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Runner #{0} oluşturuldu</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Belirteci yalnızca şimdi gösteriliyor, bu yüzden runner'ı onunla kaydedin:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>Windows'ta (PowerShell 7), runner'ın klasöründe:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>Linux'ta, runner'ın çalıştığı hesapla:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Runner'ın makinesi bu sunucunun sertifikasına güvenmiyorsa, onu veren yetkilinin sertifikasıyla --tls-ca-file ekleyin.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Henüz runner yok.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Son iletişim</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Sürüm ve makine</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>duraklatıldı</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(ve etiketsiz işler)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>hiç</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Sürdür</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Bu runner silinsin mi? Belirteci hemen çalışmayı durdurur; çalıştırdığı işler günlüklerini korur.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>Yeni runner</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>En uzun iş süresi (dakika)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Etiketsiz işleri de çalıştır</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Runner oluştur</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>İptal ediliyor. Runner, Bonobo'ya bir sonraki bildiriminde işi durdurur. Bir iş hiçbir şey yazdırmadığı sürece runner yalnızca 30 saniyede bir bildirir, bu yüzden durdurmak bu kadar sürebilir.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>Günlük uzun olduğu için burada yalnızca son kısmı gösteriliyor. Düz metin günlüğü tamamını içerir.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>En son pipeline</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>{0} runner'ları</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Örnek runner'ları tüm depoların işlerini alır. Grup ve depo runner'ları da ait oldukları yerle birlikte burada listelenir.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>Bu runner'lar bu gruptaki ve alt gruplarındaki depoların işlerini alır.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>Bu runner'lar yalnızca bu deponun işlerini alır.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>Runner, başka bir makinedeki gitlab-runner programıdır ve burada oluşturulan bir belirteçle kaydedilir; Bonobo'nun kendisi bir CI dosyasındaki hiçbir şeyi asla çalıştırmaz.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Ait olduğu yer</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Örnek</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Grup {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Depo {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Burada da iş alanlar</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Örnek runner'ları ve bunun ait olduğu grupların runner'ları da işlerini alır. Kendi sayfalarında yönetilirler.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Pipeline'ları çalıştır</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>Kapalıyken push işlemleri pipeline başlatmaz, runner'lar iş almaz ve depo sayfaları pipeline göstermez. Pipeline'lar ve runner'lar korunur ve sistem yöneticileri CI/CD sayfalarını görmeye devam eder.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD web.config'de kapatılmış (CiEnabled); bu, bu ayarın önüne geçer.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>En uzun iş (dakika)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>Bir iş en fazla bu kadar çalışabilir ve bu, CI dosyası zaman aşımı belirtmeyen işlerin zaman aşımıdır. Bir runner'ın kendi sınırı bunu kısaltabilir. Değişiklikten sonra başlatılan pipeline'lar için geçerlidir.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>1 ile 10080 dakika (bir hafta) arasında.</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>Değişken adı yalnızca harf, rakam ve _ içerebilir (en fazla 255 karakter).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>Bu değişken artık yok.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>Burada {0} adlı bir değişken zaten var.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Bir değer girin.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>Kayıtlı değer bu sunucunun CI anahtarıyla okunamıyor, bu yüzden korunamaz. Yeni bir değer girin.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>Maskelenmiş bir değer en az 8 karakter uzunluğunda olmalıdır ki runner onu günlükte bulabilsin.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>Maskelenmiş bir değer tek satır olmalıdır.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>CI değişkeni {0} okunamıyor: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>CI değişkenleri</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>{0} CI değişkenleri</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Bu deponun işleri, gruplarının değişkenlerinden sonra bu değişkenleri alır (burada ayarlanan ad önceliklidir).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Bu gruptaki ve alt gruplarındaki depoların işleri bu değişkenleri alır. Bir alt grupta veya depoda aynı ada sahip değişken önceliklidir.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Değerler şifreli olarak saklanır. Yine de push yapabilen herkes CI dosyasını değiştirerek onları okuyabilir, maskelenmiş olanları bile: maskeleme değerleri yalnızca iş günlüklerinde gizler.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>{0} değişkeni kaydedildi.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>Burada henüz değişken yok.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Değer</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Seçenekler</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Bu sunucunun CI anahtarıyla okunamıyor</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Gizli</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Maskelenmiş</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>{0} değişkeni silinsin mi?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>Üstteki gruplardan</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Buradaki işler de bu değişkenleri alır; burada aynı ada sahip bir değişken ayarlanmadıysa. Gruplarının sayfalarında değiştirilirler.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Değişken ekle</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Değişkeni değiştir</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Kayıtlı değeri korumak için değeri boş bırakın.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Maskelenmiş: runner değeri iş günlüklerinde gizler (en az 8 karakter, tek satır)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>Dosya: runner değeri bir dosyaya yazar ve değişken dosyanın yolunu tutar</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>Bunun yerine yeni değişken</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>CI değişken anahtarı</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>CI değişkenlerinin değerleri bu sunucuda tutulan bir anahtarla şifrelenir (veri klasöründe CI\ci-variables.key, Windows tarafından bu bilgisayar için korunur). Bonobo'yu başka bir sunucuya taşımak için anahtarı burada dışa aktarın, verileri taşıyın ve anahtarı orada içe aktarın. Anahtar olmadan değişkenler okunamaz.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>Henüz anahtar yok: ilk CI değişkeni kaydedildiğinde oluşturulur.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>Anahtar kayıtlı {0} değişkenin tümünü okuyor.</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>Kayıtlı {1} değişkenden {0} tanesi bu anahtarla okunamıyor. Geldikleri sunucunun anahtarını içe aktarın veya onları yeniden ayarlayın.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>Bu sizin şifreniz değil.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>Bu dosya dışa aktarılmış bir CI değişken anahtarı değil.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>Bu anahtar kayıtlı değişkenlerden {0} tanesini okuyamıyor, bu yüzden içe aktarılmadı.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>Anahtar içe aktarıldı.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Anahtarı dışa aktar</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Anahtarı küçük bir dosya olarak indirir. Gizli tutun: onunla, veritabanının bir kopyasına sahip olan herkes tüm CI değişkenlerini okuyabilir. Dışa aktarmalar günlüğe kaydedilir.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Anahtar içe aktar</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Başka bir sunucudan dışa aktarılmış bir anahtarı yükler. Burada zaten kayıtlı olan değişkenleri okuyamıyorsa reddedilir.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>İçe aktar</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Anahtar dosyası</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Şifreniz</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Yapıtlar</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>İndir</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>{0} dosya</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Silinene kadar tutulur (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Tutuluyor: bunlar {0} için en son başarılı pipeline'ın yapıtlarıdır.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>{0} sonra silinir; o zaman hâlâ dalının en son başarılı pipeline'ı değilse.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>ve {0} tane daha (görmek için arşivi indirin).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>En büyük yapıtlar (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>Bir işin yükleyebileceği en büyük yapıt arşivi; daha büyükleri reddedilir ve runner bunu iş günlüğünde belirtir.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>1 ile 2047 MB arasında.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Yapıtları tut (gün)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>İş belirtmediğinde yapıtların ne kadar tutulacağı (artifacts: expire_in). Her dalın en son başarılı pipeline'ı, daha yenisi yerini alana kadar yapıtlarını daha uzun tutar.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>1 ile 3650 gün arasında.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>CI dosyası</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>Bir CI dosyası neler içerebilir</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>Bu sunucunun CI değişken anahtarı açılamıyor, bu yüzden değerler kaydedilemez. Bir sistem yöneticisi anahtarı Ayarlar &gt; CI değişken anahtarı bölümünden içe aktarabilir.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>Anahtar dışa aktarılamıyor: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Metin</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Sayfa metni boyutu</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Menüler, listeler ve sayfalar: kod dışındaki her şey.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Kod metni boyutu</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>Dosya içerikleri, değişiklikler, blame, CI iş günlükleri ve CI dosya düzenleyicisi.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Sekme genişliği</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>{0} boşluk</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>Sekmeyle girintilenmiş dosyalarda bir sekmenin ne kadar geniş gösterileceği.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Dosya görünümünde uzun satırları kaydır (yana kaydırmak yerine)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>En küçük</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Küçük</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Büyük</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Daha büyük</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>En büyük</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Satır numaraları dosyanın satırlarıyla kalır; bağlantı almak için birine tıklayın.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>bu satır bir sekmeyle başlar</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>kaydırmayı denemek için uzun bir satır:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Erişim belirteçleri</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>Kişisel erişim belirteci, HTTPS üzerinden git için kendi şifrenizden daha az şey yapabilen bir şifredir: yalnızca kapsamlarının izin verdiğini, yalnızca seçtiğiniz gruplarda veya depolarda ve yalnızca süresi dolana kadar. Betikler, derleme makineleri ve diğer bilgisayarlar için kullanın. Bu sayfalara asla giriş yapmaz ve asla sizden fazlasını yapamaz.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Bu sunucuda kişisel erişim belirteçleri kapalı: mevcut belirteçler çalışmaz ve yenileri oluşturulamaz.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Yeni belirteciniz "{0}"</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Şimdi kopyalayın: yalnızca bu bir kez gösterilir. Bonobo onun yalnızca bir parmak izini saklar.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Git şifre istediğinde şifre olarak kullanın (kullanıcı adı herhangi bir şey olabilir), örneğin:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>Windows'ta git'in kimlik bilgisi yöneticisi onu bir şifre gibi hatırlar. Belirtecin kendisini bir URL'ye koymayın: git onu deponun .git/config dosyasında saklar.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>Erişim belirteci yok.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Kapsamlar</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Eriştiği yerler</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Sona erer</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Son kullanım</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>Tüm depolarım</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Seçilen gruplar (alt gruplarıyla)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Seçilen depolar</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Birden fazla seçmek için Ctrl tuşunu basılı tutun. Gruplar ve depolar kimlikleriyle hatırlanır, bu yüzden onları taşımak veya yeniden adlandırmak bir belirtecin eriştiği yerleri değiştirmez.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (ve altı)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>hiçbir şey: seçilen gruplar veya depolar silindi</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>süresi doldu</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>{0} gün kaldı</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>İptal et</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Tümünü iptal et</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Şifre değiştirmek belirteçleri iptal etmez.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>Yeni erişim belirteci</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>Belirteç bu günün sonuna kadar (UTC) çalışır; en fazla {0} gün sonrası.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone, fetch ve pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (okumayı içerir)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>yeni bir yola push yaparak, belirtecin eriştiği yerler içinde depo oluşturma (yazmayı içerir)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Belirteç oluştur</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Profilinize dön</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Kullanıcıya dön</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Seçilen depolar ve işlemlerle sınırlı, süresi dolan git şifreleri.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Erişim belirteçlerini yönet</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Belirtece en fazla {0} karakterlik bir ad verin.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>En az bir kapsam seçin.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Bugünden en fazla {0} gün sonrasına kadar bir son kullanma tarihi seçin.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>En az bir grup seçin.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>En az bir depo seçin.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>Bir şifre bnpat_ ile başlayamaz (erişim belirteçleri böyle başlar).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>Kullanılan erişim belirteci burada buna izin vermiyor: {0} kapsamına ihtiyacı var ve bu depoya erişmesi gerekiyor.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>Kullanılan erişim belirteci depo oluşturamaz: create_repository kapsamına ihtiyacı var.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>Kullanılan erişim belirteci bu yolda depo oluşturamaz: yalnızca eriştiği grupların içinde oluşturur ve sizin de orada oluşturma izniniz olmalıdır.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Kayıt belirteci</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>Kendilerini kaydeden runner'lar için (gitlab-runner register --registration-token), örneğin gitlab-runner'ın eski sürümleri. Bununla kaydolan bir runner, aşağıdaki formla oluşturmuşsunuz gibi burada oluşturulur.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>Yeni kayıt belirteci</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Bununla bir runner kaydedin, örneğin:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>{0} tarihinde bir kayıt belirteci oluşturuldu. Yalnızca o zaman gösterildi; yeniden gerekirse yenisini oluşturun (eskisi çalışmayı durdurur).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>Kayıt belirteci yok: runner'lar burada kendilerini kaydedemez.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Kayıt belirteci oluştur</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Yeni kayıt belirteci oluştur</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Kayıt belirtecini kaldır</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Kullanıcılar kişisel erişim belirteçleri kullanabilir</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Kapalı: belirteçler git için çalışmayı durdurur ve yenileri oluşturulamaz; korunurlar ve bu yeniden açıldığında tekrar çalışırlar.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>En uzun belirteç ömrü (gün)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>Yeni bir kişisel erişim belirtecinin ne kadar ileri bir tarihte sona erebileceği.  Zaten oluşturulmuş belirteçler tarihlerini korur.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>1 ile 3650 gün arasında.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Hesabınız</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Erişim belirteçleri</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Geçerli şifrenizi korumak için şifre alanlarını boş bırakın.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>{0} içinde</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Anonim push ayarı "Genel" olan depolar tarafından kullanılır: anonim erişime izin veriyorlarsa anonim kullanıcılar onlara push yapabilir.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Her commit'in yazarının yanında bir resim gösterir: o e-posta adresine sahip kullanıcının resmi veya baş harfleri.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Değişikliğe git</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>Sistem yöneticisi</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Resim</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Bir resim seçin</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Resmi yükle</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Resmi kaldır</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF veya ICO, en fazla 1 MiB; daha büyük resimler küçültülür. Adın yanında ve aynı e-posta adresiyle yapılan commit'lerin yanında daire içinde gösterilir. Resim yoksa baş harfler gösterilir.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Önce bir resim dosyası seçin.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>Resim kaydedildi.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>Resim kaldırıldı.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Diğer commit yazarları için gravatar.com'u kullan</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>Resmi olan kullanıcılar olmayan commit yazarları için. Her ziyaretçinin tarayıcısı resmi, yazarın e-posta adresinin bir özetiyle gravatar.com'dan ister. Kapalıyken baş harfleri gösterilir.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Her ziyaretçinin tarayıcı dili</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Push kaydına izin ver</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>"Push işlemlerini kaydet" açık olan depolar (düzenleme sayfalarında), her yeni commit'i kimin gönderdiğini git notları olarak kaydeder (refs/notes/pusher). Görmek için git fetch origin refs/notes/*:refs/notes/* ve git log --notes=pusher kullanın.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>Push kaydı Ayarlar'da kapalı olduğundan hiçbir şey kaydedilmez.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Bonobo Git Server hakkında</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>{0} commit'inden derlendi</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server, {0} ve özgün proje {1} katkıda bulunanları tarafından oluşturuldu ve MIT lisansıyla yayımlanmaktadır. Bonobo'nun kendisine ait tüm emek onlarındır.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>Sürüm 7, Bonobo 6.5'e gruplar, GitLab Runner ile CI/CD, erişim belirteçleri, kullanıcı resimleri ve daha fazlasını ekler. Anthropic'in yapay zekâ asistanı Claude (Claude Code ile) tarafından Jesse Beach ile birlikte geliştirildi ve {0} adresinde yayımlanmaktadır. Özgün projenin resmi bir sürümü değildir.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>Bu sunucu</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET çalışma zamanı</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>Veritabanı</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Lisans</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Üçüncü taraf bileşenler</value>
   </data>
 </root>

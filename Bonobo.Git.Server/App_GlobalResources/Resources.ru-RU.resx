@@ -157,7 +157,7 @@
     <value>Отмена</value>
   </data>
   <data name="Account_Edit_CannotRemoveYourselfFromAdminRole" xml:space="preserve">
-    <value>Вы не можете удалить сами себя из Администраторов</value>
+    <value>Вы не можете снять с себя роль системного администратора.</value>
   </data>
   <data name="Account_Edit_ConfirmPassword" xml:space="preserve">
     <value>Подтвердите пароль</value>
@@ -178,7 +178,7 @@
     <value>Текущий пароль не может быть пустым</value>
   </data>
   <data name="Account_Edit_OldPasswordIncorrect" xml:space="preserve">
-    <value>Пароль не совпадает с текущим</value>
+    <value>Это не Ваш текущий пароль.</value>
   </data>
   <data name="Account_Edit_Roles" xml:space="preserve">
     <value>Роли</value>
@@ -218,7 +218,7 @@
     <value>Информация об учетной записи</value>
   </data>
   <data name="Home_LogOn_Failed" xml:space="preserve">
-    <value>Вход не удался, исправьте ошибки и попробуйте снова</value>
+    <value>Войти не удалось. Исправьте ошибки и попробуйте еще раз.</value>
   </data>
   <data name="Home_LogOn_LogOn" xml:space="preserve">
     <value>Вход</value>
@@ -260,7 +260,7 @@
     <value>Элемент не найден</value>
   </data>
   <data name="Layout_About" xml:space="preserve">
-    <value>О системе.</value>
+    <value>О программе</value>
   </data>
   <data name="Layout_AccountSettings" xml:space="preserve">
     <value>Настройки учетной записи</value>
@@ -362,7 +362,7 @@
     <value>Репозиторий создать не удалось. Исправьте ошибки и попробуйте еще раз.</value>
   </data>
   <data name="Repository_Create_Failure" xml:space="preserve">
-    <value>Репозиторий с таким именем уже существует</value>
+    <value>Репозиторий с таким именем уже существует.</value>
   </data>
   <data name="Repository_Create_Informations" xml:space="preserve">
     <value>Информация о репозитории</value>
@@ -380,7 +380,7 @@
     <value>Репозиторий был успешно удален</value>
   </data>
   <data name="Repository_Detail_Administrators" xml:space="preserve">
-    <value>Администраторы</value>
+    <value>Владельцы</value>
   </data>
   <data name="Repository_Detail_Anonymous" xml:space="preserve">
     <value>Анонимный</value>
@@ -401,7 +401,7 @@
     <value>Редактировать</value>
   </data>
   <data name="Repository_Detail_IsCurrentUserAdmin" xml:space="preserve">
-    <value>Администратор</value>
+    <value>Владелец</value>
   </data>
   <data name="Repository_Detail_Location" xml:space="preserve">
     <value>Расположение репозитория GIT</value>
@@ -429,7 +429,7 @@
     <value>Назад</value>
   </data>
   <data name="Repository_Edit_CantRemoveYourself" xml:space="preserve">
-    <value>Вы не можете удалить сами себя из Администраторов</value>
+    <value>Вы не можете удалить себя из владельцев.</value>
   </data>
   <data name="Repository_Edit_Fail" xml:space="preserve">
     <value>Репозиторий обновить не удалось. Исправьте ошибки и попробуйте еще раз.</value>
@@ -444,7 +444,7 @@
     <value>Репозиторий был успешно обновлен</value>
   </data>
   <data name="Repository_Index_AdministratedRepositories" xml:space="preserve">
-    <value>Администрируемые репозитории</value>
+    <value>Ваши репозитории</value>
   </data>
   <data name="Repository_Index_AllRepositories" xml:space="preserve">
     <value>Все репозитории</value>
@@ -507,7 +507,7 @@
     <value>Выбранного пути не существует. Создайте папку, либо выберете другую</value>
   </data>
   <data name="Settings_RepositoryPathUnauthorized" xml:space="preserve">
-    <value>У Вас нет прав для записи в эту папку, выберете другую.</value>
+    <value>Bonobo не может использовать эту папку: его пулу приложений нужно разрешение «Изменение» на нее. Выдайте его или выберите другую папку.</value>
   </data>
   <data name="Team_Create_Back" xml:space="preserve">
     <value>Назад</value>
@@ -516,7 +516,7 @@
     <value>Добавить команду не удалось. Исправьте ошибки и попробуйте еще раз.</value>
   </data>
   <data name="Team_Create_Failure" xml:space="preserve">
-    <value>Команда с таким именем уже существует, поэтому создать еще одну не удалось.</value>
+    <value>Команда с таким именем уже существует.</value>
   </data>
   <data name="Team_Create_Submit" xml:space="preserve">
     <value>Сохранить</value>
@@ -564,7 +564,7 @@
     <value>Команду обновить не удалось. Исправьте ошибки и попробуйте еще раз.</value>
   </data>
   <data name="Team_Edit_Submit" xml:space="preserve">
-    <value>Обновить</value>
+    <value>Сохранить</value>
   </data>
   <data name="Team_Edit_Title" xml:space="preserve">
     <value>Редактировать команду</value>
@@ -597,16 +597,16 @@
     <value>Команды</value>
   </data>
   <data name="Account_Edit_RolesHint" xml:space="preserve">
-    <value>Администраторы имеют доступ ко всем репозиториям и им разрешены все операции с репозиториями , командами и пользователями.</value>
+    <value>Системные администраторы имеют доступ ко всем репозиториям и группам и управляют командами, пользователями и настройками.</value>
   </data>
   <data name="Settings_Global_DirectoryHint" xml:space="preserve">
-    <value>Все репозитории хранятся в этой папке</value>
+    <value>Все репозитории хранятся в этой папке.  Неполный путь находится в папке данных; путь, начинающийся с ~, находится в папке приложения.</value>
   </data>
   <data name="Repository_AdministratorsHint" xml:space="preserve">
-    <value>Администраторы имеют полный доступ к репозиторию. Они также могу изменять метаданные репозитория или удалять его.</value>
+    <value>Владельцы полностью управляют репозиторием: кроме pull и push, они могут менять его настройки, пользователей и команды или удалить его. Сопровождающие и владельцы группы репозитория имеют те же права.</value>
   </data>
   <data name="Repository_AllowAnonymousHint" xml:space="preserve">
-    <value>Если анонимный доступ разрешен, каждый может считывать, копировать и смотреть метаданные репозитория. Редактирование разрешено только если это настроено в глобальных настройках</value>
+    <value>Если анонимный доступ разрешен, любой может видеть репозиторий, делать pull и клонировать его без входа. Может ли он также делать push, определяет «Анонимный push».</value>
   </data>
   <data name="Repository_Create_NameFailure" xml:space="preserve">
     <value>Имя не может состоять только из пробелов</value>
@@ -623,10 +623,10 @@
     <value>"{0}" содержит символы, которые не могут быть использованы в названии файла или папки.</value>
   </data>
   <data name="Validation_StringLength" xml:space="preserve">
-    <value>"{0}" не может быть меньше чем {1} символов.</value>
+    <value>«{0}» может содержать не более {1} символов.</value>
   </data>
   <data name="Account_Create_AccountAlreadyExists" xml:space="preserve">
-    <value>Учетная запись с таким именем пользователя уже существует.</value>
+    <value>Пользователь с таким именем уже существует.</value>
   </data>
   <data name="Account_Create_AccountInformation" xml:space="preserve">
     <value>Информация об учетной записи</value>
@@ -677,13 +677,13 @@
     <value>Разрешить анонимную регистрацию</value>
   </data>
   <data name="Settings_Global_AllowAnonymousRegistration_Hint" xml:space="preserve">
-    <value>Если галочка снята, только администраторы могут добавлять новых пользователей и анонимная регистрация отключена</value>
+    <value>Позволяет посетителям создавать собственную учетную запись (Регистрация, вверху справа). Если выключено, добавлять пользователей могут только системные администраторы.</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation" xml:space="preserve">
-    <value>Разрешить пользователям создавать репозитории</value>
+    <value>Разрешить пользователям создавать репозитории верхнего уровня</value>
   </data>
   <data name="Settings_Global_AllowUserRepositoryCreation_Hint" xml:space="preserve">
-    <value>Если галочка снята, только администраторы могут создавать репозитории.</value>
+    <value>Если выключено, создавать репозитории вне групп могут только системные администраторы. Сопровождающие и владельцы группы всегда могут создавать в ней репозитории.</value>
   </data>
   <data name="Delete_Back" xml:space="preserve">
     <value>Назад</value>
@@ -701,7 +701,7 @@
     <value>Язык</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>Язык по умолчанию установленный в приложении</value>
+    <value>Язык страниц. «Язык браузера каждого посетителя» использует язык, который запрашивает браузер посетителя, или английский, если у Bonobo нет перевода на этот язык.</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>Статус</value>
@@ -725,7 +725,10 @@
     <value>Домашняя страница</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>Github</value>
+    <value>Оригинал на GitHub</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Версия 7 на GitHub</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Клонировать</value>
@@ -746,7 +749,7 @@
     <value>Сообщение в подвале</value>
   </data>
   <data name="Settings_Global_SiteFooterMessage_Hint" xml:space="preserve">
-    <value>Сообщение,показывающееся в нижней части страниц сайта</value>
+    <value>Текст внизу каждой страницы.</value>
   </data>
   <data name="Settings_Global_SiteLogoUrl" xml:space="preserve">
     <value>Путь к логотипу сайта (URL)</value>
@@ -758,19 +761,19 @@
     <value>Заголовок сайта</value>
   </data>
   <data name="Settings_Global_SiteTitle_Hint" xml:space="preserve">
-    <value>Заголовок для сайта</value>
+    <value>Название вверху каждой страницы и на вкладке браузера.</value>
   </data>
   <data name="Repository_Commit_NoMessageDeclared" xml:space="preserve">
-    <value>Не определено</value>
+    <value>(нет сообщения)</value>
   </data>
   <data name="Repository_Detail_AuditPushUser" xml:space="preserve">
-    <value>Аудит изменений</value>
+    <value>Аудит push</value>
   </data>
   <data name="Repository_AuditPushUserHint" xml:space="preserve">
-    <value>Пользователь, который отправил данные на сервер</value>
+    <value>Записывать, кто отправил каждый коммит, в виде заметок git (refs/notes/pusher).</value>
   </data>
   <data name="Validation_FileName_Regex" xml:space="preserve">
-    <value>Для "{0}" разрешены только буквы, числа, точка, минус и символ подчеркивания.</value>
+    <value>«{0}» может содержать только буквы, цифры, точки (.), дефисы (-) и подчеркивания (_) и должно заканчиваться буквой, цифрой или подчеркиванием.</value>
   </data>
   <data name="Repository_History_Title" xml:space="preserve">
     <value>История</value>
@@ -782,7 +785,7 @@
     <value>Аватар</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>Показывать аватар автора коммита</value>
+    <value>Показывать изображения авторов коммитов</value>
   </data>
   <data name="Repository_Blame_Title" xml:space="preserve">
     <value>Blame</value>
@@ -802,7 +805,7 @@
     <value>Bonobo - Запрос на сброс пароля</value>
   </data>
   <data name="Home_ForgotPassword_EmailError" xml:space="preserve">
-    <value>Произошла ошибка при отправке почты. Проверьте, пожалуйста, настройки SMTP-сервера.</value>
+    <value>Не удалось отправить письмо. Попросите системного администратора проверить настройки почты (SMTP) сервера.</value>
   </data>
   <data name="Home_ForgotPassword_EmailSuccess" xml:space="preserve">
     <value>Письмо отправлено.</value>
@@ -820,7 +823,7 @@
     <value>Имя пользователя</value>
   </data>
   <data name="Home_ForgotPassword_UserNameFailure" xml:space="preserve">
-    <value>Пользователь с указанным именем не найден.</value>
+    <value>Пользователя с таким именем нет.</value>
   </data>
   <data name="Home_LogOn_ForgotPassword" xml:space="preserve">
     <value>Восстановить пароль?</value>
@@ -847,7 +850,7 @@
     <value>Имя пользователя</value>
   </data>
   <data name="Repository_Detail_Group" xml:space="preserve">
-    <value>Группа</value>
+    <value>Метка</value>
   </data>
   <data name="Repository_Index_SortGroup" xml:space="preserve">
     <value>Сортировать группы</value>
@@ -857,7 +860,7 @@
     <comment>например: http://admin@localhost/Bonobo.Git.Server/test.git</comment>
   </data>
   <data name="Repository_Detail_Logo_PostedFile" xml:space="preserve">
-    <value>Логотип (36x36)</value>
+    <value>Логотип</value>
   </data>
   <data name="Repository_Detail_RemoveLogo" xml:space="preserve">
     <value>Удалить логотип</value>
@@ -866,20 +869,16 @@
     <value>Разрешить анонимное добавление комитов (push) в репозиторий</value>
   </data>
   <data name="Settings_Global_AllowPushToCreate_Hint" xml:space="preserve">
-    <value>Если чекбокс установлен, Администратор может создавать новый репозиторий помещая изменения (push)</value>
+    <value>Push по пути, где нет репозитория, создает там репозиторий, а также недостающие группы по пути, если отправляющий может их создать: на верхнем уровне — пользователи, которым разрешено создавать репозитории (или группы) верхнего уровня; в группе — ее сопровождающие (владельцы — для новых подгрупп). Отправляющий становится владельцем репозитория.</value>
   </data>
   <data name="Settings_Global_LinksRegex" xml:space="preserve">
     <value>Регулярное выражение для ссылок</value>
   </data>
   <data name="Settings_Global_LinksUrl" xml:space="preserve">
-    <value>URL адрес для ссылок</value>
+    <value>URL ссылки</value>
   </data>
   <data name="Settings_Global_LinksUrl_Hint" xml:space="preserve">
-    <value>Эта функция использует C# библиотеку для распознавания введенного регулярного выражения. Также поддерживаются группы поиска. 
-
-Шаблон {0} используется для всего регулярного выражения. {1} далее для каждой группы поиска.
-
-Строка регулярного выражения C# предполагает следующие правила: чтобы получить {} в вашей ссылке, вы должны писать {{}}</value>
+    <value>Ссылка, создаваемая из каждого совпадения регулярного выражения ссылки (регулярное выражение .NET). {0} — совпадение целиком; {1}, {2} и так далее — его группы захвата. Чтобы поместить { или } в саму ссылку, пишите {{ или }}.</value>
   </data>
   <data name="Account_Edit_Username" xml:space="preserve">
     <value>Имя пользователя</value>
@@ -888,7 +887,7 @@
     <value>Перейти в "{0}"</value>
   </data>
   <data name="Repository_Needs_Administrator" xml:space="preserve">
-    <value>Репозиторий требует минимум одного администратора</value>
+    <value>У репозитория должен быть хотя бы один владелец.</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Скопировать</value>
@@ -918,7 +917,7 @@
     <value>Анонимное помещение кода</value>
   </data>
   <data name="Repository_AllowAnonymousPushHint" xml:space="preserve">
-    <value>Разрешить анонимным пользователям помещать изменения в этот репозиторий если анонимный доступ включен. Если установлено "Глобальные настройки" эта опция будет идентична глобальным настройкам</value>
+    <value>Разрешает анонимным пользователям делать push в этот репозиторий, если он разрешает анонимный доступ. «Глобально» использует настройку со страницы настроек.</value>
   </data>
   <data name="Global" xml:space="preserve">
     <value>Глобальные настройки</value>
@@ -952,5 +951,1415 @@
   </data>
   <data name="Home_About_Title" xml:space="preserve">
     <value>О программе</value>
+  </data>
+  <data name="Repository_Detail_DefaultBranch" xml:space="preserve">
+    <value>Ветка по умолчанию</value>
+  </data>
+  <data name="Repository_DefaultBranchHint" xml:space="preserve">
+    <value>Ветка, с которой открываются браузер репозитория и новые клоны.  Push в репозиторий, ветка по умолчанию которого еще не существует, делает отправленную ветку веткой по умолчанию (main или master, если они отправлены, иначе первую).</value>
+  </data>
+  <data name="Repository_DefaultBranch_Missing" xml:space="preserve">
+    <value>Ветка по умолчанию не изменена: такой ветки нет (больше), или репозиторий был занят.  Попробуйте еще раз.</value>
+  </data>
+  <data name="Settings_Global_DataFolder" xml:space="preserve">
+    <value>Папка данных</value>
+  </data>
+  <data name="Settings_Global_DataFolder_Hint" xml:space="preserve">
+    <value>Где эта установка хранит базу данных, настройки, репозитории, журналы и файлы CI: параметр DataFolder в web.config.  Данные находятся в ее подпапке bonobo-data; пусто означает App_Data как есть.  Перенесите ее с помощью Move-BonoboData.ps1 на сервере (deploy/INSTALL.md).</value>
+  </data>
+  <data name="Settings_Global_RepositoryFolder" xml:space="preserve">
+    <value>Сейчас: {0}</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl" xml:space="preserve">
+    <value>URL CSS сайта</value>
+  </data>
+  <data name="Settings_Global_SiteCssUrl_Hint" xml:space="preserve">
+    <value>URL файла CSS для сайта.  Поддерживаются пути относительно сайта (~).</value>
+  </data>
+  <data name="Group_Index_Title" xml:space="preserve">
+    <value>Группы</value>
+  </data>
+  <data name="Group_Index_CreateNew" xml:space="preserve">
+    <value>Новая группа</value>
+  </data>
+  <data name="Group_Index_None" xml:space="preserve">
+    <value>Пока нет групп, которые Вы можете видеть.</value>
+  </data>
+  <data name="Group_Create_Title" xml:space="preserve">
+    <value>Новая группа</value>
+  </data>
+  <data name="Group_Create_SubgroupTitle" xml:space="preserve">
+    <value>Новая подгруппа</value>
+  </data>
+  <data name="Group_Create_Success" xml:space="preserve">
+    <value>Группа создана.</value>
+  </data>
+  <data name="Group_Edit_Title" xml:space="preserve">
+    <value>Изменить группу</value>
+  </data>
+  <data name="Group_Edit_Success" xml:space="preserve">
+    <value>Группа сохранена.</value>
+  </data>
+  <data name="Group_Delete_Success" xml:space="preserve">
+    <value>Группа удалена.</value>
+  </data>
+  <data name="Group_Delete_NotEmpty" xml:space="preserve">
+    <value>Удалить можно только пустую группу. Сначала перенесите или удалите ее подгруппы и репозитории.</value>
+  </data>
+  <data name="Group_Detail_Contents" xml:space="preserve">
+    <value>Подгруппы и репозитории</value>
+  </data>
+  <data name="Group_Detail_Empty" xml:space="preserve">
+    <value>В этой группе нет подгрупп или репозиториев, которые Вы можете видеть.</value>
+  </data>
+  <data name="Group_Detail_NewRepository" xml:space="preserve">
+    <value>Новый репозиторий</value>
+  </data>
+  <data name="Group_Detail_NewSubgroup" xml:space="preserve">
+    <value>Новая подгруппа</value>
+  </data>
+  <data name="Group_Detail_Members" xml:space="preserve">
+    <value>Участники</value>
+  </data>
+  <data name="Group_Detail_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Group_Detail_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Group_Detail_InheritedHint" xml:space="preserve">
+    <value>Участники родительских групп также имеют здесь свои роли.</value>
+  </data>
+  <data name="Group_Form_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Group_Form_Create" xml:space="preserve">
+    <value>Создать группу</value>
+  </data>
+  <data name="Group_Form_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Group_Form_Failure" xml:space="preserve">
+    <value>Не удалось сохранить группу.</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Group_Path" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Group_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Group_Icon" xml:space="preserve">
+    <value>Значок</value>
+  </data>
+  <data name="Group_RemoveIcon" xml:space="preserve">
+    <value>Удалить значок</value>
+  </data>
+  <data name="Group_Path_Hint" xml:space="preserve">
+    <value>Часть URL git и имен папок всего, что есть в группе. Буквы, цифры, '_', '-' и '.'; должен заканчиваться буквой, цифрой или '_', но не '.git'.</value>
+  </data>
+  <data name="Group_Path_Invalid" xml:space="preserve">
+    <value>Используйте только буквы, цифры, '_', '-' и '.'. Путь должен заканчиваться буквой, цифрой или '_', но не '.git'.</value>
+  </data>
+  <data name="Group_Path_InUse" xml:space="preserve">
+    <value>Группа или репозиторий с таким путем здесь уже существует.</value>
+  </data>
+  <data name="Group_TooDeep" xml:space="preserve">
+    <value>Группы можно вкладывать не более чем на 20 уровней.</value>
+  </data>
+  <data name="Group_NotFound" xml:space="preserve">
+    <value>Группа больше не существует.</value>
+  </data>
+  <data name="Group_Members_Title" xml:space="preserve">
+    <value>Участники</value>
+  </data>
+  <data name="Group_Members_Hint" xml:space="preserve">
+    <value>Репортёры могут делать pull, разработчики — еще и push, сопровождающие — еще и создавать репозитории и имеют на них права владельца, а владельцы также управляют группой, ее участниками и подгруппами. Роли действуют на все подгруппы и репозитории ниже этой группы.</value>
+  </data>
+  <data name="Group_Members_Users" xml:space="preserve">
+    <value>Пользователи</value>
+  </data>
+  <data name="Group_Members_Teams" xml:space="preserve">
+    <value>Команды</value>
+  </data>
+  <data name="Group_Members_NoUsers" xml:space="preserve">
+    <value>Ни у одного пользователя нет роли в самой этой группе.</value>
+  </data>
+  <data name="Group_Members_NoTeams" xml:space="preserve">
+    <value>Ни у одной команды нет роли в самой этой группе.</value>
+  </data>
+  <data name="Group_Members_AddUser" xml:space="preserve">
+    <value>Добавить в группу</value>
+  </data>
+  <data name="Group_Members_AddTeam" xml:space="preserve">
+    <value>Добавить в группу</value>
+  </data>
+  <data name="Group_Members_Role" xml:space="preserve">
+    <value>Роль</value>
+  </data>
+  <data name="Group_Members_Change" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Group_Members_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Group_Members_Saved" xml:space="preserve">
+    <value>Участники сохранены.</value>
+  </data>
+  <data name="Group_Members_NotFound" xml:space="preserve">
+    <value>Этот пользователь или команда больше не существует.</value>
+  </data>
+  <data name="Group_Members_LastOwner" xml:space="preserve">
+    <value>У группы верхнего уровня должен быть хотя бы один владелец. Сначала сделайте владельцем кого-нибудь другого.</value>
+  </data>
+  <data name="Group_Members_Inherited" xml:space="preserve">
+    <value>Из родительских групп</value>
+  </data>
+  <data name="Group_Members_From" xml:space="preserve">
+    <value>Унаследовано от</value>
+  </data>
+  <data name="Group_Role_Reporter" xml:space="preserve">
+    <value>Репортёр</value>
+  </data>
+  <data name="Group_Role_Developer" xml:space="preserve">
+    <value>Разработчик</value>
+  </data>
+  <data name="Group_Role_Maintainer" xml:space="preserve">
+    <value>Сопровождающий</value>
+  </data>
+  <data name="Group_Role_Owner" xml:space="preserve">
+    <value>Владелец</value>
+  </data>
+  <data name="Group_Repository_Group" xml:space="preserve">
+    <value>Группа</value>
+  </data>
+  <data name="Group_Repository_TopLevel" xml:space="preserve">
+    <value>(без группы)</value>
+  </data>
+  <data name="Group_Repository_GroupHint" xml:space="preserve">
+    <value>URL git репозитория начинается с пути группы. Вы можете выбирать группы, в которых Вы сопровождающий или владелец.</value>
+  </data>
+  <data name="Group_Tree_Toggle" xml:space="preserve">
+    <value>Показать или скрыть содержимое</value>
+  </data>
+  <data name="Group_Tree_ExpandAll" xml:space="preserve">
+    <value>Развернуть все</value>
+  </data>
+  <data name="Group_Tree_CollapseAll" xml:space="preserve">
+    <value>Свернуть все</value>
+  </data>
+  <data name="Group_Tree_Counts" xml:space="preserve">
+    <value>Подгруппы и репозитории, которые Вы можете видеть</value>
+  </data>
+  <data name="Group_Tree_Repository" xml:space="preserve">
+    <value>Репозиторий</value>
+  </data>
+  <data name="Logo_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF или ICO, до 1 МиБ. Изображения большего размера уменьшаются до 192x192 пикселей.</value>
+  </data>
+  <data name="Logo_TooLarge" xml:space="preserve">
+    <value>Изображение больше 1 МиБ.</value>
+  </data>
+  <data name="Logo_NotASupportedImage" xml:space="preserve">
+    <value>Файл не является поддерживаемым изображением. Используйте PNG, JPG, GIF, BMP, TIFF или ICO.</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation" xml:space="preserve">
+    <value>Разрешить пользователям создавать группы верхнего уровня</value>
+  </data>
+  <data name="Settings_Global_AllowUserGroupCreation_Hint" xml:space="preserve">
+    <value>Создавший группу верхнего уровня становится ее владельцем. Системные администраторы всегда могут создавать группы.</value>
+  </data>
+  <data name="Move_Repository_Title" xml:space="preserve">
+    <value>Перенести репозиторий</value>
+  </data>
+  <data name="Move_Repository_Button" xml:space="preserve">
+    <value>Перенести</value>
+  </data>
+  <data name="Move_Destination" xml:space="preserve">
+    <value>Перенести в</value>
+  </data>
+  <data name="Move_Submit" xml:space="preserve">
+    <value>Перенести</value>
+  </data>
+  <data name="Move_Success" xml:space="preserve">
+    <value>Репозиторий перенесен. Его старый URL git перенаправляет на новый.</value>
+  </data>
+  <data name="Move_RedirectHint" xml:space="preserve">
+    <value>Перенос меняет URL git репозитория. Существующие клоны продолжают работать: git перенаправляется со старого URL и выводит предупреждение, а remote можно обновить командой 'git remote set-url', когда будет удобно.</value>
+  </data>
+  <data name="Move_NoDestinations" xml:space="preserve">
+    <value>Перенести это некуда. Вам нужна роль сопровождающего (владельца — для групп) в месте назначения.</value>
+  </data>
+  <data name="Move_InvalidName" xml:space="preserve">
+    <value>В имени есть недопустимые символы.</value>
+  </data>
+  <data name="Move_NameInUse" xml:space="preserve">
+    <value>Репозиторий или группа с таким именем там уже существует.</value>
+  </data>
+  <data name="Move_WouldCreateCycle" xml:space="preserve">
+    <value>Группу нельзя перенести в нее саму или в одну из ее подгрупп.</value>
+  </data>
+  <data name="Move_FolderInUse" xml:space="preserve">
+    <value>В папке репозиториев уже есть папка с таким именем. Сначала удалите или переименуйте ее.</value>
+  </data>
+  <data name="Move_FolderError" xml:space="preserve">
+    <value>Не удалось перенести папку.  Возможно, файл в ней используется (попробуйте позже), или Bonobo не может ее изменить (его пулу приложений нужно разрешение «Изменение» на папку репозиториев).  Ничего не изменено.</value>
+  </data>
+  <data name="Move_NotFound" xml:space="preserve">
+    <value>Репозиторий или группа больше не существует.</value>
+  </data>
+  <data name="Move_OldPaths_Title" xml:space="preserve">
+    <value>Старые пути</value>
+  </data>
+  <data name="Move_OldPaths_Hint" xml:space="preserve">
+    <value>URL git, которые раньше были у этого репозитория. Они перенаправляют сюда, поэтому существующие клоны продолжают работать.</value>
+  </data>
+  <data name="Move_OldPaths_Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Move_OldPaths_RemoveHint" xml:space="preserve">
+    <value>Клоны, которые еще используют этот URL, перестанут работать.</value>
+  </data>
+  <data name="Group_Detail_Move" xml:space="preserve">
+    <value>Перенести</value>
+  </data>
+  <data name="Group_Move_Title" xml:space="preserve">
+    <value>Перенести группу</value>
+  </data>
+  <data name="Group_Move_TopLevel" xml:space="preserve">
+    <value>(верхний уровень)</value>
+  </data>
+  <data name="Group_Move_Hint" xml:space="preserve">
+    <value>Перенос группы меняет URL git всего, что в ней есть. Существующие клоны продолжают работать: git перенаправляется со старых URL. Вам нужна роль владельца в новой родительской группе.</value>
+  </data>
+  <data name="Group_Move_Success" xml:space="preserve">
+    <value>Группа перенесена. Старые URL git перенаправляют на новые.</value>
+  </data>
+  <data name="Group_Path_ChangeWarning" xml:space="preserve">
+    <value>Изменение пути меняет URL git всего, что есть в этой группе. Существующие клоны продолжают работать: git перенаправляется со старых URL.</value>
+  </data>
+  <data name="Path_TooLong" xml:space="preserve">
+    <value>Получившийся путь к папке был бы слишком длинным для Windows. Используйте более короткое имя или путь или меньше вложенных групп.</value>
+  </data>
+  <data name="Group_Members_Current" xml:space="preserve">
+    <value>Участники этой группы</value>
+  </data>
+  <data name="Group_Members_NoMembers" xml:space="preserve">
+    <value>Ни у одного пользователя или команды нет роли в самой этой группе.</value>
+  </data>
+  <data name="Group_Members_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Group_Members_AddTitle" xml:space="preserve">
+    <value>Добавить участников</value>
+  </data>
+  <data name="Group_Members_AddHint" xml:space="preserve">
+    <value>Выберите существующего пользователя или команду и роль в этой группе.  Новые команды создаются на странице «Команды».</value>
+  </data>
+  <data name="Group_Members_User" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Group_Members_Team" xml:space="preserve">
+    <value>Команда</value>
+  </data>
+  <data name="Group_Members_AllUsersAreMembers" xml:space="preserve">
+    <value>Больше нет пользователей для добавления.</value>
+  </data>
+  <data name="Group_Members_AllTeamsAreMembers" xml:space="preserve">
+    <value>Больше нет команд для добавления.</value>
+  </data>
+  <data name="Group_Members_InheritedHint" xml:space="preserve">
+    <value>Эти роли получены из родительских групп и действуют также здесь.  Меняйте их в группе, из которой они получены.</value>
+  </data>
+  <data name="Group_Members_As" xml:space="preserve">
+    <value>как</value>
+  </data>
+  <data name="BatchMove_NothingSelected" xml:space="preserve">
+    <value>Ничего не выбрано.</value>
+  </data>
+  <data name="BatchMove_DestinationNotFound" xml:space="preserve">
+    <value>Группа назначения не существует, или Вы не можете ее видеть.</value>
+  </data>
+  <data name="BatchMove_NotAllowed" xml:space="preserve">
+    <value>Вам нельзя переносить это.</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForRepositories" xml:space="preserve">
+    <value>Вам нельзя помещать туда репозитории (для этого нужна роль сопровождающего в группе, а для верхнего уровня — право создавать репозитории).</value>
+  </data>
+  <data name="BatchMove_DestinationNotAllowedForGroups" xml:space="preserve">
+    <value>Вам нельзя помещать туда группы (для этого нужна роль владельца в группе, а для верхнего уровня — право создавать группы верхнего уровня).</value>
+  </data>
+  <data name="BatchMove_SameNameInSelection" xml:space="preserve">
+    <value>Другой выбранный элемент имеет то же имя, и оба оказались бы в одном месте.</value>
+  </data>
+  <data name="BatchMove_NothingToMove" xml:space="preserve">
+    <value>Все выбранное уже там.</value>
+  </data>
+  <data name="BatchMove_SelectItem" xml:space="preserve">
+    <value>Выбрать {0}</value>
+  </data>
+  <data name="BatchMove_SelectedCount" xml:space="preserve">
+    <value>Выбрано: {0}</value>
+  </data>
+  <data name="BatchMove_MoveSelected" xml:space="preserve">
+    <value>Перенести выбранное...</value>
+  </data>
+  <data name="BatchMove_ClearSelection" xml:space="preserve">
+    <value>Снять выделение</value>
+  </data>
+  <data name="BatchMove_Help" xml:space="preserve">
+    <value>Чтобы перенести репозитории и группы, выберите их флажками (или Ctrl+щелчок и Shift+щелчок), затем перетащите на группу или используйте «Перенести выбранное».</value>
+  </data>
+  <data name="BatchMove_PickTitle" xml:space="preserve">
+    <value>Перенести выбранные элементы</value>
+  </data>
+  <data name="BatchMove_Destination" xml:space="preserve">
+    <value>Перенести в</value>
+  </data>
+  <data name="BatchMove_NoDestinations" xml:space="preserve">
+    <value>Эти элементы некуда перенести.</value>
+  </data>
+  <data name="BatchMove_Continue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="BatchMove_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="BatchMove_ConfirmTitle" xml:space="preserve">
+    <value>Перенести в {0}</value>
+  </data>
+  <data name="BatchMove_ConfirmHint" xml:space="preserve">
+    <value>URL git меняются, как показано.  Старые URL продолжают работать: git перенаправляется на новые.</value>
+  </data>
+  <data name="BatchMove_Item" xml:space="preserve">
+    <value>Элемент</value>
+  </data>
+  <data name="BatchMove_OldUrl" xml:space="preserve">
+    <value>Старый URL</value>
+  </data>
+  <data name="BatchMove_NewUrl" xml:space="preserve">
+    <value>Новый URL</value>
+  </data>
+  <data name="BatchMove_RepositoriesInside" xml:space="preserve">
+    <value>с репозиториями внутри: {0}</value>
+  </data>
+  <data name="BatchMove_MovingWithGroup" xml:space="preserve">
+    <value>Эти выбранные элементы находятся в выбранной группе и переносятся вместе с ней:</value>
+  </data>
+  <data name="BatchMove_AlreadyThere" xml:space="preserve">
+    <value>Эти выбранные элементы уже там и остаются как есть:</value>
+  </data>
+  <data name="BatchMove_Problems" xml:space="preserve">
+    <value>Ничего нельзя перенести из-за этих проблем:</value>
+  </data>
+  <data name="BatchMove_Confirm" xml:space="preserve">
+    <value>Перенести</value>
+  </data>
+  <data name="BatchMove_Moving" xml:space="preserve">
+    <value>Перенос...</value>
+  </data>
+  <data name="BatchMove_Done" xml:space="preserve">
+    <value>Перенесено элементов: {0} из {1}.</value>
+  </data>
+  <data name="BatchMove_NotMoved" xml:space="preserve">
+    <value>Эти элементы не удалось перенести:</value>
+  </data>
+  <data name="BatchMove_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="BatchMove_DropTopLevel" xml:space="preserve">
+    <value>Перетащите сюда, чтобы перенести на верхний уровень</value>
+  </data>
+  <data name="BatchMove_Failed" xml:space="preserve">
+    <value>Что-то пошло не так.  Обновите страницу, чтобы увидеть, что было перенесено.</value>
+  </data>
+  <data name="BatchMove_Group" xml:space="preserve">
+    <value>Группа</value>
+  </data>
+  <data name="BatchMove_RepositoryInside" xml:space="preserve">
+    <value>с 1 репозиторием внутри</value>
+  </data>
+  <data name="BatchMove_DoneAll" xml:space="preserve">
+    <value>Перенесено элементов: {0}.</value>
+  </data>
+  <data name="BatchMove_DoneOne" xml:space="preserve">
+    <value>Перенесен 1 элемент.</value>
+  </data>
+  <data name="BatchMove_NothingMoved" xml:space="preserve">
+    <value>Ничего не перенесено</value>
+  </data>
+  <data name="BatchMove_MovedList" xml:space="preserve">
+    <value>Эти элементы перенесены:</value>
+  </data>
+  <data name="PushToCreate_OldPath" xml:space="preserve">
+    <value>{0} нельзя создать: это старый адрес репозитория, который был перенесен или переименован, и запросы git к нему все еще направляются туда. Чтобы использовать этот адрес для нового репозитория, попросите того, кто может переносить этот репозиторий (владельца его группы или системного администратора), удалить {0} из старых путей репозитория на странице репозитория. Или сделайте push по другому адресу.</value>
+  </data>
+  <data name="Layout_ToggleMenu" xml:space="preserve">
+    <value>Показать или скрыть меню</value>
+  </data>
+  <data name="Layout_Account" xml:space="preserve">
+    <value>Учетная запись</value>
+  </data>
+  <data name="Layout_Profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Layout_MainMenu" xml:space="preserve">
+    <value>Главное меню</value>
+  </data>
+  <data name="Account_Appearance_Title" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="Account_Appearance_Theme" xml:space="preserve">
+    <value>Цветовая тема</value>
+  </data>
+  <data name="Account_Appearance_Auto" xml:space="preserve">
+    <value>Как в моей операционной системе</value>
+  </data>
+  <data name="Account_Appearance_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Account_Appearance_Dark" xml:space="preserve">
+    <value>Темная</value>
+  </data>
+  <data name="Account_Appearance_Hint" xml:space="preserve">
+    <value>«Как в моей операционной системе» следует светлому или темному режиму компьютера или телефона, которым Вы пользуетесь, и меняется вместе с ним.  Ваш выбор сохраняется в учетной записи, поэтому действует везде, где Вы входите.</value>
+  </data>
+  <data name="Account_Appearance_Save" xml:space="preserve">
+    <value>Сохранить оформление</value>
+  </data>
+  <data name="Account_Appearance_Saved" xml:space="preserve">
+    <value>Ваше оформление сохранено.</value>
+  </data>
+  <data name="Repository_Create_OldPathRefused" xml:space="preserve">
+    <value>{0} — старый адрес репозитория, который был перенесен или переименован, и запросы git к нему все еще направляются туда. Выберите другое имя или группу или попросите того, кто может переносить этот репозиторий (владельца его группы или системного администратора), сначала удалить {0} из его старых путей.</value>
+  </data>
+  <data name="Repository_Create_OldPathWarning" xml:space="preserve">
+    <value>{0} — старый адрес {1}, и запросы git к нему направляются туда. Создание здесь репозитория удаляет это перенаправление: клоны, которые еще используют старый адрес, будут попадать в новый репозиторий. Чтобы продолжить, отметьте флажок ниже и создайте снова.</value>
+  </data>
+  <data name="Repository_Create_TakeOver" xml:space="preserve">
+    <value>Занять этот старый адрес (удаляет его перенаправление)</value>
+  </data>
+  <data name="DefaultPassword_Title" xml:space="preserve">
+    <value>Смените пароль по умолчанию</value>
+  </data>
+  <data name="DefaultPassword_Explanation" xml:space="preserve">
+    <value>У этой учетной записи все еще пароль, с которым она была установлена (admin), и его может угадать любой. Выберите новый пароль, прежде чем пользоваться сайтом.</value>
+  </data>
+  <data name="DefaultPassword_Save" xml:space="preserve">
+    <value>Сменить пароль</value>
+  </data>
+  <data name="DefaultPassword_SameAsOld" xml:space="preserve">
+    <value>Выберите пароль, отличный от пароля по умолчанию.</value>
+  </data>
+  <data name="DefaultPassword_Git" xml:space="preserve">
+    <value>У учетной записи admin все еще пароль по умолчанию. Войдите на сайт Bonobo, смените его и попробуйте еще раз.</value>
+  </data>
+  <data name="Layout_Ci" xml:space="preserve">
+    <value>CI/CD</value>
+  </data>
+  <data name="Layout_CiValidate" xml:space="preserve">
+    <value>Проверить файл CI</value>
+  </data>
+  <data name="Ci_Validate_Title" xml:space="preserve">
+    <value>Проверить файл CI</value>
+  </data>
+  <data name="Ci_Validate_Intro" xml:space="preserve">
+    <value>Проверьте файл .bonobo-ci.yml или .gitlab-ci.yml и посмотрите, какой конвейер он создал бы для ветки или тега, ничего не отправляя. Bonobo никогда ничего не выполняет из файла; это делают только раннеры.</value>
+  </data>
+  <data name="Ci_Validate_Repository" xml:space="preserve">
+    <value>Репозиторий</value>
+  </data>
+  <data name="Ci_Validate_NoRepository" xml:space="preserve">
+    <value>(нет: проверить только вставленный текст)</value>
+  </data>
+  <data name="Ci_Validate_Ref" xml:space="preserve">
+    <value>Ветка или тег</value>
+  </data>
+  <data name="Ci_Validate_IsTag" xml:space="preserve">
+    <value>Это тег</value>
+  </data>
+  <data name="Ci_Validate_Content" xml:space="preserve">
+    <value>Файл CI</value>
+  </data>
+  <data name="Ci_Validate_ContentHint" xml:space="preserve">
+    <value>Оставьте пустым, чтобы проверить файл, закоммиченный в этой ветке или теге. Вставленный файл проверяется так, будто он закоммичен там, поэтому «include: local» читает остальные файлы из этой ветки или тега.</value>
+  </data>
+  <data name="Ci_Validate_Submit" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="Ci_Validate_Valid" xml:space="preserve">
+    <value>Файл корректен.</value>
+  </data>
+  <data name="Ci_Validate_Errors" xml:space="preserve">
+    <value>В файле есть ошибки</value>
+  </data>
+  <data name="Ci_Validate_PlanErrors" xml:space="preserve">
+    <value>Конвейер был бы создан, но сразу завершился бы с ошибкой</value>
+  </data>
+  <data name="Ci_Validate_Warnings" xml:space="preserve">
+    <value>Предупреждения</value>
+  </data>
+  <data name="Ci_Validate_NoPipeline" xml:space="preserve">
+    <value>Конвейер не был бы создан: {0}.</value>
+  </data>
+  <data name="Ci_Validate_PipelineFor" xml:space="preserve">
+    <value>Конвейер для {0} {1}</value>
+  </data>
+  <data name="Ci_Validate_Branch" xml:space="preserve">
+    <value>ветка</value>
+  </data>
+  <data name="Ci_Validate_Tag" xml:space="preserve">
+    <value>тег</value>
+  </data>
+  <data name="Ci_Validate_ChangesNote" xml:space="preserve">
+    <value>Правила, проверяющие измененные файлы (changes:), считаются выполненными, как это делает GitLab для новой ветки.</value>
+  </data>
+  <data name="Ci_Validate_FileUsed" xml:space="preserve">
+    <value>Проверен {0} из {1} в коммите {2}.</value>
+  </data>
+  <data name="Ci_Validate_PastedUsed" xml:space="preserve">
+    <value>Вставленный файл проверен как {0}.</value>
+  </data>
+  <data name="Ci_Validate_FilesRead" xml:space="preserve">
+    <value>Прочитанные файлы</value>
+  </data>
+  <data name="Ci_Validate_NoCiFile" xml:space="preserve">
+    <value>В {0} нет .bonobo-ci.yml или .gitlab-ci.yml в {1}.</value>
+  </data>
+  <data name="Ci_Validate_RefNotFound" xml:space="preserve">
+    <value>В {0} нет ветки или тега с именем {1}.</value>
+  </data>
+  <data name="Ci_Validate_RepositoryNotFound" xml:space="preserve">
+    <value>Репозиторий не найден.</value>
+  </data>
+  <data name="Ci_Validate_EmptyRepository" xml:space="preserve">
+    <value>Репозиторий пуст.</value>
+  </data>
+  <data name="Ci_Validate_NothingToCheck" xml:space="preserve">
+    <value>Выберите репозиторий или вставьте файл CI.</value>
+  </data>
+  <data name="Ci_Validate_MayFail" xml:space="preserve">
+    <value>может завершиться с ошибкой</value>
+  </data>
+  <data name="Ci_Validate_StartsAtOnce" xml:space="preserve">
+    <value>запускается сразу (needs: [])</value>
+  </data>
+  <data name="Ci_Validate_Script" xml:space="preserve">
+    <value>Скрипт</value>
+  </data>
+  <data name="Ci_Validate_BeforeScript" xml:space="preserve">
+    <value>Скрипт перед</value>
+  </data>
+  <data name="Ci_Validate_AfterScript" xml:space="preserve">
+    <value>Скрипт после</value>
+  </data>
+  <data name="Ci_Validate_Variables" xml:space="preserve">
+    <value>Переменные</value>
+  </data>
+  <data name="Ci_Validate_Tags" xml:space="preserve">
+    <value>Теги раннера</value>
+  </data>
+  <data name="Ci_Validate_Untagged" xml:space="preserve">
+    <value>нет (любой раннер, принимающий задания без тегов)</value>
+  </data>
+  <data name="Ci_Validate_Needs" xml:space="preserve">
+    <value>Зависит от</value>
+  </data>
+  <data name="Ci_Validate_Dependencies" xml:space="preserve">
+    <value>Артефакты из</value>
+  </data>
+  <data name="Ci_Validate_Artifacts" xml:space="preserve">
+    <value>Артефакты</value>
+  </data>
+  <data name="Ci_Validate_Timeout" xml:space="preserve">
+    <value>Тайм-аут</value>
+  </data>
+  <data name="Ci_Validate_Retry" xml:space="preserve">
+    <value>Повторы</value>
+  </data>
+  <data name="Ci_Validate_Image" xml:space="preserve">
+    <value>Образ</value>
+  </data>
+  <data name="Ci_Validate_DefinedIn" xml:space="preserve">
+    <value>Определено в</value>
+  </data>
+  <data name="Ci_Validate_Line" xml:space="preserve">
+    <value>{0}, строка {1}</value>
+  </data>
+  <data name="Ci_Validate_Jobs" xml:space="preserve">
+    <value>Заданий: {0}, этапов: {1}.</value>
+  </data>
+  <data name="Ci_Validate_TooLarge" xml:space="preserve">
+    <value>Файл больше 1 МБ.</value>
+  </data>
+  <data name="Layout_CiPipelines" xml:space="preserve">
+    <value>Конвейеры</value>
+  </data>
+  <data name="Layout_CiRunners" xml:space="preserve">
+    <value>Раннеры</value>
+  </data>
+  <data name="Ci_Pipelines_Title" xml:space="preserve">
+    <value>Конвейеры</value>
+  </data>
+  <data name="Ci_Pipelines_None" xml:space="preserve">
+    <value>Конвейеров пока нет. Push ветки или тега, в коммите которых есть файл .bonobo-ci.yml или .gitlab-ci.yml, запускает конвейер.</value>
+  </data>
+  <data name="Ci_Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Ci_Pipeline" xml:space="preserve">
+    <value>Конвейер</value>
+  </data>
+  <data name="Ci_Commit" xml:space="preserve">
+    <value>Коммит</value>
+  </data>
+  <data name="Ci_StartedBy" xml:space="preserve">
+    <value>Запустил</value>
+  </data>
+  <data name="Ci_Created" xml:space="preserve">
+    <value>Создан</value>
+  </data>
+  <data name="Ci_Duration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="Ci_CancelPipeline" xml:space="preserve">
+    <value>Отменить конвейер</value>
+  </data>
+  <data name="Ci_Attempts" xml:space="preserve">
+    <value>Попытки</value>
+  </data>
+  <data name="Ci_Play" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Ci_Retry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="Ci_Cancel" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Ci_Canceling" xml:space="preserve">
+    <value>Отмена...</value>
+  </data>
+  <data name="Ci_Stage" xml:space="preserve">
+    <value>Этап</value>
+  </data>
+  <data name="Ci_Runner" xml:space="preserve">
+    <value>Раннер</value>
+  </data>
+  <data name="Ci_RunnerRemoved" xml:space="preserve">
+    <value>с тех пор удален</value>
+  </data>
+  <data name="Ci_Started" xml:space="preserve">
+    <value>Запущено</value>
+  </data>
+  <data name="Ci_Waiting" xml:space="preserve">
+    <value>Ожидание</value>
+  </data>
+  <data name="Ci_WaitingForRunner" xml:space="preserve">
+    <value>раннера, область и теги которого подходят этому заданию</value>
+  </data>
+  <data name="Ci_ExitCode" xml:space="preserve">
+    <value>Код выхода</value>
+  </data>
+  <data name="Ci_FailureReason" xml:space="preserve">
+    <value>Причина ошибки</value>
+  </data>
+  <data name="Ci_Log" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="Ci_RawLog" xml:space="preserve">
+    <value>простой текст</value>
+  </data>
+  <data name="Ci_NoLog" xml:space="preserve">
+    <value>Журнала пока нет.</value>
+  </data>
+  <data name="Ci_Status_created" xml:space="preserve">
+    <value>создан</value>
+  </data>
+  <data name="Ci_Status_pending" xml:space="preserve">
+    <value>ожидает</value>
+  </data>
+  <data name="Ci_Status_running" xml:space="preserve">
+    <value>выполняется</value>
+  </data>
+  <data name="Ci_Status_success" xml:space="preserve">
+    <value>успешно</value>
+  </data>
+  <data name="Ci_Status_failed" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="Ci_Status_canceled" xml:space="preserve">
+    <value>отменен</value>
+  </data>
+  <data name="Ci_Status_skipped" xml:space="preserve">
+    <value>пропущен</value>
+  </data>
+  <data name="Ci_Status_manual" xml:space="preserve">
+    <value>вручную</value>
+  </data>
+  <data name="Ci_Runners_Title" xml:space="preserve">
+    <value>Раннеры</value>
+  </data>
+  <data name="Ci_Runners_Intro" xml:space="preserve">
+    <value>Эти раннеры экземпляра принимают задания всех репозиториев. Раннер — это программа gitlab-runner на другой машине, зарегистрированная с токеном, созданным здесь; сам Bonobo никогда ничего не выполняет из файла CI.</value>
+  </data>
+  <data name="Ci_Runners_Trust" xml:space="preserve">
+    <value>Любой, кто может делать push в репозиторий, может изменить его файл CI и тем самым выполнить любую команду на раннерах, принимающих его задания. Запускайте раннеры только на машинах и под учетными записями, которые Вы доверили бы всем, у кого есть доступ на push.</value>
+  </data>
+  <data name="Ci_Runners_Created" xml:space="preserve">
+    <value>Раннер №{0} создан</value>
+  </data>
+  <data name="Ci_Runners_TokenOnce" xml:space="preserve">
+    <value>Его токен показывается только сейчас, поэтому зарегистрируйте раннер с ним:</value>
+  </data>
+  <data name="Ci_Runners_RegisterWindows" xml:space="preserve">
+    <value>В Windows (PowerShell 7), в папке раннера:</value>
+  </data>
+  <data name="Ci_Runners_RegisterLinux" xml:space="preserve">
+    <value>В Linux, от имени учетной записи, под которой работает раннер:</value>
+  </data>
+  <data name="Ci_Runners_Certificate" xml:space="preserve">
+    <value>Если машина раннера не доверяет сертификату этого сервера, добавьте --tls-ca-file с сертификатом выдавшего его центра.</value>
+  </data>
+  <data name="Ci_Runners_None" xml:space="preserve">
+    <value>Раннеров пока нет.</value>
+  </data>
+  <data name="Ci_Runners_Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Ci_Runners_Contact" xml:space="preserve">
+    <value>Последний контакт</value>
+  </data>
+  <data name="Ci_Runners_Machine" xml:space="preserve">
+    <value>Версия и машина</value>
+  </data>
+  <data name="Ci_Runners_Paused" xml:space="preserve">
+    <value>приостановлен</value>
+  </data>
+  <data name="Ci_Runners_Untagged" xml:space="preserve">
+    <value>(и задания без тегов)</value>
+  </data>
+  <data name="Ci_Runners_Never" xml:space="preserve">
+    <value>никогда</value>
+  </data>
+  <data name="Ci_Runners_Pause" xml:space="preserve">
+    <value>Приостановить</value>
+  </data>
+  <data name="Ci_Runners_Resume" xml:space="preserve">
+    <value>Возобновить</value>
+  </data>
+  <data name="Ci_Runners_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Ci_Runners_ConfirmDelete" xml:space="preserve">
+    <value>Удалить этот раннер? Его токен сразу перестанет работать; выполненные им задания сохранят журналы.</value>
+  </data>
+  <data name="Ci_Runners_New" xml:space="preserve">
+    <value>Новый раннер</value>
+  </data>
+  <data name="Ci_Runners_MaxTimeout" xml:space="preserve">
+    <value>Максимальное время задания (минуты)</value>
+  </data>
+  <data name="Ci_Runners_RunUntagged" xml:space="preserve">
+    <value>Выполнять также задания без тегов</value>
+  </data>
+  <data name="Ci_Runners_Create" xml:space="preserve">
+    <value>Создать раннер</value>
+  </data>
+  <data name="Ci_CancelingNote" xml:space="preserve">
+    <value>Отмена. Раннер остановит задание при следующем обращении к Bonobo. Пока задание ничего не выводит, раннер обращается только раз в 30 секунд, поэтому остановка может занять столько времени.</value>
+  </data>
+  <data name="Ci_LogShortened" xml:space="preserve">
+    <value>Журнал длинный, поэтому здесь показана только его последняя часть. В журнале в виде простого текста есть все.</value>
+  </data>
+  <data name="Ci_LatestPipeline" xml:space="preserve">
+    <value>Последний конвейер</value>
+  </data>
+  <data name="Ci_Runners_TitleOf" xml:space="preserve">
+    <value>Раннеры {0}</value>
+  </data>
+  <data name="Ci_Runners_IntroInstance" xml:space="preserve">
+    <value>Раннеры экземпляра принимают задания всех репозиториев. Раннеры групп и репозиториев тоже перечислены здесь, с указанием, кому они принадлежат.</value>
+  </data>
+  <data name="Ci_Runners_IntroGroup" xml:space="preserve">
+    <value>Эти раннеры принимают задания репозиториев этой группы и ее подгрупп.</value>
+  </data>
+  <data name="Ci_Runners_IntroRepository" xml:space="preserve">
+    <value>Эти раннеры принимают задания только этого репозитория.</value>
+  </data>
+  <data name="Ci_Runners_What" xml:space="preserve">
+    <value>Раннер — это программа gitlab-runner на другой машине, зарегистрированная с токеном, созданным здесь; сам Bonobo никогда ничего не выполняет из файла CI.</value>
+  </data>
+  <data name="Ci_Runners_Scope" xml:space="preserve">
+    <value>Принадлежит</value>
+  </data>
+  <data name="Ci_Runners_ScopeInstance" xml:space="preserve">
+    <value>Экземпляр</value>
+  </data>
+  <data name="Ci_Runners_ScopeGroup" xml:space="preserve">
+    <value>Группа {0}</value>
+  </data>
+  <data name="Ci_Runners_ScopeRepository" xml:space="preserve">
+    <value>Репозиторий {0}</value>
+  </data>
+  <data name="Ci_Runners_Inherited" xml:space="preserve">
+    <value>Также принимают задания здесь</value>
+  </data>
+  <data name="Ci_Runners_InheritedIntro" xml:space="preserve">
+    <value>Раннеры экземпляра и раннеры групп, к которым это относится, тоже принимают его задания. Они управляются на своих страницах.</value>
+  </data>
+  <data name="Settings_Global_CiEnabled" xml:space="preserve">
+    <value>Выполнять конвейеры</value>
+  </data>
+  <data name="Settings_Global_CiEnabled_Hint" xml:space="preserve">
+    <value>Если выключено, push не запускает конвейеры, раннеры не получают заданий, а страницы репозиториев не показывают конвейеры. Конвейеры и раннеры сохраняются, а системные администраторы по-прежнему видят страницы CI/CD.</value>
+  </data>
+  <data name="Settings_Global_CiWebConfig" xml:space="preserve">
+    <value>CI/CD выключен в web.config (CiEnabled), что важнее этой настройки.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout" xml:space="preserve">
+    <value>Самое долгое задание (минуты)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Hint" xml:space="preserve">
+    <value>Задание может выполняться не дольше этого, и это тайм-аут заданий, файл CI которых его не задает. Собственный предел раннера может его сократить. Применяется к конвейерам, запущенным после изменения.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumJobTimeout_Range" xml:space="preserve">
+    <value>От 1 до 10080 минут (неделя).</value>
+  </data>
+  <data name="Ci_Variables_BadKey" xml:space="preserve">
+    <value>Имя переменной может содержать только буквы, цифры и _ (не более 255 символов).</value>
+  </data>
+  <data name="Ci_Variables_Gone" xml:space="preserve">
+    <value>Этой переменной больше нет.</value>
+  </data>
+  <data name="Ci_Variables_Duplicate" xml:space="preserve">
+    <value>Здесь уже есть переменная с именем {0}.</value>
+  </data>
+  <data name="Ci_Variables_NoValue" xml:space="preserve">
+    <value>Введите значение.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableKeep" xml:space="preserve">
+    <value>Сохраненное значение нельзя прочитать ключом CI этого сервера, поэтому его нельзя сохранить. Введите новое значение.</value>
+  </data>
+  <data name="Ci_Variables_MaskShort" xml:space="preserve">
+    <value>Маскируемое значение должно содержать не менее 8 символов, чтобы раннер мог найти его в журнале.</value>
+  </data>
+  <data name="Ci_Variables_MaskLines" xml:space="preserve">
+    <value>Маскируемое значение должно быть одной строкой.</value>
+  </data>
+  <data name="Ci_Variables_UnreadableForJob" xml:space="preserve">
+    <value>Переменную CI {0} нельзя прочитать: {1}</value>
+  </data>
+  <data name="Ci_Variables_Title" xml:space="preserve">
+    <value>Переменные CI</value>
+  </data>
+  <data name="Ci_Variables_TitleOf" xml:space="preserve">
+    <value>Переменные CI: {0}</value>
+  </data>
+  <data name="Ci_Variables_IntroRepository" xml:space="preserve">
+    <value>Задания этого репозитория получают эти переменные после переменных его групп (имя, заданное здесь, важнее).</value>
+  </data>
+  <data name="Ci_Variables_IntroGroup" xml:space="preserve">
+    <value>Задания репозиториев этой группы и ее подгрупп получают эти переменные. Переменная с тем же именем в подгруппе или репозитории важнее.</value>
+  </data>
+  <data name="Ci_Variables_Trust" xml:space="preserve">
+    <value>Значения хранятся в зашифрованном виде. Тем не менее любой, кто может делать push, может прочитать их, изменив файл CI, даже маскированные: маскирование скрывает значения только в журналах заданий.</value>
+  </data>
+  <data name="Ci_Variables_Saved" xml:space="preserve">
+    <value>Переменная {0} сохранена.</value>
+  </data>
+  <data name="Ci_Variables_None" xml:space="preserve">
+    <value>Здесь пока нет переменных.</value>
+  </data>
+  <data name="Ci_Variables_Key" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Ci_Variables_Value" xml:space="preserve">
+    <value>Значение</value>
+  </data>
+  <data name="Ci_Variables_Options" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Ci_Variables_Unreadable" xml:space="preserve">
+    <value>Не читается ключом CI этого сервера</value>
+  </data>
+  <data name="Ci_Variables_Hidden" xml:space="preserve">
+    <value>Скрытая</value>
+  </data>
+  <data name="Ci_Variables_Masked" xml:space="preserve">
+    <value>Маскированная</value>
+  </data>
+  <data name="Ci_Variables_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Ci_Variables_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Ci_Variables_ConfirmDelete" xml:space="preserve">
+    <value>Удалить переменную {0}?</value>
+  </data>
+  <data name="Ci_Variables_Inherited" xml:space="preserve">
+    <value>Из групп выше</value>
+  </data>
+  <data name="Ci_Variables_InheritedIntro" xml:space="preserve">
+    <value>Задания здесь тоже получают эти переменные, если здесь не задана переменная с тем же именем. Они меняются на страницах своих групп.</value>
+  </data>
+  <data name="Ci_Variables_Add" xml:space="preserve">
+    <value>Добавить переменную</value>
+  </data>
+  <data name="Ci_Variables_Change" xml:space="preserve">
+    <value>Изменить переменную</value>
+  </data>
+  <data name="Ci_Variables_KeepHint" xml:space="preserve">
+    <value>Оставьте значение пустым, чтобы сохранить прежнее.</value>
+  </data>
+  <data name="Ci_Variables_MaskedOption" xml:space="preserve">
+    <value>Маскированная: раннер скрывает значение в журналах заданий (не менее 8 символов, одна строка)</value>
+  </data>
+  <data name="Ci_Variables_FileOption" xml:space="preserve">
+    <value>Файл: раннер записывает значение в файл, а переменная содержит путь к файлу</value>
+  </data>
+  <data name="Ci_Variables_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Ci_Variables_New" xml:space="preserve">
+    <value>Вместо этого новая переменная</value>
+  </data>
+  <data name="Ci_Key_Title" xml:space="preserve">
+    <value>Ключ переменных CI</value>
+  </data>
+  <data name="Ci_Key_Intro" xml:space="preserve">
+    <value>Значения переменных CI шифруются ключом, который хранится на этом сервере (CI\ci-variables.key в папке данных, защищен Windows для этого компьютера). Чтобы перенести Bonobo на другой сервер, экспортируйте ключ здесь, перенесите данные и импортируйте ключ там. Без него переменные нельзя прочитать.</value>
+  </data>
+  <data name="Ci_Key_None" xml:space="preserve">
+    <value>Ключа пока нет: он создается при сохранении первой переменной CI.</value>
+  </data>
+  <data name="Ci_Key_Fine" xml:space="preserve">
+    <value>Ключ читает все сохраненные переменные ({0}).</value>
+  </data>
+  <data name="Ci_Key_SomeUnreadable" xml:space="preserve">
+    <value>{0} из {1} сохраненных переменных нельзя прочитать этим ключом. Импортируйте ключ сервера, с которого они пришли, или задайте их заново.</value>
+  </data>
+  <data name="Ci_Key_WrongPassword" xml:space="preserve">
+    <value>Это не Ваш пароль.</value>
+  </data>
+  <data name="Ci_Key_NotAKey" xml:space="preserve">
+    <value>Этот файл не является экспортированным ключом переменных CI.</value>
+  </data>
+  <data name="Ci_Key_Mismatch" xml:space="preserve">
+    <value>Этот ключ не может прочитать {0} сохраненных переменных, поэтому он не импортирован.</value>
+  </data>
+  <data name="Ci_Key_Imported" xml:space="preserve">
+    <value>Ключ импортирован.</value>
+  </data>
+  <data name="Ci_Key_Export" xml:space="preserve">
+    <value>Экспорт ключа</value>
+  </data>
+  <data name="Ci_Key_ExportIntro" xml:space="preserve">
+    <value>Скачивает ключ в виде небольшого файла. Храните его в секрете: с ним любой, у кого есть копия базы данных, может прочитать любую переменную CI. Экспорт записывается в журнал.</value>
+  </data>
+  <data name="Ci_Key_ExportButton" xml:space="preserve">
+    <value>Экспортировать</value>
+  </data>
+  <data name="Ci_Key_Import" xml:space="preserve">
+    <value>Импорт ключа</value>
+  </data>
+  <data name="Ci_Key_ImportIntro" xml:space="preserve">
+    <value>Устанавливает ключ, экспортированный с другого сервера. Он отклоняется, если не может прочитать уже сохраненные здесь переменные.</value>
+  </data>
+  <data name="Ci_Key_ImportButton" xml:space="preserve">
+    <value>Импортировать</value>
+  </data>
+  <data name="Ci_Key_File" xml:space="preserve">
+    <value>Файл ключа</value>
+  </data>
+  <data name="Ci_Key_Password" xml:space="preserve">
+    <value>Ваш пароль</value>
+  </data>
+  <data name="Ci_Artifacts" xml:space="preserve">
+    <value>Артефакты</value>
+  </data>
+  <data name="Ci_Artifacts_Download" xml:space="preserve">
+    <value>Скачать</value>
+  </data>
+  <data name="Ci_Artifacts_FileCount" xml:space="preserve">
+    <value>Файлов: {0}</value>
+  </data>
+  <data name="Ci_Artifacts_Never" xml:space="preserve">
+    <value>Хранятся до удаления (expire_in: never).</value>
+  </data>
+  <data name="Ci_Artifacts_Kept" xml:space="preserve">
+    <value>Сохранены: это артефакты последнего успешного конвейера {0}.</value>
+  </data>
+  <data name="Ci_Artifacts_Expires" xml:space="preserve">
+    <value>Удаляются через {0}, если к тому времени это не останется последним успешным конвейером ветки.</value>
+  </data>
+  <data name="Ci_Artifacts_Files" xml:space="preserve">
+    <value>Файлы</value>
+  </data>
+  <data name="Ci_Artifacts_More" xml:space="preserve">
+    <value>и еще {0} (скачайте архив, чтобы увидеть их).</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize" xml:space="preserve">
+    <value>Наибольшие артефакты (МБ)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Hint" xml:space="preserve">
+    <value>Наибольший архив артефактов, который может загрузить задание; более крупные отклоняются, и раннер сообщает об этом в журнале задания.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
+    <value>От 1 до 2047 МБ.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
+    <value>Хранить артефакты (дни)</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Hint" xml:space="preserve">
+    <value>Сколько хранятся артефакты, если задание этого не указывает (artifacts: expire_in). Последний успешный конвейер каждой ветки хранит свои артефакты дольше, пока его не заменит более новый.</value>
+  </data>
+  <data name="Settings_Global_CiArtifactExpiry_Range" xml:space="preserve">
+    <value>От 1 до 3650 дней.</value>
+  </data>
+  <data name="Ci_Help_Title" xml:space="preserve">
+    <value>Файл CI</value>
+  </data>
+  <data name="Ci_Help_Link" xml:space="preserve">
+    <value>Что может содержать файл CI</value>
+  </data>
+  <data name="Ci_Variables_KeyUnreadable" xml:space="preserve">
+    <value>Ключ переменных CI этого сервера не открывается, поэтому значения нельзя сохранить. Системный администратор может импортировать ключ в разделе Настройки &gt; Ключ переменных CI.</value>
+  </data>
+  <data name="Ci_Key_ExportUnreadable" xml:space="preserve">
+    <value>Ключ нельзя экспортировать: {0}</value>
+  </data>
+  <data name="Account_Appearance_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Account_Appearance_PageSize" xml:space="preserve">
+    <value>Размер текста страниц</value>
+  </data>
+  <data name="Account_Appearance_PageSizeHint" xml:space="preserve">
+    <value>Меню, списки и страницы: все, кроме кода.</value>
+  </data>
+  <data name="Account_Appearance_CodeSize" xml:space="preserve">
+    <value>Размер текста кода</value>
+  </data>
+  <data name="Account_Appearance_CodeSizeHint" xml:space="preserve">
+    <value>Содержимое файлов, изменения, blame, журналы заданий CI и редактор файла CI.</value>
+  </data>
+  <data name="Account_Appearance_TabSize" xml:space="preserve">
+    <value>Ширина табуляции</value>
+  </data>
+  <data name="Account_Appearance_TabOption" xml:space="preserve">
+    <value>Пробелов: {0}</value>
+  </data>
+  <data name="Account_Appearance_TabSizeHint" xml:space="preserve">
+    <value>Какой ширины показывается табуляция в файлах с отступами табуляцией.</value>
+  </data>
+  <data name="Account_Appearance_WrapLines" xml:space="preserve">
+    <value>Переносить длинные строки при просмотре файлов (вместо горизонтальной прокрутки)</value>
+  </data>
+  <data name="Account_Appearance_Preview" xml:space="preserve">
+    <value>Предпросмотр</value>
+  </data>
+  <data name="Account_Appearance_SizeOption" xml:space="preserve">
+    <value>{0} ({1} px)</value>
+  </data>
+  <data name="Account_Appearance_Size_Smallest" xml:space="preserve">
+    <value>Самый мелкий</value>
+  </data>
+  <data name="Account_Appearance_Size_Small" xml:space="preserve">
+    <value>Мелкий</value>
+  </data>
+  <data name="Account_Appearance_Size_Normal" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="Account_Appearance_Size_Large" xml:space="preserve">
+    <value>Крупный</value>
+  </data>
+  <data name="Account_Appearance_Size_Larger" xml:space="preserve">
+    <value>Крупнее</value>
+  </data>
+  <data name="Account_Appearance_Size_Largest" xml:space="preserve">
+    <value>Самый крупный</value>
+  </data>
+  <data name="Account_Appearance_SampleComment" xml:space="preserve">
+    <value>Номера строк остаются у строк файла; щелкните номер, чтобы получить ссылку на строку.</value>
+  </data>
+  <data name="Account_Appearance_SampleTab" xml:space="preserve">
+    <value>эта строка начинается с табуляции</value>
+  </data>
+  <data name="Account_Appearance_SampleLong" xml:space="preserve">
+    <value>длинная строка, чтобы проверить перенос:</value>
+  </data>
+  <data name="Tokens_Title" xml:space="preserve">
+    <value>Токены доступа</value>
+  </data>
+  <data name="Tokens_Intro" xml:space="preserve">
+    <value>Личный токен доступа — это пароль для git по HTTPS, который может меньше, чем Ваш собственный пароль: только то, что разрешают его области, только в выбранных Вами группах или репозиториях и только до истечения срока. Используйте его для скриптов, машин сборки и других компьютеров. Он никогда не входит на эти страницы и никогда не может больше, чем Вы.</value>
+  </data>
+  <data name="Tokens_Disabled" xml:space="preserve">
+    <value>Личные токены доступа на этом сервере выключены: существующие токены не работают, а новые создать нельзя.</value>
+  </data>
+  <data name="Tokens_Created" xml:space="preserve">
+    <value>Ваш новый токен «{0}»</value>
+  </data>
+  <data name="Tokens_Once" xml:space="preserve">
+    <value>Скопируйте его сейчас: он показывается только один раз. Bonobo хранит только его отпечаток.</value>
+  </data>
+  <data name="Tokens_HowToUse" xml:space="preserve">
+    <value>Используйте его как пароль, когда git его спросит (имя пользователя может быть любым), например:</value>
+  </data>
+  <data name="Tokens_CredentialManager" xml:space="preserve">
+    <value>В Windows диспетчер учетных данных git запоминает его как пароль. Не вставляйте сам токен в URL: git сохранил бы его в .git/config репозитория.</value>
+  </data>
+  <data name="Tokens_None" xml:space="preserve">
+    <value>Токенов доступа нет.</value>
+  </data>
+  <data name="Tokens_Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Tokens_Scopes" xml:space="preserve">
+    <value>Области</value>
+  </data>
+  <data name="Tokens_Reaches" xml:space="preserve">
+    <value>Доступ к</value>
+  </data>
+  <data name="Tokens_CreatedAt" xml:space="preserve">
+    <value>Создан</value>
+  </data>
+  <data name="Tokens_Expires" xml:space="preserve">
+    <value>Истекает</value>
+  </data>
+  <data name="Tokens_LastUsed" xml:space="preserve">
+    <value>Последнее использование</value>
+  </data>
+  <data name="Tokens_AllRepositories" xml:space="preserve">
+    <value>Все мои репозитории</value>
+  </data>
+  <data name="Tokens_ChosenGroups" xml:space="preserve">
+    <value>Выбранные группы (с подгруппами)</value>
+  </data>
+  <data name="Tokens_ChosenRepositories" xml:space="preserve">
+    <value>Выбранные репозитории</value>
+  </data>
+  <data name="Tokens_ReachesHint" xml:space="preserve">
+    <value>Удерживайте Ctrl, чтобы выбрать несколько. Группы и репозитории запоминаются по их идентификатору, поэтому перенос или переименование не меняет того, к чему у токена есть доступ.</value>
+  </data>
+  <data name="Tokens_GroupAndBelow" xml:space="preserve">
+    <value>{0} (и ниже)</value>
+  </data>
+  <data name="Tokens_NothingLeft" xml:space="preserve">
+    <value>ничего: выбранные группы или репозитории удалены</value>
+  </data>
+  <data name="Tokens_Expired" xml:space="preserve">
+    <value>истек</value>
+  </data>
+  <data name="Tokens_DaysLeft" xml:space="preserve">
+    <value>осталось дней: {0}</value>
+  </data>
+  <data name="Tokens_Revoke" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="Tokens_RevokeAll" xml:space="preserve">
+    <value>Отозвать все</value>
+  </data>
+  <data name="Tokens_RevokeAllHint" xml:space="preserve">
+    <value>Смена пароля не отзывает токены.</value>
+  </data>
+  <data name="Tokens_New" xml:space="preserve">
+    <value>Новый токен доступа</value>
+  </data>
+  <data name="Tokens_ExpiresHint" xml:space="preserve">
+    <value>Токен действует до конца этого дня (UTC); не более чем на {0} дней вперед.</value>
+  </data>
+  <data name="Tokens_Scope_Read" xml:space="preserve">
+    <value>clone, fetch и pull</value>
+  </data>
+  <data name="Tokens_Scope_Write" xml:space="preserve">
+    <value>push (включает чтение)</value>
+  </data>
+  <data name="Tokens_Scope_Create" xml:space="preserve">
+    <value>создавать репозитории через push по новому пути в пределах доступа токена (включает запись)</value>
+  </data>
+  <data name="Tokens_Create" xml:space="preserve">
+    <value>Создать токен</value>
+  </data>
+  <data name="Tokens_BackToProfile" xml:space="preserve">
+    <value>Назад к Вашему профилю</value>
+  </data>
+  <data name="Tokens_BackToUser" xml:space="preserve">
+    <value>Назад к пользователю</value>
+  </data>
+  <data name="Tokens_ProfileIntro" xml:space="preserve">
+    <value>Пароли для git, ограниченные выбранными репозиториями и операциями и имеющие срок действия.</value>
+  </data>
+  <data name="Tokens_Manage" xml:space="preserve">
+    <value>Управление токенами доступа</value>
+  </data>
+  <data name="Tokens_Error_Name" xml:space="preserve">
+    <value>Дайте токену имя не длиннее {0} символов.</value>
+  </data>
+  <data name="Tokens_Error_Scopes" xml:space="preserve">
+    <value>Выберите хотя бы одну область.</value>
+  </data>
+  <data name="Tokens_Error_Expiry" xml:space="preserve">
+    <value>Выберите дату истечения от сегодня до не более чем {0} дней вперед.</value>
+  </data>
+  <data name="Tokens_Error_Groups" xml:space="preserve">
+    <value>Выберите хотя бы одну группу.</value>
+  </data>
+  <data name="Tokens_Error_Repositories" xml:space="preserve">
+    <value>Выберите хотя бы один репозиторий.</value>
+  </data>
+  <data name="Tokens_PasswordPrefix" xml:space="preserve">
+    <value>Пароль не может начинаться с bnpat_ (так начинаются токены доступа).</value>
+  </data>
+  <data name="Tokens_Git_NotAllowed" xml:space="preserve">
+    <value>Использованный токен доступа здесь этого не разрешает: ему нужна область {0} и доступ к этому репозиторию.</value>
+  </data>
+  <data name="Tokens_Git_NoCreate" xml:space="preserve">
+    <value>Использованный токен доступа не может создавать репозитории: ему нужна область create_repository.</value>
+  </data>
+  <data name="Tokens_Git_NoCreateHere" xml:space="preserve">
+    <value>Использованный токен доступа не может создать репозиторий по этому пути: он создает только внутри групп, к которым у него есть доступ, и Вам нужно право создавать там.</value>
+  </data>
+  <data name="Ci_Registration_Title" xml:space="preserve">
+    <value>Токен регистрации</value>
+  </data>
+  <data name="Ci_Registration_Intro" xml:space="preserve">
+    <value>Для раннеров, которые регистрируются сами (gitlab-runner register --registration-token), например старых версий gitlab-runner. Раннер, зарегистрировавшийся с ним, создается здесь, как если бы Вы создали его формой ниже.</value>
+  </data>
+  <data name="Ci_Registration_Made" xml:space="preserve">
+    <value>Новый токен регистрации</value>
+  </data>
+  <data name="Ci_Registration_Command" xml:space="preserve">
+    <value>Зарегистрируйте раннер с ним, например:</value>
+  </data>
+  <data name="Ci_Registration_Exists" xml:space="preserve">
+    <value>Токен регистрации был создан {0}. Он был показан только тогда; создайте новый, если он снова нужен (старый перестанет работать).</value>
+  </data>
+  <data name="Ci_Registration_None" xml:space="preserve">
+    <value>Токена регистрации нет: раннеры не могут регистрироваться здесь сами.</value>
+  </data>
+  <data name="Ci_Registration_Create" xml:space="preserve">
+    <value>Создать токен регистрации</value>
+  </data>
+  <data name="Ci_Registration_Reset" xml:space="preserve">
+    <value>Создать новый токен регистрации</value>
+  </data>
+  <data name="Ci_Registration_Remove" xml:space="preserve">
+    <value>Удалить токен регистрации</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled" xml:space="preserve">
+    <value>Пользователи могут использовать личные токены доступа</value>
+  </data>
+  <data name="Settings_Global_AccessTokensEnabled_Hint" xml:space="preserve">
+    <value>Выключено: токены перестают работать для git, и новые создать нельзя; они сохраняются и снова работают, когда это включено.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays" xml:space="preserve">
+    <value>Наибольший срок действия токена (дни)</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Hint" xml:space="preserve">
+    <value>На сколько вперед может быть задан срок действия нового личного токена доступа.  Уже созданные токены сохраняют свою дату.</value>
+  </data>
+  <data name="Settings_Global_AccessTokenMaximumDays_Range" xml:space="preserve">
+    <value>От 1 до 3650 дней.</value>
+  </data>
+  <data name="Layout_AccountMenu" xml:space="preserve">
+    <value>Ваша учетная запись</value>
+  </data>
+  <data name="Layout_Appearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="Layout_AccessTokens" xml:space="preserve">
+    <value>Токены доступа</value>
+  </data>
+  <data name="Account_Edit_PasswordHint" xml:space="preserve">
+    <value>Оставьте поля пароля пустыми, чтобы сохранить текущий пароль.</value>
+  </data>
+  <data name="Tokens_ScopeIncluded" xml:space="preserve">
+    <value>Входит в {0}</value>
+  </data>
+  <data name="Settings_Global_AllowAnonymousPush_Hint" xml:space="preserve">
+    <value>Используется репозиториями, у которых анонимный push установлен в «Глобально»: тогда анонимные пользователи могут делать в них push, если они разрешают анонимный доступ.</value>
+  </data>
+  <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
+    <value>Показывает изображение рядом с автором каждого коммита: изображение пользователя с этим адресом электронной почты или его инициалы.</value>
+  </data>
+  <data name="Repository_Commit_GoToChange" xml:space="preserve">
+    <value>Перейти к изменению</value>
+  </data>
+  <data name="Role_SystemAdministrator" xml:space="preserve">
+    <value>Системный администратор</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Выберите изображение</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Загрузить изображение</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Удалить изображение</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF или ICO, до 1 МиБ; изображения большего размера уменьшаются. Оно показывается в круге рядом с именем и рядом с коммитами, сделанными с тем же адресом электронной почты. Без изображения показываются инициалы.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Сначала выберите файл изображения.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>Изображение сохранено.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>Изображение удалено.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Использовать gravatar.com для остальных авторов коммитов</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>Для авторов коммитов, которые не являются пользователями с изображением. Браузер каждого посетителя тогда запрашивает изображение у gravatar.com по хешу адреса электронной почты автора. Если выключено, показываются их инициалы.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Язык браузера каждого посетителя</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Разрешить аудит push</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>Репозитории с включённым «Аудит push» (на их странице редактирования) записывают, кто отправил каждый новый коммит, в виде заметок git (refs/notes/pusher). Посмотреть их можно командами git fetch origin refs/notes/*:refs/notes/* и git log --notes=pusher.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>Аудит push выключен в настройках, поэтому ничего не записывается.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>О Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>собрано из коммита {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server создан {0} и участниками исходного проекта {1} и распространяется по лицензии MIT. Вся заслуга за сам Bonobo принадлежит им.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>Версия 7 дополняет Bonobo 6.5 группами, CI/CD с GitLab Runner, токенами доступа, изображениями пользователей и многим другим. Её разработал Claude, ИИ-ассистент компании Anthropic (с помощью Claude Code), вместе с Jesse Beach; она опубликована на {0}. Это не официальный выпуск исходного проекта.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>Этот сервер</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>Среда выполнения .NET</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>База данных</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Лицензия</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Сторонние компоненты</value>
   </data>
 </root>

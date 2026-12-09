@@ -22,7 +22,18 @@ namespace Bonobo.Git.Server.Configuration
         public string SiteLogoUrl { get; set; }
         public string SiteFooterMessage { get; set; }
         public string SiteCssUrl { get; set; }
+        /// <summary>Pictures next to commit authors: users' own pictures, matched by email address.</summary>
         public bool IsCommitAuthorAvatarVisible { get; set; }
+        /// <summary>
+        /// gravatar.com pictures for commit authors who aren't users with a picture.  Not set (installations
+        /// from before 7.4.0): the same as <see cref="IsCommitAuthorAvatarVisible"/>, which then meant gravatar.com.
+        /// </summary>
+        public bool? UseGravatar { get; set; }
+        /// <summary>
+        /// Push auditing: repositories with Audit Pushes record who pushed each new commit as git notes.  Not set
+        /// (installations from before 7.4.0): web.config's IsPushAuditEnabled, which used to be the only switch.
+        /// </summary>
+        public bool? PushAuditEnabled { get; set; }
         public string LinksRegex { get; set; }
         public string LinksUrl { get; set; }
         /// <summary>CI/CD switched off on the settings page (pushes start no pipelines, runners get no jobs).  Off by default, so CI is on.</summary>
@@ -47,6 +58,12 @@ namespace Bonobo.Git.Server.Configuration
         public bool HasCustomSiteCss => !string.IsNullOrWhiteSpace(SiteCssUrl);
 
         public bool HasLinks => !string.IsNullOrWhiteSpace(this.LinksRegex);
+
+        [XmlIgnore]
+        public bool UsesGravatar => UseGravatar ?? IsCommitAuthorAvatarVisible;
+
+        [XmlIgnore]
+        public bool AuditsPushes => PushAuditEnabled ?? AppSettings.IsPushAuditEnabled;
 
         public string GetSiteTitle() => !string.IsNullOrWhiteSpace(this.SiteTitle) ? this.SiteTitle : Resources.Layout_Title;
 

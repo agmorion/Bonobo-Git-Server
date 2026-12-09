@@ -31,7 +31,8 @@ namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook.Hooks
         {
             next.PostPackReceive(receivePack, result);
 
-            if (result.HasError)
+            // Settings > Allow push auditing, read on every push so that a change needs no restart.
+            if (result.HasError || !Bonobo.Git.Server.Configuration.UserConfiguration.Current.AuditsPushes)
             {
                 return;
             }

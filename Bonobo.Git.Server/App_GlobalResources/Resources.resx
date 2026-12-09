@@ -722,7 +722,7 @@
     <value>Language</value>
   </data>
   <data name="Settings_Global_DefaultLanguage_Hint" xml:space="preserve">
-    <value>The language the site uses by default.</value>
+    <value>The language of the pages. "Each visitor's browser language" uses the language each visitor's browser asks for, or English when Bonobo has no translation for it.</value>
   </data>
   <data name="Repository_Detail_Status" xml:space="preserve">
     <value>Status</value>
@@ -746,7 +746,10 @@
     <value>Official Page</value>
   </data>
   <data name="Source" xml:space="preserve">
-    <value>GitHub</value>
+    <value>Original on GitHub</value>
+  </data>
+  <data name="Source_Version7" xml:space="preserve">
+    <value>Version 7 on GitHub</value>
   </data>
   <data name="Repository_Layout_Clone" xml:space="preserve">
     <value>Clone</value>
@@ -803,7 +806,7 @@
     <value>Avatar</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible" xml:space="preserve">
-    <value>Show commit author avatar</value>
+    <value>Show pictures of commit authors</value>
   </data>
   <data name="Repository_Blame_Title" xml:space="preserve">
     <value>Blame</value>
@@ -1053,9 +1056,6 @@
   </data>
   <data name="Group_Path_Hint" xml:space="preserve">
     <value>Part of the git URLs and folder names of everything in the group. Letters, digits, '_', '-' and '.'; it must end in a letter, digit or '_', and not in '.git'.</value>
-  </data>
-  <data name="Group_Path_ChangeLater" xml:space="preserve">
-    <value>Changing the path changes git URLs; it will come with moving and renaming groups.</value>
   </data>
   <data name="Group_Path_Invalid" xml:space="preserve">
     <value>Use only letters, digits, '_', '-' and '.'. The path must end in a letter, digit or '_', and not in '.git'.</value>
@@ -2282,12 +2282,81 @@
     <value>Used by repositories whose Anonymous push is set to "Global": anonymous users may then push to them, if they allow anonymous access.</value>
   </data>
   <data name="Settings_Global_IsCommitAuthorAvatarVisible_Hint" xml:space="preserve">
-    <value>Shows a picture next to commit authors, from gravatar.com: each visitor's browser asks gravatar.com for it, by a hash of the author's email address.</value>
+    <value>Shows a picture next to each commit's author: the picture of the user with that email address, or their initials.</value>
   </data>
   <data name="Repository_Commit_GoToChange" xml:space="preserve">
     <value>Go to change</value>
   </data>
   <data name="Role_SystemAdministrator" xml:space="preserve">
     <value>System administrator</value>
+  </data>
+  <data name="Avatar_Title" xml:space="preserve">
+    <value>Picture</value>
+  </data>
+  <data name="Avatar_Choose" xml:space="preserve">
+    <value>Choose a picture</value>
+  </data>
+  <data name="Avatar_Upload" xml:space="preserve">
+    <value>Upload picture</value>
+  </data>
+  <data name="Avatar_Remove" xml:space="preserve">
+    <value>Remove picture</value>
+  </data>
+  <data name="Avatar_Hint" xml:space="preserve">
+    <value>PNG, JPG, GIF, BMP, TIFF or ICO, up to 1 MiB; larger pictures are scaled down. It is shown as a circle next to the name, and next to commits made with the same email address. Without a picture, the initials are shown.</value>
+  </data>
+  <data name="Avatar_NoFile" xml:space="preserve">
+    <value>Choose a picture file first.</value>
+  </data>
+  <data name="Avatar_Saved" xml:space="preserve">
+    <value>The picture was saved.</value>
+  </data>
+  <data name="Avatar_Removed" xml:space="preserve">
+    <value>The picture was removed.</value>
+  </data>
+  <data name="Settings_Global_UseGravatar" xml:space="preserve">
+    <value>Use gravatar.com for other commit authors</value>
+  </data>
+  <data name="Settings_Global_UseGravatar_Hint" xml:space="preserve">
+    <value>For commit authors who aren't users with a picture. Each visitor's browser then asks gravatar.com for the picture, by a hash of the author's email address. When this is off, their initials are shown.</value>
+  </data>
+  <data name="Settings_Global_DefaultLanguage_Browser" xml:space="preserve">
+    <value>Each visitor's browser language</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled" xml:space="preserve">
+    <value>Allow push auditing</value>
+  </data>
+  <data name="Settings_Global_PushAuditEnabled_Hint" xml:space="preserve">
+    <value>Repositories with Audit Pushes switched on (on their Edit page) record who pushed each new commit, as git notes (refs/notes/pusher). Read them with git fetch origin refs/notes/*:refs/notes/* and git log --notes=pusher.</value>
+  </data>
+  <data name="Repository_AuditPushOff" xml:space="preserve">
+    <value>Push auditing is switched off in Settings, so nothing is recorded.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About Bonobo Git Server</value>
+  </data>
+  <data name="About_Commit" xml:space="preserve">
+    <value>built from commit {0}</value>
+  </data>
+  <data name="About_Created" xml:space="preserve">
+    <value>Bonobo Git Server was created by {0} and the contributors of the original project, {1}, and is published under the MIT license. All credit for Bonobo itself goes to them.</value>
+  </data>
+  <data name="About_Version7" xml:space="preserve">
+    <value>Version 7 extends Bonobo 6.5 with groups, CI/CD with GitLab Runner, access tokens, user pictures and more. It was developed by Claude, Anthropic's AI assistant (using Claude Code), with Jesse Beach, and is published at {0}. It is not an official release of the original project.</value>
+  </data>
+  <data name="About_Server" xml:space="preserve">
+    <value>This server</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET runtime</value>
+  </data>
+  <data name="About_Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Third-party components</value>
   </data>
 </root>

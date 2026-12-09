@@ -5,7 +5,7 @@ Bonobo Git Server is a git server for Windows and IIS, written in ASP.NET MVC: i
 
 It was created by **Jakub Chodounský** and the contributors of the original project, [jakubgarfield/Bonobo-Git-Server](https://github.com/jakubgarfield/Bonobo-Git-Server), and is published under the MIT license (see [license.md](license.md)); all credit for Bonobo itself goes to them.  For the original project and its history, see [bonobogitserver.com](https://bonobogitserver.com).
 
-This branch extends Bonobo 6.5 into version 7.  The extensions were developed by Jesse Beach with the help of Claude, Anthropic's AI assistant (using Claude Code).  It is not an official release of the original project.
+This branch extends Bonobo 6.5 into version 7.  The extensions were developed by Claude, Anthropic's AI assistant (using Claude Code), with Jesse Beach.  It is not an official release of the original project.
 
 
 What version 7 adds
@@ -14,6 +14,8 @@ What version 7 adds
 * **Groups and subgroups**: repositories organised in nested groups with GitLab-style URLs (`group/subgroup/repo.git`) and inherited roles (Reporter, Developer, Maintainer, Owner); moving and renaming, also by drag and drop, with old git URLs redirecting so existing clones keep working.  The old repository labels are converted into groups on upgrade.  Design: [docs/design/groups.md](docs/design/groups.md).
 * **CI/CD with GitLab Runner**: pipelines from `.bonobo-ci.yml` or `.gitlab-ci.yml`, run by the standard `gitlab-runner` program (shell executor); instance, group and repository runners, live job logs, encrypted CI variables and artifacts.  Design: [docs/design/runners.md](docs/design/runners.md).
 * **Personal access tokens**: passwords for git that are limited to chosen scopes (read, write, create by push), groups or repositories, and expire; and runner registration tokens for runners that register themselves.  Design: [docs/design/access-tokens.md](docs/design/access-tokens.md).
+* **User pictures**: a picture of your own (or your initials) next to your name and your commits, without an outside service.
+* **15 languages besides English**, complete: Czech, Danish, German, Spanish, French, Italian, Japanese, Polish, Brazilian Portuguese, Russian, Swedish, Turkish and Chinese (Simplified and Traditional); the browser's language is used unless Settings name one.
 * **README files** rendered as GitHub-style markdown in every folder.
 * **A refreshed interface**: a wide-screen layout with a left navigation pane, light and dark themes, per-user text sizes, tab width and wrapping, and line numbers in the file view.
 * **Installing and upgrading** with a Windows Installer package (MSI), or a Web Deploy package and PowerShell scripts; both back up first and never touch repositories or the database ([deploy/INSTALL.md](deploy/INSTALL.md)).
@@ -81,6 +83,12 @@ Frequently Asked Questions
 * Click your name at the top right, then **Access tokens**.
 * Make a token with the scopes and repositories it needs and an expiry date, and copy it (it is shown once).
 * Use it as the password when git asks for one; the user name can be anything.
+
+#### How do I set my picture?
+
+* Click your name at the top right, then **Profile**.
+* Under **Picture**, choose an image (PNG, JPG, GIF, BMP, TIFF or ICO, up to 1 MiB) and click **Upload picture**.
+* It also appears next to commits made with the email address of your profile.
 
 #### How do I change my password?
 
