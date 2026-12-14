@@ -279,6 +279,16 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             return id == null ? (Guid?)null : new Guid(System.Text.RegularExpressions.Regex.Match(id, "[0-9a-f-]{36}").Value);
         }
 
+        /// <summary>Gives a user a role on a group (Developer, Maintainer, Owner...).</summary>
+        protected static void AddMember(Guid group, Guid user, string role)
+        {
+            Go("Group/Members/" + group);
+            Browser.Run("var f = Array.from(document.querySelectorAll('.group-member-add-row form')).find(x => x.elements.Kind.value === 'user');" +
+                        "f.elements.MemberId.value = '" + user + "'; f.elements.Role.value = Array.from(f.elements.Role.options).find(o => o.value === '" + role + "' || o.text === '" + role + "').value; f.setAttribute('data-add', '');");
+            Browser.AndWaitForPage(() => Browser.Click("form[data-add] [type=submit]"));
+            Assert.IsTrue(Browser.Exists(".summary-success"));
+        }
+
         protected static void EditRepository(Guid id, Action change)
         {
             Go("Repository/Edit/" + id);

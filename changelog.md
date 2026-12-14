@@ -4,6 +4,21 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.4.1
+
+### Bug fixes
+
+* A push to the old address of a moved or renamed repository failed with "HTTP 404" (and so did a fetch or clone with anything to download), when git signed in with a password from a credential helper, as it usually does.  Git followed the redirect of its first request but sent the push itself to the old address.  The old address now works for fetches and pushes by anyone who may pull the repository, and a push through it shows the new address and the `git remote set-url` command to switch to it.  Others still find nothing at an old address.
+* Renaming or moving a repository or group onto the old address of another repository took that address over without a warning, so the other repository's existing clones reached the wrong repository.  Renames and moves (including drag and drop) now refuse another repository's old address, as creating a repository there already did.
+* Renaming a repository on its Edit page now needs the same right as moving it (Owner of its group); group Maintainers could rename a repository they couldn't move.
+* Fetch and push requests must carry git's own content type, so a web page can no longer send a push on behalf of a signed-in user (cross-site request forgery).
+* A malformed sign-in header on a git request answered with an error page that included internal details; it now answers 401.  Passwords with non-ASCII characters now work for git over HTTPS.
+* CI pages opened with the id of a repository that doesn't exist answered with a server error instead of "not found".
+
+### Compatibility issues
+
+* Tools that send fetch or push requests without git's content type (`application/x-git-upload-pack-request`, `application/x-git-receive-pack-request`) are refused with 415.  git and gitlab-runner always send it.
+
 ## Version 7.4.0
 
 ### Compatibility issues

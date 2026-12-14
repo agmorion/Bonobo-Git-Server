@@ -1393,6 +1393,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} can't be created: it is the old address of a repository that has been moved or renamed, and git requests for it are still sent there. To use this address for a new repository, ask someone who may move that repository (an Owner of its group, or a system administrator) to remove {0} from the repository's old paths, on the repository's page. Or push to a different address.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>This repository has moved to {0}
+Please update your remote, for example: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Show or hide the menu</value>
   </data>

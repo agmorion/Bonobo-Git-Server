@@ -2,10 +2,12 @@
 using Bonobo.Git.Server.Data;
 using Bonobo.Git.Server.Git;
 using Bonobo.Git.Server.Git.GitService;
+using Bonobo.Git.Server.Git.GitService.ReceivePackHook;
 using Bonobo.Git.Server.Models;
 using Bonobo.Git.Server.Security;
 using Serilog;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -71,7 +73,12 @@ namespace Bonobo.Git.Server.Controllers
             if (!RepositoryIsValid(repositoryName))
             {
                 // An old path of a moved or renamed repository: send git to the current one.  Git
-                // follows a redirect of this first request and uses the new URL for the rest.
+                // follows the redirect for this request, but uses the new URL for the rest (and
+                // prints "redirecting to") only when the redirect is its very first answer: an
+                // anonymous clone, or a password given in the URL.  After a 401 and a password from
+                // a credential helper, which is how every push signs in, git still sends the next
+                // request (the POST) to the old path, so those are served there as well (see
+                // CurrentRepository).
                 var currentPath = RedirectTarget(repositoryName);
                 if (currentPath != null)
                 {
@@ -144,11 +151,17 @@ namespace Bonobo.Git.Server.Controllers
         [HttpPost]
         public ActionResult SecureUploadPack(String repositoryName)
         {
+            if (!HasGitContentType("git-upload-pack"))
+            {
+                return new HttpStatusCodeResult(System.Net.HttpStatusCode.UnsupportedMediaType);
+            }
             if (UsesDefaultPassword())
             {
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.Forbidden);
             }
-            if (!RepositoryIsValid(repositoryName))
+            string oldPath;
+            repositoryName = CurrentRepository(repositoryName, "upload-pack", out oldPath);
+            if (repositoryName == null)
             {
                 return new HttpNotFoundResult();
             }
@@ -166,18 +179,26 @@ namespace Bonobo.Git.Server.Controllers
         [HttpPost]
         public ActionResult SecureReceivePack(String repositoryName)
         {
+            if (!HasGitContentType("git-receive-pack"))
+            {
+                return new HttpStatusCodeResult(System.Net.HttpStatusCode.UnsupportedMediaType);
+            }
             if (UsesDefaultPassword())
             {
                 return new HttpStatusCodeResult(System.Net.HttpStatusCode.Forbidden);
             }
-            if (!RepositoryIsValid(repositoryName))
+            string oldPath;
+            repositoryName = CurrentRepository(repositoryName, "receive-pack", out oldPath);
+            if (repositoryName == null)
             {
                 return new HttpNotFoundResult();
             }
 
             if (MayAccess(repositoryName, RepositoryAccessLevel.Push))
             {
-                return ExecuteReceivePack(repositoryName);
+                // Pushed through an old path: tell the user where the repository is now.
+                var note = oldPath == null ? null : string.Format(App_GlobalResources.Resources.Git_RepositoryMoved, AbsoluteGitUrl(repositoryName, ""));
+                return ExecuteReceivePack(repositoryName, note);
             }
             else
             {
@@ -185,6 +206,26 @@ namespace Bonobo.Git.Server.Controllers
             }
         }
 
+        /// <summary>
+        /// git sends its own content type with every pack request.  A web page can't send that type
+        /// to another site without the site's consent (CORS), so requiring it stops cross-site
+        /// requests that would ride on a signed-in user's sign-in cookie.
+        /// </summary>
+        private bool HasGitContentType(string service)
+        {
+            var type = Request.ContentType ?? "";
+            var semicolon = type.IndexOf(';');
+            if (semicolon >= 0)
+            {
+                type = type.Substring(0, semicolon);
+            }
+            if (string.Equals(type.Trim(), "application/x-" + service + "-request", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+            Log.Warning("GitC: {Service} request with content type {ContentType} refused", service, Request.ContentType);
+            return false;
+        }
 
         /// <summary>
         /// A CI job token (see GitAuthorizeAttribute) may only pull its job's repository; everyone else
@@ -259,21 +300,60 @@ namespace Bonobo.Git.Server.Controllers
             return repository == null ? null : PathResolver.GetFullPath(repository);
         }
 
+        /// <summary>
+        /// The repository a pack request (fetch or push) is for: the path itself, or for an old path
+        /// of a moved or renamed repository its current path (only for users who may pull it, as
+        /// with the redirect), or null if neither is a repository.  Everything after this (the
+        /// permission checks, git, the push hooks) works on the repository's current path, as if
+        /// the request had been made there.
+        /// </summary>
+        /// <param name="oldPath">The old path the request was made to, or null.</param>
+        private string CurrentRepository(string repositoryName, string service, out string oldPath)
+        {
+            oldPath = null;
+            if (RepositoryIsValid(repositoryName))
+            {
+                return repositoryName;
+            }
+            var currentPath = RedirectTarget(repositoryName);
+            if (currentPath == null || !RepositoryIsValid(currentPath))
+            {
+                return null;
+            }
+            Log.Information("GitC: {Service} for the old path {OldPath} served by {NewPath}", service, repositoryName, currentPath);
+            oldPath = repositoryName;
+            return currentPath;
+        }
+
         private string AbsoluteGitUrl(string fullPath, string endpoint)
         {
             return new Uri(Request.Url, Url.Content("~/" + fullPath + ".git" + endpoint)).AbsoluteUri;
         }
 
-        private ActionResult ExecuteReceivePack(string repositoryName)
+        /// <param name="note">A message for the user, shown by git as "remote: ..." lines; or null.</param>
+        private ActionResult ExecuteReceivePack(string repositoryName, string note = null)
         {
             return new GitCmdResult(
                 "application/x-git-receive-pack-result",
                 (outStream) =>
                 {
+                    var input = GetInputStream(disableBuffer: true);
+                    if (note != null)
+                    {
+                        // The message goes ahead of git's answer on side-band channel 2, if the
+                        // client asked for side-band (all git versions since 1.6 do when pushing).
+                        string capabilities;
+                        input = ReceivePackParser.ReadCommands(input, new List<ReceivePackPktLine>(), out capabilities);
+                        var packets = SidebandMessage.For(capabilities, note);
+                        if (packets != null)
+                        {
+                            outStream.Write(packets, 0, packets.Length);
+                        }
+                    }
                     GitService.ExecuteGitReceivePack(
                         Guid.NewGuid().ToString("N"),
                         repositoryName,
-                        GetInputStream(disableBuffer: true),
+                        input,
                         outStream);
                 });
         }
@@ -392,7 +472,8 @@ namespace Bonobo.Git.Server.Controllers
         {
             Exception exception = filterContext.Exception;
             Log.Error(exception, "Error caught in GitController");
-            filterContext.Result = new ContentResult { Content = exception.ToString() };
+            // The details stay in the log: they show the server's folders and code.
+            filterContext.Result = new ContentResult { Content = "Internal server error; the details are in the server's log." };
 
             filterContext.ExceptionHandled = true;
 

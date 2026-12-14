@@ -32,6 +32,36 @@ namespace Bonobo.Git.Server.Test.Unit
             Assert.AreEqual("other/x", GitAuthorizeAttribute.GetRepoPath("/other/other/x.git/info/refs", "/other"), "only the leading application path is removed");
             Assert.IsNull(GitAuthorizeAttribute.GetRepoPath("/Repository/Index", "/"));
         }
+
+        private static string Basic(string text)
+        {
+            return "Basic " + Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(text));
+        }
+
+        [TestMethod]
+        public void BasicSignInsAreRead()
+        {
+            string user, password;
+            Assert.IsTrue(GitAuthorizeAttribute.TryParseBasic(Basic("ann:se:cret"), out user, out password));
+            Assert.AreEqual("ann", user);
+            Assert.AreEqual("se:cret", password, "only the first colon separates");
+            Assert.IsTrue(GitAuthorizeAttribute.TryParseBasic("basic " + Basic("ann:x").Substring(6), out user, out password), "the scheme ignores case");
+            Assert.IsTrue(GitAuthorizeAttribute.TryParseBasic(Basic("j\u00f6rg:p\u00e4ss\u20ac"), out user, out password));
+            Assert.AreEqual("j\u00f6rg", user);
+            Assert.AreEqual("p\u00e4ss\u20ac", password, "git sends UTF-8");
+        }
+
+        [TestMethod]
+        public void MalformedSignInsAreRefusedWithoutErrors()
+        {
+            string user, password;
+            Assert.IsFalse(GitAuthorizeAttribute.TryParseBasic(null, out user, out password));
+            Assert.IsFalse(GitAuthorizeAttribute.TryParseBasic("Bearer abc", out user, out password));
+            Assert.IsFalse(GitAuthorizeAttribute.TryParseBasic("Basic not base64!", out user, out password));
+            Assert.IsFalse(GitAuthorizeAttribute.TryParseBasic(Basic("nocolon"), out user, out password));
+            Assert.IsFalse(GitAuthorizeAttribute.TryParseBasic("Basic " + Convert.ToBase64String(new byte[] { 0x61, 0x3a, 0xff, 0xfe }), out user, out password), "not UTF-8");
+            Assert.IsNull(user);
+        }
     }
 
     [TestClass]

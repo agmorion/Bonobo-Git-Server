@@ -94,6 +94,55 @@ namespace Bonobo.Git.Server.Test.Unit
             Assert.AreEqual(old, updates.Single().FromCommit);
         }
 
+        private static string Capabilities(byte[] request)
+        {
+            string capabilities;
+            var stream = ReceivePackParser.ReadCommands(new MemoryStream(request), new List<ReceivePackPktLine>(), out capabilities);
+            var passedOn = new MemoryStream();
+            stream.CopyTo(passedOn);
+            CollectionAssert.AreEqual(request, passedOn.ToArray(), "git must get the request unchanged");
+            return capabilities;
+        }
+
+        [TestMethod]
+        public void CapabilitiesAreReadFromTheFirstLine()
+        {
+            Assert.AreEqual("report-status side-band-64k agent=git/2.45.2", Capabilities(Request(
+                PktLine(Zero + " " + A + " refs/heads/master\0report-status side-band-64k agent=git/2.45.2\n"),
+                PktLine(A + " " + B + " refs/heads/other\0not-these\n"),
+                "0000", Pack)));
+            // A signed push has them on its push-cert line.
+            Assert.AreEqual(" report-status side-band", Capabilities(Request(
+                PktLine("push-cert\0 report-status side-band\n"), PktLine(A + " " + B + " refs/heads/master\n"), "0000")));
+            Assert.AreEqual("", Capabilities(Request(PktLine(A + " " + B + " refs/heads/master\n"), "0000")));
+            Assert.AreEqual("", Capabilities(Request("0000")));
+        }
+
+        // ---- messages for the person pushing ----
+
+        [TestMethod]
+        public void MessagesGoOnSidebandChannelTwoOneLineAPacket()
+        {
+            var packets = Git.GitService.SidebandMessage.For("report-status side-band-64k", "Moved to x\nUpdate: y");
+            var expected = Request(PktLine("\u0002Moved to x\n"), PktLine("\u0002Update: y\n"));
+            CollectionAssert.AreEqual(expected, packets);
+            CollectionAssert.AreEqual(expected, Git.GitService.SidebandMessage.For("side-band report-status", "Moved to x\r\nUpdate: y"));
+            // The length counts bytes, not characters.
+            CollectionAssert.AreEqual(PktLine("\u0002\u4ed3\u5e93\n"), Git.GitService.SidebandMessage.For("side-band-64k", "\u4ed3\u5e93"));
+        }
+
+        [TestMethod]
+        public void NoMessageWithoutSideband()
+        {
+            Assert.IsNull(Git.GitService.SidebandMessage.For("report-status", "Moved"));
+            Assert.IsNull(Git.GitService.SidebandMessage.For("report-status side-band-64kx", "Moved"));
+            Assert.IsNull(Git.GitService.SidebandMessage.For("", "Moved"));
+            Assert.IsNull(Git.GitService.SidebandMessage.For(null, "Moved"));
+            // A line that doesn't fit into one packet of plain side-band (1000 bytes) isn't sent.
+            Assert.IsNull(Git.GitService.SidebandMessage.For("side-band", new string('x', 995)));
+            Assert.IsNotNull(Git.GitService.SidebandMessage.For("side-band", new string('x', 994)));
+        }
+
         [TestMethod]
         public void SomethingElseIsPassedOnForGitToJudge()
         {

@@ -150,9 +150,11 @@ namespace Bonobo.Git.Server.Controllers
         [WebAuthorizeRepository(RequiresRepositoryAdministrator = true)]
         public ActionResult Edit(Guid id)
         {
-            var model = ConvertRepositoryModel(RepositoryRepository.GetRepository(id), User);
+            var repository = RepositoryRepository.GetRepository(id);
+            var model = ConvertRepositoryModel(repository, User);
             PopulateCheckboxListData(ref model);
             PopulateBranches(model, overwrite: true);
+            ViewBag.CanRename = CanMoveFrom(repository);
             return View(model);
         }
 
@@ -195,9 +197,17 @@ namespace Bonobo.Git.Server.Controllers
                         // Labels can no longer be set; keep whatever is stored.
                         repoModel.Group = existingRepo.Group;
                     }
-                    // A rename moves the folder and leaves a redirect from the old git URL.
-                    var renamed = existingRepo.Name == repoModel.Name ? MoveResult.Success : Mover.MoveRepository(existingRepo.Id, existingRepo.GroupId, repoModel.Name);
-                    if (renamed == MoveResult.Success)
+                    // A rename moves the folder and leaves a redirect from the old git URL, so it needs
+                    // the same permission as moving the repository.
+                    var renaming = existingRepo.Name != repoModel.Name;
+                    var mayRename = !renaming || CanMoveFrom(existingRepo);
+                    var renamed = !mayRename ? MoveResult.NotFound
+                        : renaming ? Mover.MoveRepository(existingRepo.Id, existingRepo.GroupId, repoModel.Name) : MoveResult.Success;
+                    if (!mayRename)
+                    {
+                        ModelState.AddModelError("Name", Resources.BatchMove_NotAllowed);
+                    }
+                    else if (renamed == MoveResult.Success)
                     {
                         try
                         {
@@ -236,7 +246,7 @@ namespace Bonobo.Git.Server.Controllers
                     }
                     else
                     {
-                        ModelState.AddModelError("Name", MoveMessage(renamed));
+                        ModelState.AddModelError("Name", MoveMessage(renamed, Mover.BlockedOldPath));
                     }
                 }
                 else
@@ -246,12 +256,14 @@ namespace Bonobo.Git.Server.Controllers
             }
             PopulateCheckboxListData(ref model);
             PopulateBranches(model, overwrite: false);
+            var current = RepositoryRepository.GetRepository(model.Id);
+            ViewBag.CanRename = current != null && CanMoveFrom(current);
             return View(model);
         }
 
-        public static string MoveMessage(MoveResult result)
+        public static string MoveMessage(MoveResult result, string blockedOldPath = null)
         {
-            return BatchMoveService.MoveMessage(result);
+            return BatchMoveService.MoveMessage(result, blockedOldPath);
         }
 
         // ---- Moving and old paths ----
@@ -327,7 +339,7 @@ namespace Bonobo.Git.Server.Controllers
                 TempData["MoveSuccess"] = true;
                 return RedirectToAction("Detail", new { id });
             }
-            return View(MoveModel(repository, destinationGroupId, MoveMessage(result)));
+            return View(MoveModel(repository, destinationGroupId, MoveMessage(result, Mover.BlockedOldPath)));
         }
 
         private RepositoryMoveModel MoveModel(RepositoryModel repository, Guid? selected, string error)

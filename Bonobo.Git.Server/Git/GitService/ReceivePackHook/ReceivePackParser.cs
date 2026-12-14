@@ -89,6 +89,18 @@ namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook
         /// <returns>A stream with the whole request again: the bytes read, then the rest.</returns>
         public static Stream ReadCommands(Stream input, IList<ReceivePackPktLine> updates)
         {
+            string capabilities;
+            return ReadCommands(input, updates, out capabilities);
+        }
+
+        /// <summary>
+        /// As <see cref="ReadCommands(Stream, IList{ReceivePackPktLine})"/>, and gives the capabilities
+        /// the client asked for (the text after the NUL in the first line, e.g. "report-status
+        /// side-band-64k agent=git/2.45.2"), or "" if there were none.
+        /// </summary>
+        public static Stream ReadCommands(Stream input, IList<ReceivePackPktLine> updates, out string capabilities)
+        {
+            capabilities = null;
             var read = new MemoryStream();
             var lengthBytes = new byte[4];
             while (ReadFully(input, lengthBytes, read))
@@ -105,6 +117,10 @@ namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook
                 }
                 var line = Encoding.UTF8.GetString(payload);
                 var end = line.IndexOf('\0');   // the first line carries the capabilities after a NUL
+                if (end >= 0 && capabilities == null)
+                {
+                    capabilities = line.Substring(end + 1).TrimEnd('\n');
+                }
                 line = (end >= 0 ? line.Substring(0, end) : line).TrimEnd('\n');
                 var match = Command.Match(line);
                 if (match.Success)
@@ -112,6 +128,7 @@ namespace Bonobo.Git.Server.Git.GitService.ReceivePackHook
                     updates.Add(new ReceivePackPktLine(match.Groups["old"].Value, match.Groups["new"].Value, match.Groups["ref"].Value));
                 }
             }
+            capabilities = capabilities ?? "";
             read.Position = 0;
             return new ConcatenatedStream(read, input);
         }

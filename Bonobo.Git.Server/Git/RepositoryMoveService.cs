@@ -28,6 +28,11 @@ namespace Bonobo.Git.Server.Git
         GroupsUnavailable,
         /// <summary>A folder at the destination would be longer than Windows allows.</summary>
         PathTooLong,
+        /// <summary>
+        /// The new path is the old path of another repository, which git requests for it still
+        /// reach; <see cref="RepositoryMoveService.BlockedOldPath"/> names it.
+        /// </summary>
+        OldPathOfAnother,
     }
 
     /// <summary>
@@ -49,6 +54,32 @@ namespace Bonobo.Git.Server.Git
 
         [Dependency]
         public IRepositoryPathResolver PathResolver { get; set; }
+
+        /// <summary>After <see cref="MoveResult.OldPathOfAnother"/>: the old path that is in the way.</summary>
+        public string BlockedOldPath { get; private set; }
+
+        /// <summary>
+        /// The first new path (repository id, its new full path) that another repository's redirect
+        /// uses, or null.  Taking such a path over would send the other repository's existing clones
+        /// to the moved one, so moves refuse it; a path that redirects to the same repository (moving
+        /// it back) is fine.
+        /// </summary>
+        public string FindOldPathOfAnother(IEnumerable<Tuple<Guid, string>> moves)
+        {
+            if (RedirectRepository == null)
+            {
+                return null;
+            }
+            foreach (var move in moves)
+            {
+                var owner = RedirectRepository.Find(move.Item2);
+                if (owner.HasValue && owner.Value != move.Item1)
+                {
+                    return move.Item2;
+                }
+            }
+            return null;
+        }
 
         // ---- Repositories ----
 
@@ -85,6 +116,11 @@ namespace Bonobo.Git.Server.Git
             if (!PathResolver.IsUsable(newPath))
             {
                 return MoveResult.PathTooLong;
+            }
+            BlockedOldPath = FindOldPathOfAnother(new[] { Tuple.Create(id, newPath) });
+            if (BlockedOldPath != null)
+            {
+                return MoveResult.OldPathOfAnother;
             }
             var newFolder = PathResolver.GetDirectory(target);
             if (FolderInTheWay(oldFolder, newFolder))
@@ -168,13 +204,19 @@ namespace Bonobo.Git.Server.Git
                 .Select(r => new { r.Id, OldPath = PathResolver.GetFullPath(r), Model = r })
                 .ToList();
 
-            // Every repository below must still fit after the move.
+            // Every repository below must still fit after the move, and none may land on another
+            // repository's old path.
             foreach (var a in affected)
             {
                 if (!PathResolver.IsUsable(newGroupFullPath + a.OldPath.Substring(oldGroupFullPath.Length)))
                 {
                     return MoveResult.PathTooLong;
                 }
+            }
+            BlockedOldPath = FindOldPathOfAnother(affected.Select(a => Tuple.Create(a.Id, newGroupFullPath + a.OldPath.Substring(oldGroupFullPath.Length))));
+            if (BlockedOldPath != null)
+            {
+                return MoveResult.OldPathOfAnother;
             }
 
             // The database change checks names, depth and cycles; a stray folder is checked after it,

@@ -1393,6 +1393,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>无法创建 {0}：这是一个已移动或重命名的仓库的旧地址，对它的 git 请求仍会被发送到那里。要将此地址用于新仓库，请让有权移动该仓库的人（其群组的所有者或系统管理员）在该仓库的页面上从其旧路径中移除 {0}。或者推送到其他地址。</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>此仓库已移动到 {0}
+请更新您的远程仓库地址，例如：git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>显示或隐藏菜单</value>
   </data>

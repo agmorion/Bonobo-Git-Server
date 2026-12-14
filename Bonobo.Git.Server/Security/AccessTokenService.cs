@@ -386,7 +386,7 @@ namespace Bonobo.Git.Server.Security
                 case AccessTokenResourceKind.Repositories:
                     return token.Resources.Any(r => r.RepositoryId == repositoryId);
                 case AccessTokenResourceKind.Groups:
-                    var repository = RepositoryRepository.GetRepository(repositoryId);
+                    var repository = RepositoryRepository.FindRepository(repositoryId);
                     return repository != null && InChosenGroups(token, repository.GroupId);
                 default:
                     return false;

@@ -1393,6 +1393,10 @@ Se non sei stato tu, ignora questa mail.&lt;/p&gt;
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} non può essere creato: è il vecchio indirizzo di un repository che è stato spostato o rinominato, e le richieste git per esso vengono ancora inviate lì. Per usare questo indirizzo per un nuovo repository, chiedi a chi può spostare quel repository (un proprietario del suo gruppo o un amministratore di sistema) di rimuovere {0} dai vecchi percorsi del repository, nella pagina del repository. Oppure fai push verso un altro indirizzo.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>Questo repository è stato spostato in {0}
+Aggiorna l'indirizzo del tuo repository remoto, ad esempio: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Mostra o nascondi il menu</value>
   </data>

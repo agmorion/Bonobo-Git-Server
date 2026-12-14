@@ -1391,6 +1391,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} oluşturulamaz: taşınmış veya yeniden adlandırılmış bir deponun eski adresidir ve buna yönelik git istekleri hâlâ oraya gönderilir. Bu adresi yeni bir depo için kullanmak üzere, o depoyu taşıyabilecek birinden (grubunun bir sahibi veya bir sistem yöneticisi) deponun sayfasında {0} yolunu deponun eski yollarından kaldırmasını isteyin. Ya da başka bir adrese push yapın.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>Bu depo {0} adresine taşındı
+Lütfen uzak deponuzun adresini güncelleyin, örneğin: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Menüyü göster veya gizle</value>
   </data>

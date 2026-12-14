@@ -1390,6 +1390,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} nelze vytvořit: je to stará adresa repozitáře, který byl přesunut nebo přejmenován, a požadavky git na ni se tam stále posílají. Chcete-li tuto adresu použít pro nový repozitář, požádejte někoho, kdo smí ten repozitář přesouvat (vlastníka jeho skupiny nebo správce systému), aby odebral {0} ze starých cest repozitáře na stránce repozitáře. Nebo udělejte push na jinou adresu.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>Tento repozitář byl přesunut na {0}
+Změňte prosím adresu vzdáleného repozitáře, například: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Zobrazit nebo skrýt nabídku</value>
   </data>

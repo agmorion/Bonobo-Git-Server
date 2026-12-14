@@ -200,7 +200,7 @@ namespace Bonobo.Git.Server.Controllers
                 var renamed = Mover.RenameGroup(group.Id, model.Path);
                 if (renamed != MoveResult.Success)
                 {
-                    ModelState.AddModelError("Path", RepositoryController.MoveMessage(renamed));
+                    ModelState.AddModelError("Path", RepositoryController.MoveMessage(renamed, Mover.BlockedOldPath));
                 }
                 group = GroupRepository.GetGroup(model.Id);
             }
@@ -320,7 +320,7 @@ namespace Bonobo.Git.Server.Controllers
                 TempData["GroupMessage"] = Resources.Group_Move_Success;
                 return RedirectToAction("Detail", new { id });
             }
-            return View(MoveModel(group, destinationParentId, RepositoryController.MoveMessage(result)));
+            return View(MoveModel(group, destinationParentId, RepositoryController.MoveMessage(result, Mover.BlockedOldPath)));
         }
 
         private GroupMoveModel MoveModel(RepositoryGroupModel group, Guid? selected, string error)

@@ -116,7 +116,21 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             WorkingDirectory = _home;
         }
 
-        private void Enter(string folder)
+        /// <summary>
+        /// Signs in as most people's git does: with a password from a credential helper (git's
+        /// "store" helper here), which git asks for only after the server has answered 401.  A
+        /// password in the URL is sent by curl within git's first request instead.
+        /// </summary>
+        public void StoreCredentials(string site, string user, string password)
+        {
+            var uri = new Uri(site);
+            File.WriteAllText(Path.Combine(_home, ".git-credentials"),
+                "http://" + Uri.EscapeDataString(user) + ":" + Uri.EscapeDataString(password) + "@" + uri.Host + "\n");
+            Run("config --global credential.helper store").ExpectSuccess();
+        }
+
+        /// <summary>Works in a folder made earlier by <see cref="Clone"/> or <see cref="Init"/>.</summary>
+        public void Enter(string folder)
         {
             WorkingDirectory = Path.Combine(_home, folder);
             Run("config user.name Tester").ExpectSuccess();

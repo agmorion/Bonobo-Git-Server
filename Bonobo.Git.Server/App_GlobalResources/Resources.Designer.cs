@@ -531,6 +531,15 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This repository has moved to {0}.
+        /// </summary>
+        public static string Git_RepositoryMoved {
+            get {
+                return ResourceManager.GetString("Git_RepositoryMoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Global.
         /// </summary>
         public static string Global {

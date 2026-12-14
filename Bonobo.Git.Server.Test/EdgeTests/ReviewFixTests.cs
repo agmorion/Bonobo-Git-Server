@@ -1,4 +1,7 @@
-using System;
+﻿using System;
+using System.Linq;
+using System.Net;
+using System.Text;
 using Bonobo.Git.Server.App_GlobalResources;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -129,6 +132,123 @@ namespace Bonobo.Git.Server.Test.EdgeTests
                 Go("Repository/Clone/" + id);
                 Assert.IsFalse(Browser.Exists("form[action*=\"Repository/Clone\"]"), "A user without access saw the Clone page");
             });
+        }
+    
+        // ---- Review of 7.4.1 ----
+
+        /// <summary>A raw git request: status code and body.</summary>
+        private static int GitRequest(string url, string method, string contentType, string authorization, out string body)
+        {
+            var request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = method;
+            if (authorization != null) request.Headers["Authorization"] = authorization;
+            if (method == "POST")
+            {
+                request.ContentType = contentType;
+                var bytes = Encoding.ASCII.GetBytes("0000");
+                using (var stream = request.GetRequestStream()) stream.Write(bytes, 0, bytes.Length);
+            }
+            try
+            {
+                using (var response = (HttpWebResponse)request.GetResponse())
+                using (var reader = new System.IO.StreamReader(response.GetResponseStream()))
+                {
+                    body = reader.ReadToEnd();
+                    return (int)response.StatusCode;
+                }
+            }
+            catch (WebException e) when (e.Response is HttpWebResponse)
+            {
+                using (var reader = new System.IO.StreamReader(e.Response.GetResponseStream()))
+                {
+                    body = reader.ReadToEnd();
+                }
+                return (int)((HttpWebResponse)e.Response).StatusCode;
+            }
+        }
+
+        private static string AdminBasic()
+        {
+            return "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes("admin:" + AdminPassword));
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void PackRequestsNeedGitsContentType()
+        {
+            SignInAsAdmin();
+            var name = Unique("ctype");
+            CreateRepository(name);
+            string body;
+            // A web page may send text/plain to another site without asking; git never does.
+            foreach (var service in new[] { "git-upload-pack", "git-receive-pack" })
+            {
+                Assert.AreEqual(415, GitRequest(GitUrl(name) + "/" + service, "POST", "text/plain", AdminBasic(), out body), service);
+                Assert.AreEqual(415, GitRequest(GitUrl(name) + "/" + service, "POST", "application/x-www-form-urlencoded", AdminBasic(), out body), service);
+            }
+            Assert.AreEqual(200, GitRequest(GitUrl(name) + "/git-upload-pack", "POST", "application/x-git-upload-pack-request", AdminBasic(), out body));
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void MalformedSignInHeadersAreRefusedWithoutDetails()
+        {
+            SignInAsAdmin();
+            var name = Unique("auth");
+            CreateRepository(name);
+            var url = GitUrl(name) + "/info/refs?service=git-upload-pack";
+            foreach (var header in new[] { "Bearer abc", "Basic not base64!", "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes("nocolon")) })
+            {
+                string body;
+                Assert.AreEqual(401, GitRequest(url, "GET", null, header, out body), header);
+                Assert.IsFalse(body.Contains(" at Bonobo."), "no stack trace: " + body);
+            }
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void CiPagesWithAnUnknownRepositoryAreNotErrors()
+        {
+            SignInAsAdmin();
+            var unknown = Guid.NewGuid();
+            foreach (var page in new[] { "Ci/Variables?repositoryId=" + unknown, "Ci/Pipelines?id=" + unknown, "Ci/Runners?repositoryId=" + unknown })
+            {
+                var status = Status(page);
+                Assert.AreNotEqual(500, status, page);
+            }
+        }
+
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void RenamesNeedTheRightToMoveAndKeepOtherRepositoriesOldPaths()
+        {
+            SignInAsAdmin();
+            var groupPath = Unique("ren");
+            var group = CreateGroup(groupPath);
+            var first = Unique("first");
+            var id = CreateRepository(first, group);
+            RenameRepository(id, Unique("second"));
+            var otherName = Unique("other");
+            var other = CreateRepository(otherName, group);
+
+            // Renaming another repository onto the first one's old path is refused.
+            Go("Repository/Edit/" + other);
+            Browser.Type("#Name", first);
+            Submit("Repository/Edit");
+            Assert.IsTrue(Errors().Any(e => e.Contains(groupPath + "/" + first)), string.Join("; ", Errors()));
+            Go("Repository/Edit/" + other);
+            Assert.AreEqual(otherName, Browser.Property<string>("#Name", "value"));
+
+            // A group Maintainer may edit the repository but not rename it.
+            var maintainer = Unique("maint");
+            var maintainerId = CreateUser(maintainer);
+            AddMember(group, maintainerId, "Maintainer");
+            SignIn(maintainer, UserPassword);
+            Go("Repository/Edit/" + other);
+            Assert.IsTrue(Browser.Property<bool>("#Name", "readOnly"));
+            Browser.Run("document.querySelector('#Name').removeAttribute('readonly')");
+            Browser.Type("#Name", Unique("renamed"));
+            Submit("Repository/Edit");
+            Assert.IsTrue(Errors().Any(), "the rename should be refused");
+            Go("Repository/Edit/" + other);
+            Assert.AreEqual(otherName, Browser.Property<string>("#Name", "value"));
+            SignInAsAdmin();
         }
     }
 }

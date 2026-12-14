@@ -1392,6 +1392,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} kan ikke oprettes: det er den gamle adresse på et arkiv, der er flyttet eller omdøbt, og git-forespørgsler til den sendes stadig dertil. For at bruge adressen til et nyt arkiv skal du bede nogen, der må flytte det arkiv (en ejer af dets gruppe eller en systemadministrator), om at fjerne {0} fra arkivets gamle stier på arkivets side. Eller push til en anden adresse.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>Dette arkiv er flyttet til {0}
+Opdater adressen på dit fjernarkiv, for eksempel: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Vis eller skjul menuen</value>
   </data>

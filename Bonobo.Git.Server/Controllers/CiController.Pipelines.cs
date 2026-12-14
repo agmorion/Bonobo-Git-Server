@@ -32,7 +32,7 @@ namespace Bonobo.Git.Server.Controllers
 
         private RepositoryModel Visible(Guid repositoryId)
         {
-            var repository = RepositoryRepository.GetRepository(repositoryId);
+            var repository = RepositoryRepository.FindRepository(repositoryId);
             return repository != null && PermissionService.HasPermission(User.Id(), repository.Id, RepositoryAccessLevel.Pull) ? repository : null;
         }
 
@@ -50,7 +50,7 @@ namespace Bonobo.Git.Server.Controllers
             var permitted = PermissionService.GetAllPermittedRepositories(User.Id(), RepositoryAccessLevel.Pull).ToList();
             if (!string.IsNullOrEmpty(repository) || id.HasValue)
             {
-                var one = id.HasValue ? RepositoryRepository.GetRepository(id.Value) : RepositoryRepository.GetRepository(repository.Trim('/'));
+                var one = id.HasValue ? RepositoryRepository.FindRepository(id.Value) : RepositoryRepository.GetRepository(repository.Trim('/'));
                 if (one == null || permitted.All(r => r.Id != one.Id)) return NotVisible();
                 permitted = new List<RepositoryModel> { one };
                 model.Repository = PathResolver.GetFullPath(one);
@@ -226,7 +226,7 @@ namespace Bonobo.Git.Server.Controllers
             var model = new CiRunnersModel { ServerUrl = ServerUrl, RepositoryId = repositoryId, GroupId = groupId };
             if (repositoryId.HasValue)
             {
-                var repository = RepositoryRepository.GetRepository(repositoryId.Value);
+                var repository = RepositoryRepository.FindRepository(repositoryId.Value);
                 if (repository == null || !MayManageRepositoryRunners(repository.Id)) return null;
                 var groups = GroupChain(repository.GroupId);
                 model.Scope = CiRunnerScope.Repository;
@@ -266,7 +266,7 @@ namespace Bonobo.Git.Server.Controllers
         {
             if (runner.Scope == CiRunnerScope.Repository && runner.RepositoryId.HasValue)
             {
-                var repository = RepositoryRepository.GetRepository(runner.RepositoryId.Value);
+                var repository = RepositoryRepository.FindRepository(runner.RepositoryId.Value);
                 return string.Format(Resources.Ci_Runners_ScopeRepository, repository == null ? "?" : PathResolver.GetFullPath(repository));
             }
             if (runner.Scope == CiRunnerScope.Group && runner.RepositoryGroupId.HasValue)

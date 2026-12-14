@@ -135,17 +135,12 @@ namespace Bonobo.Git.Server
 
         private bool IsUserAuthorized(string authHeader, HttpContextBase httpContext)
         {
-            byte[] encodedDataAsBytes = Convert.FromBase64String(authHeader.Replace("Basic ", String.Empty));
-            string value = Encoding.ASCII.GetString(encodedDataAsBytes);
-
-            int colonPosition = value.IndexOf(':');
-            if (colonPosition == -1)
+            string username, password;
+            if (!TryParseBasic(authHeader, out username, out password))
             {
-                Log.Error("GitAuth: AuthHeader doesn't contain colon - failing auth");
+                Log.Warning("GitAuth: the Authorization header isn't valid Basic authentication - failing auth");
                 return false;
             }
-            string username = value.Substring(0, colonPosition);
-            string password = value.Substring(colonPosition + 1);
 
             Log.Verbose("GitAuth: Trying to auth user {username}", username);
 
@@ -205,6 +200,42 @@ namespace Bonobo.Git.Server
             }
             Log.Warning("GitAuth: User {username} not authorized", username);
             return false;
+        }
+
+        /// <summary>
+        /// Reads "Basic base64(user:password)".  git encodes the text as UTF-8.  Anything else (another
+        /// scheme, bad base64, no colon) is refused, which answers 401 rather than an error page.
+        /// </summary>
+        public static bool TryParseBasic(string header, out string username, out string password)
+        {
+            username = password = null;
+            const string scheme = "Basic ";
+            if (header == null || !header.StartsWith(scheme, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+            string value;
+            try
+            {
+                value = new UTF8Encoding(false, true).GetString(Convert.FromBase64String(header.Substring(scheme.Length).Trim()));
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
+            catch (ArgumentException)
+            {
+                // Not valid UTF-8 (DecoderFallbackException).
+                return false;
+            }
+            var colon = value.IndexOf(':');
+            if (colon == -1)
+            {
+                return false;
+            }
+            username = value.Substring(0, colon);
+            password = value.Substring(colon + 1);
+            return true;
         }
 
         private bool AuthorizeAccessToken(string secret, HttpContextBase httpContext)

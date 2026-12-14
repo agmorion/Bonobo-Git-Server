@@ -474,6 +474,7 @@
     <Compile Include="Attributes\WebAuthorizeAttribute.cs" />
     <Compile Include="Git\GitCmdResult.cs" />
     <Compile Include="Git\GitService\GitServiceExtensions.cs" />
+    <Compile Include="Git\GitService\SidebandMessage.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\Hooks\NullReceivePackHook.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\IHookReceivePack.cs" />
     <Compile Include="Git\GitService\ReceivePackHook\ParsedReceivePack.cs" />

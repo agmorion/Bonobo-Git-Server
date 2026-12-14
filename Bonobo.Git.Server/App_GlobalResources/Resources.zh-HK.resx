@@ -1392,6 +1392,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>無法建立 {0}：這是一個已移動或重新命名的儲存庫的舊位址，對它的 git 要求仍會被送到那裡。要將此位址用於新儲存庫，請讓有權移動該儲存庫的人（其群組的擁有者或系統管理員）在該儲存庫的頁面上從其舊路徑中移除 {0}。或者推送到其他位址。</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>此儲存庫已移至 {0}
+請更新您的遠端儲存庫位址，例如：git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>顯示或隱藏選單</value>
   </data>

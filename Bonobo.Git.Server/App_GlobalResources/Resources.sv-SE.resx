@@ -1390,6 +1390,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} kan inte skapas: det är den gamla adressen till ett repositorium som har flyttats eller bytt namn, och git-förfrågningar till den skickas fortfarande dit. För att använda adressen för ett nytt repositorium ber du någon som får flytta det repositoriet (en ägare av dess grupp eller en systemadministratör) att ta bort {0} från repositoriets gamla sökvägar på repositoriets sida. Eller pusha till en annan adress.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>Det här repositoriet har flyttats till {0}
+Uppdatera adressen till ditt fjärr-repositorium, till exempel: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Visa eller dölj menyn</value>
   </data>

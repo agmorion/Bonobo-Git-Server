@@ -216,6 +216,10 @@ namespace Bonobo.Git.Server.Git
                     {
                         entry.Problem = Resources.Path_TooLong;
                     }
+                    else if (Mover.FindOldPathOfAnother(new[] { Tuple.Create(repository.Id, entry.NewPath) }) is string taken)
+                    {
+                        entry.Problem = MoveMessage(MoveResult.OldPathOfAnother, taken);
+                    }
                     else if (FolderInTheWay(PathResolver.GetDirectory(repository), PathResolver.GetDirectory(new RepositoryModel { Name = repository.Name, GroupId = destinationId })))
                     {
                         entry.Problem = Resources.Move_FolderInUse;
@@ -271,6 +275,10 @@ namespace Bonobo.Git.Server.Git
                         inside.Any(r => !PathResolver.IsUsable(entry.NewPath + PathResolver.GetFullPath(r).Substring(entry.OldPath.Length))))
                     {
                         entry.Problem = Resources.Path_TooLong;
+                    }
+                    else if (Mover.FindOldPathOfAnother(inside.Select(r => Tuple.Create(r.Id, entry.NewPath + PathResolver.GetFullPath(r).Substring(entry.OldPath.Length)))) is string taken)
+                    {
+                        entry.Problem = MoveMessage(MoveResult.OldPathOfAnother, taken);
                     }
                     else if (FolderInTheWay(PathResolver.GetDirectoryForFullPath(entry.OldPath), PathResolver.GetDirectoryForFullPath(entry.NewPath)))
                     {
@@ -336,7 +344,7 @@ namespace Bonobo.Git.Server.Git
                 }
                 else
                 {
-                    entry.Problem = MoveMessage(outcome);
+                    entry.Problem = MoveMessage(outcome, Mover.BlockedOldPath);
                     result.NotMoved.Add(entry);
                 }
             }
@@ -353,10 +361,12 @@ namespace Bonobo.Git.Server.Git
             }
         }
 
-        public static string MoveMessage(MoveResult result)
+        /// <summary>The message for a failed move; blockedOldPath names the path for OldPathOfAnother.</summary>
+        public static string MoveMessage(MoveResult result, string blockedOldPath = null)
         {
             switch (result)
             {
+                case MoveResult.OldPathOfAnother: return string.Format(Resources.Repository_Create_OldPathRefused, blockedOldPath ?? "?");
                 case MoveResult.InvalidName: return Resources.Move_InvalidName;
                 case MoveResult.NameInUse: return Resources.Move_NameInUse;
                 case MoveResult.TooDeep: return Resources.Group_TooDeep;

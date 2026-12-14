@@ -25,4 +25,24 @@ namespace Bonobo.Git.Server.Data
         /// </summary>
         bool SetLocation(Guid id, Guid? groupId, string name);
     }
+
+    public static class RepositoryRepositoryExtensions
+    {
+        /// <summary>
+        /// The repository with this id, or null.  GetRepository(Guid) throws for an unknown id (both
+        /// the database and the Active Directory store), which pages that take an id from the URL
+        /// turned into an error page.
+        /// </summary>
+        public static RepositoryModel FindRepository(this IRepositoryRepository repositories, Guid id)
+        {
+            try
+            {
+                return repositories.GetRepository(id);
+            }
+            catch (InvalidOperationException)
+            {
+                return null;
+            }
+        }
+    }
 }

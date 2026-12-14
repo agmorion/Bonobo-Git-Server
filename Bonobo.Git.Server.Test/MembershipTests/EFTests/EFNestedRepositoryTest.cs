@@ -437,6 +437,54 @@ namespace Bonobo.Git.Server.Test.MembershipTests.EFTests
         }
 
         [TestMethod]
+        public void MovesAndRenamesRefuseAnotherRepositorysOldPath()
+        {
+            var a = Group("a");
+            var b = Group("b");
+            var moved = RepoOnDisk("app", a);
+            Assert.AreEqual(MoveResult.Success, Mover().MoveRepository(moved, a, "app2"));
+            var other = RepoOnDisk("app", b);
+            var x = RepoOnDisk("x", a);
+
+            var mover = Mover();
+            Assert.AreEqual(MoveResult.OldPathOfAnother, mover.MoveRepository(other, a), "a move onto a/app");
+            Assert.AreEqual("a/app", mover.BlockedOldPath);
+            Assert.AreEqual(MoveResult.OldPathOfAnother, Mover().MoveRepository(x, a, "app"), "a rename onto a/app");
+            Assert.AreEqual(moved, Redirects().Find("a/app"), "the redirect is kept");
+            Assert.AreEqual("b/app", PathOf(other));
+            Assert.AreEqual("a/x", PathOf(x));
+            Assert.IsTrue(IsGitRepository("b", "app"));
+            Assert.IsTrue(IsGitRepository("a", "x"));
+
+            // The repository the old path belongs to may go back to it.
+            Assert.AreEqual(MoveResult.Success, Mover().MoveRepository(moved, a, "app"));
+            Assert.IsNull(Redirects().Find("a/app"));
+        }
+
+        [TestMethod]
+        public void GroupChangesRefuseAnotherRepositorysOldPath()
+        {
+            var c = Group("c");
+            var moved = RepoOnDisk("r", c);
+            Assert.AreEqual(MoveResult.Success, Mover().MoveRepository(moved, null));
+            Assert.AreEqual(MoveResult.Success, Mover().RenameGroup(c, "d"));
+            var b = Group("b");
+            var inside = RepoOnDisk("r", b);
+
+            // Renaming b to c would put b/r at c/r, the old path of the other repository.
+            var mover = Mover();
+            Assert.AreEqual(MoveResult.OldPathOfAnother, mover.RenameGroup(b, "c"));
+            Assert.AreEqual("c/r", mover.BlockedOldPath);
+            Assert.AreEqual("b/r", PathOf(inside));
+            Assert.IsTrue(IsGitRepository("b", "r"));
+            Assert.AreEqual(moved, Redirects().Find("c/r"));
+
+            // Moving b below d would put it at d/b/r: fine.
+            Assert.AreEqual(MoveResult.Success, Mover().MoveGroup(b, c));
+            Assert.AreEqual("d/b/r", PathOf(inside));
+        }
+
+        [TestMethod]
         public void ChangingOnlyTheCaseOfANameWorks()
         {
             var id = RepoOnDisk("Mixed");
@@ -787,6 +835,26 @@ namespace Bonobo.Git.Server.Test.MembershipTests.EFTests
             Assert.AreEqual("a/sub", groupEntry.OldPath);
             Assert.AreEqual("b/sub", groupEntry.NewPath);
             Assert.AreEqual(1, groupEntry.RepositoriesInside);
+        }
+
+        [TestMethod]
+        public void BatchMovesRefuseAnotherRepositorysOldPath()
+        {
+            var a = Group("a");
+            var b = Group("b");
+            var moved = RepoOnDisk("app", a);
+            Assert.AreEqual(MoveResult.Success, Mover().MoveRepository(moved, null, "app2"));
+            var fine = RepoOnDisk("fine", b);
+            var other = RepoOnDisk("app", b);
+
+            var result = Batch().Move(_admin, new[] { R(fine), R(other) }, a);
+
+            Assert.IsFalse(result.Checked);
+            Assert.AreEqual(0, result.Moved.Count);
+            StringAssert.Contains(result.Plan.Items.Single(i => i.Id == other).Problem, "a/app");
+            Assert.IsNull(result.Plan.Items.Single(i => i.Id == fine).Problem);
+            Assert.AreEqual("b/app", PathOf(other));
+            Assert.AreEqual(moved, Redirects().Find("a/app"));
         }
 
         [TestMethod]

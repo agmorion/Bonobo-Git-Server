@@ -218,6 +218,103 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             });
         }
 
+        /// <summary>
+        /// With a password from a credential helper, git signs in only after a 401, follows the
+        /// redirect of its first request, and then still sends the pack requests (push, and fetch
+        /// with something to download) to the old path.  Those must work there too.
+        /// </summary>
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void OldPathsWorkWithACredentialHelper()
+        {
+            ForAllGits(git =>
+            {
+                git.StoreCredentials(Site, "admin", AdminPassword);
+                var name = Unique("repo");
+                var id = CreateRepository(name);
+                git.Clone(GitUrl(name), "work").ExpectSuccess();
+                git.Commit("file.txt", "content", "First commit");
+                git.Push().ExpectSuccess();
+                var renamed = Unique("renamed");
+                RenameRepository(id, renamed);
+
+                // A push to the old path goes into the repository, and git shows where it is now.
+                git.Commit("second.txt", "x", "After the rename");
+                var push = git.Push().ExpectSuccess();
+                StringAssert.Contains(push.StdErr, "remote: ");
+                StringAssert.Contains(push.StdErr, "git remote set-url origin " + GitUrl(renamed));
+
+                // A clone from the old path...
+                git.Leave();
+                git.Clone(GitUrl(name), "again").ExpectSuccess();
+                Assert.IsTrue(File.Exists(Path.Combine(git.WorkingDirectory, "second.txt")));
+
+                // ... and a fetch of new commits from it.
+                git.Enter("work");
+                git.Commit("third.txt", "y", "Third");
+                git.Push().ExpectSuccess();
+                git.Enter("again");
+                git.Run("pull --ff-only origin master").ExpectSuccess();
+                Assert.IsTrue(File.Exists(Path.Combine(git.WorkingDirectory, "third.txt")));
+            });
+        }
+
+        /// <summary>
+        /// Someone who may not pull the moved repository finds nothing at its old path: neither the
+        /// first request nor the pack requests, which a client could send without the first.
+        /// </summary>
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void OldPathsShowNothingToOthers()
+        {
+            var user = Unique("user");
+            CreateUser(user);
+            var name = Unique("repo");
+            var renamed = Unique("renamed");
+            using (var git = GitClient.Bundled())
+            {
+                git.StoreCredentials(Site, "admin", AdminPassword);
+                var id = CreateRepository(name);
+                git.Clone(GitUrl(name), "work").ExpectSuccess();
+                git.Commit("file.txt", "content", "First commit");
+                git.Push().ExpectSuccess();
+                RenameRepository(id, renamed);
+            }
+            using (var git = GitClient.Bundled())
+            {
+                git.StoreCredentials(Site, user, UserPassword);
+                git.Clone(GitUrl(name), "work").ExpectFailure("not found");
+            }
+
+            Assert.AreEqual(404, PackRequest(name, "git-upload-pack", user, UserPassword));
+            Assert.AreEqual(404, PackRequest(name, "git-receive-pack", user, UserPassword));
+            // The same requests from someone who may pull it reach git (which finds the body empty).
+            Assert.AreNotEqual(404, PackRequest(name, "git-upload-pack", "admin", AdminPassword));
+        }
+
+        /// <summary>The status of a bare pack request (a flush only) to a repository path.</summary>
+        private static int PackRequest(string path, string service, string user, string password)
+        {
+            var request = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(GitUrl(path) + "/" + service);
+            request.Method = "POST";
+            request.ContentType = "application/x-" + service + "-request";
+            request.Headers["Authorization"] = "Basic " + Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(user + ":" + password));
+            var body = System.Text.Encoding.ASCII.GetBytes("0000");
+            using (var stream = request.GetRequestStream())
+            {
+                stream.Write(body, 0, body.Length);
+            }
+            try
+            {
+                using (var response = (System.Net.HttpWebResponse)request.GetResponse())
+                {
+                    return (int)response.StatusCode;
+                }
+            }
+            catch (System.Net.WebException e) when (e.Response is System.Net.HttpWebResponse)
+            {
+                return (int)((System.Net.HttpWebResponse)e.Response).StatusCode;
+            }
+        }
+
         [TestMethod, TestCategory(TC.IntegrationTest)]
         public void PushToCreateRefusesSomeoneElsesOldPath()
         {

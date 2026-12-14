@@ -1392,6 +1392,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} は作成できません。移動または名前変更されたリポジトリの古いアドレスで、その git リクエストはまだそちらに送られています。このアドレスを新しいリポジトリに使うには、そのリポジトリを移動できる人 (グループのオーナーまたはシステム管理者) に、リポジトリのページで古いパスから {0} を削除するよう依頼してください。または別のアドレスに push してください。</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>このリポジトリは {0} に移動しました
+リモートのアドレスを更新してください。例: git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>メニューの表示/非表示</value>
   </data>

@@ -34,7 +34,7 @@ namespace Bonobo.Git.Server.Controllers
             List<Guid> parents;
             if (repositoryId.HasValue)
             {
-                var repository = RepositoryRepository.GetRepository(repositoryId.Value);
+                var repository = RepositoryRepository.FindRepository(repositoryId.Value);
                 if (repository == null || !MayManageRepositoryRunners(repository.Id)) return null;
                 model.Name = PathResolver.GetFullPath(repository);
                 parents = GroupChain(repository.GroupId);

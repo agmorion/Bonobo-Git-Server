@@ -1392,6 +1392,10 @@
   <data name="PushToCreate_OldPath" xml:space="preserve">
     <value>{0} ne peut pas être créé : c'est l'ancienne adresse d'un dépôt qui a été déplacé ou renommé, et les requêtes git pour elle y sont encore envoyées. Pour utiliser cette adresse pour un nouveau dépôt, demandez à quelqu'un qui peut déplacer ce dépôt (un propriétaire de son groupe ou un administrateur système) de retirer {0} des anciens chemins du dépôt, sur la page du dépôt. Ou poussez vers une autre adresse.</value>
   </data>
+  <data name="Git_RepositoryMoved" xml:space="preserve">
+    <value>Ce dépôt a été déplacé vers {0}
+Veuillez mettre à jour l'adresse de votre dépôt distant, par exemple : git remote set-url origin {0}</value>
+  </data>
   <data name="Layout_ToggleMenu" xml:space="preserve">
     <value>Afficher ou masquer le menu</value>
   </data>

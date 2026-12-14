@@ -34,7 +34,14 @@ else
         <fieldset>
             <div class="pure-control-group">
                 @Html.LabelFor(m => m.Name)
-                @Html.TextBoxFor(m => m.Name)
+                @if (ViewBag.CanRename == false)
+                {
+                    @Html.TextBoxFor(m => m.Name, new { @readonly = "readonly", title = Resources.BatchMove_NotAllowed })
+                }
+                else
+                {
+                    @Html.TextBoxFor(m => m.Name)
+                }
                 @Html.ValidationMessageFor(m => m.Name)
             </div>
             @if (GroupFeature.IsEnabled)

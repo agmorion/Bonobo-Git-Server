@@ -34,15 +34,6 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             return secret;
         }
 
-        private static void AddMember(Guid group, Guid user, string role)
-        {
-            Go("Group/Members/" + group);
-            Browser.Run("var f = Array.from(document.querySelectorAll('.group-member-add-row form')).find(x => x.elements.Kind.value === 'user');" +
-                        "f.elements.MemberId.value = '" + user + "'; f.elements.Role.value = Array.from(f.elements.Role.options).find(o => o.value === '" + role + "' || o.text === '" + role + "').value; f.setAttribute('data-add', '');");
-            Browser.AndWaitForPage(() => Browser.Click("form[data-add] [type=submit]"));
-            Assert.IsTrue(Browser.Exists(".summary-success"));
-        }
-
         private static void RemoveMember(Guid group, Guid user)
         {
             Go("Group/Members/" + group);
