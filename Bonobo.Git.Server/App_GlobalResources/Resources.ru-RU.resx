@@ -2015,6 +2015,15 @@
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>От 1 до 2047 МБ.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Самый длинный журнал задания (МБ)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Журнал задания хранится до этого размера. Остальной вывод задания отбрасывается, примечание в журнале показывает, где он обрезан, а задание продолжает работу. Применяется к журналам, записанным после изменения.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>От 1 до 1024 МБ.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Хранить артефакты (дни)</value>
   </data>

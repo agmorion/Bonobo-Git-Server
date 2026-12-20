@@ -29,7 +29,10 @@
     <!-- The new version is installed first and the old one removed afterwards, so the old version's
          removal can't take the site down: Windows Installer doesn't allow RemoveExistingProducts after
          deferred custom actions (BonoboPrepare) in the same script, so it can't come first. -->
-    <MajorUpgrade Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes"
+    <!-- MigrateFeatures="no": the features are chosen by the Windows version (the bundled gits below),
+         never by the user, so an upgrade decides afresh; after Windows 7 was upgraded in place to
+         Windows 10, the next Bonobo upgrade installs the current git. -->
+    <MajorUpgrade Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes" MigrateFeatures="no"
                   DowngradeErrorMessage="A newer version of Bonobo Git Server is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
@@ -63,14 +66,31 @@
     <Property Id="IISASPNET45">
       <RegistrySearch Id="IisAspNet45" Root="HKLM" Key="SOFTWARE\Microsoft\InetStp\Components" Name="ASPNET45" Type="raw" Bitness="always64" />
     </Property>
+    <!-- IIS 7.5 (Windows 7, Server 2008 R2) has no ASPNET45 component: its "ASP.NET" feature runs
+         ASP.NET 4.x, registered by the .NET Framework installation. -->
+    <Property Id="IISASPNET">
+      <RegistrySearch Id="IisAspNet" Root="HKLM" Key="SOFTWARE\Microsoft\InetStp\Components" Name="ASPNET" Type="raw" Bitness="always64" />
+    </Property>
+    <!-- The custom actions run Windows PowerShell scripts that need 5.1.  This key exists from PowerShell
+         3.0 on (2.0 only has PowerShell\1); the value is e.g. "5.1.14409.1005", so it compares as text. -->
+    <Property Id="POWERSHELLVERSION">
+      <RegistrySearch Id="PowerShellVersion" Root="HKLM" Key="SOFTWARE\Microsoft\PowerShell\3\PowerShellEngine" Name="PowerShellVersion" Type="raw" Bitness="always64" />
+    </Property>
+    <!-- Exists from Windows 10 on ("#10"): it chooses which bundled git is installed (the features below). -->
+    <Property Id="WINDOWSMAJORVERSION">
+      <RegistrySearch Id="WindowsMajorVersion" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentMajorVersionNumber" Type="raw" Bitness="always64" />
+    </Property>
     <Launch Condition="Privileged" Message="Bonobo Git Server must be installed by an administrator." />
-    <!-- 533320 is .NET Framework 4.8.1's registry Release value; both are "#" plus six digits, so they compare as text. -->
-    <Launch Condition="Installed OR NETFXRELEASE &gt;= &quot;#533320&quot;"
-            Message="Bonobo Git Server needs .NET Framework 4.8.1.  Install it from Microsoft (and restart if asked), then run this installation again." />
+    <!-- 528040 is the lowest registry Release value of .NET Framework 4.8 (528049 on Windows 7 and 8.1,
+         higher on newer Windows and with 4.8.1); all are "#" plus six digits, so they compare as text. -->
+    <Launch Condition="Installed OR NETFXRELEASE &gt;= &quot;#528040&quot;"
+            Message="Bonobo Git Server needs .NET Framework 4.8 or 4.8.1.  Install it from Microsoft (and restart if asked), then run this installation again." />
+    <Launch Condition="Installed OR POWERSHELLVERSION &gt;= &quot;5.1&quot;"
+            Message="Bonobo Git Server needs Windows PowerShell 5.1.  On Windows 7 SP1, 8.1, Server 2008 R2 SP1, 2012 and 2012 R2, install Windows Management Framework 5.1 from https://www.microsoft.com/en-us/download/details.aspx?id=54616 (and restart), then run this installation again." />
     <Launch Condition="Installed OR IISMAJORVERSION"
             Message="Bonobo Git Server needs IIS.  Turn on the Windows feature Internet Information Services (Web Server), then run this installation again." />
-    <Launch Condition="Installed OR IISASPNET45 = &quot;#1&quot;"
-            Message="Bonobo Git Server needs ASP.NET 4.8 in IIS.  Turn on the Windows feature Internet Information Services &gt; World Wide Web Services &gt; Application Development Features &gt; ASP.NET 4.8, then run this installation again." />
+    <Launch Condition="Installed OR IISASPNET45 = &quot;#1&quot; OR (IISMAJORVERSION = &quot;#7&quot; AND IISASPNET = &quot;#1&quot;)"
+            Message="Bonobo Git Server needs ASP.NET 4.8 in IIS.  Turn on the Windows feature Internet Information Services &gt; World Wide Web Services &gt; Application Development Features &gt; ASP.NET 4.8 (on Windows 7 and Server 2008 R2: ASP.NET), then run this installation again." />
 
     <!-- ==== Folders ==== -->
     <StandardDirectory Id="ProgramFiles64Folder">
@@ -79,7 +99,10 @@
         <!-- The program files' folder is set from BONOBO_APPFOLDER below.  This place in the package is
              a placeholder, but it fixes the generated component GUIDs, so don't move it. -->
         <Directory Id="INSTALLFOLDER" Name="Application">
-          <Directory Id="APPDATAFOLDER" Name="App_Data" />
+          <Directory Id="APPDATAFOLDER" Name="App_Data">
+            <Directory Id="GITFOLDER" Name="Git" />
+            <Directory Id="GITWINDOWS7FOLDER" Name="Git-Windows7" />
+          </Directory>
         </Directory>
       </Directory>
     </StandardDirectory>
@@ -93,12 +116,23 @@
         <Exclude Files="$(var.AppDir)\Web.config" />
         <!-- A placeholder (note.txt) from the web project; repositories go in the data folder. -->
         <Exclude Files="$(var.AppDir)\App_Data\Repositories\**" />
+        <!-- The bundled gits are in GitFiles and GitWindows7Files below. -->
+        <Exclude Files="$(var.AppDir)\App_Data\Git\**" />
+        <Exclude Files="$(var.AppDir)\App_Data\Git-Windows7\**" />
       </Files>
       <!-- web.config holds administrators' settings, so the MSI installs it under another name and
            Configure-BonoboMsi.ps1 writes web.config from it with those settings carried over. -->
       <Component Id="WebConfigInstall">
         <File Id="WebConfigInstall" Source="$(var.AppDir)\Web.config" Name="web.config.install" />
       </Component>
+    </ComponentGroup>
+    <!-- Each Windows gets only the git it can run (Configuration/BundledGit.cs): the current MinGit
+         from Windows 10 on, MinGit 2.46.2 (the last Git for Windows for Windows 7 and 8) before. -->
+    <ComponentGroup Id="GitFiles" Directory="GITFOLDER">
+      <Files Include="$(var.AppDir)\App_Data\Git\**" />
+    </ComponentGroup>
+    <ComponentGroup Id="GitWindows7Files" Directory="GITWINDOWS7FOLDER">
+      <Files Include="$(var.AppDir)\App_Data\Git-Windows7\**" />
     </ComponentGroup>
     <ComponentGroup Id="SetupFiles" Directory="SETUPFOLDER">
       <Component><File Source="Scripts\Configure-BonoboMsi.ps1" /></Component>
@@ -122,6 +156,14 @@
     <Feature Id="Main" Title="Bonobo Git Server">
       <ComponentGroupRef Id="ProgramFiles" />
       <ComponentGroupRef Id="SetupFiles" />
+    </Feature>
+    <Feature Id="Git" Title="Git for Windows 10 and later">
+      <Level Value="0" Condition="NOT WINDOWSMAJORVERSION" />
+      <ComponentGroupRef Id="GitFiles" />
+    </Feature>
+    <Feature Id="GitWindows7" Title="Git for Windows 7, 8 and 8.1">
+      <Level Value="0" Condition="WINDOWSMAJORVERSION" />
+      <ComponentGroupRef Id="GitWindows7Files" />
     </Feature>
 
     <!-- ==== Custom actions (docs/design/msi.md) ==== -->

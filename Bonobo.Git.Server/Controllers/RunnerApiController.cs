@@ -270,13 +270,24 @@ namespace Bonobo.Git.Server.Controllers
             {
                 return Status(HttpStatusCode.BadRequest);
             }
+            // Keep only what may still fit in the log (CiSettings.MaximumLogBytes), but count everything the runner sent.
+            var maximum = CiSettings.MaximumLogBytes;
+            var room = Math.Max(0, maximum - CiFiles.LogLength(id));
             var data = new MemoryStream();
+            long received = 0;
+            var buffer = new byte[81920];
             Request.InputStream.Position = 0;
-            Request.InputStream.CopyTo(data);
-            var length = CiFiles.AppendLog(id, start, data.ToArray());
+            int n;
+            while ((n = Request.InputStream.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                var keep = (int)Math.Max(0, Math.Min(n, room - data.Length));
+                if (keep > 0) data.Write(buffer, 0, keep);
+                received += n;
+            }
+            var length = CiFiles.AppendRunnerLog(id, start, data.ToArray(), received, job.TraceLength, maximum);
             if (length < 0)
             {
-                Response.AddHeader("Range", "0-" + CiFiles.LogLength(id));
+                Response.AddHeader("Range", "0-" + CiFiles.ExpectedOffset(id, job.TraceLength));
                 AddJobState(job);
                 return Status(HttpStatusCode.RequestedRangeNotSatisfiable);
             }

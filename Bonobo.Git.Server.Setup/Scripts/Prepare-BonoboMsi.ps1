@@ -25,7 +25,7 @@ $ErrorActionPreference = 'Stop'
 
 $appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
 $stateFile = Join-Path $env:windir 'Temp\bonobo-msi-state.json'
-$programItems = @('Git', 'Web.config', '.gitconfig')
+$programItems = @('Git', 'Git-Windows7', 'Web.config', '.gitconfig')
 $bulkDataDirs = @('Repositories', 'Logs', 'Recovery', 'CI')
 $AppPath = $AppPath.Trim('/')
 $application = "$Site/$AppPath"

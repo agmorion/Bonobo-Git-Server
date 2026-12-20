@@ -85,12 +85,24 @@ namespace Bonobo.Git.Server.Controllers
             var pipeline = job == null ? null : Ci.Pipeline(job.PipelineId);
             var repository = pipeline == null ? null : Visible(pipeline.RepositoryId);
             if (repository == null) return NotVisible();
-            var log = CiFiles.ReadLog(id);
             if (raw)
             {
                 Response.Headers["X-Content-Type-Options"] = "nosniff";   // job output must never be read as HTML
-                return Content(CiLog.ToText(log), "text/plain", System.Text.Encoding.UTF8);
+                Response.ContentType = "text/plain";
+                Response.ContentEncoding = System.Text.Encoding.UTF8;
+                Response.BufferOutput = false;
+                using (var stream = CiFiles.OpenLog(id))
+                {
+                    // The writer gathers lines into 64 KB pieces: unbuffered, every Write would go to IIS on its own.
+                    using (var output = new System.IO.StreamWriter(Response.OutputStream, new System.Text.UTF8Encoding(false), 65536, true))
+                    {
+                        if (stream != null) CiLog.WriteText(stream, output);
+                    }
+                }
+                return new EmptyResult();
             }
+            long logLength;
+            var log = CiFiles.ReadLogTail(id, CiLog.TailBytes, out logLength);
             bool shortened;
             return View(new CiJobModel
             {
@@ -100,7 +112,7 @@ namespace Bonobo.Git.Server.Controllers
                 Runner = job.RunnerId.HasValue ? Ci.Runner(job.RunnerId.Value) : null,
                 LogHtml = CiLog.ToHtml(log, out shortened),
                 LogShortened = shortened,
-                LogLength = log?.Length ?? 0,
+                LogLength = logLength,
                 Artifacts = JobArtifacts(job),
                 MayAct = MayAct(repository),
                 Attempts = Ci.Jobs(job.PipelineId).Where(j => j.Name == job.Name).OrderBy(j => j.Id).ToList(),
@@ -116,11 +128,15 @@ namespace Bonobo.Git.Server.Controllers
             var repository = pipeline == null ? null : Visible(pipeline.RepositoryId);
             if (repository == null) return NotVisible();
             Response.Cache.SetCacheability(System.Web.HttpCacheability.NoCache);
-            var log = CiFiles.ReadLog(id);
-            var current = log?.Length ?? 0;
+            // Only the file's length until the log has grown, then only its end.
+            var current = CiFiles.LogLength(id);
             string html = null;
             var shortened = false;
-            if (current != length) html = CiLog.ToHtml(log, out shortened);
+            if (current != length)
+            {
+                var log = CiFiles.ReadLogTail(id, CiLog.TailBytes, out current);
+                html = CiLog.ToHtml(log, out shortened);
+            }
             // Json.NET, not Json(): MVC's JavaScriptSerializer refuses answers over 2 MB, and the HTML of a 1 MB log is more.
             return Content(Newtonsoft.Json.JsonConvert.SerializeObject(new
             {

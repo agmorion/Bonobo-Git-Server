@@ -8,8 +8,9 @@ Bonobo Git Server itself is published under the MIT license (see [license.md](li
 | Component | Version | License |
 |---|---|---|
 | [MinGit](https://github.com/git-for-windows/git) (Git for Windows for applications), in `App_Data\Git` | 2.56.1 | [GPL-2.0](https://github.com/git-for-windows/git/blob/main/COPYING), with components under their own licenses (`App_Data\Git\LICENSE.txt` has git's license; the components' license texts are in `App_Data\Git\usr\share\licenses` and `App_Data\Git\ucrt64\share\licenses`) |
+| MinGit for Windows 7, 8 and 8.1 (the last Git for Windows that runs there; used only on those versions), in `App_Data\Git-Windows7` | 2.46.2 | The same (`App_Data\Git-Windows7\LICENSE.txt`; the components' license texts are in `App_Data\Git-Windows7\usr\share\licenses` and `App_Data\Git-Windows7\mingw64\share\licenses`) |
 
-Git is free software under the GNU General Public License version 2.  Bonobo runs it unmodified as a separate program.  Its complete source code is available from the Git for Windows project at <https://github.com/git-for-windows/git/releases>, under the tag of the version above.
+Git is free software under the GNU General Public License version 2.  Bonobo runs it unmodified as a separate program.  Its complete source code is available from the Git for Windows project at <https://github.com/git-for-windows/git/releases>, under the tags of the versions above.
 
 ## Server components
 

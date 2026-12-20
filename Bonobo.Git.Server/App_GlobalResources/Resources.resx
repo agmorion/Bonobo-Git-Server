@@ -2012,6 +2012,15 @@ Please update your remote, for example: git remote set-url origin {0}</value>
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Between 1 and 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Longest job log (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>A job's log is kept up to this size. The rest of the job's output is discarded, a note in the log says where it was cut off, and the job carries on. Applies to logs written after the change.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Between 1 and 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Keep artifacts (days)</value>
   </data>

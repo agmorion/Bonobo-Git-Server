@@ -2011,6 +2011,15 @@ Veuillez mettre à jour l'adresse de votre dépôt distant, par exemple : git re
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Entre 1 et 2047 Mo.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Journal de job le plus long (Mo)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Le journal d'un job est conservé jusqu'à cette taille. Le reste de la sortie du job est ignoré, une note dans le journal indique où il a été coupé, et le job continue. S'applique aux journaux écrits après la modification.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Entre 1 et 1024 Mo.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Conserver les artefacts (jours)</value>
   </data>

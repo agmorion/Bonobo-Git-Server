@@ -191,10 +191,12 @@ namespace Bonobo.Git.Server
             container.RegisterType<IUserAvatarRepository, EFUserAvatarRepository>();
             container.RegisterFactory<IGitRepositoryLocator>((ctr, type, name) => new ConfigurationBasedRepositoryLocator(UserConfiguration.Current.Repositories));
 
+            var gitPath = BundledGit.Resolve(ConfigurationManager.AppSettings["GitPath"], HttpContext.Current.Server.MapPath);
+            Log.Information("Git: {GitPath}", gitPath);
             container.RegisterInstance(
                 new GitServiceExecutorParams()
                 {
-                    GitPath = GetRootPath(ConfigurationManager.AppSettings["GitPath"]),
+                    GitPath = gitPath,
                     GitHomePath = GetRootPath(ConfigurationManager.AppSettings["GitHomePath"]),
                 });
 

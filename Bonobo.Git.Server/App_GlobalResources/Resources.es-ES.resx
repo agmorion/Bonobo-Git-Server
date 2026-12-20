@@ -2012,6 +2012,15 @@ Actualice la dirección de su repositorio remoto, por ejemplo: git remote set-ur
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Entre 1 y 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Registro de trabajo más largo (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>El registro de un trabajo se conserva hasta este tamaño. El resto de la salida del trabajo se descarta, una nota en el registro indica dónde se cortó y el trabajo continúa. Se aplica a los registros escritos después del cambio.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Entre 1 y 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Conservar artefactos (días)</value>
   </data>

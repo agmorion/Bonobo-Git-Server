@@ -40,6 +40,11 @@ namespace Bonobo.Git.Server.Ci
         /// <summary>How long artifacts are kept when the job doesn't say (artifacts:expire_in).</summary>
         public static int ArtifactExpiryDays = DefaultArtifactExpiryDays;
 
+        public const int DefaultMaximumLogMegabytes = 100;
+
+        /// <summary>The longest a job's log may grow (bytes); the runner's output past it is discarded.</summary>
+        public static long MaximumLogBytes = DefaultMaximumLogMegabytes * 1024L * 1024;
+
         /// <summary>Takes the settings page's values.</summary>
         public static void Load(Configuration.UserConfiguration configuration)
         {
@@ -47,6 +52,7 @@ namespace Bonobo.Git.Server.Ci
             MaximumJobTimeoutSeconds = (configuration.CiMaximumJobTimeoutMinutes > 0 ? configuration.CiMaximumJobTimeoutMinutes : DefaultMaximumJobTimeoutMinutes) * 60;
             MaximumArtifactBytes = (configuration.CiMaximumArtifactMegabytes > 0 ? configuration.CiMaximumArtifactMegabytes : DefaultMaximumArtifactMegabytes) * 1024L * 1024;
             ArtifactExpiryDays = configuration.CiArtifactExpiryDays > 0 ? configuration.CiArtifactExpiryDays : DefaultArtifactExpiryDays;
+            MaximumLogBytes = (configuration.CiMaximumLogMegabytes > 0 ? configuration.CiMaximumLogMegabytes : DefaultMaximumLogMegabytes) * 1024L * 1024;
         }
 
         /// <summary>A running job the runner hasn't reported on for this long is failed as stuck.</summary>
@@ -141,7 +147,18 @@ namespace Bonobo.Git.Server.Ci
             return file.Exists ? file.Length : 0;
         }
 
-        /// <summary>Appends at <paramref name="offset"/> if that is the current end; returns the new length, or -1 if the offset is wrong.</summary>
+        /// <summary>
+        /// The line that ends a log cut off at <see cref="CiSettings.MaximumLogBytes"/>.  English, like the
+        /// runner's own messages in the log: it is written once, for every reader.
+        /// </summary>
+        public static string CutOffNote(long maximumBytes)
+        {
+            return "\n\u001b[31;1mThe job log reached the limit of " + (maximumBytes / (1024 * 1024)) + " MB set by the system administrator."
+                + " The rest of the job's output was discarded; the job carries on.\u001b[0m\n";
+        }
+
+        /// <summary>Appends at <paramref name="offset"/> if that is the current end; returns the new length, or -1 if the offset is wrong.
+        /// Not limited: for Bonobo's own messages.</summary>
         public static long AppendLog(long jobId, long offset, byte[] data)
         {
             lock (Lock)
@@ -161,16 +178,96 @@ namespace Bonobo.Git.Server.Ci
             }
         }
 
+        /// <summary>Marks a log that was cut off at the limit: &lt;job id&gt;.log.cut next to it.</summary>
+        public static string CutMarkerPath(long jobId)
+        {
+            return LogPath(jobId) + ".cut";
+        }
+
+        /// <summary>
+        /// Appends the runner's output, keeping the log within <paramref name="maximumBytes"/>.  Until the log
+        /// is cut off, the runner's next part starts at the file's end.  The first part with output that doesn't
+        /// fit is cut there, followed by <see cref="CutOffNote"/>, and the log is marked as cut off
+        /// (<see cref="CutMarkerPath"/>); from then on the runner's own count (<paramref name="sent"/>: the
+        /// job's TraceLength) says where its next part starts, and those parts are accepted and discarded.  So
+        /// the runner is never told to go on from a place past what it has sent.  <paramref name="data"/>
+        /// holds at most the bytes there may still be room for; <paramref name="dataLength"/> is how many the
+        /// runner sent.  Returns the runner's new count, or -1 if <paramref name="offset"/> isn't where the
+        /// runner should go on (see <see cref="ExpectedOffset"/>).
+        /// </summary>
+        public static long AppendRunnerLog(long jobId, long offset, byte[] data, long dataLength, long sent, long maximumBytes)
+        {
+            lock (Lock)
+            {
+                var path = LogPath(jobId);
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                var cut = File.Exists(CutMarkerPath(jobId));
+                using (var stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read))
+                {
+                    if (offset != (cut ? sent : stream.Length))
+                    {
+                        return -1;
+                    }
+                    if (!cut)
+                    {
+                        var room = Math.Max(0, maximumBytes - stream.Length);
+                        var keep = (int)Math.Min(Math.Min(room, dataLength), data.Length);
+                        stream.Seek(0, SeekOrigin.End);
+                        stream.Write(data, 0, keep);
+                        if (dataLength > room)
+                        {
+                            // Also when the log was already full, or the limit was lowered below its length.
+                            var note = Encoding.UTF8.GetBytes(CutOffNote(maximumBytes));
+                            stream.Write(note, 0, note.Length);
+                            File.WriteAllBytes(CutMarkerPath(jobId), new byte[0]);
+                        }
+                    }
+                    return offset + dataLength;
+                }
+            }
+        }
+
+        /// <summary>Where the runner's next part of the log must start: the file's end, or once the log is cut off, the runner's own count.</summary>
+        public static long ExpectedOffset(long jobId, long sent)
+        {
+            return File.Exists(CutMarkerPath(jobId)) ? sent : LogLength(jobId);
+        }
+
         public static byte[] ReadLog(long jobId)
         {
+            long length;
+            return ReadLogTail(jobId, long.MaxValue, out length);
+        }
+
+        /// <summary>The last <paramref name="maximumBytes"/> bytes of the log (all of it if shorter); <paramref name="length"/> is the whole log's length.</summary>
+        public static byte[] ReadLogTail(long jobId, long maximumBytes, out long length)
+        {
+            length = 0;
             var path = LogPath(jobId);
             if (!File.Exists(path)) return new byte[0];
             using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-            using (var copy = new MemoryStream())
             {
-                stream.CopyTo(copy);
-                return copy.ToArray();
+                length = stream.Length;
+                var count = (int)Math.Min(length, Math.Min(maximumBytes, int.MaxValue));
+                stream.Seek(length - count, SeekOrigin.Begin);
+                var buffer = new byte[count];
+                var read = 0;
+                while (read < count)
+                {
+                    var n = stream.Read(buffer, read, count - read);
+                    if (n == 0) break;
+                    read += n;
+                }
+                if (read < count) Array.Resize(ref buffer, read);
+                return buffer;
             }
+        }
+
+        /// <summary>Opens the log for reading in parts (the raw log), or null if there is none.</summary>
+        public static Stream OpenLog(long jobId)
+        {
+            var path = LogPath(jobId);
+            return File.Exists(path) ? new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite) : null;
         }
 
         /// <summary>The job's artifacts archive: artifacts\&lt;job id&gt;\artifacts.zip under the CI folder.</summary>
@@ -207,6 +304,8 @@ namespace Bonobo.Git.Server.Ci
                 {
                     var path = LogPath(id);
                     if (File.Exists(path)) File.Delete(path);
+                    var marker = CutMarkerPath(id);
+                    if (File.Exists(marker)) File.Delete(marker);
                 }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {

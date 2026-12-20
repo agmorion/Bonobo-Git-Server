@@ -2011,6 +2011,15 @@ Opdater adressen på dit fjernarkiv, for eksempel: git remote set-url origin {0}
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Mellem 1 og 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Længste joblog (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Et jobs log gemmes op til denne størrelse. Resten af jobbets output kasseres, en note i loggen viser, hvor den blev afskåret, og jobbet fortsætter. Gælder logs, der skrives efter ændringen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Mellem 1 og 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Gem artefakter (dage)</value>
   </data>

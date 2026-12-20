@@ -31,10 +31,13 @@ WiX v3.14 has no fee but has been out of security support since February 2025.  
 
 **Checks before anything changes** (launch conditions, with a message saying what to do):
 - run as an administrator (per-machine installation);
-- IIS with ASP.NET 4.8 (Windows features IIS-WebServer and IIS-ASPNET45);
-- .NET Framework 4.8.1 (registry Release 533320 or later), the same check `Install-Bonobo.ps1` makes.
+- IIS with ASP.NET 4.8 (Windows features IIS-WebServer and IIS-ASPNET45; on IIS 7.5, Windows 7 and Server 2008 R2, the ASP.NET feature, which has no ASPNET45 component);
+- .NET Framework 4.8 (registry Release 528040 or later), the same check `Install-Bonobo.ps1` makes;
+- Windows PowerShell 5.1 (registry `PowerShell\3\PowerShellEngine`), since the custom actions are PowerShell scripts; Windows 7 and 8.1 need Windows Management Framework 5.1.
 
 Missing Windows features are reported, not installed: turning on IIS is a decision for the administrator.
+
+**Bundled git:** the package holds two MinGit copies, each its own feature chosen by the Windows version (`CurrentMajorVersionNumber`, present from Windows 10 on): `Git` (current) from Windows 10 on, `GitWindows7` (2.46.2) before.  Nobody picks features, so `MajorUpgrade` has `MigrateFeatures="no"`: each upgrade chooses afresh, which brings the current git after an in-place upgrade of Windows.
 
 **Questions** (a WixUI dialog sequence; each is also a property for unattended installs):
 

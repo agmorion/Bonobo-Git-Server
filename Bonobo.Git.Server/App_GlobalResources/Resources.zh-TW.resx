@@ -2009,6 +2009,15 @@
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>介於 1 到 2047 MB 之間。</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>最長作業記錄（MB）</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>作業記錄最多保存到此大小。作業的其餘輸出會被捨棄，記錄中的說明會標出截斷位置，作業繼續執行。適用於變更後寫入的記錄。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>介於 1 到 1024 MB 之間。</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>保留產物（天）</value>
   </data>

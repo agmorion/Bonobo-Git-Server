@@ -72,6 +72,10 @@ namespace Bonobo.Git.Server.Models
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiArtifactExpiry")]
         public int CiArtifactExpiryDays { get; set; }
 
+        [Range(1, 1024, ErrorMessageResourceType = typeof(Resources), ErrorMessageResourceName = "Settings_Global_CiMaximumLogSize_Range")]
+        [Display(ResourceType = typeof(Resources), Name = "Settings_Global_CiMaximumLogSize")]
+        public int CiMaximumLogMegabytes { get; set; }
+
         [Display(ResourceType = typeof(Resources), Name = "Settings_Global_AccessTokensEnabled")]
         public bool AccessTokensEnabled { get; set; }
 

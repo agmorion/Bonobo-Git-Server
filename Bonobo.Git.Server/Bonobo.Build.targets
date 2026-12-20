@@ -12,10 +12,13 @@
      ..\Gits, checked against its SHA-256 and unpacked into App_Data\Git (ignored by git), which
      goes into the Web Deploy package.  To update it, change MinGitVersion and MinGitSha256 (the
      checksum is on the release page, https://github.com/git-for-windows/git/releases).
+     Git for Windows 2.47 dropped Windows 7 and 8, and 2.56 Windows 8.1, so MinGit 2.46.2 (the last
+     for Windows 7) goes into App_Data\Git-Windows7 as well; Bonobo uses it on Windows before 10
+     (Configuration/BundledGit.cs); the installers put only the copy a machine can run on it.  It never changes.
 -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <BonoboVersion>7.4.1</BonoboVersion>
+    <BonoboVersion>7.5.0</BonoboVersion>
 
     <MinGitVersion>2.56.1</MinGitVersion>
     <MinGitSha256>4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd</MinGitSha256>
@@ -24,6 +27,13 @@
     <MinGitZip>$(MinGitCache)\MinGit-$(MinGitVersion)-64-bit.zip</MinGitZip>
     <BundledGitDir>$(MSBuildProjectDirectory)\App_Data\Git</BundledGitDir>
     <BundledGitStamp>$(BundledGitDir)\.bundled-git-version</BundledGitStamp>
+
+    <MinGitWindows7Version>2.46.2</MinGitWindows7Version>
+    <MinGitWindows7Sha256>0dca60869825ceb8b6108be69f0c536174fbca45e11300f2c14c34632d8238ed</MinGitWindows7Sha256>
+    <MinGitWindows7Url>https://github.com/git-for-windows/git/releases/download/v$(MinGitWindows7Version).windows.1/MinGit-$(MinGitWindows7Version)-64-bit.zip</MinGitWindows7Url>
+    <MinGitWindows7Zip>$(MinGitCache)\MinGit-$(MinGitWindows7Version)-64-bit.zip</MinGitWindows7Zip>
+    <BundledGitWindows7Dir>$(MSBuildProjectDirectory)\App_Data\Git-Windows7</BundledGitWindows7Dir>
+    <BundledGitWindows7Stamp>$(BundledGitWindows7Dir)\.bundled-git-version</BundledGitWindows7Stamp>
 
     <!-- Put the bundled git into the Web Deploy package (it isn't a Content item). -->
     <CopyAllFilesToSingleFolderForPackageDependsOn>IncludeBundledGit;$(CopyAllFilesToSingleFolderForPackageDependsOn)</CopyAllFilesToSingleFolderForPackageDependsOn>
@@ -97,11 +107,40 @@
     <WriteLinesToFile File="$(BundledGitStamp)" Lines="$(_BundledGitWanted)" Overwrite="true" Condition="'$(_BundledGitCurrent)' != 'true'" />
   </Target>
 
-  <Target Name="IncludeBundledGit" DependsOnTargets="BundleGit">
+  <!-- The same for the Windows 7 copy. -->
+  <Target Name="BundleGitWindows7" BeforeTargets="BeforeBuild">
+    <ReadLinesFromFile File="$(BundledGitWindows7Stamp)" Condition="Exists('$(BundledGitWindows7Stamp)')">
+      <Output TaskParameter="Lines" PropertyName="_BundledGit7Installed" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <_BundledGit7Wanted>MinGit $(MinGitWindows7Version) 64-bit $(MinGitWindows7Sha256)</_BundledGit7Wanted>
+      <_BundledGit7Current Condition="'$(_BundledGit7Installed)' == '$(_BundledGit7Wanted)' and Exists('$(BundledGitWindows7Dir)\cmd\git.exe')">true</_BundledGit7Current>
+    </PropertyGroup>
+
+    <Message Importance="high" Text="Bundling MinGit $(MinGitWindows7Version) into App_Data\Git-Windows7" Condition="'$(_BundledGit7Current)' != 'true'" />
+    <MakeDir Directories="$(MinGitCache)" Condition="'$(_BundledGit7Current)' != 'true'" />
+    <DownloadFile SourceUrl="$(MinGitWindows7Url)" DestinationFolder="$(MinGitCache)" DestinationFileName="MinGit-$(MinGitWindows7Version)-64-bit.zip"
+                  Retries="2" Condition="'$(_BundledGit7Current)' != 'true' and !Exists('$(MinGitWindows7Zip)')" />
+    <GetFileHash Files="$(MinGitWindows7Zip)" Algorithm="SHA256" Condition="'$(_BundledGit7Current)' != 'true'">
+      <Output TaskParameter="Hash" PropertyName="_MinGit7ZipHash" />
+    </GetFileHash>
+    <Delete Files="$(MinGitWindows7Zip)" Condition="'$(_BundledGit7Current)' != 'true' and '$(_MinGit7ZipHash)' != '$(MinGitWindows7Sha256)'" />
+    <Error Text="$(MinGitWindows7Url) has SHA-256 $(_MinGit7ZipHash), expected $(MinGitWindows7Sha256).  The download was deleted; build again to retry, or check MinGitWindows7Sha256 in Bonobo.Build.targets."
+           Condition="'$(_BundledGit7Current)' != 'true' and '$(_MinGit7ZipHash)' != '$(MinGitWindows7Sha256)'" />
+    <RemoveDir Directories="$(BundledGitWindows7Dir)" Condition="'$(_BundledGit7Current)' != 'true'" />
+    <Unzip SourceFiles="$(MinGitWindows7Zip)" DestinationFolder="$(BundledGitWindows7Dir)" Condition="'$(_BundledGit7Current)' != 'true'" />
+    <WriteLinesToFile File="$(BundledGitWindows7Stamp)" Lines="$(_BundledGit7Wanted)" Overwrite="true" Condition="'$(_BundledGit7Current)' != 'true'" />
+  </Target>
+
+  <Target Name="IncludeBundledGit" DependsOnTargets="BundleGit;BundleGitWindows7">
     <ItemGroup>
       <_BundledGitFiles Include="$(BundledGitDir)\**\*" />
       <FilesForPackagingFromProject Include="@(_BundledGitFiles)">
         <DestinationRelativePath>App_Data\Git\%(RecursiveDir)%(Filename)%(Extension)</DestinationRelativePath>
+      </FilesForPackagingFromProject>
+      <_BundledGitWindows7Files Include="$(BundledGitWindows7Dir)\**\*" />
+      <FilesForPackagingFromProject Include="@(_BundledGitWindows7Files)">
+        <DestinationRelativePath>App_Data\Git-Windows7\%(RecursiveDir)%(Filename)%(Extension)</DestinationRelativePath>
       </FilesForPackagingFromProject>
     </ItemGroup>
   </Target>

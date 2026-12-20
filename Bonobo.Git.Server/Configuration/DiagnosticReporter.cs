@@ -81,7 +81,7 @@ namespace Bonobo.Git.Server.Configuration
         private void CheckGitSettings()
         {
             _report.AppendLine("Git Exe");
-            var gitPath = MapPath(AppSetting("GitPath"));
+            var gitPath = BundledGit.Resolve(AppSetting("GitPath"), MapPath);
             QuotedReport("Git path", gitPath);
             SafelyReport("Git.exe exists", () => File.Exists(gitPath));
         }

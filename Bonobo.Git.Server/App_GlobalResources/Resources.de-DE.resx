@@ -2009,6 +2009,15 @@ Bitte ändern Sie die Adresse Ihres Remote-Repositorys, zum Beispiel: git remote
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Zwischen 1 und 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Längstes Job-Protokoll (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Das Protokoll eines Jobs wird bis zu dieser Größe aufbewahrt. Die weitere Ausgabe des Jobs wird verworfen, ein Hinweis im Protokoll zeigt, wo es abgeschnitten wurde, und der Job läuft weiter. Gilt für Protokolle, die nach der Änderung geschrieben werden.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Zwischen 1 und 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Artefakte aufbewahren (Tage)</value>
   </data>

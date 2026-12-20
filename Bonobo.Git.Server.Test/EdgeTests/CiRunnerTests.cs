@@ -435,6 +435,92 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             }
         }
 
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void JobLogsStopAtTheLimit()
+        {
+            using (var git = GitClient.Bundled())
+            {
+                var name = Unique("loglimit");
+                var tag = "e2e-" + name;
+                var runner = CreateRunner(Unique("fake"), tag, untagged: false);
+                PushCiFile(git, name, "noisy:\n  tags: [" + tag + "]\n  script: [x]\n");
+                var job = RequestJob(runner);
+                var token = (string)job["token"];
+                var jobId = (long)job["id"];
+                try
+                {
+                    SetLogLimit(1);
+                    Func<string, int, byte[]> lines = (prefix, count) =>
+                    {
+                        var text = new StringBuilder();
+                        for (var i = 0; i < count; i++) text.Append(prefix + " line " + i.ToString("D6") + "\n");
+                        return Encoding.UTF8.GetBytes(text.ToString());
+                    };
+                    Func<long, byte[], Answer> send = (offset, data) =>
+                        Call("PATCH", "jobs/" + jobId + "/trace", jobToken: token, raw: data, contentRange: offset + "-" + (offset + data.Length - 1));
+
+                    var first = lines("first", 30000);      // about 600 KB
+                    var second = lines("second", 30000);    // crosses 1 MB
+                    var third = lines("third", 100);        // all of it past the limit
+                    var answer = send(0, first);
+                    Assert.AreEqual(202, answer.Status);
+                    Assert.AreEqual("0-" + first.Length, answer.Headers["Range"]);
+                    answer = send(first.Length, second);
+                    Assert.AreEqual(202, answer.Status, "the part that crosses the limit is accepted");
+                    var sent = first.Length + second.Length;
+                    Assert.AreEqual("0-" + sent, answer.Headers["Range"], "the runner's count goes on");
+                    answer = send(sent, third);
+                    Assert.AreEqual(202, answer.Status, "a part past the limit is accepted and discarded");
+                    sent += third.Length;
+                    Assert.AreEqual("0-" + sent, answer.Headers["Range"]);
+                    answer = send(5, third);
+                    Assert.AreEqual(416, answer.Status, "out of step");
+                    Assert.AreEqual("0-" + sent, answer.Headers["Range"]);
+                    Assert.AreEqual(200, Call("PUT", "jobs/" + jobId, new { token, state = "success" }, token).Status);
+
+                    // The page shows the end of the log, which is the cut-off line; the job kept its own result.
+                    Go("Ci/Job/" + jobId);
+                    Assert.IsTrue(Browser.Exists("#ci-header h1 .ci-status-success"), "the job ended with its own result");
+                    var shown = Browser.Eval<string>("document.getElementById('log').innerText");
+                    StringAssert.Contains(shown, "The job log reached the limit of 1 MB");
+                    Assert.IsFalse(shown.Contains("third line"), "nothing after the limit");
+                    Assert.IsTrue(Browser.Eval<bool>("!document.getElementById('log-shortened').hidden"), "the page says it shows only the end");
+
+                    // An unchanged log isn't sent again; a changed length gets the HTML.
+                    var length = Browser.Eval<string>("document.getElementById('log').dataset.length");
+                    Func<string, string> poll = known => Browser.Eval<string>(
+                        "(function(){var x=new XMLHttpRequest();x.open('GET','" + Site + "/Ci/JobLog/" + jobId + "?length=" + known + "',false);x.send();return x.responseText;})()");
+                    var same = JObject.Parse(poll(length));
+                    Assert.AreEqual(JTokenType.Null, same["html"].Type, "nothing new");
+                    Assert.AreEqual(length, (string)same["length"]);
+                    var changed = JObject.Parse(poll("0"));
+                    StringAssert.Contains((string)changed["html"], "reached the limit");
+                    Assert.IsTrue((bool)changed["shortened"]);
+
+                    // The plain-text log has everything that was kept, from the first line to the cut-off line.
+                    Go("Ci/Job/" + jobId + "?raw=true");
+                    var raw = Browser.Eval<string>("document.body.innerText");
+                    StringAssert.StartsWith(raw, "first line 000000\n");
+                    StringAssert.Contains(raw, "first line 029999\nsecond line 000000\n");
+                    StringAssert.Contains(raw, "The job log reached the limit of 1 MB");
+                    Assert.IsFalse(raw.Contains("third line"));
+                    Assert.IsTrue(raw.Length > 1000000 && raw.Length < 1100000, "about 1 MB of text: " + raw.Length);
+                }
+                finally
+                {
+                    SetLogLimit(100);
+                }
+            }
+        }
+
+        private static void SetLogLimit(int megabytes)
+        {
+            Go("Settings/Index");
+            Browser.Type("#CiMaximumLogMegabytes", megabytes.ToString());
+            Submit("Settings");
+            AssertNoErrors();
+        }
+
         private static void SetArtifactLimit(int megabytes)
         {
             Go("Settings/Index");

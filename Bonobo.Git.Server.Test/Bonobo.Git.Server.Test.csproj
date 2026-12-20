@@ -138,6 +138,7 @@
   <ItemGroup>
     <Compile Include="Ci\CiConfigReaderTest.cs" />
     <Compile Include="Ci\CiExpressionTest.cs" />
+    <Compile Include="Ci\CiLogLimitTest.cs" />
     <Compile Include="Ci\CiLogTest.cs" />
     <Compile Include="Ci\CiMultipartTest.cs" />
     <Compile Include="Ci\CiPipelineFactoryTest.cs" />
@@ -161,6 +162,7 @@
     <Compile Include="MembershipTests\EFTests\EFAccessTokenTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFUserPreferenceTest.cs" />
     <Compile Include="MembershipTests\EFTests\EFUserAvatarTest.cs" />
+    <Compile Include="Unit\BundledGitTest.cs" />
     <Compile Include="Unit\DataFolderTest.cs" />
     <Compile Include="Unit\DefaultBranchTest.cs" />
     <Compile Include="Unit\RepositoryBrowserTest.cs" />

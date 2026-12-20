@@ -48,6 +48,14 @@ param(
     [switch]$Force
 )
 
+# First, in PowerShell 2.0 terms: Windows 7's PowerShell 2.0 can't run the rest (nor set $PSScriptRoot).
+if ($PSVersionTable.PSVersion -lt [version]'5.1') {
+    [Console]::Error.WriteLine("This script needs Windows PowerShell 5.1; this is PowerShell $($PSVersionTable.PSVersion).  On Windows 7 SP1, 8.1, Server 2008 R2 SP1, 2012 and 2012 R2, install Windows Management Framework 5.1 from https://www.microsoft.com/en-us/download/details.aspx?id=54616 and restart, then run this script again.")
+    # PowerShell 2.0 turns exit 1 in a [CmdletBinding()] script run with -File into exit code 0, so a
+    # PowerShell started for this script ends the process itself; an interactive console stays open.
+    if ([Environment]::CommandLine -like "*$($MyInvocation.MyCommand.Name)*") { [Environment]::Exit(1) }
+    exit 1
+}
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'BonoboSetup.psm1') -Force -DisableNameChecking

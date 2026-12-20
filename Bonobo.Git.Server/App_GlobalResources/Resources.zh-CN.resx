@@ -2012,6 +2012,15 @@
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>介于 1 到 2047 MB 之间。</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>最长作业日志（MB）</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>作业日志最多保存到此大小。作业的其余输出会被丢弃，日志中的说明会标出截断位置，作业继续运行。适用于更改后写入的日志。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>介于 1 到 1024 MB 之间。</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>保留产物（天）</value>
   </data>

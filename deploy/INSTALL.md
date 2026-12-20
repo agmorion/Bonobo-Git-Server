@@ -14,11 +14,24 @@ This folder contains:
 
 ## Requirements
 
-- Windows Server or Windows 10/11 with IIS, including **ASP.NET 4.x** (the IIS feature is named "ASP.NET 4.8", also on 4.8.1).
-- **.NET Framework 4.8.1**.
+- **64-bit** Windows 10/11 or Windows Server 2016 or later with IIS, including **ASP.NET 4.x** (the IIS feature is named "ASP.NET 4.8", also on 4.8.1).  Windows 7 SP1, 8.1 and Server 2008 R2 SP1 to 2012 R2 work too, but read [Windows 7, 8.1 and their servers](#windows-7-81-and-their-servers) first.
+- **.NET Framework 4.8** or 4.8.1.
 - For the scripts (not the MSI): **Microsoft Web Deploy 4.0 or 3.6.**  Download it from Microsoft (Download Center, "Web Deploy"); for 64-bit Windows use `webdeploy_amd64_en-US.msi`.  The core feature is enough: the remote agent and management service aren't needed.
-- PowerShell 5.1 (included in Windows), run as an administrator.
+- Windows PowerShell 5.1 (included in Windows 10 and later), run as an administrator.  The MSI needs it too: its setup steps are PowerShell scripts.
 - An IIS app pool for .NET CLR v4.0, Integrated pipeline.
+
+## Windows 7, 8.1 and their servers
+
+**These versions of Windows no longer get security updates from Microsoft.**  A server that others can reach, and that holds your source code, should run a supported Windows.  Bonobo runs on these older versions for hobbyists and test machines; use them knowing the risk.
+
+- **64-bit only:** the bundled git is 64-bit, so 32-bit Windows 7 and 8.1 can't run Bonobo.  The install script refuses them, and the MSI is 64-bit.
+
+- **PowerShell 5.1:** Windows 7 comes with PowerShell 2.0 and 8.1 with 4.0, which can't run the setup.  Install Windows Management Framework 5.1 first, from https://www.microsoft.com/en-us/download/details.aspx?id=54616 (for Windows 7 SP1 and Server 2008 R2 SP1 64-bit: `Win7AndW2K8R2-KB3191566-x64.zip`), and restart.  The scripts and the MSI refuse to run without it and say so.
+- **.NET Framework 4.8:** install it from Microsoft if Windows Update hasn't.  4.8.1 isn't available for these versions; Bonobo doesn't need it.
+- **IIS:** on Windows 7 and Server 2008 R2 (IIS 7.5) the IIS feature is called just "ASP.NET".  If IIS was turned on after .NET Framework 4.8 was installed, register ASP.NET 4 with IIS: `%windir%\Microsoft.NET\Framework64\v4.0.30319\aspnet_regiis.exe -iru`.
+- **Scripts:** Windows 7's default execution policy (Restricted) refuses to run any script, even after the upgrade to PowerShell 5.1.  Run them with `powershell -ExecutionPolicy Bypass -File .\Install-Bonobo.ps1 ...` (the MSI doesn't need this).
+- **Web Deploy** (for the scripts): use 3.6 if 4.0 won't install.
+- **Git:** Git for Windows 2.47 and later don't run on Windows 7 and 8, and 2.56 and later not on 8.1.  So the package carries two copies of MinGit: a current one in `App_Data\Git` and 2.46.2, the last for Windows 7, in `App_Data\Git-Windows7`.  The MSI and the install script put only one of them on a machine, the one it can run (and remove the other if an earlier installation left it), and Bonobo uses it by itself (the log's start-up lines say which git is used).  2.46.2 gets no more security fixes either.  After an in-place upgrade of Windows 7 to Windows 10, Bonobo keeps using 2.46.2 (it runs there too) until the next Bonobo upgrade installs the current git.  A `GitPath` you changed in `web.config` is used as it is.
 
 ## The data folder
 
@@ -50,7 +63,7 @@ msiexec /i Bonobo.Git.Server-<version>.msi /qn /l*v install.log BONOBO_PATH=git
 
 A summary page then shows what will be installed, with the defaults filled in, before the installation starts.
 
-The installer stops before changing anything if IIS, ASP.NET 4.8 in IIS or .NET Framework 4.8.1 is missing.  At the end it requests the sign-in page (on the site's first http binding, or its first https binding with a host name; `BONOBO_URL=https://yourserver/git/Home/LogOn` names another address).  If the site answers with an error, the installation is undone.  Then sign in as `admin` with password `admin` and change the password straight away.
+The installer stops before changing anything if IIS, ASP.NET 4.8 in IIS, .NET Framework 4.8 or Windows PowerShell 5.1 is missing.  At the end it requests the sign-in page (on the site's first http binding, or its first https binding with a host name; `BONOBO_URL=https://yourserver/git/Home/LogOn` names another address).  If the site answers with an error, the installation is undone.  Then sign in as `admin` with password `admin` and change the password straight away.
 
 If the installation stops with an error, everything is put back as it was, and the reason is in `C:\ProgramData\Bonobo Git Server\setup.log` (the last line starting with "Bonobo: ERROR"): the setup steps write everything they do there, also for unattended installations.
 

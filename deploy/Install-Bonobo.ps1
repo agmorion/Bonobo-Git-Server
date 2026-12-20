@@ -21,10 +21,10 @@
     have are removed, which also clears out an old precompiled installation (PrecompiledApp.config,
     bin\App_Web_*.dll).  Runtime data is never touched: a data folder outside the application isn't
     part of it, and in App_Data everything except the program files (App_Data\Git,
-    App_Data\Web.config, App_Data\.gitconfig) is protected.  web.config is replaced, but the data
-    folder and the settings an administrator may have changed are carried over (DataFolder, the
-    data paths, the connection string, membership and authentication, Active Directory,
-    IsPushAuditEnabled, CiEnabled, CiDataPath).
+    App_Data\Git-Windows7, App_Data\Web.config, App_Data\.gitconfig) is protected.  web.config
+    is replaced, but the data folder and the settings an administrator may have changed are carried
+    over (DataFolder, the data paths, the connection string, membership and authentication, Active
+    Directory, IsPushAuditEnabled, CiEnabled, CiDataPath).
 
     Before changing anything, the script backs up the program files, the database, config.xml and
     the CI variable key (not repositories, logs or artifacts, which upgrades never change), then asks
@@ -87,7 +87,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$Application,
-    [string]$Package = (Join-Path $PSScriptRoot 'Bonobo.Git.Server.zip'),
+    [string]$Package,
     [AllowEmptyString()][string]$DataFolder,
     [string]$BackupFolder,
     [switch]$NoBackup,
@@ -99,15 +99,24 @@ param(
     [switch]$Force
 )
 
+# First, in PowerShell 2.0 terms: Windows 7's PowerShell 2.0 can't run the rest (nor set $PSScriptRoot).
+if ($PSVersionTable.PSVersion -lt [version]'5.1') {
+    [Console]::Error.WriteLine("This script needs Windows PowerShell 5.1; this is PowerShell $($PSVersionTable.PSVersion).  On Windows 7 SP1, 8.1, Server 2008 R2 SP1, 2012 and 2012 R2, install Windows Management Framework 5.1 from https://www.microsoft.com/en-us/download/details.aspx?id=54616 and restart, then run this script again.")
+    # PowerShell 2.0 turns exit 1 in a [CmdletBinding()] script run with -File into exit code 0, so a
+    # PowerShell started for this script ends the process itself; an interactive console stays open.
+    if ([Environment]::CommandLine -like "*$($MyInvocation.MyCommand.Name)*") { [Environment]::Exit(1) }
+    exit 1
+}
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'BonoboSetup.psm1') -Force -DisableNameChecking
+if (-not $Package) { $Package = Join-Path $PSScriptRoot 'Bonobo.Git.Server.zip' }
 $dataFolderGiven = $PSBoundParameters.ContainsKey('DataFolder')
 
 # ---- Runtime data in App_Data that an upgrade must never touch (regular expressions on the full path) ----
-# Every folder and file in App_Data except the program files (Git, Web.config, .gitconfig).
-$ProtectedDirs = '\\App_Data\\(?!Git($|\\))[^\\]+($|\\)'
-$ProtectedFiles = '\\App_Data\\((?!Git\\)[^\\]+\\.*|(?!(Web\.config|\.gitconfig)$)[^\\]+)$'
+# Every folder and file in App_Data except the program files (Git, Git-Windows7, Web.config, .gitconfig).
+$ProtectedDirs = '\\App_Data\\(?!Git(-Windows7)?($|\\))[^\\]+($|\\)'
+$ProtectedFiles = '\\App_Data\\((?!Git(-Windows7)?\\)[^\\]+\\.*|(?!(Web\.config|\.gitconfig)$)[^\\]+)$'
 
 function Find-MsDeploy {
     foreach ($key in 'HKLM:\SOFTWARE\Microsoft\IIS Extensions\MSDeploy\3', 'HKLM:\SOFTWARE\Microsoft\IIS Extensions\MSDeploy\4') {
@@ -134,11 +143,16 @@ function Invoke-MsDeploy([string]$exe, [string]$arguments, [string]$logFile) {
 
 # ---- Checks ----
 Assert-Administrator
-# web.config asks ASP.NET for 4.8.1 behaviour, so the site doesn't start on an older framework.
-# 533320 is the registry Release value of .NET Framework 4.8.1 (533325 on some Windows versions).
+# Both bundled gits (and the MSI) are 64-bit; on 32-bit Windows the site would start but git never would.
+if (-not [Environment]::Is64BitOperatingSystem) {
+    throw 'Bonobo Git Server needs 64-bit Windows: its bundled git is 64-bit only.  This is 32-bit Windows.'
+}
+# web.config asks ASP.NET for 4.8 behaviour, so the site doesn't start on an older framework.
+# 528040 is the lowest registry Release value of .NET Framework 4.8 (528049 on Windows 7 and 8.1,
+# higher on newer Windows and with 4.8.1).
 $ndp = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -Name Release -ErrorAction SilentlyContinue
-if (-not $ndp -or $ndp.Release -lt 533320) {
-    throw '.NET Framework 4.8.1 is not installed.  Install it from Microsoft (and restart if asked) first.'
+if (-not $ndp -or $ndp.Release -lt 528040) {
+    throw '.NET Framework 4.8 is not installed.  Install it (or 4.8.1) from Microsoft (and restart if asked) first.'
 }
 $Package = (Resolve-Path $Package).Path
 $msdeploy = Find-MsDeploy
@@ -240,6 +254,11 @@ $skips += ' -skip:objectName=filePath,absolutePath="\\app_offline\.htm$"'
 # app pool setting is empty); the application exists by now, created above or by the administrator.
 # The package's setAcl step still grants Write on App_Data; Modify is added after the install.
 $skips += ' -skip:objectName=createApp'
+# The package carries two gits; each Windows gets only the one it can run (App_Data\Git from
+# Windows 10 on, App_Data\Git-Windows7 before).  A copy of the other one that an earlier
+# installation left is removed after the files are copied.
+$unneededGit = if (Test-BeforeWindows10) { 'Git' } else { 'Git-Windows7' }
+$skips += (' -skip:objectName=dirPath,absolutePath="\\App_Data\\{0}($|\\)" -skip:objectName=filePath,absolutePath="\\App_Data\\{0}\\"' -f $unneededGit)
 $syncArgs = "-verb:sync $common $skips -retryAttempts:5 -retryInterval:2000"
 
 # ---- Preview ----
@@ -338,6 +357,11 @@ Write-Step 'Installing'
 try {
     $lines = Invoke-MsDeploy $msdeploy $syncArgs (Join-Path $logDir 'install.log')
     $lines | Where-Object { $_ -match '^Total changes' } | ForEach-Object { Write-Host "    $_" }
+    $otherGit = Join-Path $physicalPath "App_Data\$unneededGit"
+    if (Test-Path -LiteralPath $otherGit) {
+        Write-Host "    removing App_Data\$unneededGit (this Windows can't use it or doesn't need it)"
+        Remove-Item -LiteralPath $otherGit -Recurse -Force
+    }
     Write-Step 'Settings'
     $config = Read-WebConfig $physicalPath
     Set-CarriedSettings $config $carried

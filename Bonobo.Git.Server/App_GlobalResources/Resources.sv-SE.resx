@@ -2009,6 +2009,15 @@ Uppdatera adressen till ditt fjärr-repositorium, till exempel: git remote set-u
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Mellan 1 och 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Längsta jobblogg (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Ett jobbs logg sparas upp till den här storleken. Resten av jobbets utdata kastas, en anteckning i loggen visar var den klipptes av, och jobbet fortsätter. Gäller loggar som skrivs efter ändringen.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Mellan 1 och 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Spara artefakter (dagar)</value>
   </data>

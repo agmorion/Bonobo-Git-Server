@@ -5926,6 +5926,24 @@ namespace Bonobo.Git.Server.App_GlobalResources {
                 return ResourceManager.GetString("Settings_Global_CiMaximumArtifactSize_Range", resourceCulture);
             }
         }
+
+        public static string Settings_Global_CiMaximumLogSize {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumLogSize", resourceCulture);
+            }
+        }
+
+        public static string Settings_Global_CiMaximumLogSize_Hint {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumLogSize_Hint", resourceCulture);
+            }
+        }
+
+        public static string Settings_Global_CiMaximumLogSize_Range {
+            get {
+                return ResourceManager.GetString("Settings_Global_CiMaximumLogSize_Range", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Keep artifacts (days).

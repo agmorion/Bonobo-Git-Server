@@ -2009,6 +2009,15 @@ Zaktualizuj adres zdalnego repozytorium, na przykład: git remote set-url origin
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Od 1 do 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Najdłuższy log zadania (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Log zadania jest przechowywany do tego rozmiaru. Pozostałe wyjście zadania jest odrzucane, notatka w logu pokazuje, gdzie został obcięty, a zadanie działa dalej. Dotyczy logów zapisanych po zmianie.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Od 1 do 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Przechowuj artefakty (dni)</value>
   </data>

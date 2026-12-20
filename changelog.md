@@ -4,6 +4,20 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.5.0
+
+### New features
+
+* **Windows 7 SP1, 8.1 and Server 2008 R2 SP1 to 2012 R2** can run Bonobo again, for hobbyists and test machines.  **These versions of Windows get no security updates from Microsoft any more**: keeping up with cyber threats is no longer optional, so a server others can reach should run a supported Windows.  They need 64-bit Windows and Windows Management Framework 5.1 (PowerShell 5.1) installed first; see [deploy/INSTALL.md](deploy/INSTALL.md).
+* .NET Framework 4.8 is enough again; 4.8.1 isn't needed (and isn't available for those versions).
+* The package carries a second bundled git, MinGit 2.46.2 in `App_Data\Git-Windows7`, the last Git for Windows that runs on Windows 7 and 8 (the current one needs Windows 10).  The installers put only the git a machine can run on it: 2.46.2 on Windows before 10, the current one from Windows 10 on.
+* **Job log size limit**: a new setting, "Longest job log (MB)" under CI/CD on the Settings page (default 100, at most 1024).  A job's output past it is discarded, a line in the log says where it was cut off, and the job carries on to its real result.  Until now a job (or anyone holding its job token) could grow its log without limit.
+
+### Bug fixes
+
+* The job page read the whole log file every 3 seconds while a job ran, for each person watching, and the plain-text log was built in memory.  The page now checks the log's length and reads only the end it shows, and the plain-text log is written a part at a time.
+* The install, restore and move scripts said nothing useful on PowerShell 2.0 (an error about an empty path) and reported success.  They now stop with a message naming Windows Management Framework 5.1, and an exit code.  The MSI checks for PowerShell 5.1 before it starts.
+
 ## Version 7.4.1
 
 ### Bug fixes

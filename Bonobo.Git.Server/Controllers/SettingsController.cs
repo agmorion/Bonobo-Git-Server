@@ -43,6 +43,8 @@ namespace Bonobo.Git.Server.Controllers
                     ? UserConfiguration.Current.CiMaximumArtifactMegabytes : Ci.CiSettings.DefaultMaximumArtifactMegabytes,
                 CiArtifactExpiryDays = UserConfiguration.Current.CiArtifactExpiryDays > 0
                     ? UserConfiguration.Current.CiArtifactExpiryDays : Ci.CiSettings.DefaultArtifactExpiryDays,
+                CiMaximumLogMegabytes = UserConfiguration.Current.CiMaximumLogMegabytes > 0
+                    ? UserConfiguration.Current.CiMaximumLogMegabytes : Ci.CiSettings.DefaultMaximumLogMegabytes,
                 AccessTokensEnabled = !UserConfiguration.Current.AccessTokensDisabled,
                 AccessTokenMaximumDays = Security.AccessTokenSettings.MaximumDays,
             });
@@ -84,6 +86,7 @@ namespace Bonobo.Git.Server.Controllers
                         UserConfiguration.Current.CiMaximumJobTimeoutMinutes = model.CiMaximumJobTimeoutMinutes;
                         UserConfiguration.Current.CiMaximumArtifactMegabytes = model.CiMaximumArtifactMegabytes;
                         UserConfiguration.Current.CiArtifactExpiryDays = model.CiArtifactExpiryDays;
+                        UserConfiguration.Current.CiMaximumLogMegabytes = model.CiMaximumLogMegabytes;
                         UserConfiguration.Current.AccessTokensDisabled = !model.AccessTokensEnabled;
                         UserConfiguration.Current.AccessTokenMaximumDays = model.AccessTokenMaximumDays;
                         UserConfiguration.Current.Save();

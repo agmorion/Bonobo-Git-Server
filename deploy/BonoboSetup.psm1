@@ -11,8 +11,9 @@ $script:Appcmd = Join-Path $env:windir 'System32\inetsrv\appcmd.exe'
 # on data that has moved, they would find no database and create an empty one.
 $DataFolderVersion = [version]'7.1.0'
 
-# Program files in App_Data; everything else in it is runtime data.
-$ProgramItems = @('Git', 'Web.config', '.gitconfig')
+# Program files in App_Data; everything else in it is runtime data.  Git-Windows7 is the bundled git
+# for Windows before 10 (the application chooses at start-up, Configuration/BundledGit.cs).
+$ProgramItems = @('Git', 'Git-Windows7', 'Web.config', '.gitconfig')
 
 # Data folders an upgrade never changes, so upgrade backups leave them out.  CI holds job logs and
 # artifacts, but also the CI variable key, which backups keep.
@@ -32,6 +33,14 @@ $CarriedSettings = @('DataFolder', 'UserConfiguration', 'DefaultRepositoriesDire
 $ConnectionStringName = 'BonoboGitServerContext'
 
 function Write-Step($text) { Write-Host "==> $text" -ForegroundColor Cyan }
+
+# True on Windows 7, 8 and 8.1 and their servers: they get the bundled git in App_Data\Git-Windows7,
+# later versions the one in App_Data\Git.  CurrentMajorVersionNumber exists from Windows 10 on
+# (the application asks the same question, Configuration/BundledGit.cs).
+function Test-BeforeWindows10 {
+    $key = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -Name CurrentMajorVersionNumber -ErrorAction SilentlyContinue
+    return -not $key
+}
 
 function Assert-Administrator {
     if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {

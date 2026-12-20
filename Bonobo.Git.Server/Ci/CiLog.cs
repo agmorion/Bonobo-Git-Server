@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
@@ -25,6 +26,12 @@ namespace Bonobo.Git.Server.Ci
 
         /// <summary>Logs longer than this are shown from this many bytes before their end (the raw log has everything).</summary>
         public const int MaximumShownBytes = 1024 * 1024;
+
+        /// <summary>
+        /// How much of a log's end the job page reads: one byte more than is shown, so <see cref="ToHtml"/>
+        /// finds the same line start as it would in the whole log.
+        /// </summary>
+        public const int TailBytes = MaximumShownBytes + 1;
 
         // ---- the parsed log ----
 
@@ -73,7 +80,18 @@ namespace Bonobo.Git.Server.Ci
         /// <summary>Reads the log into lines and section markers, in order.</summary>
         public static List<Item> Parse(byte[] log)
         {
-            var text = Encoding.UTF8.GetString(log ?? new byte[0]).Replace("\r\n", "\n");
+            var items = ParseText(Encoding.UTF8.GetString(log ?? new byte[0]));
+            while (items.Count > 0 && items[items.Count - 1].Kind == ItemKind.Line && items[items.Count - 1].Text.Length == 0)
+            {
+                items.RemoveAt(items.Count - 1);
+            }
+            return items;
+        }
+
+        /// <summary>Like <see cref="Parse"/>, but keeps empty lines at the end.</summary>
+        private static List<Item> ParseText(string text)
+        {
+            text = text.Replace("\r\n", "\n");
             // Join continued lines first: a section marker and the header that follows it are often split.
             var logical = new List<string>();
             foreach (var raw in text.Split('\n'))
@@ -120,10 +138,6 @@ namespace Bonobo.Git.Server.Ci
                 {
                     items.Add(new Item { Kind = ItemKind.Line, Segments = current });
                 }
-            }
-            while (items.Count > 0 && items[items.Count - 1].Kind == ItemKind.Line && items[items.Count - 1].Text.Length == 0)
-            {
-                items.RemoveAt(items.Count - 1);
             }
             return items;
         }
@@ -230,6 +244,76 @@ namespace Bonobo.Git.Server.Ci
         public static string ToText(byte[] log)
         {
             return string.Join("\n", Parse(log).Where(i => i.Kind == ItemKind.Line).Select(i => i.Text));
+        }
+
+        /// <summary>
+        /// Writes <see cref="ToText"/> of the whole log a part at a time, so a long log is never all in memory.
+        /// Parts end after a line end; a line longer than a part is split (at a character boundary), and a
+        /// line that a newer runner continued on its next line ("+" after the time) isn't joined across parts.
+        /// </summary>
+        public static void WriteText(Stream log, TextWriter output, int partBytes = 1024 * 1024)
+        {
+            var buffer = new byte[partBytes];
+            var filled = 0;
+            var wroteLine = false;
+            var pendingEmpty = 0;   // empty lines are written only when something follows them, as ToText drops trailing ones
+            Action flushEmpty = () =>
+            {
+                for (; pendingEmpty > 0; pendingEmpty--)
+                {
+                    if (wroteLine) output.Write("\n");
+                    wroteLine = true;
+                }
+            };
+            while (true)
+            {
+                var n = log.Read(buffer, filled, buffer.Length - filled);
+                filled += n;
+                var atEnd = n == 0;
+                if (!atEnd && filled < buffer.Length) continue;
+                if (filled == 0) break;
+
+                var cut = filled;
+                var endsLine = false;
+                if (!atEnd)
+                {
+                    var lineEnd = Array.LastIndexOf(buffer, (byte)'\n', filled - 1);
+                    if (lineEnd >= 0)
+                    {
+                        cut = lineEnd + 1;
+                        endsLine = true;
+                    }
+                    else
+                    {
+                        while (cut > 1 && (buffer[cut - 1] & 0xC0) == 0x80) cut--;   // back to the first byte of a character...
+                        if (cut > 1 && (buffer[cut - 1] & 0x80) != 0) cut--;          // ...which goes into the next part
+                    }
+                }
+
+                // A part's final line end only closes its last line: leave it out, so Split doesn't add an empty line.
+                var text = Encoding.UTF8.GetString(buffer, 0, endsLine ? cut - 1 : cut);
+                foreach (var item in ParseText(text))
+                {
+                    if (item.Kind != ItemKind.Line)
+                    {
+                        flushEmpty();
+                        continue;
+                    }
+                    var line = item.Text;
+                    if (line.Length == 0)
+                    {
+                        pendingEmpty++;
+                        continue;
+                    }
+                    flushEmpty();
+                    if (wroteLine) output.Write("\n");
+                    output.Write(line);
+                    wroteLine = true;
+                }
+                Array.Copy(buffer, cut, buffer, 0, filled - cut);
+                filled -= cut;
+                if (atEnd) break;
+            }
         }
 
         /// <summary>

@@ -2010,6 +2010,15 @@ Lütfen uzak deponuzun adresini güncelleyin, örneğin: git remote set-url orig
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>1 ile 2047 MB arasında.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>En uzun iş günlüğü (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Bir işin günlüğü bu boyuta kadar saklanır. İşin geri kalan çıktısı atılır, günlükteki bir not nerede kesildiğini gösterir ve iş çalışmaya devam eder. Değişiklikten sonra yazılan günlüklere uygulanır.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>1 ile 1024 MB arasında.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Yapıtları tut (gün)</value>
   </data>

@@ -217,3 +217,4 @@ dist/
 
 # Bundled git, unpacked by the build (Bonobo.Build.targets)
 Bonobo.Git.Server/App_Data/Git/
+Bonobo.Git.Server/App_Data/Git-Windows7/

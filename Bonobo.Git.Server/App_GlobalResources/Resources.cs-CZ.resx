@@ -2009,6 +2009,15 @@ Změňte prosím adresu vzdáleného repozitáře, například: git remote set-u
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Od 1 do 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Nejdelší protokol úlohy (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>Protokol úlohy se uchovává až do této velikosti. Zbytek výstupu úlohy se zahodí, poznámka v protokolu ukáže, kde byl oříznut, a úloha pokračuje. Platí pro protokoly zapsané po změně.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Od 1 do 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Uchovávat artefakty (dny)</value>
   </data>

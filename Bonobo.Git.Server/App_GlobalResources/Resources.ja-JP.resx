@@ -2011,6 +2011,15 @@
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>1 ～ 2047 MB。</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>ジョブログの最大サイズ (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>ジョブのログはこのサイズまで保存されます。それ以降のジョブの出力は破棄され、ログ内の注記が切り捨てた位置を示し、ジョブはそのまま続行します。変更後に書き込まれるログに適用されます。</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>1 ～ 1024 MB。</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>アーティファクトの保持 (日)</value>
   </data>

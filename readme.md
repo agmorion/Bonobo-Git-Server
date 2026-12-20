@@ -19,15 +19,15 @@ What version 7 adds
 * **README files** rendered as GitHub-style markdown in every folder.
 * **A refreshed interface**: a wide-screen layout with a left navigation pane, light and dark themes, per-user text sizes, tab width and wrapping, and line numbers in the file view.
 * **Installing and upgrading** with a Windows Installer package (MSI), or a Web Deploy package and PowerShell scripts; both back up first and never touch repositories or the database ([deploy/INSTALL.md](deploy/INSTALL.md)).
-* **Security and maintenance**: the admin account must change its default password, a current bundled git (MinGit), .NET Framework 4.8.1, NuGet packages upgraded past known vulnerabilities, and many fixes.
+* **Security and maintenance**: the admin account must change its default password, a current bundled git (MinGit), .NET Framework 4.8, NuGet packages upgraded past known vulnerabilities, and many fixes.
 
 
 Prerequisites
 -----------------------------------------------
 
-* Windows 10/11 or Windows Server with IIS, including the IIS feature **ASP.NET 4.8** (Windows keeps that name with .NET 4.8.1).
-* **.NET Framework 4.8.1**.
-* **Microsoft Web Deploy** 3.6 or 4.0 (the core feature is enough), and PowerShell 5.1, for the install script; the MSI needs neither.
+* Windows 10/11 or Windows Server 2016 or later with IIS, including the IIS feature **ASP.NET 4.8** (Windows keeps that name with .NET 4.8.1).  Windows 7 SP1, 8.1 and Server 2008 R2 SP1 to 2012 R2 work too, with Windows Management Framework 5.1 installed first; they get no security updates from Microsoft, so see [deploy/INSTALL.md](deploy/INSTALL.md) before using one.
+* **.NET Framework 4.8** or 4.8.1.
+* Windows PowerShell 5.1, for the MSI and the install script, and **Microsoft Web Deploy** 3.6 or 4.0 (the core feature is enough) for the install script; the MSI doesn't need Web Deploy.
 
 
 Installation and upgrades
@@ -47,7 +47,7 @@ Before upgrading an existing installation, read [changelog.md](changelog.md) and
 Building from source
 -----------------------------------------------
 
-You need Visual Studio 2019 or its Build Tools, with the "Web development build tools" workload and the .NET Framework 4.8 targeting pack (the projects compile against 4.8, which runs on the 4.8.1 the server needs).
+You need Visual Studio 2019 or its Build Tools, with the "Web development build tools" workload and the .NET Framework 4.8 targeting pack (the projects compile against 4.8, the version the server needs).
 
 The NuGet packages the projects use are **not** in the repository: only their lists (`packages.config`) are.  A fresh clone must restore them before it builds, which downloads the listed versions from nuget.org into `packages/`.  Visual Studio restores them by itself when you build in the IDE; on the command line, run the restore first:
 

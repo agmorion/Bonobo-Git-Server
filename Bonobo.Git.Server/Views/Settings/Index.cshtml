@@ -103,6 +103,12 @@
             @Html.ValidationMessageFor(m => m.CiMaximumJobTimeoutMinutes)
         </div>
         <div class="pure-control-group">
+            @Html.LabelFor(m => m.CiMaximumLogMegabytes)
+            @Html.TextBoxFor(m => m.CiMaximumLogMegabytes, new { type = "number", min = "1", max = "1024", @class = "short" })
+            <i class="fa fa-info-circle" title="@Resources.Settings_Global_CiMaximumLogSize_Hint"></i>
+            @Html.ValidationMessageFor(m => m.CiMaximumLogMegabytes)
+        </div>
+        <div class="pure-control-group">
             @Html.LabelFor(m => m.CiMaximumArtifactMegabytes)
             @Html.TextBoxFor(m => m.CiMaximumArtifactMegabytes, new { type = "number", min = "1", max = "2047", @class = "short" })
             <i class="fa fa-info-circle" title="@Resources.Settings_Global_CiMaximumArtifactSize_Hint"></i>

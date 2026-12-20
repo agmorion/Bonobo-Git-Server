@@ -2011,6 +2011,15 @@ Atualize o endereço do seu repositório remoto, por exemplo: git remote set-url
   <data name="Settings_Global_CiMaximumArtifactSize_Range" xml:space="preserve">
     <value>Entre 1 e 2047 MB.</value>
   </data>
+  <data name="Settings_Global_CiMaximumLogSize" xml:space="preserve">
+    <value>Maior log de job (MB)</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Hint" xml:space="preserve">
+    <value>O log de um job é mantido até este tamanho. O restante da saída do job é descartado, uma nota no log mostra onde ele foi cortado e o job continua. Vale para logs gravados após a alteração.</value>
+  </data>
+  <data name="Settings_Global_CiMaximumLogSize_Range" xml:space="preserve">
+    <value>Entre 1 e 1024 MB.</value>
+  </data>
   <data name="Settings_Global_CiArtifactExpiry" xml:space="preserve">
     <value>Manter artefatos (dias)</value>
   </data>
