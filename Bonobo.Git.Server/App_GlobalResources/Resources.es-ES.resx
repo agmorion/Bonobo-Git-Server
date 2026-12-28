@@ -2372,4 +2372,16 @@ Actualice la dirección de su repositorio remoto, por ejemplo: git remote set-ur
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Componentes de terceros</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Editar el runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Los cambios se aplican la próxima vez que el runner pida un trabajo; el trabajo que ya esté ejecutando no se ve afectado. El runner conserva su token, así que no hay que cambiar nada en su equipo.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Se guardó el runner #{0}.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Este runner nunca podría aceptar un trabajo. Escriba al menos una etiqueta o marque «Ejecutar también trabajos sin etiquetas».</value>
+  </data>
 </root>

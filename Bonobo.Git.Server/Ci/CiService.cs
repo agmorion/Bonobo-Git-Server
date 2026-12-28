@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Bonobo.Git.Server.App_GlobalResources;
 using Bonobo.Git.Server.Ci.Config;
 using Bonobo.Git.Server.Data;
 using Newtonsoft.Json;
@@ -90,6 +91,31 @@ namespace Bonobo.Git.Server.Ci
                 db.SaveChanges();
             }
             return new CiNewRunner { Runner = runner, Token = token };
+        }
+
+        /// <summary>Why a runner can't have these settings, or null if it can.</summary>
+        public static string RunnerError(IEnumerable<string> tags, bool runUntagged)
+        {
+            return !runUntagged && JoinTags(tags).Length == 0 ? Resources.Ci_Runners_NoJobs : null;
+        }
+
+        /// <summary>
+        /// Changes a runner's settings; its token, scope and jobs stay.  They count from the runner's next
+        /// request for a job.  False if the runner doesn't exist.
+        /// </summary>
+        public bool UpdateRunner(long id, string description, IEnumerable<string> tags, bool runUntagged, int? maximumTimeout)
+        {
+            using (var db = CreateContext())
+            {
+                var runner = db.CiRunners.FirstOrDefault(r => r.Id == id);
+                if (runner == null) return false;
+                runner.Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+                runner.Tags = JoinTags(tags);
+                runner.RunUntagged = runUntagged;
+                runner.MaximumTimeout = maximumTimeout;
+                db.SaveChanges();
+                return true;
+            }
         }
 
         public static string JoinTags(IEnumerable<string> tags)

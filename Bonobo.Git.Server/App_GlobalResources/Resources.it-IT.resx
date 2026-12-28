@@ -2372,4 +2372,16 @@ Aggiorna l'indirizzo del tuo repository remoto, ad esempio: git remote set-url o
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Componenti di terze parti</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Modifica il runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Le modifiche valgono dalla prossima volta che il runner chiede un job; un job già in esecuzione non ne risente. Il runner mantiene il suo token, quindi non c'è nulla da cambiare sulla sua macchina.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Il runner #{0} è stato salvato.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Questo runner non potrebbe mai prendere un job. Inserisci almeno un tag o seleziona "Esegui anche i job senza tag".</value>
+  </data>
 </root>

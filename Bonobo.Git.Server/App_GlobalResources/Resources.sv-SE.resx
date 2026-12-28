@@ -2369,4 +2369,16 @@ Uppdatera adressen till ditt fjärr-repositorium, till exempel: git remote set-u
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Komponenter från tredje part</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Redigera runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Ändringarna gäller från nästa gång runnern frågar efter ett jobb; ett jobb som den redan kör påverkas inte. Runnern behåller sin token, så inget behöver ändras på dess dator.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} sparades.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Den här runnern skulle aldrig kunna ta ett jobb. Ange minst en tagg eller markera ”Kör även jobb utan taggar”.</value>
+  </data>
 </root>

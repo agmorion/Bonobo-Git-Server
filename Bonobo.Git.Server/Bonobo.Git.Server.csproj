@@ -541,6 +541,8 @@
     <Content Include="Views\Ci\_Status.cshtml" />
     <Content Include="Views\Ci\_Badge.cshtml" />
     <Content Include="Views\Ci\_RunnerTable.cshtml" />
+    <Content Include="Views\Ci\_RunnerFields.cshtml" />
+    <Content Include="Views\Ci\EditRunner.cshtml" />
     <Content Include="Views\Ci\Variables.cshtml" />
     <Content Include="Views\Ci\Key.cshtml" />
     <Content Include="Views\Ci\Help.cshtml" />

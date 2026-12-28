@@ -2371,4 +2371,16 @@ Veuillez mettre à jour l'adresse de votre dépôt distant, par exemple : git re
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Composants tiers</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Modifier le runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Les modifications s'appliquent dès que le runner demande un nouveau job ; un job déjà en cours n'est pas affecté. Le runner garde son jeton, il n'y a donc rien à changer sur sa machine.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Le runner #{0} a été enregistré.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Ce runner ne pourrait jamais prendre de job. Saisissez au moins un tag ou cochez « Exécuter aussi les jobs sans tag ».</value>
+  </data>
 </root>

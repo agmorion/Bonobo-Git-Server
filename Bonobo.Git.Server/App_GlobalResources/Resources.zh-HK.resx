@@ -2371,4 +2371,16 @@
   <data name="About_ThirdParty" xml:space="preserve">
     <value>第三方元件</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>編輯 Runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>變更從 Runner 下次要求作業時起生效；正在執行的作業不受影響。Runner 會保留其權杖，因此無需在其電腦上做任何變更。</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} 已儲存。</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>此 Runner 將永遠無法接受作業。請至少輸入一個標籤，或勾選「也執行無標籤的作業」。</value>
+  </data>
 </root>

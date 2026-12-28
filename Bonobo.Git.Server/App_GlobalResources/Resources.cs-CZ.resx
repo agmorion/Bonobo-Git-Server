@@ -2369,4 +2369,16 @@ Změňte prosím adresu vzdáleného repozitáře, například: git remote set-u
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Komponenty třetích stran</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Upravit runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Změny platí od chvíle, kdy si runner příště vyžádá úlohu; úlohy, kterou už provádí, se netýkají. Runner si ponechá svůj token, takže na jeho počítači není třeba nic měnit.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} byl uložen.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Tento runner by nikdy nemohl převzít žádnou úlohu. Zadejte alespoň jeden tag, nebo zaškrtněte „Spouštět i úlohy bez tagů“.</value>
+  </data>
 </root>

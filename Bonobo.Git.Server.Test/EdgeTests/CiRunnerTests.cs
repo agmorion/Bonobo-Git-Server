@@ -153,6 +153,62 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             Assert.AreEqual(200, Call("POST", "runners/verify", new { token }).Status, "unregister keeps the runner");
         }
 
+        [TestMethod, TestCategory(TC.IntegrationTest)]
+        public void ARunnersTagsCanBeEdited()
+        {
+            // A runner that could never take a job is refused, and the form keeps what was entered.
+            var description = Unique("edited");
+            Go("Ci/Runners");
+            Browser.Type("#description", description);
+            Browser.SetChecked("#runUntagged", false);
+            Submit("Ci/CreateRunner");
+            Assert.AreEqual(Resources.Ci_Runners_NoJobs, Browser.Text("#runner-error"));
+            Assert.AreEqual(description, Browser.Property<string>("#description", "value"));
+            Assert.IsFalse(Browser.Property<bool>("#runUntagged", "checked"));
+
+            var before = Unique("before");
+            var after = Unique("after");
+            var token = CreateRunner(description, before, untagged: false);
+            var id = RunnerIds(".ci-runners").Max();
+            var row = "tr[data-runner=\"" + id + "\"]";
+            using (var git = GitClient.Bundled())
+            {
+                PushCiFile(git, Unique("editrunner"), "build:\n  tags: [" + after + "]\n  script: echo\n");
+                Assert.IsNull(RequestJob(token), "the job's tag isn't the runner's");
+
+                Go("Ci/Runners");
+                Browser.AndWaitForPage(() => Browser.Click(row + " .ci-edit-runner"));
+                AssertOnPage("Ci/EditRunner/" + id);
+                Assert.AreEqual(description, Browser.Property<string>("#description", "value"));
+                Assert.AreEqual(before, Browser.Property<string>("#tags", "value"));
+                Assert.IsFalse(Browser.Property<bool>("#runUntagged", "checked"));
+                Browser.Type("#tags", "");
+                Submit("Ci/EditRunner");
+                Assert.AreEqual(Resources.Ci_Runners_NoJobs, Browser.Text("#runner-error"));
+
+                Browser.Type("#tags", before + ", " + after.ToUpperInvariant());
+                Browser.Type("#maximumTimeoutMinutes", "7");
+                Submit("Ci/EditRunner");
+                AssertOnPage("Ci/Runners");
+                StringAssert.Contains(Browser.Text(".summary-success"), "#" + id);
+                StringAssert.Contains(Browser.Text(row), before + ", " + after);
+
+                var job = RequestJob(token);
+                Assert.IsNotNull(job, "the same token now gets the job");
+                Assert.AreEqual(420, (int)job["runner_info"]["timeout"]);
+                Call("PUT", "jobs/" + (long)job["id"], new { token = (string)job["token"], state = "success", exit_code = 0 });
+            }
+
+            Go("Ci/EditRunner/" + id);
+            Assert.AreEqual("7", Browser.Property<string>("#maximumTimeoutMinutes", "value"));
+            Browser.SetChecked("#runUntagged", true);
+            Browser.Type("#tags", "");
+            Submit("Ci/EditRunner");
+            StringAssert.Contains(Browser.Text(row), Resources.Ci_Runners_Untagged);
+            // It would take other tests' untagged jobs only if it asked, but leave nothing behind.
+            Assert.AreEqual(204, Call("DELETE", "runners", new { token }).Status);
+        }
+
         private static long[] RunnerIds(string within)
         {
             return Browser.Eval<string>("Array.from(document.querySelectorAll(" + EdgeBrowser.Js(within + " tr[data-runner]") + ")).map(r => r.getAttribute('data-runner')).join(',')")
@@ -242,6 +298,14 @@ namespace Bonobo.Git.Server.Test.EdgeTests
             StringAssert.StartsWith(Browser.Text("#runner-token"), "glrt-");
             Go("Ci/Runners?repositoryId=" + repositoryId);
             var repositoryRunner = RunnerIds(".ci-runners:not(.ci-inherited .ci-runners)").Single();
+            Browser.AndWaitForPage(() => Browser.Click("tr[data-runner=\"" + repositoryRunner + "\"] .ci-edit-runner"));
+            Browser.Type("#tags", "own");
+            Submit("Ci/EditRunner");
+            AssertOnPage("Ci/Runners");
+            StringAssert.Contains(Browser.Text("tr[data-runner=\"" + repositoryRunner + "\"]"), "own", "back on the repository's page");
+            Go("Ci/EditRunner/" + instanceId);
+            AssertOnPage("Home/Unauthorized");
+            Go("Ci/Runners?repositoryId=" + repositoryId);
             Submit("Ci/PauseRunner");
             StringAssert.Contains(Browser.Text("tr[data-runner=\"" + repositoryRunner + "\"]"), Resources.Ci_Runners_Paused);
             Browser.Run("window.confirm = () => true;");

@@ -2369,4 +2369,16 @@ Bitte ändern Sie die Adresse Ihres Remote-Repositorys, zum Beispiel: git remote
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Komponenten von Drittanbietern</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Runner #{0} bearbeiten</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Änderungen gelten ab der nächsten Job-Anfrage des Runners; ein Job, den er bereits ausführt, ist nicht betroffen. Der Runner behält sein Token, auf seinem Rechner muss also nichts geändert werden.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} wurde gespeichert.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Dieser Runner könnte nie einen Job übernehmen. Geben Sie mindestens ein Tag ein oder aktivieren Sie „Auch Jobs ohne Tags ausführen“.</value>
+  </data>
 </root>

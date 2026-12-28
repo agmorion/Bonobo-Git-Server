@@ -1,0 +1,16 @@
+@model Bonobo.Git.Server.Controllers.CiRunnerForm
+<div class="pure-control-group">
+    <label for="description">@Resources.Ci_Runners_Description</label>
+    <input type="text" id="description" name="description" maxlength="255" value="@Model.Description" />
+</div>
+<div class="pure-control-group">
+    <label for="tags">@Resources.Ci_Validate_Tags</label>
+    <input type="text" id="tags" name="tags" maxlength="1000" placeholder="windows, pwsh" value="@Model.Tags" autofocus="@(Model.Error != null)" />
+</div>
+<div class="pure-control-group">
+    <label for="maximumTimeoutMinutes">@Resources.Ci_Runners_MaxTimeout</label>
+    <input type="number" id="maximumTimeoutMinutes" name="maximumTimeoutMinutes" min="1" value="@Model.MaximumTimeoutMinutes" />
+</div>
+<div class="pure-controls">
+    <label for="runUntagged" class="pure-checkbox"><input type="checkbox" id="runUntagged" name="runUntagged" value="true" checked="@Model.RunUntagged" /> @Resources.Ci_Runners_RunUntagged</label>
+</div>

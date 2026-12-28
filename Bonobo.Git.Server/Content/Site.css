@@ -463,6 +463,7 @@ h1 .ci-status { font-size: 0.45em; position: relative; top: -0.3em; }
 .ci-runners tr.ci-paused td { color: var(--muted); }
 .ci-runner-actions { white-space: nowrap; }
 .ci-runner-form { max-width: 48em; margin-top: 0.5em; }
+.ci-runner-form input[type=text] { width: 30em; max-width: 100%; }
 .ci-created pre { user-select: all; }
 .ci-registration-actions { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.5em 0 1.5em; }
 .ci-inline-form { display: inline; margin: 0; }

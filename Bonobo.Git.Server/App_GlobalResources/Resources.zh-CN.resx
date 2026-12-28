@@ -2372,4 +2372,16 @@
   <data name="About_ThirdParty" xml:space="preserve">
     <value>第三方组件</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>编辑 Runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>更改从 Runner 下次请求作业时起生效；正在运行的作业不受影响。Runner 保留其令牌，因此无需在其计算机上做任何更改。</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} 已保存。</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>此 Runner 将永远无法接受作业。请至少输入一个标签，或勾选“也运行无标签的作业”。</value>
+  </data>
 </root>

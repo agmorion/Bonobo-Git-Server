@@ -2370,4 +2370,16 @@ Lütfen uzak deponuzun adresini güncelleyin, örneğin: git remote set-url orig
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Üçüncü taraf bileşenler</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Runner #{0} düzenle</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Değişiklikler, runner bir sonraki iş isteğinde bulunduğunda geçerli olur; zaten çalıştırdığı iş etkilenmez. Runner belirtecini korur, bu nedenle makinesinde hiçbir şeyi değiştirmek gerekmez.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} kaydedildi.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Bu runner hiçbir zaman iş alamazdı. En az bir etiket girin veya "Etiketsiz işleri de çalıştır" seçeneğini işaretleyin.</value>
+  </data>
 </root>

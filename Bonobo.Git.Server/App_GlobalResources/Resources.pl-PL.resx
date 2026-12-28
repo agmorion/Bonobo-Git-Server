@@ -2369,4 +2369,16 @@ Zaktualizuj adres zdalnego repozytorium, na przykład: git remote set-url origin
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Komponenty innych firm</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Edytuj runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Zmiany obowiązują od chwili, gdy runner następnym razem poprosi o zadanie; nie dotyczą zadania, które już wykonuje. Runner zachowuje swój token, więc na jego komputerze nie trzeba nic zmieniać.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} został zapisany.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Ten runner nigdy nie mógłby przyjąć zadania. Wpisz co najmniej jeden tag lub zaznacz „Wykonuj też zadania bez tagów”.</value>
+  </data>
 </root>

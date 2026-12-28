@@ -1,0 +1,22 @@
+@model Bonobo.Git.Server.Controllers.CiEditRunnerModel
+@{
+    ViewBag.Title = string.Format(Resources.Ci_Runners_EditTitle, Model.Id);
+    var back = Url.Action("Runners", "Ci", new { id = "", repositoryId = Model.RepositoryId, groupId = Model.GroupId });
+}
+<h1>@string.Format(Resources.Ci_Runners_EditTitle, Model.Id) <span class="ci-muted">@Model.BelongsTo</span></h1>
+<p>@Resources.Ci_Runners_EditIntro</p>
+@if (Model.Form.Error != null)
+{
+    <div class="ci-result ci-result-error" role="alert"><p id="runner-error">@Model.Form.Error</p></div>
+}
+@using (Html.BeginForm("EditRunner", "Ci", new { id = Model.Id, repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form" }))
+{
+    @Html.AntiForgeryToken()
+    <fieldset>
+        @Html.Partial("_RunnerFields", Model.Form)
+        <div class="pure-controls">
+            <button type="submit" class="pure-button pure-button-primary">@Resources.Group_Form_Save</button>
+            <a class="pure-button" id="edit-runner-cancel" href="@back">@Resources.Account_Edit_Cancel</a>
+        </div>
+    </fieldset>
+}

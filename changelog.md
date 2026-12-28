@@ -4,6 +4,13 @@ description: Tracks changes and bug fixes between different versions of Bonobo G
 tags: [Changelog, Changes, Bug Fixes, Features]
 ---
 
+## Version 7.6.0
+
+### New features
+
+* **Runners can be edited**: an Edit button on the Runners pages changes a runner's description, tags, maximum job time and whether it runs jobs without tags.  The runner keeps its token, so nothing changes on its machine; the new settings count from its next request for a job.  The same people who may pause or delete a runner may edit it.
+* A runner with no tags that doesn't run jobs without tags could never take a job; the pages now refuse that combination.
+
 ## Version 7.5.0
 
 ### New features

@@ -2372,4 +2372,16 @@ Please update your remote, for example: git remote set-url origin {0}</value>
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Third-party components</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Edit runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Changes count from the next time the runner asks for a job; a job it is already running isn't affected. The runner keeps its token, so nothing has to change on its machine.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} was saved.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>This runner could never take a job. Enter at least one tag, or tick "Also run jobs without tags".</value>
+  </data>
 </root>

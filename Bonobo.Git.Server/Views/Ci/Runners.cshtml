@@ -16,6 +16,11 @@
 <p>@intro @Resources.Ci_Runners_What</p>
 <p class="ci-muted">@Resources.Ci_Runners_Trust</p>
 
+@if (TempData["CiRunnerSaved"] != null)
+{
+    <div class="summary-success" role="status"><p>@string.Format(Resources.Ci_Runners_Saved, TempData["CiRunnerSaved"])</p></div>
+}
+
 @if (Model.Created != null)
 {
     var r = Model.Created;
@@ -93,24 +98,16 @@ else
 </div>
 
 <h2>@Resources.Ci_Runners_New</h2>
+@if (Model.Form.Error != null)
+{
+    <div class="ci-result ci-result-error" role="alert"><p id="runner-error">@Model.Form.Error</p></div>
+}
 @using (Html.BeginForm("CreateRunner", "Ci", new { repositoryId = Model.RepositoryId, groupId = Model.GroupId }, FormMethod.Post, new { @class = "pure-form pure-form-aligned ci-runner-form" }))
 {
     @Html.AntiForgeryToken()
     <fieldset>
-        <div class="pure-control-group">
-            <label for="description">@Resources.Ci_Runners_Description</label>
-            <input type="text" id="description" name="description" maxlength="255" />
-        </div>
-        <div class="pure-control-group">
-            <label for="tags">@Resources.Ci_Validate_Tags</label>
-            <input type="text" id="tags" name="tags" placeholder="windows, pwsh" />
-        </div>
-        <div class="pure-control-group">
-            <label for="maximumTimeoutMinutes">@Resources.Ci_Runners_MaxTimeout</label>
-            <input type="number" id="maximumTimeoutMinutes" name="maximumTimeoutMinutes" min="1" />
-        </div>
+        @Html.Partial("_RunnerFields", Model.Form)
         <div class="pure-controls">
-            <label for="runUntagged" class="pure-checkbox"><input type="checkbox" id="runUntagged" name="runUntagged" value="true" checked /> @Resources.Ci_Runners_RunUntagged</label>
             <button type="submit" class="pure-button pure-button-primary">@Resources.Ci_Runners_Create</button>
         </div>
     </fieldset>

@@ -9,6 +9,7 @@ using Bonobo.Git.Server.Data;
 using Bonobo.Git.Server.Git;
 using Bonobo.Git.Server.Models;
 using Bonobo.Git.Server.Security;
+using Serilog;
 using Unity;
 
 namespace Bonobo.Git.Server.Controllers
@@ -310,13 +311,83 @@ namespace Bonobo.Git.Server.Controllers
         public ActionResult CreateRunner(string description, string tags, bool runUntagged = false, int? maximumTimeoutMinutes = null,
             Guid? repositoryId = null, Guid? groupId = null)
         {
-            if (RunnersPage(repositoryId, groupId) == null) return NotAllowed();
+            var page = RunnersPage(repositoryId, groupId);
+            if (page == null) return NotAllowed();
+            var error = CiService.RunnerError(new[] { tags }, runUntagged);
+            if (error != null)
+            {
+                page.Form = new CiRunnerForm { Description = description, Tags = tags, RunUntagged = runUntagged, MaximumTimeoutMinutes = maximumTimeoutMinutes, Error = error };
+                return View("Runners", page);
+            }
             var scope = repositoryId.HasValue ? CiRunnerScope.Repository : groupId.HasValue ? CiRunnerScope.Group : CiRunnerScope.Instance;
             var created = Ci.CreateRunner(scope, groupId, repositoryId, description, new[] { tags }, runUntagged,
-                maximumTimeoutMinutes.HasValue && maximumTimeoutMinutes > 0 ? maximumTimeoutMinutes * 60 : null, User.Id());
+                Seconds(maximumTimeoutMinutes), User.Id());
             var model = RunnersPage(repositoryId, groupId);
             model.Created = created;
             return View("Runners", model);
+        }
+
+        private static int? Seconds(int? minutes)
+        {
+            return minutes.HasValue && minutes > 0 ? (int)Math.Min(minutes.Value * 60L, int.MaxValue) : (int?)null;
+        }
+
+        // A runner that registered itself can have a time that isn't whole minutes.
+        private static int? Minutes(int? seconds)
+        {
+            return seconds.HasValue ? (int)((seconds.Value + 59L) / 60) : (int?)null;
+        }
+
+        // Ci/EditRunner/5; repositoryId or groupId say which runners page to go back to.
+        [WebAuthorize]
+        public ActionResult EditRunner(long id, Guid? repositoryId = null, Guid? groupId = null)
+        {
+            var runner = Ci.Runner(id);
+            if (runner == null) return HttpNotFound();
+            if (!MayManage(runner)) return NotAllowed();
+            return View(new CiEditRunnerModel
+            {
+                Id = id,
+                BelongsTo = BelongsTo(runner),
+                RepositoryId = repositoryId,
+                GroupId = groupId,
+                Form = new CiRunnerForm
+                {
+                    Description = runner.Description,
+                    Tags = string.Join(", ", CiService.SplitTags(runner.Tags)),
+                    RunUntagged = runner.RunUntagged,
+                    MaximumTimeoutMinutes = Minutes(runner.MaximumTimeout),
+                },
+            });
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        [WebAuthorize]
+        public ActionResult EditRunner(long id, string description, string tags, bool runUntagged = false, int? maximumTimeoutMinutes = null,
+            Guid? repositoryId = null, Guid? groupId = null)
+        {
+            var runner = Ci.Runner(id);
+            if (runner == null) return HttpNotFound();
+            if (!MayManage(runner)) return NotAllowed();
+            var error = CiService.RunnerError(new[] { tags }, runUntagged);
+            if (error != null)
+            {
+                return View(new CiEditRunnerModel
+                {
+                    Id = id,
+                    BelongsTo = BelongsTo(runner),
+                    RepositoryId = repositoryId,
+                    GroupId = groupId,
+                    Form = new CiRunnerForm { Description = description, Tags = tags, RunUntagged = runUntagged, MaximumTimeoutMinutes = maximumTimeoutMinutes, Error = error },
+                });
+            }
+            // The form shows whole minutes: left as it was, the time keeps its seconds.
+            var timeout = maximumTimeoutMinutes == Minutes(runner.MaximumTimeout) ? runner.MaximumTimeout : Seconds(maximumTimeoutMinutes);
+            if (!Ci.UpdateRunner(id, description, new[] { tags }, runUntagged, timeout)) return HttpNotFound();
+            Log.Information("CI: {User} changed runner {RunnerId}: tags '{Tags}', untagged jobs {RunUntagged}, maximum job time {Timeout} s",
+                User.Username(), id, CiService.JoinTags(new[] { tags }), runUntagged, timeout);
+            TempData["CiRunnerSaved"] = id;
+            return RedirectToAction("Runners", new { repositoryId, groupId });
         }
 
         /// <summary>Makes (or replaces) the page's runner registration token and shows it once.</summary>
@@ -414,12 +485,35 @@ namespace Bonobo.Git.Server.Controllers
         public List<CiRunner> Runners { get; set; }
         /// <summary>Show what each runner belongs to.</summary>
         public bool ShowScope { get; set; }
-        /// <summary>Offer pause and delete (where the user may).</summary>
+        /// <summary>Offer edit, pause and delete (where the user may).</summary>
         public bool Actions { get; set; }
+    }
+
+    /// <summary>The settings of a new or existing runner as entered (Views/Ci/_RunnerFields).</summary>
+    public class CiRunnerForm
+    {
+        public string Description { get; set; }
+        public string Tags { get; set; }
+        public bool RunUntagged { get; set; } = true;
+        public int? MaximumTimeoutMinutes { get; set; }
+        /// <summary>Why the settings weren't accepted, or null.</summary>
+        public string Error { get; set; }
+    }
+
+    public class CiEditRunnerModel
+    {
+        public long Id { get; set; }
+        public string BelongsTo { get; set; }
+        /// <summary>The runners page to go back to (neither: the instance's).</summary>
+        public Guid? RepositoryId { get; set; }
+        public Guid? GroupId { get; set; }
+        public CiRunnerForm Form { get; set; }
     }
 
     public class CiRunnersModel
     {
+        /// <summary>The new runner form.</summary>
+        public CiRunnerForm Form { get; set; } = new CiRunnerForm();
         /// <summary>Whose page this is: the instance, a group or a repository.</summary>
         public CiRunnerScope Scope { get; set; }
         public Guid? RepositoryId { get; set; }
@@ -432,7 +526,7 @@ namespace Bonobo.Git.Server.Controllers
         public List<CiRunner> Inherited { get; set; }
         /// <summary>By runner id: "Instance", "Group tools", "Repository tools/app".</summary>
         public Dictionary<long, string> BelongsTo { get; } = new Dictionary<long, string>();
-        /// <summary>By runner id: whether this user may pause and delete it here.</summary>
+        /// <summary>By runner id: whether this user may edit, pause and delete it here.</summary>
         public Dictionary<long, bool> MayManage { get; } = new Dictionary<long, bool>();
         public string ServerUrl { get; set; }
         /// <summary>Set right after a runner was created: its token is shown this once.</summary>

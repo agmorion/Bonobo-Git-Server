@@ -2371,4 +2371,16 @@
   <data name="About_ThirdParty" xml:space="preserve">
     <value>サードパーティ コンポーネント</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Runner #{0} の編集</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>変更は、Runner が次にジョブを要求したときから有効になります。実行中のジョブには影響しません。Runner のトークンは変わらないため、Runner のマシンで変更する必要はありません。</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} を保存しました。</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>この Runner はジョブを一切受け取れません。タグを 1 つ以上入力するか、「タグなしのジョブも実行する」を選択してください。</value>
+  </data>
 </root>

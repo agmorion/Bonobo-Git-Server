@@ -2375,4 +2375,16 @@
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Сторонние компоненты</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Изменение раннера #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Изменения действуют со следующего запроса задания раннером; уже выполняемое задание они не затрагивают. Токен раннера остаётся прежним, поэтому на его компьютере ничего менять не нужно.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Раннер #{0} сохранён.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Этот раннер никогда не смог бы получить задание. Укажите хотя бы один тег или отметьте «Выполнять также задания без тегов».</value>
+  </data>
 </root>

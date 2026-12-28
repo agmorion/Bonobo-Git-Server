@@ -161,6 +161,44 @@ namespace Bonobo.Git.Server.Test.MembershipTests.EFTests
             Assert.IsNull(_ci.FindRunner(created.Token));
         }
 
+        [TestMethod]
+        public void ARunnersSettingsCanBeChanged()
+        {
+            var created = _ci.CreateRunner(CiRunnerScope.Instance, null, null, "old", new[] { "linux" }, false, 600, null);
+            var id = created.Runner.Id;
+            var pipeline = Create("build:\n  tags: [windows]\n  timeout: 1h\n  script: x\nlint:\n  script: x\n");
+            Assert.IsNull(_ci.AssignJob(_ci.FindRunner(created.Token)), "neither job is for it");
+
+            Assert.IsTrue(_ci.UpdateRunner(id, " new ", new[] { "Windows, vs2019,windows" }, false, 120));
+            var runner = _ci.FindRunner(created.Token);
+            Assert.AreEqual(id, runner.Id, "the token still works");
+            Assert.AreEqual("new", runner.Description);
+            Assert.AreEqual("windows,vs2019", runner.Tags);
+            Assert.AreEqual(120, runner.MaximumTimeout);
+            Assert.AreEqual(created.Runner.Created, runner.Created);
+            var build = Take(runner, "build");
+            Assert.AreEqual(120, _ci.Job(build.Job.Id).TimeoutSeconds);
+            Assert.IsNull(_ci.AssignJob(runner), "the other job has no tags");
+
+            Assert.IsTrue(_ci.UpdateRunner(id, "", null, true, null));
+            runner = _ci.Runner(id);
+            Assert.IsNull(runner.Description);
+            Assert.AreEqual("", runner.Tags);
+            Assert.IsNull(runner.MaximumTimeout);
+            Take(runner, "lint");
+            Assert.AreEqual("build:running lint:running", States(pipeline), "the running job isn't affected");
+            Assert.IsFalse(_ci.UpdateRunner(id + 1000, "x", null, true, null));
+        }
+
+        [TestMethod]
+        public void ARunnerNeedsTagsOrUntaggedJobs()
+        {
+            Assert.IsNotNull(CiService.RunnerError(new[] { " , " }, false));
+            Assert.IsNotNull(CiService.RunnerError(null, false));
+            Assert.IsNull(CiService.RunnerError(new[] { "" }, true));
+            Assert.IsNull(CiService.RunnerError(new[] { "a" }, false));
+        }
+
         // ---- stages ----
 
         [TestMethod]

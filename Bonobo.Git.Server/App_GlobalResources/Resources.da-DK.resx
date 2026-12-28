@@ -2371,4 +2371,16 @@ Opdater adressen på dit fjernarkiv, for eksempel: git remote set-url origin {0}
   <data name="About_ThirdParty" xml:space="preserve">
     <value>Tredjepartskomponenter</value>
   </data>
+  <data name="Ci_Runners_EditTitle" xml:space="preserve">
+    <value>Rediger runner #{0}</value>
+  </data>
+  <data name="Ci_Runners_EditIntro" xml:space="preserve">
+    <value>Ændringerne gælder, næste gang runneren beder om et job; et job, den allerede kører, påvirkes ikke. Runneren beholder sit token, så intet skal ændres på dens maskine.</value>
+  </data>
+  <data name="Ci_Runners_Saved" xml:space="preserve">
+    <value>Runner #{0} blev gemt.</value>
+  </data>
+  <data name="Ci_Runners_NoJobs" xml:space="preserve">
+    <value>Denne runner ville aldrig kunne tage et job. Angiv mindst ét tag, eller sæt kryds ved "Kør også jobs uden tags".</value>
+  </data>
 </root>

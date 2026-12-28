@@ -53,6 +53,7 @@
                     <td class="ci-runner-actions">
                         @if (page.MayManage[runner.Id])
                         {
+                            <a class="pure-button ci-edit-runner" href="@Url.Action("EditRunner", "Ci", new { id = runner.Id, repositoryId = page.RepositoryId, groupId = page.GroupId })">@Resources.Grid_Edit</a>
                             using (Html.BeginForm("PauseRunner", "Ci", new { id = runner.Id, paused = !runner.Paused, repositoryId = page.RepositoryId, groupId = page.GroupId }, FormMethod.Post, new { @class = "ci-inline" }))
                             {
                                 @Html.AntiForgeryToken()

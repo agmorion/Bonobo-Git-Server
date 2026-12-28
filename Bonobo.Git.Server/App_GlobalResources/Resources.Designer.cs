@@ -5178,6 +5178,42 @@ namespace Bonobo.Git.Server.App_GlobalResources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit runner #{0}.
+        /// </summary>
+        public static string Ci_Runners_EditTitle {
+            get {
+                return ResourceManager.GetString("Ci_Runners_EditTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes count from the next time the runner asks for a job; a job it is already running isn't affected. The runner keeps its token, so nothing has to change on its machine.
+        /// </summary>
+        public static string Ci_Runners_EditIntro {
+            get {
+                return ResourceManager.GetString("Ci_Runners_EditIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runner #{0} was saved.
+        /// </summary>
+        public static string Ci_Runners_Saved {
+            get {
+                return ResourceManager.GetString("Ci_Runners_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This runner could never take a job. Enter at least one tag, or tick "Also run jobs without tags".
+        /// </summary>
+        public static string Ci_Runners_NoJobs {
+            get {
+                return ResourceManager.GetString("Ci_Runners_NoJobs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create runner.
         /// </summary>
         public static string Ci_Runners_Create {
